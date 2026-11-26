@@ -1,6 +1,7 @@
 const express = require("express");
 const http = require("http");
 const path = require("path");
+const crypto = require("crypto");
 const { Server } = require("socket.io");
 
 const app = express();
@@ -13,6 +14,8 @@ const io = new Server(server, {
 
 const PORT = process.env.PORT || 3000;
 const rooms = new Map();
+const adminSessions = new Set();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const COLORS = [0x2f7de1, 0xd9402f, 0x2fc4c4, 0xd98a2f];
 
 app.use(express.static(__dirname, { extensions: ["html"] }));
@@ -100,6 +103,52 @@ function joinRoom(socket, room, name) {
 io.on("connection", (socket) => {
   socket.data.roomCode = null;
   socket.data.lastHitAt = 0;
+  socket.data.isAdmin = false;
+
+  // Owner-only tools: password is checked on the server and never stored in the browser.
+  socket.on("admin-login", (data = {}) => {
+    if (!ADMIN_PASSWORD) return socket.emit("admin-login-result", { ok: false, message: "Admin is nog niet ingesteld. Voeg ADMIN_PASSWORD toe bij Environment op je hosting." });
+    const supplied = Buffer.from(String(data.password || ""));
+    const expected = Buffer.from(ADMIN_PASSWORD);
+    const valid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+    if (!valid) return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });
+    socket.data.isAdmin = true;
+    adminSessions.add(socket.id);
+    socket.emit("admin-login-result", { ok: true, message: "Je bent ingelogd als eigenaar." });
+  });
+
+  socket.on("admin-list-players", () => {
+    if (!socket.data.isAdmin || !adminSessions.has(socket.id)) return;
+    const players = [];
+    for (const [id, playerSocket] of io.sockets.sockets) {
+      if (id === socket.id) continue;
+      const room = rooms.get(playerSocket.data.roomCode);
+      const player = room?.players.get(id);
+      if (player) players.push({ id, name: player.name, room: room.code });
+    }
+    socket.emit("admin-player-list", players);
+  });
+
+  socket.on("admin-kick-player", (data = {}) => {
+    if (!socket.data.isAdmin || !adminSessions.has(socket.id)) return;
+    const targetId = String(data.id || "");
+    const target = io.sockets.sockets.get(targetId);
+    if (!target || targetId === socket.id) return socket.emit("admin-action-result", { message: "Speler niet gevonden." });
+    target.emit("admin-kicked", { message: "Je bent door de eigenaar uit de game verwijderd." });
+    leaveRoom(target);
+    target.disconnect(true);
+    socket.emit("admin-action-result", { message: "Speler verwijderd." });
+    socket.emit("admin-player-list", [...io.sockets.sockets.values()].flatMap(s => {
+      const room = rooms.get(s.data.roomCode);
+      const player = room?.players.get(s.id);
+      return player ? [{ id: s.id, name: player.name, room: room.code }] : [];
+    }));
+  });
+
+  socket.on("admin-logout", () => {
+    socket.data.isAdmin = false;
+    adminSessions.delete(socket.id);
+  });
 
   socket.on("create-room", (data = {}) => {
     if (socket.data.roomCode) leaveRoom(socket);
@@ -186,7 +235,7 @@ io.on("connection", (socket) => {
     leaveRoom(socket);
     socket.emit("room-left");
   });
-  socket.on("disconnect", () => leaveRoom(socket));
+  socket.on("disconnect", () => { adminSessions.delete(socket.id); leaveRoom(socket); });
 });
 function clampNum(v, min, max) {
   const n = Number(v);

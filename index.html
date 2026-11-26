@@ -101,7 +101,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
 .car-card h2{margin:0 0 4px}.car-price{color:#ffd34e;font-weight:900;margin-bottom:12px}.car-stat{margin:9px 0}.car-stat-top{display:flex;justify-content:space-between;font-size:12px;color:#c9d6e6;margin-bottom:4px}.car-bar{height:9px;background:#303d54;border-radius:10px;overflow:hidden}.car-bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#42c8ff,#ffca3a)}
 .car-card button{width:100%;margin-top:12px;background:#ffca3a}.car-card button.secondary{background:#33445f;color:white}.shop-note{margin-top:16px;color:#aebbd0;font-size:13px}
 /* ===== SHOOTERS ===== */
-#shooters{overflow:hidden;background:#0d1522}
+#shooters{overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#183b61 0%,#0b1424 55%,#050a13 100%)}
 #shCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #shUI{position:absolute;inset:0;pointer-events:none;color:#fff;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
 #shViews{position:absolute;inset:0}
@@ -144,12 +144,17 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
 #shFeed{position:absolute;right:12px;top:10px;text-align:right;font-size:13px;line-height:1.6}
 .shFeedItem{background:#0008;padding:2px 9px;border-radius:6px;margin-bottom:3px;display:block;width:fit-content;margin-left:auto}
 .shOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#0a1624cc,#050b14ee);pointer-events:auto;z-index:5;overflow:auto;padding:16px;text-align:center}
-.shPanel{max-width:660px;background:#111d2aef;border:1px solid #ffffff35;border-radius:18px;padding:24px 28px;box-shadow:0 18px 60px #0008}
+.shPanel{max-width:700px;background:linear-gradient(155deg,#142944f5,#091321f7);border:1px solid #42c8ff88;border-radius:18px;padding:24px 28px;box-shadow:0 18px 70px #000b,0 0 35px #168bce22}
 .shPanel p{line-height:1.5;color:#dbe7f2;margin:8px 0}
 .shOpts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .shOpts label{font-size:14px;color:#c5d1e4}.shOpts select{margin-left:6px;padding:7px;border-radius:8px;background:#273750;color:#fff;border:1px solid #566780}
 .shBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 #shStart2{background:#42c8ff}
+#shooters .logo-lockup{color:#f4f9ff;text-shadow:0 0 22px #42c8ff66;letter-spacing:5px}
+#shooters .shNet{background:#081525;border:1px solid #42c8ff55}
+#shooters .shNet button{background:linear-gradient(135deg,#45cfff,#2384d8);color:#061323}
+#shooters .shNet button:hover{filter:brightness(1.13)}
+#shooters .shPanel>p{color:#c6d9ee}
 .shHelp{text-align:left;font-size:12.5px;color:#c9d6e6;background:#0a121c;border-radius:10px;padding:10px 14px;line-height:1.55;margin-top:10px}
 .shHelp b{color:#ffca3a}
 .shErr{color:#ff8a80;font-size:13px}
@@ -2157,91 +2162,26 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  if(!loaded){fr.srcdoc=GUNSIM_HTML;loaded=true;}else{try{fr.contentWindow.focus();}catch(e){}}}));})();
 </script>
 <style>
-#fredAdminOverlay{position:fixed;inset:0;background:#0008;z-index:99999;display:none;align-items:center;justify-content:center;font-family:Arial,sans-serif}
-#fredAdminBox{width:min(560px,92vw);max-height:82vh;overflow:auto;background:#121a2b;color:#fff;border:2px solid #ffca3a;border-radius:16px;padding:20px;box-shadow:0 20px 80px #0009}
-#fredAdminBox h2{margin:0 0 6px}#fredAdminBox p{color:#aebbd0;margin:6px 0 16px}
-#fredAdminClose{float:right;background:#ef476f;color:#fff;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}
-.fadmin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#202c43;border-radius:10px;padding:11px 13px;margin:8px 0}
-.fadmin-row input{width:20px;height:20px}.fadmin-key{font-size:12px;color:#9eacc3}.fadmin-btn{background:#ffca3a;color:#17202a;border:0;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}
+#fredAdminOverlay{position:fixed;inset:0;background:#020817dd;z-index:99999;display:none;align-items:center;justify-content:center;font-family:Arial,sans-serif;padding:16px}
+#fredAdminBox{width:min(560px,94vw);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#101d33,#07101f);color:#fff;border:1px solid #42c8ff;border-radius:18px;padding:22px;box-shadow:0 22px 80px #000b}
+#fredAdminBox h2{margin:0 0 8px;color:#75d8ff}#fredAdminBox input{background:#1b2b45;color:white;border:1px solid #526985;border-radius:8px;padding:11px;min-width:0;flex:1}
+#fredAdminBox button{border:0;border-radius:8px;padding:10px 13px;font-weight:800;cursor:pointer;background:#42c8ff;color:#061323}
+#fredAdminClose{float:right;background:#e14c61!important;color:white!important}.owner-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;margin:7px 0;background:#1a2a42;border-radius:9px}.owner-row small{display:block;color:#a9bdd5;margin-top:3px}.owner-row button{background:#e14c61!important;color:white!important}
 </style>
-<div id="fredAdminOverlay" aria-hidden="true"><div id="fredAdminBox"><button id="fredAdminClose">SLUITEN</button><h2>🛠️ ADMIN PANEL</h2><p id="fredAdminGame">Game: onbekend</p><div id="fredAdminOptions"></div><div id="fredAdminControls" style="display:none;margin-top:12px;background:#182338;border:1px solid #34445f;border-radius:10px;padding:12px"><b>🎮 Actieve controls</b><div id="fredAdminControlsText" style="margin-top:7px;color:#dbe6f5;line-height:1.6"></div></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="fadmin-btn" id="fredAdminApply">✅ ADMIN POWERS TOEPASSEN</button><button class="fadmin-btn" id="fredAdminToggle">SLUITEN</button></div><p class="fadmin-key">Openen: <b>V</b> · Sluiten: <b>ESC</b> · Zet je powers aan en klik daarna op <b>ADMIN POWERS TOEPASSEN</b>.</p><div id="fredAdminStatus" style="margin-top:8px;color:#8ff0a4;font-weight:700"></div></div></div>
+<div id="fredAdminOverlay" aria-hidden="true"><div id="fredAdminBox"><button id="fredAdminClose">SLUITEN</button><h2>🔐 OWNER ADMIN</h2><p id="ownerAdminStatus" style="color:#b8cce4">Alleen toegankelijk met het serverwachtwoord.</p><div id="ownerAdminLogin" style="display:flex;gap:8px;flex-wrap:wrap"><input id="ownerAdminPassword" type="password" placeholder="Adminwachtwoord" autocomplete="current-password"><button id="ownerAdminLoginBtn">INLOGGEN</button></div><div id="ownerAdminTools" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Online spelers</b><button id="ownerAdminRefresh">VERNIEUW</button></div><div id="ownerAdminPlayers" style="margin-top:10px"></div><button id="ownerAdminLogout" style="margin-top:12px;background:#526985;color:white">UITLOGGEN</button></div></div></div>
 <script>
 (()=>{
-  const overlay=document.getElementById('fredAdminOverlay'), options=document.getElementById('fredAdminOptions'), gameLabel=document.getElementById('fredAdminGame'), status=document.getElementById('fredAdminStatus'), controlsBox=document.getElementById('fredAdminControls'), controlsText=document.getElementById('fredAdminControlsText');
-  const KEY='fredAdmin';
-  const defaults={gta:{unlock:false,fly:false,rpg:false},dice:{luck:false,unlock:false},slot:{luck:false,points:false,unlock:false},wrong:{luck:false,unlock:false},coin:{luck:false,unlock:false},shooters:{aimbot:false,speed:false,fly:false,invincible:false,unlock:false},gunsim:{aimbot:false,speed:false,fly:false,invincible:false,ammo:false,god:false,unlock:false}};
-  let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={};}
-  for(const k in defaults) state[k]=Object.assign({},defaults[k],state[k]||{});
-  let pending=JSON.parse(JSON.stringify(state));
-  window.FRED_ADMIN=state;
-  const activeGame=()=>{const b=document.querySelector('.tabbtn.active');return b?(b.dataset.tab||b.textContent||'').toLowerCase():''};
-  const keyFor=g=>g.includes('gta')?'gta':g.includes('dice')||g.includes('dobbel')?'dice':g.includes('slot')?'slot':g.includes('wrong')?'wrong':g.includes('coin')?'coin':g.includes('shoot')?'shooters':g.includes('gun')?'gunsim':'gta';
-  function sendGun(){const fr=document.getElementById('gunsimFrame');if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'fredAdminGun',flags:state.gunsim},'*');}
-  function apply(){
-    state=JSON.parse(JSON.stringify(pending));
-    localStorage.setItem(KEY,JSON.stringify(state));
-    window.FRED_ADMIN=state;
-    if(typeof updateShop==='function')updateShop();
-    if(typeof drawAch==='function')drawAch();
-    if(typeof setPoints==='function'&&state.slot.points){try{points=Math.max(points,1000000);setPoints();}catch(e){}}
-    sendGun();
-    status.textContent='✅ Admin powers zijn toegepast voor '+keyFor(activeGame())+'.';
-    setTimeout(()=>{status.textContent='';},2200);
-  }
-  function render(){
-    const k=keyFor(activeGame());
-    gameLabel.textContent='Game: '+k; options.innerHTML='';
-    const labels={unlock:'Alles vrij / achievements',luck:'Meer geluk',fly:'Vliegen',rpg:'RPG te voet',aimbot:'Aimbot',speed:'Extra snel',ammo:'Oneindige ammo',god:'Godmode',invincible:'Invincible',points:'Veel punten'};
-    const controls={
-      gta:{fly:'🚗 Vliegmodus: R aan/uit · Spatie omhoog · Ctrl omlaag (ook 1/2 + Spatie)',rpg:'💥 RPG: F terwijl je te voet bent'},
-      dice:{luck:'🎲 Meer geluk werkt automatisch bij je volgende worp',unlock:'🏆 Achievements worden automatisch vrijgespeeld'},
-      slot:{luck:'🎰 Meer geluk werkt automatisch bij de volgende spin',points:'💰 Veel punten: je punten worden verhoogd bij gebruik'},
-      wrong:{luck:'✅ Meer geluk: de goede tegel wordt automatisch gekozen',unlock:'🏆 Achievements worden automatisch vrijgespeeld'},
-      coin:{luck:'🪙 Meer geluk: jouw gekozen kant komt uit',unlock:'🏆 Achievements worden automatisch vrijgespeeld'},
-      shooters:{aimbot:'🎯 Aimbot: automatisch richten op vijanden',speed:'⚡ Extra snel: hogere loopsnelheid',fly:'🕊️ Vliegen: druk 1 + Spatie = omhoog · 2 + Spatie = omlaag',invincible:'🛡️ Invincible: je neemt geen schade',unlock:'🔓 Alles vrij: wapens worden beschikbaar'},
-      gunsim:{aimbot:'🎯 Aimbot: automatisch richten op NPC\'s',speed:'⚡ Extra snel: hogere loopsnelheid',fly:'🕊️ Vliegen: 1 = omhoog · 2 = omlaag',invincible:'🛡️ Invincible / Godmode: je bent onkwetsbaar',ammo:'🔫 Oneindige ammo: munitie raakt niet op',god:'❤️ Godmode: inkomende kogels doen geen schade',unlock:'🔓 Alles vrij: wapens/skins/levels worden beschikbaar'}
-    };
-    const active=[];
-    for(const id in pending[k]){
-      const row=document.createElement('label');row.className='fadmin-row';
-      row.innerHTML='<span>'+ (labels[id]||id) +'</span><input type="checkbox">';
-      const cb=row.querySelector('input');cb.checked=!!pending[k][id];
-      cb.addEventListener('change',()=>{pending[k][id]=cb.checked;renderControls(k);});
-      options.appendChild(row);
-      if(cb.checked&&controls[k]&&controls[k][id])active.push(controls[k][id]);
-    }
-    renderControls(k,active);
-  }
-  function renderControls(k,active){
-    const c=active||Object.keys(pending[k]||{}).filter(id=>pending[k][id]&&controlsFor(k,id)).map(id=>controlsFor(k,id));
-    controlsBox.style.display=c.length?'block':'none';
-    controlsText.innerHTML=c.map(x=>'<div>• '+x+'</div>').join('');
-  }
-  function controlsFor(k,id){
-    const controls={
-      gta:{fly:'🚗 Vliegmodus: R aan/uit · Spatie omhoog · Ctrl omlaag (ook 1/2 + Spatie)',rpg:'💥 RPG: F terwijl je te voet bent'},
-      dice:{luck:'🎲 Meer geluk werkt automatisch bij je volgende worp',unlock:'🏆 Achievements worden automatisch vrijgespeeld'},
-      slot:{luck:'🎰 Meer geluk werkt automatisch bij de volgende spin',points:'💰 Veel punten: je punten worden verhoogd bij gebruik'},
-      wrong:{luck:'✅ Meer geluk: de goede tegel wordt automatisch gekozen',unlock:'🏆 Achievements worden automatisch vrijgespeeld'},
-      coin:{luck:'🪙 Meer geluk: jouw gekozen kant komt uit',unlock:'🏆 Achievements worden automatisch vrijgespeeld'},
-      shooters:{aimbot:'🎯 Aimbot: automatisch richten op vijanden',speed:'⚡ Extra snel: hogere loopsnelheid',fly:'🕊️ Vliegen: 1 = omhoog · 2 = omlaag',unlock:'🔓 Alles vrij: wapens worden beschikbaar'},
-      gunsim:{aimbot:'🎯 Aimbot: automatisch richten op NPC\'s',speed:'⚡ Extra snel: hogere loopsnelheid',fly:'🕊️ Vliegen: 1 = omhoog · 2 = omlaag',invincible:'🛡️ Invincible / Godmode: je bent onkwetsbaar',ammo:'🔫 Oneindige ammo: munitie raakt niet op',god:'❤️ Godmode: inkomende kogels doen geen schade',unlock:'🔓 Alles vrij: wapens/skins/levels worden beschikbaar'}
-    }; return controls[k]?.[id];
-  }
-  function open(){pending=JSON.parse(JSON.stringify(state));overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');render();}
-  function close(){overlay.style.display='none';overlay.setAttribute('aria-hidden','true');}
-  function toggle(){overlay.style.display==='flex'?close():open();}
-  document.getElementById('fredAdminClose').onclick=close;
-  document.getElementById('fredAdminToggle').onclick=close;
-  document.getElementById('fredAdminApply').onclick=apply;
-  document.addEventListener('keydown',e=>{
-    if((e.key==='v'||e.key==='V')&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();toggle();return;}
-    if(e.key==='Escape'&&overlay.style.display==='flex'){e.preventDefault();close();}
-  });
-  document.addEventListener('click',e=>{const b=e.target.closest('.tabbtn');if(b&&overlay.style.display==='flex')setTimeout(render,0);});
-  window.openFredAdmin=()=>{if(overlay.style.display!=='flex')open();};
-  window.addEventListener('load',()=>setTimeout(sendGun,100));
-  window.addEventListener('message',e=>{if(e.data&&e.data.type==='fredAdminGunReady')sendGun();});
+ const overlay=document.getElementById('fredAdminOverlay'),status=document.getElementById('ownerAdminStatus'),login=document.getElementById('ownerAdminLogin'),tools=document.getElementById('ownerAdminTools'),list=document.getElementById('ownerAdminPlayers');let authenticated=false;
+ const show=()=>{overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');};const close=()=>{overlay.style.display='none';overlay.setAttribute('aria-hidden','true');};
+ document.getElementById('fredAdminClose').onclick=close;
+ document.addEventListener('keydown',e=>{if((e.key==='F8'||(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.altKey&&!e.metaKey))&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();show();}if(e.key==='Escape')close();});
+ const sockReady=()=>window.io&&window.io();let adminSocket=null;
+ function connectAdmin(){if(!adminSocket&&window.io){adminSocket=window.io({transports:['websocket','polling']});adminSocket.on('admin-login-result',d=>{status.textContent=d.message||(d.ok?'Ingelogd.':'Inloggen mislukt.');if(d.ok){authenticated=true;login.style.display='none';tools.style.display='block';adminSocket.emit('admin-list-players');}});adminSocket.on('admin-player-list',players=>{if(!authenticated)return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(p.id.slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">KICK</button></div>').join():'<p>Geen spelers online.</p>';});adminSocket.on('admin-action-result',d=>{status.textContent=d.message||'';});adminSocket.on('admin-kicked',d=>{status.textContent=d.message||'Je bent verwijderd.';});}}
+ function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ document.getElementById('ownerAdminLoginBtn').onclick=()=>{connectAdmin();if(!adminSocket){status.textContent='Multiplayer-server niet beschikbaar.';return;}status.textContent='Bezig met inloggen…';adminSocket.emit('admin-login',{password:document.getElementById('ownerAdminPassword').value});document.getElementById('ownerAdminPassword').value='';};
+ document.getElementById('ownerAdminRefresh').onclick=()=>adminSocket&&adminSocket.emit('admin-list-players');
+ document.getElementById('ownerAdminLogout').onclick=()=>{if(adminSocket)adminSocket.emit('admin-logout');authenticated=false;tools.style.display='none';login.style.display='flex';list.innerHTML='';status.textContent='Uitgelogd.';};
+ list.addEventListener('click',e=>{const b=e.target.closest('button[data-kick]');if(!b||!authenticated)return;if(confirm('Deze speler uit de game verwijderen?'))adminSocket.emit('admin-kick-player',{id:b.dataset.kick});});
 })();
 </script>
 </body>
