@@ -17,6 +17,16 @@ const rooms = new Map();
 const adminSessions = new Set();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const COLORS = [0x2f7de1, 0xd9402f, 0x2fc4c4, 0xd98a2f];
+// Damage/rate limits are enforced by the server, never accepted from the client.
+// Weapon order must match WEAPONS in index.html.
+const WEAPON_RULES = [
+  { damage: 26, head: 2, interval: 240 }, // pistol
+  { damage: 14, head: 1.8, interval: 65 }, // SMG
+  { damage: 22, head: 2, interval: 100 }, // assault rifle
+  { damage: 12, head: 1.4, interval: 900 }, // shotgun (per hit event)
+  { damage: 80, head: 2.6, interval: 1200 }, // sniper
+  { damage: 50, head: 2.2, interval: 500 } // revolver
+];
 
 app.use(express.static(__dirname, { extensions: ["html"] }));
 app.get("/health", (_req, res) => res.json({ ok: true, rooms: rooms.size }));
@@ -103,6 +113,9 @@ function joinRoom(socket, room, name) {
 io.on("connection", (socket) => {
   socket.data.roomCode = null;
   socket.data.lastHitAt = 0;
+  socket.data.lastWeaponShotAt = Array(WEAPON_RULES.length).fill(0);
+  socket.data.shotgunWindowStart = 0;
+  socket.data.shotgunHitsInWindow = 0;
   socket.data.isAdmin = false;
 
   // Owner-only tools: password is checked on the server and never stored in the browser.
@@ -220,14 +233,31 @@ io.on("connection", (socket) => {
     const targetId = String(data.targetId || "");
     if (!room.players.has(targetId) || targetId === socket.id) return;
     const now = Date.now();
-    if (now - socket.data.lastHitAt < 25) return;
-    socket.data.lastHitAt = now;
+    const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
+    const rule = WEAPON_RULES[weapon];
+    // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
+    if (weapon === 3) {
+      // A shotgun blast reports separate pellets; allow at most nine pellet hits
+      // inside one 900 ms firing window.
+      if (now - socket.data.shotgunWindowStart >= rule.interval) {
+        socket.data.shotgunWindowStart = now;
+        socket.data.shotgunHitsInWindow = 0;
+      }
+      if (socket.data.shotgunHitsInWindow >= 9) return;
+      socket.data.shotgunHitsInWindow++;
+    } else {
+      if (now - socket.data.lastWeaponShotAt[weapon] < rule.interval * 0.9) return;
+      socket.data.lastWeaponShotAt[weapon] = now;
+    }
+    // The client may report hit location, but cannot choose its own damage value.
+    const head = data.head === true;
+    const damage = weapon === 4 && head ? 200 : rule.damage * (head ? rule.head : 1);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
       targetId,
-      damage: clampNum(data.damage, 0, 150),
-      head: !!data.head,
-      weapon: Math.floor(clampNum(data.weapon, 0, 5))
+      damage,
+      head,
+      weapon
     });
   });
 
