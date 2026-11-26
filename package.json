@@ -1,0 +1,17 @@
+{
+  "name": "freds-madness-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fred's Madness browser game with 4-player online Shooter rooms",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
