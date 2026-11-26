@@ -306,7 +306,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
    <div class="shHelp">
     <b>Speler 1:</b> WASD lopen · muis richten · linkermuisknop schieten · <b>rechtermuisknop of Z = scope</b> · <b>C = hurken</b> (vasthouden) · Shift sprint · Spatie springen · R herladen · 1–6 / scrollwiel / Q / E = wapen kiezen<br>
     <b>Speler 2 (splitscreen):</b> pijltjes lopen · I J K L richten · Enter schieten · <b>P = scope</b> · <b>rechter Shift = hurken</b> · / springen · . sprint · O herladen · U / Y wapen. Een gamepad werkt ook voor speler 2.<br>
-    <b>Wapens:</b> Pistool · SMG · Aanvalsgeweer · Shotgun · Sniper (headshot = direct dood) · Revolver. Hurk achter lage muren om uit het zicht te blijven, ga op de torens liggen om te snipen.
+    <b>Wapens:</b> Pistool · SMG · Aanvalsgeweer · Shotgun · Sniper (headshot = direct dood) · Revolver. Je ziet schade bij iedere treffer en hoort krachtigere schietgeluiden. Aim assist is optioneel in offline training.
    </div>
    <p style="font-size:12px;color:#8f9bb3">Online spelen: maak een privékamer of openbare kamer aan. Deel de kamercode met vrienden. Maximaal 4 spelers. Splitscreen blijft lokaal beschikbaar. De online versie vereist de meegeleverde server.</p>
   </div></div>
@@ -1429,7 +1429,7 @@ const matc=c=>matCache[c]||(matCache[c]=new T.MeshStandardMaterial({color:c,roug
 let AC=null,NB=null,master=null;
 function audio(){if(AC)return AC;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.35;master.connect(AC.destination);const len=Math.floor(AC.sampleRate*.7);NB=AC.createBuffer(1,len,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}catch(e){AC=null;}return AC;}
 function boomSnd(vol,freq,dur,thump){try{const a=audio();if(!a||vol<.03)return;if(a.state==='suspended')a.resume();const t=a.currentTime,src=a.createBufferSource();src.buffer=NB;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(Math.max(120,freq*.15),t+dur);const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+dur+.05);
- if(thump){const o=a.createOscillator(),og=a.createGain();o.frequency.setValueAtTime(thump,t);o.frequency.exponentialRampToValueAtTime(40,t+dur);og.gain.setValueAtTime(vol*.8,t);og.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(og);og.connect(master);o.start(t);o.stop(t+dur+.05);}}catch(e){}}
+ const crack=a.createOscillator(),cg=a.createGain();crack.type='sawtooth';crack.frequency.setValueAtTime(Math.max(500,freq*2.1),t);crack.frequency.exponentialRampToValueAtTime(Math.max(180,freq*.55),t+.045);cg.gain.setValueAtTime(vol*.22,t);cg.gain.exponentialRampToValueAtTime(.001,t+.055);crack.connect(cg);cg.connect(master);crack.start(t);crack.stop(t+.06);if(thump){const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.setValueAtTime(thump,t);o.frequency.exponentialRampToValueAtTime(40,t+dur);og.gain.setValueAtTime(vol*.8,t);og.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(og);og.connect(master);o.start(t);o.stop(t+dur+.05);}}catch(e){}}
 function tickSnd(freq,dur,vol){try{const a=audio();if(!a)return;if(a.state==='suspended')a.resume();const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);}catch(e){}}
 
 // ===== Wereld =====
@@ -1612,7 +1612,7 @@ function spreadDir(d,sp){const a=Math.random()*6.2832,r=sp*Math.sqrt(Math.random
  const x=d.x+rx*ca+ux*sa,y=d.y+uy*sa,z=d.z+rz*ca+uz*sa,l=Math.hypot(x,y,z);return {x:x/l,y:y/l,z:z/l};}
 function reload(c){const W=WEAPONS[c.w],A=c.ammo[c.w];if(c.reloadT>0||A.mag>=W.mag||(c.isPlayer&&A.res<=0))return;c.reloadT=W.reload;c.scopeTog=false;if(c.isPlayer)tickSnd(500,.08,.2);}
 function getAimbotTarget(c){
- if(!c.isPlayer||!window.FRED_ADMIN?.shooters?.aimbot||!c.alive)return null;
+ if(!c.isPlayer||(!c.aimbot&&!window.FRED_ADMIN?.shooters?.aimbot)||!c.alive||net.online)return null;
  let best=null,bd=1e9;
  // Eerst een zichtbaar doel zoeken. Zo blijft de aimbot niet naar een muur
  // achter een vijand wijzen.
@@ -1682,9 +1682,10 @@ function shootRay(att,o,d,W,mz,drawTr){
  const px=o.x+d.x*bt,py=o.y+d.y*bt,pz=o.z+d.z*bt;
  if(drawTr)tracer(mz.x,mz.y,mz.z,px,py,pz);
  if(hc){
-  let dmg=W.dmg*(head?W.head:1);if(W.fall)dmg*=Math.max(W.fall[2],1-Math.max(0,bt-W.fall[0])/W.fall[1]);
+  let dmg=(W.n==='Sniper'&&head)?200:W.dmg*(head?W.head:1);if(W.fall&&!(W.n==='Sniper'&&head))dmg*=Math.max(W.fall[2],1-Math.max(0,bt-W.fall[0])/W.fall[1]);
   if(!att.isPlayer&&hc.isPlayer)dmg*=DIFF[cfg.diff].dmgMul;
   burst('blood',px,py,pz,head?9:5,4);
+  if(att.isPlayer)feed('−'+Math.round(dmg)+' DAMAGE'+(head?' · HEADSHOT':''));
   if(hc.remote&&net.online&&net.socket){
    netEmit('player-hit',{targetId:hc.netId,damage:dmg,head:!!head,weapon:att.w});
   }else takeDamage(hc,dmg,att,head);
@@ -1824,13 +1825,13 @@ function viewHTML(pi){return '<div class="shVig"></div><div class="shScope"><div
  +'<div class="shName">'+(players[pi]?.name||('SPELER '+(pi+1)))+'</div><div class="shHpBox"><div class="shHpFill"></div><span class="shHpT">100</span></div>'
  +'<div class="shAmmo"><div class="shWn"></div><div class="shAm"></div></div>'
  +'<div class="shWeps">'+WEAPONS.map((w,i)=>'<span>'+(pi?'':(i+1)+' ')+w.n+'</span>').join('')+'</div>'
- +'<div class="shChips"><button class="shChip" data-a="crouch">🔽 Hurken ['+(pi?'⇧R':'C')+']</button><button class="shChip" data-a="scope">🔭 Scope ['+(pi?'P':'RMB/Z')+']</button><button class="shChip" data-a="invincible">🛡️ Invincible: UIT</button></div>'
+ +'<div class="shChips"><button class="shChip" data-a="crouch">🔽 Hurken ['+(pi?'⇧R':'C')+']</button><button class="shChip" data-a="scope">🔭 Scope ['+(pi?'P':'RMB/Z')+']</button><button class="shChip" data-a="aimbot">🎯 Aim assist: UIT</button><button class="shChip" data-a="invincible">🛡️ Invincible: UIT</button></div>'
  +'<div class="shMsg"></div><div class="shKd"></div>';}
 function buildViews(){
  const el=$('shViews');el.innerHTML='';views=[];
  players.forEach((p,i)=>{const d=document.createElement('div');d.className='shView';d.dataset.p=i;d.style.left=players.length===2&&i===1?'50%':'0';d.style.width=players.length===2?'50%':'100%';d.innerHTML=viewHTML(i);el.appendChild(d);
   const q=s=>d.querySelector(s);
-  views.push({d,vig:q('.shVig'),scope:q('.shScope'),cross:q('.shCross'),hit:q('.shHit'),hpF:q('.shHpFill'),hpT:q('.shHpT'),wn:q('.shWn'),am:q('.shAm'),weps:[...d.querySelectorAll('.shWeps span')],msg:q('.shMsg'),kd:q('.shKd'),cC:q('[data-a=crouch]'),cS:q('[data-a=scope]'),gap:8,d0:0});});
+  views.push({d,vig:q('.shVig'),scope:q('.shScope'),cross:q('.shCross'),hit:q('.shHit'),hpF:q('.shHpFill'),hpT:q('.shHpT'),wn:q('.shWn'),am:q('.shAm'),weps:[...d.querySelectorAll('.shWeps span')],msg:q('.shMsg'),kd:q('.shKd'),cC:q('[data-a=crouch]'),cS:q('[data-a=scope]'),aimBtn:q('[data-a=aimbot]'),gap:8,d0:0});});
  $('shDivider').style.display=players.length===2?'block':'none';}
 function hudUpdate(c,dt){
  const v=views[c.pi],W=WEAPONS[c.w],A=c.ammo[c.w];
@@ -1844,7 +1845,7 @@ function hudUpdate(c,dt){
  if(!sc&&c.alive){const fr=cam[c.pi].fov*Math.PI/180,tg=4+spreadOf(c)*v.d.clientHeight/fr;v.gap+=(tg-v.gap)*Math.min(1,20*dt);v.cross.style.setProperty('--g',v.gap.toFixed(1)+'px');}
  v.hit.style.opacity=c.hitT>0?Math.min(1,c.hitT/.15):0;v.hit.className='shHit'+((c.hitHead||c.hitKill)?' red':'');
  v.vig.style.opacity=c.alive?c.dmgFlash:.6;
- v.cC.className='shChip'+(c.cr>.5?' on':'');v.cS.className='shChip'+(c.scoped?' on':'');const invBtn=v.d.querySelector('[data-a="invincible"]');if(invBtn){const inv=!!(c.invincible||window.FRED_ADMIN?.shooters?.invincible);invBtn.className='shChip'+(inv?' on':'');invBtn.textContent='🛡️ Invincible: '+(inv?'AAN':'UIT');}
+ v.cC.className='shChip'+(c.cr>.5?' on':'');v.cS.className='shChip'+(c.scoped?' on':'');if(v.aimBtn){v.aimBtn.className='shChip'+(c.aimbot?' on':'');v.aimBtn.textContent='🎯 Aim assist: '+(c.aimbot?'AAN':'UIT')+(net.online?' (offline)':'');v.aimBtn.disabled=net.online;}const invBtn=v.d.querySelector('[data-a="invincible"]');if(invBtn){const inv=!!(c.invincible||window.FRED_ADMIN?.shooters?.invincible);invBtn.className='shChip'+(inv?' on':'');invBtn.textContent='🛡️ Invincible: '+(inv?'AAN':'UIT');}
  let msg=c.msgT>0?c.msg:'';if(!c.alive&&!ended)msg=(c.msgT>0?c.msg+' — ':'')+'Respawn over '+Math.max(0,Math.ceil(c.respawn));
  if(v.msgS!==msg){v.msgS=msg;v.msg.textContent=msg;}
  v.kd.textContent='Kills '+c.kills+' · Dood '+c.deaths;}
@@ -2029,7 +2030,7 @@ $('shStart2').addEventListener('click',()=>startMatch(2));
 $('shPause').addEventListener('click',()=>{if(lockFailed)setPause(false);else lockPointer();});
 $('shAgain').addEventListener('click',()=>startMatch(mode));
 $('shToMenu').addEventListener('click',showMenu);
-$('shViews').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.shChip');if(!b)return;const v=b.closest('.shView'),p=players[+v.dataset.p];if(!p)return;if(b.dataset.a==='crouch')p.crouchTog=!p.crouchTog;else if(b.dataset.a==='scope')p.scopeTog=!p.scopeTog;else if(b.dataset.a==='invincible')p.invincible=!p.invincible;});
+$('shViews').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.shChip');if(!b)return;const v=b.closest('.shView'),p=players[+v.dataset.p];if(!p)return;if(b.dataset.a==='crouch')p.crouchTog=!p.crouchTog;else if(b.dataset.a==='scope')p.scopeTog=!p.scopeTog;else if(b.dataset.a==='aimbot'){if(net.online){say(p,'Aim assist werkt alleen in offline training.',2);return;}p.aimbot=!p.aimbot;say(p,p.aimbot?'Aim assist AAN':'Aim assist UIT',1.5);}else if(b.dataset.a==='invincible')p.invincible=!p.invincible;});
 addEventListener('keydown',e=>{
  if(!active)return;const code=e.code;
  if(running&&!ended&&['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Slash','Quote'].includes(code))e.preventDefault();
