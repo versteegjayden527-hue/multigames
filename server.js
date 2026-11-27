@@ -221,7 +221,7 @@ io.on("connection", (socket) => {
       hp: clampNum(state.hp, 0, 100), alive: !!state.alive, w: Math.floor(clampNum(state.w, 0, 5)),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
-      scoped: !!state.scoped, invincible: !!state.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
+      scoped: !!state.scoped, invincible: false, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1)
     };
     socket.to(room.code).emit("player-state", safe);
