@@ -123,7 +123,7 @@ io.on("connection", (socket) => {
   socket.data.lastWeaponShotAt = Array(WEAPON_RULES.length).fill(0);
   socket.data.shotgunWindowStart = 0;
   socket.data.shotgunHitsInWindow = 0;
-  socket.data.isAdmin = false;
+  socket.data.isAdmin = false;socket.data.adminTools={};
 
   // Owner-only tools: password is checked on the server and never stored in the browser.
   socket.on("admin-login", (data = {}) => {
@@ -165,8 +165,9 @@ io.on("connection", (socket) => {
     }));
   });
 
+  socket.on("admin-tools", (d={})=>{if(socket.data.isAdmin&&adminSessions.has(socket.id))socket.data.adminTools={invincible:d.invincible===true,fly:d.fly===true,aimbot:d.aimbot===true};});
   socket.on("admin-logout", () => {
-    socket.data.isAdmin = false;
+    socket.data.isAdmin = false;socket.data.adminTools={};
     adminSessions.delete(socket.id);
   });
 
@@ -234,7 +235,7 @@ io.on("connection", (socket) => {
       hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: Math.floor(clampNum(state.w, 0, 11)),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
-      scoped: !!state.scoped, invincible: false, spawnProt: clampNum(state.spawnProt, 0, 5),
+      scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
     };
     socket.to(room.code).emit("player-state", safe);
@@ -253,6 +254,8 @@ io.on("connection", (socket) => {
     if (!room.players.has(targetId) || targetId === socket.id || room.roundOver || Date.now()<room.protectUntil) return;
     const attacker=room.players.get(socket.id),target=room.players.get(targetId);
     if(attacker.team===target.team||attacker.hp<=0||target.hp<=0||Date.now()<(target.shieldUntil||0))return;
+    const targetSocket=io.sockets.sockets.get(targetId);
+    if(room.visibility==="private"&&targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
     const now = Date.now();
     const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
     if(![0,1,2,3,4,5,6,7,10].includes(+data.weapon))return;
@@ -284,7 +287,7 @@ io.on("connection", (socket) => {
     });
     if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=5;
-      io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished});
+      io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
       if(!finished)setTimeout(()=>{if(!room.started)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
   });

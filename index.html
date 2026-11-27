@@ -1573,7 +1573,7 @@ function physics(c,dt,wx,wz,sp){
  c.x=clamp(c.x,-ARENA+.6,ARENA-.6);c.z=clamp(c.z,-ARENA+.6,ARENA-.6);
  // Admin-vliegen: zwaartekracht uit voor de speler. Zo blijf je permanent op
  // je huidige hoogte en kun je alleen met 1/2 + Spatie verticaal bewegen.
- if(c.isPlayer&&!net.online&&(c.fly||window.FRED_ADMIN?.shooters?.fly)){c.onGround=false;c.vy=0;return;}
+ if(c.isPlayer&&adminEnabled('fly')){c.onGround=false;c.vy=0;return;}
  const g=groundAt(c.x,c.z,c.y);
  if(c.onGround&&c.jumpReq){c.vy=9.4;c.onGround=false;}
  if(c.onGround){if(g<c.y-STEP)c.onGround=false;else c.y=g;}
@@ -1619,9 +1619,10 @@ function spreadDir(d,sp){const a=Math.random()*6.2832,r=sp*Math.sqrt(Math.random
  const ca=Math.cos(a)*r,sa=Math.sin(a)*r;
  const x=d.x+rx*ca+ux*sa,y=d.y+uy*sa,z=d.z+rz*ca+uz*sa,l=Math.hypot(x,y,z);return {x:x/l,y:y/l,z:z/l};}
 function reload(c){const W=WEAPONS[c.w],A=c.ammo[c.w];if(c.reloadT>0||A.mag>=W.mag||(c.isPlayer&&A.res<=0))return;c.reloadT=W.reload;c.scopeTog=false;if(c.isPlayer)tickSnd(500,.08,.2);}
+function adminEnabled(k){return !!window.FRED_ADMIN?.shooters?.[k]&&(!net.online||(net.privateRoom&&net.adminAuthorized));}
 function getAimbotTarget(c){
- if(!c.isPlayer||(net.online||!window.FRED_ADMIN?.shooters?.aimbot)||!c.alive)return null;
- const valid=n=>n&&n!==c&&n.alive&&chars.includes(n);
+ if(!c.isPlayer||!adminEnabled('aimbot')||!c.alive)return null;
+ const valid=n=>n&&n!==c&&n.alive&&chars.includes(n)&&(!net.online||n.team!==c.team);
  if(valid(c.aimTarget))return c.aimTarget;
  let best=null,bestScore=Infinity;
  for(const n of chars){if(!valid(n))continue;const d=Math.hypot(n.x-c.x,n.z-c.z);if(d<bestScore){bestScore=d;best=n;}}
@@ -1698,7 +1699,7 @@ function shootRay(att,o,d,W,mz,drawTr){
 }
 function takeDamage(v,d,a,head){
  if(!v.alive||v.spawnProt>0)return;
- if((v.isPlayer||v.remote)&&(v.invincible||(v.isPlayer&&!net.online&&window.FRED_ADMIN?.shooters?.invincible)))return;
+ if((v.isPlayer||v.remote)&&(v.invincible||(v.isPlayer&&adminEnabled('invincible'))))return;
  v.hp-=d;
  if(v.isPlayer){v.dmgFlash=Math.min(1,v.dmgFlash+d/45);}
  else if(a&&a!==v){v.lastKnown={x:a.x,z:a.z};v.seen=3;v.alertT=2;}
@@ -1720,13 +1721,13 @@ function die(v,a,head){
 function pad(){try{const gp=navigator.getGamepads?navigator.getGamepads():[];for(const g of gp)if(g&&g.connected)return g;}catch(e){}return null;}
 function readInput(c){
  const m=c.pi===0?KM1:KM2;
- let f=(K[m.f]?1:0)-(K[m.b]?1:0),s=(K[m.r]?1:0)-(K[m.l]?1:0),ly=0,lp=0,fire=c.pi===0?mouseFire:!!K.Enter,crouch=!!K[m.c]||c.crouchTog,sprint=!!K[m.s],jump=!!K[m.j];
+ let f=(K[m.f]?1:0)-(K[m.b]?1:0),s=(K[m.r]?1:0)-(K[m.l]?1:0),ly=0,lp=0,fire=c.pi===0?mouseFire:!!K.Enter,crouch=!!K[m.c]||c.crouchTog||(c.pi===0&&!!K.ControlLeft),sprint=!!K[m.s]||(c.pi===0&&!!K.ShiftRight),jump=!!K[m.j];
  if(c.pi===1){ly=((K.KeyJ?1:0)-(K.KeyL?1:0))*2.2;lp=((K.KeyI?1:0)-(K.KeyK?1:0))*1.8;
   const g=pad();if(g){const dz=v=>Math.abs(v)<.15?0:v;f-=dz(g.axes[1]||0);s+=dz(g.axes[0]||0);ly-=dz(g.axes[2]||0)*3.2;lp-=dz(g.axes[3]||0)*2.4;
    const b=i=>g.buttons[i]&&g.buttons[i].pressed;if(b(7)||b(5))fire=true;if(b(0))jump=true;if(b(1)||b(10))crouch=true;if(b(6)&&!c.padScope){c.scopeTog=!c.scopeTog;}c.padScope=b(6);if(b(2)&&!c.padRel){reload(c);}c.padRel=b(2);if(b(4)&&!c.padNext){cycleWeapon(c,1);}c.padNext=b(4);}}
  return {f:clamp(f,-1,1),s:clamp(s,-1,1),ly,lp,fire,crouch,sprint,jump};}
 function common(c,dt){
- if(c.isPlayer&&(c.aimbot||(!net.online&&window.FRED_ADMIN?.shooters?.aimbot)))updateAimbot(c,dt);
+ if(c.isPlayer&&(c.aimbot||adminEnabled('aimbot')))updateAimbot(c,dt);
  if(c.cool>0)c.cool-=dt;
  if(c.reloadT>0){c.reloadT-=dt;if(c.reloadT<=0){const A=c.ammo[c.w],W=WEAPONS[c.w],need=W.mag-A.mag,take=c.isPlayer?Math.min(need,A.res):need;A.mag+=take;if(c.isPlayer)A.res-=take;}}
  c.cr+=((c.crouching?1:0)-c.cr)*Math.min(1,12*dt);
@@ -1750,13 +1751,13 @@ function playerUpdate(c,dt){
  let wx=fx*inp.f+rx*inp.s,wz=fz*inp.f+rz*inp.s;const L=Math.hypot(wx,wz);if(L>1){wx/=L;wz/=L;}
  // Sprint + crouch starts a momentum slide; jump cancels it.
  c.slideT=Math.max(0,(c.slideT||0)-dt);c.slideCD=Math.max(0,(c.slideCD||0)-dt);
- if(inp.crouch&&!c.prevCrouch&&inp.sprint&&c.onGround&&L>.1&&!c.slideCD){c.slideT=.8;c.slideCD=1.1;c.slideX=wx/Math.max(1,L);c.slideZ=wz/Math.max(1,L);}
- c.prevCrouch=inp.crouch;
+ if(inp.crouch&&(!c.prevCrouch||!c.prevSprint)&& (inp.sprint||c.wasSprinting)&&c.onGround&&L>.1&&!c.slideCD){c.slideT=.8;c.slideCD=1.1;c.slideX=wx/Math.max(1,L);c.slideZ=wz/Math.max(1,L);}
+ c.prevCrouch=inp.crouch;c.prevSprint=inp.sprint;c.wasSprinting=c.sprinting;
  const slideJump=inp.jump&&c.slideT>0&&c.onGround;
  if(inp.jump)c.slideT=0;
  if(c.slideT>0){c.crouching=true;c.cr=1;c.sprinting=false;c.scoped=false;wx=c.slideX;wz=c.slideZ;sp=8+8*c.slideT/.8;}
  if(c.hornT>0)sp*=1.5;if(c.dashT>0){wx=c.dashX;wz=c.dashZ;sp=16;c.vx=wx*sp;c.vz=wz*sp;}
- const flyEnabled=c.isPlayer&&!net.online&&(c.fly||window.FRED_ADMIN?.shooters?.fly);c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Space?1:0)-((K.ControlLeft||K.ControlRight)?1:0);if(vertical)c.y=clamp(c.y+vertical*12*dt,0,30);}
+ const flyEnabled=c.isPlayer&&adminEnabled('fly');c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Space?1:0)-((K.ControlLeft||K.ControlRight)?1:0);if(vertical)c.y=clamp(c.y+vertical*12*dt,0,30);}
  if(W.scope&&c.zoomK>.5){const a=c.cr>.5?.0009:.0024;c.swayX=(Math.sin(timeNow*1.3)+.5*Math.sin(timeNow*2.9))*a;c.swayY=(Math.cos(timeNow*1.1)+.5*Math.sin(timeNow*2.3))*a;}else{c.swayX=c.swayY=0;}
  if(getAimbotTarget(c))updateAimbot(c,dt);
  if(inp.fire){if(W.auto||!c.fireHeld){if(fire(c))c.fireHeld=true;}}else c.fireHeld=false;
@@ -1910,7 +1911,7 @@ function frame(){
 // ===== Online multiplayer (Socket.IO) =====
 function onlineRosterUpsert(info){
  if(!info)return;
- net.room=info.code;net.host=!!info.isHost;net.roster=info.players||[];
+ net.room=info.code;net.privateRoom=info.visibility==='private';net.host=!!info.isHost;net.roster=info.players||[];
  $('shRoomPanel').style.display='block';
  $('shRoomInfo').textContent=(info.visibility==='public'?'🌍 Openbare kamer':'🔒 Privékamer')+' · Code: '+info.code+' · '+(info.players||[]).length+'/'+(2*(info.settings?.teamSize||1))+' spelers';
  $('shRoomPlayers').innerHTML=(info.players||[]).map((p,i)=>'<div>• '+escapeNet(p.name)+(p.id===info.hostId?' 👑':'')+'</div>').join('');
@@ -1921,8 +1922,8 @@ function initNetwork(){
  if(!window.io){netStatus('Multiplayer-server niet gevonden. Start de meegeleverde Node-server en open de game via http://localhost:3000.');return;}
  try{
   net.socket=window.io({transports:['websocket','polling']});
-  net.socket.on('connect',()=>{net.id=net.socket.id;netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
-  net.socket.on('disconnect',()=>{netStatus('🔴 Verbinding verbroken.');net.online=false;});
+  window.FRED_SHOOTER_SOCKET=net.socket;net.socket.on('admin-login-result',d=>{net.adminAuthorized=!!d.ok;});net.socket.on('connect',()=>{net.adminAuthorized=false;net.id=net.socket.id;netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
+  net.socket.on('disconnect',()=>{net.adminAuthorized=false;netStatus('🔴 Verbinding verbroken.');net.online=false;});
   net.socket.on('connect_error',()=>netStatus('Server niet bereikbaar. Open de game via de online server, niet als los HTML-bestand.'));
   net.socket.on('room-created',d=>{onlineRosterUpsert(d);netStatus('Kamer gemaakt! Deel code '+d.code+' met je vrienden.');});
   net.socket.on('room-joined',d=>{onlineRosterUpsert(d);netStatus('Je zit in kamer '+d.code+'.');});
@@ -1937,19 +1938,21 @@ function initNetwork(){
   net.socket.on('player-state',state=>applyRemoteState(state));
   net.socket.on('player-hit',data=>applyRemoteHit(data));
  net.socket.on('utility-result',d=>{const c=netFindChar(d.id);if(c){c.hp=d.hp;if(d.weapon===9)c.spawnProt=3;if(d.weapon===11){c.hornT=5;if(c.isPlayer)say(c,"WAR HORN · +50% SPEED",5);}}});
- net.socket.on('round-result',d=>{net.roundScore=d.score;net.roundNumber=d.round;players.forEach(p=>say(p,'Team '+(d.winner+1)+' wint ronde '+d.round,3));if(!d.finished)showRoundKit();if(d.finished){const w=chars.find(c=>c.team===d.winner);if(w)endMatch(w);}});
- net.socket.on('round-start',d=>{net.roundNumber=d.round;net.roundScore=d.score;document.getElementById('roundKit')?.remove();players.forEach(c=>{c.kit=selectedKit();c.w=c.kit[0];});chars.forEach(c=>c.alive=false);chars.forEach(c=>{spawn(c);if(c.remote)setWeapon(c,2);});});
+ net.socket.on('round-result',d=>{net.roundScore=d.score;net.roundNumber=d.round;players.forEach(p=>say(p,'Team '+(d.winner+1)+' wint ronde '+d.round,3));if(!d.finished)showRoundKit(d.breakMs||10000);if(d.finished){const w=chars.find(c=>c.team===d.winner);if(w)endMatch(w);}});
+ net.socket.on('round-start',d=>{net.roundNumber=d.round;net.roundScore=d.score;clearInterval(kitTimer);document.getElementById('roundKit')?.remove();for(const k in K)K[k]=false;mouseFire=false;setPause(true);players.forEach(c=>{c.kit=selectedKit();c.w=c.kit[0];});chars.forEach(c=>c.alive=false);chars.forEach(c=>{spawn(c);if(c.remote)setWeapon(c,2);});});
   net.socket.on('player-left',data=>{
    const c=net.remotes.get(data.id);if(c){scene.remove(c.model.g);chars.splice(chars.indexOf(c),1);net.remotes.delete(data.id);board();}
   });
  }catch(e){netStatus('Multiplayer kon niet starten: '+e.message);}
 }
-function showRoundKit(){
+let kitTimer;
+function showRoundKit(ms){
+ clearInterval(kitTimer);setPause(true);
  document.getElementById('roundKit')?.remove();document.exitPointerLock?.();
  const panel=document.createElement('div');panel.id='roundKit';panel.style.cssText='position:fixed;inset:0;z-index:9999;background:#071324dd;display:flex;align-items:center;justify-content:center;color:white';
- const inner=document.createElement('div');inner.style.cssText='background:#172b44;padding:24px;border:2px solid #65eaff;border-radius:16px';inner.innerHTML='<h2>Volgende ronde · Loadout</h2><p>Kies je vier items (10 seconden)</p>';
+ const inner=document.createElement('div');inner.style.cssText='background:#172b44;padding:24px;border:2px solid #65eaff;border-radius:16px';inner.innerHTML='<h2>Volgende ronde · Loadout</h2><p>Kies je vier items · <b id="kitSeconds">10</b> sec</p>';
  kitCards(inner);
- panel.appendChild(inner);document.body.appendChild(panel);
+ panel.appendChild(inner);document.body.appendChild(panel);const deadline=performance.now()+ms;const tick=()=>{const el=document.getElementById('kitSeconds');if(!el){clearInterval(kitTimer);return;}el.textContent=Math.max(0,Math.ceil((deadline-performance.now())/1000));};tick();kitTimer=setInterval(tick,100);
 }
 function localPlayerName(){return ($('shPlayerName').value||'Fred').trim().slice(0,18)||'Fred';}
 function applyRemoteState(s){
@@ -1994,7 +1997,7 @@ function sendMyState(dt){
  if(!net.online||!net.socket||!net.socket.connected||!running||!players[0])return;
  net.sendT-=dt;if(net.sendT>0)return;net.sendT=.05;
  const p=players[0];
- netEmit('player-state',{name:p.name,x:p.x,y:p.y,z:p.z,yaw:p.yaw,pitch:p.pitch,hp:p.hp,alive:p.alive,w:p.w,kills:p.kills,deaths:p.deaths,cr:p.cr,crouching:p.crouching,sprinting:p.sprinting,scoped:p.scoped,invincible:false,spawnProt:p.spawnProt,flashT:p.flashT,vx:p.vx,vz:p.vz,onGround:p.onGround,sliding:p.slideT>0});
+ netEmit('player-state',{name:p.name,x:p.x,y:p.y,z:p.z,yaw:p.yaw,pitch:p.pitch,hp:p.hp,alive:p.alive,w:p.w,kills:p.kills,deaths:p.deaths,cr:p.cr,crouching:p.crouching,sprinting:p.sprinting,scoped:p.scoped,invincible:adminEnabled('invincible'),spawnProt:p.spawnProt,flashT:p.flashT,vx:p.vx,vz:p.vz,onGround:p.onGround,sliding:p.slideT>0});
 }
 function leaveOnlineRoom(){
  if(net.socket&&net.room)netEmit('leave-room',{});
@@ -2071,15 +2074,15 @@ addEventListener('keydown',e=>{
  if(!active)return;const code=e.code;
  if(running&&!ended&&['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Slash','Quote'].includes(code))e.preventDefault();
  K[code]=true;
- if(window.FRED_ADMIN?.shooters?.fly&&code==='Digit1'){flyDir=1;}
- if(window.FRED_ADMIN?.shooters?.fly&&code==='Digit2'){flyDir=-1;}
+ 
+ 
  if(!running||paused||ended||e.repeat)return;
  players.forEach((p,i)=>{if(!p.alive)return;const m=i?KM2:KM1;
   if(code===m.reload)reload(p);
   else if(code===m.scope){p.scopeTog=!p.scopeTog;}
   else if(code===m.next)cycleWeapon(p,1);
   else if(code===m.prev)cycleWeapon(p,-1);
-  else if(i===0&&!(window.FRED_ADMIN?.shooters?.fly&&(code==='Digit1'||code==='Digit2'))){const d=/^Digit([1-4])$/.exec(code);if(d)setWeapon(p,p.kit[+d[1]-1]);}});
+  else if(i===0){const d=/^Digit([1-4])$/.exec(code);if(d)setWeapon(p,p.kit[+d[1]-1]);}});
 });
 addEventListener('keyup',e=>{K[e.code]=false;});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;mouseFire=false;});
@@ -2205,19 +2208,19 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 #fredAdminBox button{border:0;border-radius:8px;padding:10px 13px;font-weight:800;cursor:pointer;background:#42c8ff;color:#061323}
 #fredAdminClose{float:right;background:#e14c61!important;color:white!important}.owner-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;margin:7px 0;background:#1a2a42;border-radius:9px}.owner-row small{display:block;color:#a9bdd5;margin-top:3px}.owner-row button{background:#e14c61!important;color:white!important}
 </style>
-<div id="fredAdminOverlay" aria-hidden="true"><div id="fredAdminBox"><button id="fredAdminClose">SLUITEN</button><h2>🔐 OWNER ADMIN</h2><p id="ownerAdminStatus" style="color:#b8cce4">Alleen toegankelijk met het serverwachtwoord.</p><div id="ownerAdminLogin" style="display:flex;gap:8px;flex-wrap:wrap"><input id="ownerAdminPassword" type="password" placeholder="Adminwachtwoord" autocomplete="current-password"><button id="ownerAdminLoginBtn">INLOGGEN</button></div><div id="ownerAdminTools" style="display:none"><h3>Admin Commands · Training</h3><p>Alleen actief in offline training.</p><div id="ownerCheats" style="display:flex;gap:8px;flex-wrap:wrap"><button data-cheat="aimbot">Aimbot: UIT</button><button data-cheat="invincible">Godmode: UIT</button><button data-cheat="fly">Vliegen: UIT</button></div><hr><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Online spelers</b><button id="ownerAdminRefresh">VERNIEUW</button></div><div id="ownerAdminPlayers" style="margin-top:10px"></div><button id="ownerAdminLogout" style="margin-top:12px;background:#526985;color:white">UITLOGGEN</button></div></div></div>
+<div id="fredAdminOverlay" aria-hidden="true"><div id="fredAdminBox"><button id="fredAdminClose">SLUITEN</button><h2>🔐 OWNER ADMIN</h2><p id="ownerAdminStatus" style="color:#b8cce4">Alleen toegankelijk met het serverwachtwoord.</p><div id="ownerAdminLogin" style="display:flex;gap:8px;flex-wrap:wrap"><input id="ownerAdminPassword" type="password" placeholder="Adminwachtwoord" autocomplete="current-password"><button id="ownerAdminLoginBtn">INLOGGEN</button></div><div id="ownerAdminTools" style="display:none"><h3>Admin Commands · Training</h3><p>Actief in training en privékamers; niet in openbare wedstrijden.</p><div id="ownerCheats" style="display:flex;gap:8px;flex-wrap:wrap"><button data-cheat="aimbot">Aimbot: UIT</button><button data-cheat="invincible">Godmode: UIT</button><button data-cheat="fly">Vliegen: UIT</button></div><hr><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Online spelers</b><button id="ownerAdminRefresh">VERNIEUW</button></div><div id="ownerAdminPlayers" style="margin-top:10px"></div><button id="ownerAdminLogout" style="margin-top:12px;background:#526985;color:white">UITLOGGEN</button></div></div></div>
 <script>
 (()=>{
  const overlay=document.getElementById('fredAdminOverlay'),status=document.getElementById('ownerAdminStatus'),login=document.getElementById('ownerAdminLogin'),tools=document.getElementById('ownerAdminTools'),list=document.getElementById('ownerAdminPlayers');let authenticated=false;
  const flags={aimbot:false,invincible:false,fly:false};
  window.FRED_ADMIN={shooters:flags};
  const reset=()=>{Object.keys(flags).forEach(k=>flags[k]=false);document.querySelectorAll('[data-cheat]').forEach(b=>b.textContent=b.textContent.split(':')[0]+': UIT');};
- document.getElementById('ownerCheats').onclick=e=>{const b=e.target.closest('[data-cheat]');if(!b||!authenticated)return;const k=b.dataset.cheat;flags[k]=!flags[k];b.textContent=b.textContent.split(':')[0]+': '+(flags[k]?'AAN':'UIT');};
+ document.getElementById('ownerCheats').onclick=e=>{const b=e.target.closest('[data-cheat]');if(!b||!authenticated)return;const k=b.dataset.cheat;flags[k]=!flags[k];adminSocket?.emit('admin-tools',{...flags});b.textContent=b.textContent.split(':')[0]+': '+(flags[k]?'AAN':'UIT');};
  const show=()=>{if(document.pointerLockElement)document.exitPointerLock();overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');};const close=()=>{overlay.style.display='none';overlay.setAttribute('aria-hidden','true');};
  document.getElementById('fredAdminClose').onclick=close;
  document.addEventListener('keydown',e=>{if((e.key==='F8'||(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.altKey&&!e.metaKey))&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();show();}if(e.key==='Escape')close();});
  const sockReady=()=>window.io&&window.io();let adminSocket=null;
- function connectAdmin(){if(!adminSocket&&window.io){adminSocket=window.io({transports:['websocket','polling']});adminSocket.on('disconnect',()=>{authenticated=false;reset();tools.style.display='none';login.style.display='flex';});adminSocket.on('admin-login-result',d=>{status.textContent=d.message||(d.ok?'Ingelogd.':'Inloggen mislukt.');if(d.ok){authenticated=true;login.style.display='none';tools.style.display='block';adminSocket.emit('admin-list-players');}});adminSocket.on('admin-player-list',players=>{if(!authenticated)return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(p.id.slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">KICK</button></div>').join():'<p>Geen spelers online.</p>';});adminSocket.on('admin-action-result',d=>{status.textContent=d.message||'';});adminSocket.on('admin-kicked',d=>{status.textContent=d.message||'Je bent verwijderd.';});}}
+ function connectAdmin(){if(!adminSocket&&window.io){adminSocket=window.FRED_SHOOTER_SOCKET||window.io({transports:['websocket','polling']});adminSocket.on('disconnect',()=>{authenticated=false;reset();tools.style.display='none';login.style.display='flex';});adminSocket.on('admin-login-result',d=>{status.textContent=d.message||(d.ok?'Ingelogd.':'Inloggen mislukt.');if(d.ok){authenticated=true;login.style.display='none';tools.style.display='block';adminSocket.emit('admin-list-players');}});adminSocket.on('admin-player-list',players=>{if(!authenticated)return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(p.id.slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">KICK</button></div>').join():'<p>Geen spelers online.</p>';});adminSocket.on('admin-action-result',d=>{status.textContent=d.message||'';});adminSocket.on('admin-kicked',d=>{status.textContent=d.message||'Je bent verwijderd.';});}}
  function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  document.getElementById('ownerAdminLoginBtn').onclick=()=>{connectAdmin();if(!adminSocket){status.textContent='Multiplayer-server niet beschikbaar.';return;}status.textContent='Bezig met inloggen…';adminSocket.emit('admin-login',{password:document.getElementById('ownerAdminPassword').value});document.getElementById('ownerAdminPassword').value='';};
  document.getElementById('ownerAdminRefresh').onclick=()=>adminSocket&&adminSocket.emit('admin-list-players');
