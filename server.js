@@ -25,7 +25,8 @@ const WEAPON_RULES = [
   { damage: 22, head: 2, interval: 100 }, // assault rifle
   { damage: 12, head: 1.4, interval: 900 }, // shotgun (per hit event)
   { damage: 80, head: 2.6, interval: 1200 }, // sniper
-  { damage: 50, head: 2.2, interval: 500 } // revolver
+  { damage: 50, head: 2.2, interval: 500 }, // revolver
+ {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null
 ];
 
 app.use(express.static(__dirname, { extensions: ["html"] }));
@@ -46,7 +47,7 @@ function publicRoom(room) {
   return {
     code: room.code,
     visibility: room.visibility,
-    count: room.players.size,
+    count: room.players.size, capacity:2*(room.settings.teamSize||1),
     hostName: room.players.get(room.hostId)?.name || "Host"
   };
 }
@@ -99,7 +100,7 @@ function leaveRoom(socket) {
 function joinRoom(socket, room, name) {
   if (!room) return socket.emit("room-error", { message: "Kamer niet gevonden." });
   if (room.started) return socket.emit("room-error", { message: "Dit potje is al bezig." });
-  if (room.players.size >= 4) return socket.emit("room-error", { message: "Deze kamer zit vol (maximaal 4 spelers)." });
+  if (room.players.size >= 2*(room.settings.teamSize||1)) return socket.emit("room-error", { message: "Deze kamer zit vol (maximaal het gekozen aantal spelers)." });
   if (socket.data.roomCode) leaveRoom(socket);
   room.players.set(socket.id, { name: cleanName(name), color: COLORS[room.players.size % COLORS.length] });
   socket.data.roomCode = room.code;
@@ -110,7 +111,13 @@ function joinRoom(socket, room, name) {
     if (s) s.emit("room-update", roomInfo(room, id));
   }
 }
+const sideRooms=new Map();
 io.on("connection", (socket) => {
+ const sideLeave=()=>{const r=sideRooms.get(socket.data.sideCode);if(!r)return;socket.leave('side:'+r.code);r.members.delete(socket.id);io.to('side:'+r.code).emit('side-left',socket.id);if(!r.members.size)sideRooms.delete(r.code);socket.data.sideCode=null;};
+ socket.on('side-join',(d={})=>{if(!['car','gun'].includes(d.mode))return;let r;if(d.code){r=sideRooms.get(String(d.code).toUpperCase());if(!r||r.mode!==d.mode||r.members.size>=6)return socket.emit('side-error','Kamer niet gevonden of vol');}else{let c;do{c=crypto.randomBytes(3).toString('hex').toUpperCase();}while(sideRooms.has(c));r={code:c,mode:d.mode,members:new Map()};sideRooms.set(c,r);}if(socket.data.sideCode===r.code)return;sideLeave();r.members.set(socket.id,cleanName(d.name));socket.data.sideCode=r.code;socket.join('side:'+r.code);socket.emit('side-joined',{code:r.code});});
+ socket.on('side-leave',sideLeave);socket.on('disconnect',sideLeave);
+ socket.on('side-state',(d={})=>{const r=sideRooms.get(socket.data.sideCode);if(!r||!r.members.has(socket.id)||Date.now()-(socket.data.sideLast||0)<70)return;socket.data.sideLast=Date.now();socket.to('side:'+r.code).emit('side-state',{id:socket.id,name:r.members.get(socket.id),x:clampNum(d.x,-10000,10000),y:clampNum(d.y,-100,1000),z:clampNum(d.z,-10000,10000),yaw:clampNum(d.yaw,-100000,100000),score:clampNum(d.score,0,1e9)});});
+
   socket.data.roomCode = null;
   socket.data.lastHitAt = 0;
   socket.data.lastWeaponShotAt = Array(WEAPON_RULES.length).fill(0);
@@ -171,8 +178,10 @@ io.on("connection", (socket) => {
       hostId: socket.id,
       started: false,
       settings: {
-        diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : "normal",
-        limit: [10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : 15
+        teamSize: [1,2,3].includes(+data.settings?.teamSize)?+data.settings.teamSize:1,
+        map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+      diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : "normal",
+        limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : 15
       },
       players: new Map()
     };
@@ -186,27 +195,31 @@ io.on("connection", (socket) => {
   });
 
   socket.on("quick-join", (data = {}) => {
-    const room = [...rooms.values()].find(r => r.visibility === "public" && !r.started && r.players.size < 4);
+    const room = [...rooms.values()].find(r => r.visibility === "public" && !r.started && r.players.size < 2*(r.settings.teamSize||1));
     if (!room) return socket.emit("room-error", { message: "Geen openbare kamer beschikbaar. Maak er zelf één aan." });
     joinRoom(socket, room, data.name);
   });
 
   socket.on("list-public-rooms", () => {
     socket.emit("public-rooms", [...rooms.values()]
-      .filter(r => r.visibility === "public" && !r.started && r.players.size < 4)
+      .filter(r => r.visibility === "public" && !r.started && r.players.size < 2*(r.settings.teamSize||1))
       .map(publicRoom));
   });
 
   socket.on("start-match", (data = {}) => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || room.hostId !== socket.id) return socket.emit("room-error", { message: "Alleen de host kan het potje starten." });
-    if (room.players.size < 2) return socket.emit("room-error", { message: "Wacht tot er minstens één vriend meedoet." });
+    if (room.started || room.players.size !== 2*room.settings.teamSize) return socket.emit("room-error", { message: "Wacht tot beide teams volledig zijn." });
     room.started = true;
     room.settings = {
+      teamSize:room.settings.teamSize,
+      map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : room.settings.diff,
-      limit: [10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
+      limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
-    const roster = [...room.players.entries()].map(([id, p]) => ({ id, name: p.name, color: p.color }));
+    room.score=[0,0];room.round=1;room.roundOver=false;
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
+    room.protectUntil=Date.now()+1500;
     io.to(room.code).emit("match-start", { code: room.code, players: roster, settings: room.settings });
   });
 
@@ -218,22 +231,31 @@ io.on("connection", (socket) => {
       name: room.players.get(socket.id).name,
       x: clampNum(state.x, -60, 60), y: clampNum(state.y, 0, 35), z: clampNum(state.z, -60, 60),
       yaw: clampNum(state.yaw, -1000, 1000), pitch: clampNum(state.pitch, -2, 2),
-      hp: clampNum(state.hp, 0, 100), alive: !!state.alive, w: Math.floor(clampNum(state.w, 0, 5)),
+      hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: Math.floor(clampNum(state.w, 0, 11)),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
       scoped: !!state.scoped, invincible: false, spawnProt: clampNum(state.spawnProt, 0, 5),
-      flashT: clampNum(state.flashT, 0, 1)
+      flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
     };
     socket.to(room.code).emit("player-state", safe);
   });
 
+  socket.on("use-utility", (d={})=>{
+    const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id);
+    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||![8,9,11].includes(d.weapon))return;
+    p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else p.hornUntil=Date.now()+5000;
+    io.to(r.code).emit('utility-result',{id:socket.id,weapon:d.weapon,hp:p.hp});
+  });
   socket.on("player-hit", (data = {}) => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || !room.started || !room.players.has(socket.id)) return;
     const targetId = String(data.targetId || "");
-    if (!room.players.has(targetId) || targetId === socket.id) return;
+    if (!room.players.has(targetId) || targetId === socket.id || room.roundOver || Date.now()<room.protectUntil) return;
+    const attacker=room.players.get(socket.id),target=room.players.get(targetId);
+    if(attacker.team===target.team||attacker.hp<=0||target.hp<=0||Date.now()<(target.shieldUntil||0))return;
     const now = Date.now();
     const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
+    if(![0,1,2,3,4,5,6,7,10].includes(+data.weapon))return;
     const rule = WEAPON_RULES[weapon];
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
     if (weapon === 3) {
@@ -252,13 +274,19 @@ io.on("connection", (socket) => {
     // The client may report hit location, but cannot choose its own damage value.
     const head = data.head === true;
     const damage = weapon === 4 && head ? 200 : rule.damage * (head ? rule.head : 1);
+    target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
       targetId,
-      damage,
+      damage, hp:target.hp,
       head,
       weapon
     });
+    if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
+      room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=5;
+      io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished});
+      if(!finished)setTimeout(()=>{if(!room.started)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
+    }
   });
 
   socket.on("leave-room", () => {
