@@ -90,7 +90,7 @@ function leaveRoom(socket) {
   if (room.hostId === socket.id) room.hostId = room.players.keys().next().value;
   if (room.started) {
     room.started = false;
-    io.to(code).emit("room-error", { message: "De host heeft de kamer verlaten. Maak een nieuw potje aan." });
+    io.to(code).emit("room-error", { message: "Een speler heeft de wedstrijd verlaten. Start opnieuw.", reset: true });
   }
   for (const id of room.players.keys()) {
     const s = io.sockets.sockets.get(id);
@@ -99,6 +99,7 @@ function leaveRoom(socket) {
 }
 function joinRoom(socket, room, name) {
   if (!room) return socket.emit("room-error", { message: "Kamer niet gevonden." });
+  if (socket.data.roomCode === room.code && room.players.has(socket.id)) return socket.emit("room-joined", roomInfo(room, socket.id));
   if (room.started) return socket.emit("room-error", { message: "Dit potje is al bezig." });
   if (room.players.size >= 2*(room.settings.teamSize||1)) return socket.emit("room-error", { message: "Deze kamer zit vol (maximaal het gekozen aantal spelers)." });
   if (socket.data.roomCode) leaveRoom(socket);
@@ -196,7 +197,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("join-room", (data = {}) => {
-    joinRoom(socket, rooms.get(String(data.code || "").toUpperCase()), data.name);
+    joinRoom(socket, rooms.get(String(data.code || "").trim().toUpperCase()), data.name);
   });
 
   socket.on("quick-join", (data = {}) => {
@@ -216,6 +217,7 @@ io.on("connection", (socket) => {
     if (!room || room.hostId !== socket.id) return socket.emit("room-error", { message: "Alleen de host kan het potje starten." });
     if (room.started || room.players.size !== 2*room.settings.teamSize) return socket.emit("room-error", { message: "Wacht tot beide teams volledig zijn." });
     room.started = true;
+    room.matchId = (room.matchId || 0) + 1;
     room.settings = {
       teamSize:room.settings.teamSize,
       map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
@@ -292,7 +294,7 @@ io.on("connection", (socket) => {
     if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=5;
       io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
-      if(!finished)setTimeout(()=>{if(!room.started)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
+      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
   });
 

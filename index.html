@@ -731,7 +731,8 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
  keys[kc(e.code)]=true;
 });
 addEventListener('keyup',e=>{keys[kc(e.code)]=false;});
-let mouseDown=false;canvas.addEventListener('click',()=>{if(document.pointerLockElement!==canvas&&!split)canvas.requestPointerLock?.();});
+function captureCarPointer(){try{const p=canvas.requestPointerLock?.();p?.catch?.(()=>{});}catch(e){}}
+let mouseDown=false;canvas.addEventListener('click',()=>{if(document.pointerLockElement!==canvas&&!split)captureCarPointer();});
 addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!inCar)yaw-=e.movementX*.0025;});
 function say(t){document.getElementById('message').textContent=t;messageTimer=1.7;}
 function toggleCar(){
@@ -1102,26 +1103,26 @@ function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
  const [name,join]=panel.querySelectorAll('input'),[make,enter,leave,search,start]=panel.querySelectorAll('button'),status=panel.children[panel.children.length-2],results=panel.lastChild;
  panel.addEventListener('keydown',e=>e.stopPropagation());panel.addEventListener('keyup',e=>e.stopPropagation());
  const refresh=()=>{if(sock.connected)sock.emit('side-list',{mode});};
- const render=d=>{room=d;start.disabled=d.started||d.host!==sock.id;status.textContent='Code: '+d.code+' | '+(d.started?'Spelen':'Lobby')+' | '+d.members.map(p=>p.name+(p.id===d.host?' (host)':'')).join(' · ');if(d.started&&activeCode!==d.code){activeCode=d.code;onStart();}};
+ const render=d=>{room=d;start.disabled=d.started||d.host!==sock.id;status.textContent='Code: '+d.code+' | '+(d.started?'Spelen':'Lobby')+' | '+d.members.map(p=>p.name+(p.id===d.host?' (host)':'')).join(' · ');if(d.started&&activeCode!==d.code){try{onStart();activeCode=d.code;}catch(e){console.error(e);status.textContent='Startfout: '+e.message;}}};
  const clear=()=>{room=null;activeCode=null;peers.clear();draw(peers);start.disabled=true;status.textContent='Niet verbonden met kamer';};
  make.onclick=()=>sock.emit('side-join',{mode,name:name.value,visibility:panel.querySelector('select').value});enter.onclick=()=>{if(join.value.trim())sock.emit('side-join',{mode,name:name.value,code:join.value});};leave.onclick=()=>{sock.emit('side-leave');clear();refresh();};search.onclick=refresh;start.onclick=()=>sock.emit('side-start');
  sock.on('connect',()=>{status.textContent='Online verbonden';refresh();});sock.on('connect_error',()=>status.textContent='Server niet bereikbaar');
  sock.on('side-list',rows=>{results.replaceChildren();for(const r of rows){const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin-top:5px';b.textContent=r.code+' · '+r.members[0]?.name+' · '+r.members.length+'/6 · '+(r.started?'Speelt':'Lobby')+' · JOIN';b.disabled=room?.code===r.code;b.onclick=()=>sock.emit('side-join',{mode,name:name.value,code:r.code});results.append(b);}if(!rows.length)results.textContent='Geen openbare kamers';});
- sock.on('side-joined',d=>{peers.clear();draw(peers);activeCode=null;render(d);refresh();});sock.on('side-update',render);sock.on('side-error',d=>status.textContent=d);sock.on('side-state',d=>peers.set(d.id,d));sock.on('side-left',id=>{peers.delete(id);draw(peers);});sock.on('disconnect',clear);
- setInterval(refresh,3000);setInterval(()=>{if(!room?.started)return;const d=read();if(d)sock.emit('side-state',d);draw(peers);},100);refresh();
+ sock.on('side-joined',d=>{peers.clear();draw(peers);activeCode=null;render(d);refresh();});sock.on('side-update',d=>{if(room?.code===d.code)render(d);});sock.on('side-error',d=>status.textContent=d);sock.on('side-state',d=>{if(room?.started&&room.members.some(p=>p.id===d.id))peers.set(d.id,d);});sock.on('side-left',id=>{peers.delete(id);draw(peers);});sock.on('disconnect',clear);
+ setInterval(refresh,3000);setInterval(()=>{if(!room?.started)return;try{const d=read();if(d&&sock.connected)sock.emit('side-state',d);draw(peers);}catch(e){console.error(e);status.textContent='Synchronisatiefout: '+e.message;}},100);refresh();
 }
 function namePlate(T,name){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#101b2cdd';x.fillRect(0,0,512,96);x.font='bold 38px Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='white';x.fillText(String(name).slice(0,18),256,48,490);const m=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:true}));m.scale.set(2.5,.47,1);return m;}
 function peerModels(T,scene,car){const models=new Map();return peers=>{for(const [id,m] of models)if(!peers.has(id)){scene.remove(m);models.delete(id);}for(const [id,p] of peers){let m=models.get(id);if(!m){m=new T.Group();const vehicle=new T.Group(),human=new T.Group();const part=(g,w,h,d,x,y,z,color)=>{const a=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));a.position.set(x,y,z);g.add(a);return a;};part(vehicle,2,.75,4,0,0,0,0xe34b50);part(vehicle,1.55,.7,1.9,0,.68,-.1,0x263e55);for(const x of [-1,1])for(const z of [-1,1]){const w=new T.Mesh(new T.CylinderGeometry(.38,.38,.24,16),new T.MeshStandardMaterial({color:0x171717}));w.rotation.z=Math.PI/2;w.position.set(x*.98,-.28,z*1.25);vehicle.add(w);}for(const x of [-.65,.65])part(vehicle,.4,.18,.05,x,.1,-2.02,0xffeeaa);part(human,.65,.7,.35,0,1.05,0,0x3479b8);part(human,.45,.45,.45,0,1.65,0,0xe2b48c);for(const x of [-.22,.22])part(human,.25,.65,.28,x,.35,0,0x263348);for(const x of [-.43,.43])part(human,.2,.65,.23,x,1.05,0,0xe2b48c);m.add(vehicle,human);m.userData={vehicle,human};const tag=namePlate(T,p.name);tag.position.y=2.35;m.add(tag);scene.add(m);models.set(id,m);}m.userData.vehicle.visible=car&&p.driving;m.userData.human.visible=!m.userData.vehicle.visible;m.position.set(p.x,p.y,p.z);m.rotation.y=p.yaw;}};}
 
-window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:yaw,score:cash,driving:!!inCar}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{if(!started)startGame(false);});});
+window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:yaw,score:cash,driving:!!inCar}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{if(!started)startGame(false,false);say("Online gestart. Klik in het spel om te sturen.");});});
 function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);const gtaOn=document.getElementById('gta').classList.contains('active');if(started&&!gameOver&&gtaOn)update(dt);robberMarker.visible=!carrying;robberMarker.rotation.z+=dt*.8;safeRing.rotation.z+=dt*.8;coins.forEach(c=>{if(c.visible)c.rotation.z+=dt*1.8;});updateFx(dt);flash=Math.max(0,flash-dt*1.6);document.getElementById('flash').style.opacity=flash;camShake=Math.max(0,camShake-dt*2.2);wt1.offset.x+=dt*.03;wt2.offset.y+=dt*.03;wheels.forEach(w=>{w.g.rotation.z+=dt*.22;w.pods.forEach(p=>p.rotation.z=-w.g.rotation.z);});rotors.forEach(r=>r.rotation.y+=dt*18);
  if(split){p2.mk.visible=!p2.carrying;p2.mk.rotation.z+=dt*.8;p2.ring.rotation.z+=dt*.8;}
  const fl=(performance.now()/160|0)%2;police.concat(blocks).forEach(c=>{if(c.bar){c.bar.material.emissive.setHex(fl?0xff0010:0x0030ff);c.bar.material.color.setHex(fl?0xff2030:0x2a50ff);}});
  if(gtaOn)renderAll();}
 let started=false;
-function startGame(two){split=two;document.body.classList.toggle('split',two);if(two)initP2();started=true;document.getElementById('start').style.display='none';resizeGame();
+function startGame(two, capture=true){split=two;document.body.classList.toggle('split',two);if(two)initP2();started=true;document.getElementById('start').style.display='none';resizeGame();
  document.getElementById('help').innerHTML=two?'SPELER 1: WASD, Shift = boost, spatie + sturen = DRIFT/SLIDE, M = achterom, B = shop, F = slaan, 1/2/3 = auto &nbsp;|&nbsp; SPELER 2: pijltjes, rechter Shift = boost, Enter + sturen = driften, M = achterom, 7/8/9 = auto':'WASD / pijltjes = rijden &nbsp;|&nbsp; SHIFT = boost &nbsp;|&nbsp; SPATIE = DRIFT / SLIDE (met sturen) &nbsp;|&nbsp; M = achterom &nbsp;|&nbsp; B = shop &nbsp;|&nbsp; F = slaan &nbsp;|&nbsp; 1/2/3 = auto kopen (Sport $500, Truck $1000)';
- if(!two)canvas.requestPointerLock?.();}
+ if(!two&&capture)captureCarPointer();}
 document.getElementById('play').addEventListener('click',()=>startGame(false));
 document.getElementById('play2').addEventListener('click',()=>startGame(true));
 addEventListener('resize',resizeGame);
@@ -1558,6 +1559,7 @@ function buildModel(color){
  const gun=new T.Group();gun.position.set(.12,1.28,-.45);g.add(gun);const flash=flashMesh();g.add(flash);scene.add(g);return {g,body,torso,head,gun,legs,knees,arms,elbows,flash,phase:0,pace:0};}
 
 // ===== Personages =====
+function namePlate(T,name){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#101b2cdd';x.fillRect(0,0,512,96);x.font='bold 38px Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='white';x.fillText(String(name).slice(0,18),256,48,490);const m=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:true}));m.scale.set(2.5,.47,1);return m;}
 function newChar(name,isPlayer,pi,color){
  const c={name,isPlayer,pi,color,x:0,y:0,z:0,vx:0,vz:0,vy:0,yaw:0,pitch:0,hp:100,alive:false,respawn:0,kills:0,deaths:0,cr:0,crouching:false,sprinting:false,invincible:false,fly:false,aimbot:false,scoped:false,scopeHold:false,scopeTog:false,crouchTog:false,zoomK:0,
   w:2,ammo:[],reloadT:0,cool:0,onGround:true,jumpReq:false,recoil:0,bloom:0,swayX:0,swayY:0,flashT:0,hitT:0,hitHead:false,hitKill:false,dmgFlash:0,msg:'',msgT:0,fall:0,spawnProt:0,camY:0,vmKick:0,fireHeld:false,blocked:false,
@@ -1932,7 +1934,7 @@ function onlineRosterUpsert(info){
  $('shRoomPanel').style.display='block';
  $('shRoomInfo').textContent=(info.visibility==='public'?'🌍 Openbare kamer':'🔒 Privékamer')+' · Code: '+info.code+' · '+(info.players||[]).length+'/'+(2*(info.settings?.teamSize||1))+' spelers';
  $('shRoomPlayers').innerHTML=(info.players||[]).map((p,i)=>'<div>• '+escapeNet(p.name)+(p.id===info.hostId?' 👑':'')+'</div>').join('');
- $('shStartOnline').style.display=net.host?'inline-block':'none';
+ $('shStartOnline').style.display=net.host?'inline-block':'none';$('shStartOnline').disabled=net.roster.length!==2*(info.settings?.teamSize||1);
 }
 function escapeNet(s){return String(s||'Speler').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function initNetwork(){
@@ -1945,13 +1947,13 @@ function initNetwork(){
   net.socket.on('room-created',d=>{onlineRosterUpsert(d);netStatus('Kamer gemaakt! Deel code '+d.code+' met je vrienden.');});
   net.socket.on('room-joined',d=>{onlineRosterUpsert(d);netStatus('Je zit in kamer '+d.code+'.');});
   net.socket.on('room-update',d=>{if(net.room===d.code)onlineRosterUpsert(d);});
-  net.socket.on('room-error',d=>netStatus('⚠️ '+(d.message||'Er ging iets mis.')));
+  net.socket.on('room-error',d=>{if(d.reset){net.online=false;running=false;showMenu();}netStatus('⚠️ '+(d.message||'Er ging iets mis.'));});
   net.socket.on('public-rooms',rooms=>{
    const el=$('shPublicList');if(!el)return;
    el.innerHTML=rooms.length?rooms.map(r=>'<div class="shRoomItem"><span>'+escapeNet(r.code)+' · '+r.count+'/'+r.capacity+' · '+escapeNet(r.hostName)+'</span><button data-join="'+escapeNet(r.code)+'">MEEDOEN</button></div>').join():'<span style="font-size:12px;color:#8798ae">Geen openbare kamers beschikbaar.</span>';
   });
   net.socket.on('room-left',()=>{net.room=null;net.host=false;net.online=false;net.remotes.clear();$('shRoomPanel').style.display='none';netStatus('Je hebt de kamer verlaten.');});
-  net.socket.on('match-start',data=>{startOnlineMatch(data);});
+  net.socket.on('match-start',data=>{try{startOnlineMatch(data);}catch(e){console.error(e);leaveOnlineRoom();showMenu();netStatus('Startfout: '+e.message);}});
   net.socket.on('player-state',state=>applyRemoteState(state));
   net.socket.on('player-hit',data=>applyRemoteHit(data));
  net.socket.on('utility-result',d=>{const c=netFindChar(d.id);if(c){c.hp=d.hp;if(d.weapon===9)c.spawnProt=3;if(d.weapon===11){c.hornT=5;if(c.isPlayer)say(c,"WAR HORN · +50% SPEED",5);}}});
@@ -1992,7 +1994,7 @@ function applyRemoteHit(d){
  target.spawnProt=0;takeDamage(target,Math.max(0,Math.min(200,+d.damage||0)),att,!!d.head);if(Number.isFinite(d.hp)){target.hp=d.hp;if(d.hp<=0&&target.alive)die(target,att,!!d.head);}
 }
 function startOnlineMatch(data){
- if(!built)return;
+ if(!built)throw new Error('3D is nog niet klaar');
  const roster=data.players||[];
  net.roundScore=[0,0];net.roundNumber=1;net.online=true;net.room=data.code||net.room;net.remotes.clear();net.sendT=0;
  buildLayout(data.settings?.map||"duel");
@@ -2008,7 +2010,7 @@ function startOnlineMatch(data){
  buildViews();$('shMenu').style.display='none';$('shEnd').style.display='none';
  ended=false;running=true;timeNow=0;boardT=0;mouseFire=false;setPause(false);
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
- lockPointer();players.forEach(p=>say(p,'Online potje gestart!',2));
+ setPause(true);players.forEach(p=>say(p,'Klik om te spelen',3));
 }
 function sendMyState(dt){
  if(!net.online||!net.socket||!net.socket.connected||!running||!players[0])return;
@@ -2072,6 +2074,7 @@ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockEl
 document.addEventListener('pointerlockerror',()=>{if(active&&running&&!everLocked){lockFailed=true;setPause(false);}});
 
 initNetwork();
+setInterval(()=>{if(active&&!running)netEmit('list-public-rooms',{});},3000);
 $('shCreatePrivate').addEventListener('click',()=>{net.name=localPlayerName();netEmit('create-room',{name:net.name,visibility:'private',settings:{teamSize:+$('shTeam').value,map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}});});
 $('shCreatePublic').addEventListener('click',()=>{net.name=localPlayerName();netEmit('create-room',{name:net.name,visibility:'public',settings:{teamSize:+$('shTeam').value,map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}});});
 $('shJoinCode').addEventListener('click',()=>{net.name=localPlayerName();netEmit('join-room',{code:$('shRoomCode').value.trim().toUpperCase(),name:net.name});});
