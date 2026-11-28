@@ -23,7 +23,7 @@ const WEAPON_RULES = [
   { damage: 26, head: 2, interval: 240 }, // pistol
   { damage: 14, head: 1.8, interval: 65 }, // SMG
   { damage: 22, head: 2, interval: 100 }, // assault rifle
-  { damage: 12, head: 1.4, interval: 900 }, // shotgun (per hit event)
+  { damage: 18, head: 1.4, interval: 900 }, // shotgun (per hit event)
   { damage: 80, head: 2.6, interval: 1200 }, // sniper
   { damage: 50, head: 2.2, interval: 500 }, // revolver
  {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null
@@ -120,8 +120,12 @@ io.on("connection", (socket) => {
  socket.on('side-list',(d={})=>socket.emit('side-list',[...sideRooms.values()].filter(r=>r.mode===d.mode&&r.visibility==='public'&&r.members.size<6).map(info)));
  socket.on('side-join',(d={})=>{if(!['car','gun'].includes(d.mode))return;let r;if(d.code){r=sideRooms.get(String(d.code).trim().toUpperCase());if(!r||r.mode!==d.mode||r.members.size>=6)return socket.emit('side-error','Kamer niet gevonden of vol');}else{let c;do{c=crypto.randomBytes(3).toString('hex').toUpperCase();}while(sideRooms.has(c));r={code:c,mode:d.mode,host:socket.id,started:false,visibility:d.visibility==='public'?'public':'private',members:new Map()};sideRooms.set(c,r);}if(socket.data.sideCode===r.code)return;sideLeave();r.members.set(socket.id,cleanName(d.name));socket.data.sideCode=r.code;socket.join('side:'+r.code);socket.emit('side-joined',info(r));update(r);});
  socket.on('side-start',()=>{const r=sideRooms.get(socket.data.sideCode);if(!r||r.host!==socket.id||r.started)return;r.started=true;update(r);io.to('side:'+r.code).emit('side-start');});
+ const gunRoom=()=>{const r=sideRooms.get(socket.data.sideCode);return r?.mode==='gun'&&r.started&&r.members.has(socket.id)?r:null;};
+ const gunWorld=r=>{if(!r.world)r.world=Array.from({length:15},(_,id)=>({id,gen:0,x:-40+(id%5)*20,z:-35+Math.floor(id/5)*30,deadUntil:0}));return r.world;};
+ socket.on('gun-sync',()=>{const r=gunRoom();if(r)socket.emit('gun-world',gunWorld(r));});
+ socket.on('gun-kill',(d={})=>{const r=gunRoom();if(!r||!d)return;const n=gunWorld(r)[d.id];const pay={pistol:5,revolver:9,smg:4,ak:6,shotgun:6,sniper:25,granaat:12,rpg:18,minigun:3};if(!n||n.gen!==d.gen||n.deadUntil||!Object.hasOwn(pay,d.weapon))return;n.deadUntil=Date.now()+10000;io.to('side:'+r.code).emit('gun-killed',{id:n.id,gen:n.gen,pay:pay[d.weapon]*(d.head===true?2:1),head:d.head===true});setTimeout(()=>{if(sideRooms.get(r.code)!==r)return;n.gen++;n.deadUntil=0;io.to('side:'+r.code).emit('gun-world',r.world);},10000);});
  socket.on('side-leave',sideLeave);socket.on('disconnect',sideLeave);
- socket.on('side-state',(d={})=>{const r=sideRooms.get(socket.data.sideCode);if(!r||!r.started||!r.members.has(socket.id)||Date.now()-(socket.data.sideLast||0)<70)return;socket.data.sideLast=Date.now();socket.to('side:'+r.code).emit('side-state',{id:socket.id,name:r.members.get(socket.id),x:clampNum(d.x,-10000,10000),y:clampNum(d.y,-100,1000),z:clampNum(d.z,-10000,10000),yaw:clampNum(d.yaw,-100000,100000),score:clampNum(d.score,0,1e9),driving:d.driving===true});});
+ socket.on('side-state',(d={})=>{const r=sideRooms.get(socket.data.sideCode);if(!r||!r.started||!r.members.has(socket.id)||Date.now()-(socket.data.sideLast||0)<70)return;socket.data.sideLast=Date.now();socket.to('side:'+r.code).emit('side-state',{id:socket.id,name:r.members.get(socket.id),x:clampNum(d.x,-10000,10000),y:clampNum(d.y,-100,1000),z:clampNum(d.z,-10000,10000),yaw:clampNum(d.yaw,-100000,100000),score:clampNum(d.score,0,1e9),skin:Math.floor(clampNum(d.skin,0,9)),driving:d.driving===true});});
 
   socket.data.roomCode = null;
   socket.data.lastHitAt = 0;
@@ -244,7 +248,7 @@ io.on("connection", (socket) => {
       scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
     };
-    socket.to(room.code).emit("player-state", safe);
+    room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
   });
 
   socket.on("use-utility", (d={})=>{
@@ -266,6 +270,12 @@ io.on("connection", (socket) => {
     const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
     if(![0,1,2,3,4,5,6,7,10].includes(+data.weapon))return;
     const rule = WEAPON_RULES[weapon];
+    const a=attacker.pose,b=target.pose;
+    if(!a||!b)return;
+    const dist=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+    if([6,7,10].includes(weapon)&&dist>({6:3,7:3.7,10:4}[weapon]))return;
+    const rear=(a.x-b.x)*Math.sin(b.yaw)+(a.z-b.z)*Math.cos(b.yaw);
+    const backstab=weapon===6&&rear>Math.hypot(a.x-b.x,a.z-b.z)*.65;
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
     if (weapon === 3) {
       // A shotgun blast reports separate pellets; allow at most nine pellet hits
@@ -282,7 +292,7 @@ io.on("connection", (socket) => {
     }
     // The client may report hit location, but cannot choose its own damage value.
     const head = data.head === true;
-    const damage = weapon === 4 && head ? 200 : rule.damage * (head ? rule.head : 1);
+    const damage = backstab || (weapon === 4 && head) ? 200 : rule.damage * (head ? rule.head : 1) * (weapon===3?Math.max(.12,1-Math.max(0,dist-4)/12):1);
     target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
