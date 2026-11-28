@@ -306,7 +306,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
    </div>
    <div class="shErr"></div>
    <div class="shHelp">
-    <b>Speler 1:</b> WASD lopen · muis richten · linkermuisknop schieten · <b>rechtermuisknop of Z = scope</b> · <b>C = hurken</b> (vasthouden) · Shift sprint · Spatie springen · R herladen · 1–6 / scrollwiel / Q / E = wapen kiezen<br>
+    <b>Speler 1:</b> WASD lopen · muis richten · linkermuisknop schieten · <b>rechtermuisknop of Z = scope</b> · <b>C = hurken</b> (vasthouden) · Shift sprint · Spatie springen · R herladen · 1–4 / scrollwiel = wapen kiezen · Q = Quick Melee · E = Quick Utility<br>
     <b>Speler 2 (splitscreen):</b> pijltjes lopen · I J K L richten · Enter schieten · <b>P = scope</b> · <b>rechter Shift = hurken</b> · / springen · . sprint · O herladen · U / Y wapen. Een gamepad werkt ook voor speler 2.<br>
     <b>Wapens:</b> Pistool · SMG · Aanvalsgeweer · Shotgun · Sniper (headshot = direct dood) · Revolver. Je ziet schade bij iedere treffer en hoort krachtigere schietgeluiden. Aim assist en vliegen zijn optioneel in offline training (Spatie omhoog, Ctrl omlaag).
    </div>
@@ -1434,7 +1434,7 @@ const DIFF={
 const PREF=[14,10,18,6,40,14];
 const NAMES=['Fred','Kees','Sanne','Daan','Lotte','Bram','Noor','Sem','Fenna','Jip','Mees','Lieke','Tim','Roos'];
 const BOTCOLS=[0xd9402f,0xd98a2f,0xb04bd0,0xd0c02f,0x2fc4c4,0xd02f8a];
-const KM1={f:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',j:'Space',c:'KeyC',s:'ShiftLeft',reload:'KeyR',scope:'KeyZ',next:'KeyE',prev:'KeyQ'};
+const KM1={f:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',j:'Space',c:'KeyC',s:'ShiftLeft',reload:'KeyR',scope:'KeyZ',quickMelee:'KeyQ',quickUtility:'KeyE'};
 const KM2={f:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',j:'Slash',c:'ShiftRight',s:'Period',reload:'KeyO',scope:'KeyP',next:'KeyU',prev:'KeyY'};
 
 // ===== Status =====
@@ -1586,7 +1586,7 @@ function spawn(c){
 function blockedAt(x,z,feet,h,r){r=r||RAD;for(let i=0;i<boxes.length;i++){const b=boxes[i];if(feet+h<=b.y0+.01||feet>=b.y1-STEP)continue;const px=x<b.x0?b.x0:x>b.x1?b.x1:x,pz=z<b.z0?b.z0:z>b.z1?b.z1:z,dx=x-px,dz=z-pz;if(dx*dx+dz*dz<r*r)return b;}return null;}
 function groundAt(x,z,feet){let g=0;const r=RAD*.7;for(let i=0;i<boxes.length;i++){const b=boxes[i];if(b.y1>feet+STEP+.001||b.y1<=g)continue;const px=x<b.x0?b.x0:x>b.x1?b.x1:x,pz=z<b.z0?b.z0:z>b.z1?b.z1:z,dx=x-px,dz=z-pz;if(dx*dx+dz*dz<r*r)g=b.y1;}return g;}
 function physics(c,dt,wx,wz,sp){
- const h=1.8-.55*c.cr,k=c.onGround?Math.min(1,12*dt):Math.min(1,2.5*dt);
+ const h=1.8-.55*c.cr,k=(c.onGround||(c.isPlayer&&adminEnabled('fly')))?Math.min(1,14*dt):Math.min(1,2.5*dt);
  c.vx+=(wx*sp-c.vx)*k;c.vz+=(wz*sp-c.vz)*k;c.blocked=false;
  const nx=c.x+c.vx*dt;if(!blockedAt(nx,c.z,c.y,h))c.x=nx;else{c.vx=0;c.blocked=true;}
  const nz=c.z+c.vz*dt;if(!blockedAt(c.x,nz,c.y,h))c.z=nz;else{c.vz=0;c.blocked=true;}
@@ -1639,10 +1639,10 @@ function spreadDir(d,sp){const a=Math.random()*6.2832,r=sp*Math.sqrt(Math.random
  const ca=Math.cos(a)*r,sa=Math.sin(a)*r;
  const x=d.x+rx*ca+ux*sa,y=d.y+uy*sa,z=d.z+rz*ca+uz*sa,l=Math.hypot(x,y,z);return {x:x/l,y:y/l,z:z/l};}
 function reload(c){const W=WEAPONS[c.w],A=c.ammo[c.w];if(c.reloadT>0||A.mag>=W.mag||(c.isPlayer&&A.res<=0))return;c.reloadT=W.reload;c.scopeTog=false;if(c.isPlayer)tickSnd(500,.08,.2);}
-function adminEnabled(k){return !!window.FRED_ADMIN?.shooters?.[k]&&(!net.online||(net.privateRoom&&net.adminAuthorized));}
+function adminEnabled(k){return !!window.FRED_ADMIN?.shooters?.[k]&&!!net.adminAuthorized&&(!net.online||net.privateRoom);}
 function getAimbotTarget(c){
  if(!c.isPlayer||!adminEnabled('aimbot')||!c.alive)return null;
- const valid=n=>n&&n!==c&&n.alive&&chars.includes(n)&&(!net.online||n.team!==c.team);
+ const valid=n=>n&&n!==c&&n.alive&&chars.includes(n)&&(!net.online||(n.remote&&n.team!==c.team));
  if(valid(c.aimTarget))return c.aimTarget;
  let best=null,bestScore=Infinity;
  for(const n of chars){if(!valid(n))continue;const d=Math.hypot(n.x-c.x,n.z-c.z);if(d<bestScore){bestScore=d;best=n;}}
@@ -1672,6 +1672,7 @@ function fire(c){
  if(!c.alive||c.cool>0||c.reloadT>0)return false;
  if(A.mag<=0&&![6,7,10].includes(c.w)){if(c.w<6)reload(c);return false;}
  if(c.w===8||c.w===9||c.w===11){if(net.online){netEmit("use-utility",{weapon:c.w});A.mag--;c.cool=1;c.vmKick=1;return true;}A.mag--;c.cool=1;c.vmKick=1;if(c.w===8)c.hp=Math.min(100,c.hp+40);else if(c.w===9){c.spawnProt=3;c.shieldT=3;}else {c.hornT=5;say(c,"WAR HORN · +50% SPEED",5);}return true;}
+ if([6,7,10].includes(c.w))return meleeAttack(c,W);
  const aimTarget=getAimbotTarget(c);
  let shotYaw=c.yaw,shotPitch=c.pitch;
  if(aimTarget){
@@ -1700,7 +1701,23 @@ function fire(c){
  const vol=Math.pow(clamp(1-md/110,0,1),1.5)*(c.isPlayer?.9:.7);boomSnd(vol,W.snd[0],W.snd[1],W.snd[2]);
  if(A.mag===0&&c.isPlayer)reload(c);
  return true;}
+const MELEE_REACH={6:1.8,7:2.1,10:2.2};
+function meleeAttack(att,W){
+ att.cool=W.rate;att.flashT=0;att.vmKick=1;
+ const reach=MELEE_REACH[att.w],forward=dirFrom(att.yaw,att.pitch);let target=null,best=Infinity;
+ for(const c of chars){if(c===att||!c.alive||(net.online&&c.team===att.team))continue;
+ const dx=c.x-att.x,dy=c.y-att.y,dz=c.z-att.z,dist=Math.hypot(dx,dy,dz);
+ if(dist>reach||Math.abs(dy)>1.2||dist>=best)continue;
+ const flat=Math.hypot(dx,dz);if(flat>.001&&(-Math.sin(att.yaw)*dx-Math.cos(att.yaw)*dz)/flat<.65)continue;
+ if(!los(att,c))continue;target=c;best=dist;}
+ tickSnd(220,.08,.15);if(!target||target.spawnProt>0)return true;
+ const rear=(att.x-target.x)*Math.sin(target.yaw)+(att.z-target.z)*Math.cos(target.yaw);
+ const dmg=att.w===6&&rear>Math.hypot(att.x-target.x,att.z-target.z)*.65?200:W.dmg;
+ if(target.remote&&net.online){netEmit('player-hit',{targetId:target.netId,weapon:att.w,head:false});}else takeDamage(target,dmg,att,false);
+ return true;
+}
 function shootRay(att,o,d,W,mz,drawTr){
+ if([6,7,10].includes(att.w))return;
  const MAX=att.w===6?2.5:att.w===7?3.2:att.w===10?3.5:250;let bt=MAX,hc=null,head=false;
  for(let i=0;i<boxes.length;i++){const t=rayBox(o.x,o.y,o.z,d.x,d.y,d.z,boxes[i],bt);if(t>=0&&t<bt)bt=t;}
  let floorHit=false;if(d.y<-1e-4){const tf=-o.y/d.y;if(tf>0&&tf<bt){bt=tf;floorHit=true;}}
@@ -1778,7 +1795,7 @@ function playerUpdate(c,dt){
  if(inp.jump)c.slideT=0;
  if(c.slideT>0){c.crouching=true;c.cr=1;c.sprinting=false;c.scoped=false;wx=c.slideX;wz=c.slideZ;sp=8+8*c.slideT/.8;}
  if(c.hornT>0)sp*=1.5;if(c.dashT>0){wx=c.dashX;wz=c.dashZ;sp=16;c.vx=wx*sp;c.vz=wz*sp;}
- const flyEnabled=c.isPlayer&&adminEnabled('fly');c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Space?1:0)-((K.ControlLeft||K.ControlRight)?1:0);if(vertical)c.y=clamp(c.y+vertical*12*dt,0,30);}
+ const flyEnabled=c.isPlayer&&adminEnabled('fly');c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Space?1:0)-((K.ControlLeft||K.ControlRight)?1:0);if(vertical){const ny=clamp(c.y+vertical*12*dt,0,30);if(!blockedAt(c.x,c.z,ny,1.8-.55*c.cr))c.y=ny;} }
  if(W.scope&&c.zoomK>.5){const a=c.cr>.5?.0009:.0024;c.swayX=(Math.sin(timeNow*1.3)+.5*Math.sin(timeNow*2.9))*a;c.swayY=(Math.cos(timeNow*1.1)+.5*Math.sin(timeNow*2.3))*a;}else{c.swayX=c.swayY=0;}
  if(getAimbotTarget(c))updateAimbot(c,dt);
  if(inp.fire){if(W.auto||!c.fireHeld){if(fire(c))c.fireHeld=true;}}else c.fireHeld=false;
@@ -1932,7 +1949,7 @@ function frame(){
 // ===== Online multiplayer (Socket.IO) =====
 function onlineRosterUpsert(info){
  if(!info)return;
- net.room=info.code;net.privateRoom=info.visibility==='private';net.host=!!info.isHost;net.roster=info.players||[];
+ net.room=info.code;if(info.visibility)net.privateRoom=info.visibility==='private';net.host=!!info.isHost;net.roster=info.players||[];
  $('shRoomPanel').style.display='block';
  $('shRoomInfo').textContent=(info.visibility==='public'?'🌍 Openbare kamer':'🔒 Privékamer')+' · Code: '+info.code+' · '+(info.players||[]).length+'/'+(2*(info.settings?.teamSize||1))+' spelers';
  $('shRoomPlayers').innerHTML=(info.players||[]).map((p,i)=>'<div>• '+escapeNet(p.name)+(p.id===info.hostId?' 👑':'')+'</div>').join('');
@@ -1943,7 +1960,7 @@ function initNetwork(){
  if(!window.io){netStatus('Multiplayer-server niet gevonden. Start de meegeleverde Node-server en open de game via http://localhost:3000.');return;}
  try{
   net.socket=window.io({transports:['websocket','polling']});
-  window.FRED_SHOOTER_SOCKET=net.socket;net.socket.on('admin-login-result',d=>{net.adminAuthorized=!!d.ok;});net.socket.on('connect',()=>{net.adminAuthorized=false;net.id=net.socket.id;netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
+  window.FRED_SHOOTER_SOCKET=net.socket;net.socket.on('admin-login-result',d=>{net.adminAuthorized=!!d.ok;});net.socket.on('admin-logout-result',()=>{net.adminAuthorized=false;});net.socket.on('connect',()=>{net.adminAuthorized=false;net.id=net.socket.id;netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
   net.socket.on('disconnect',()=>{net.adminAuthorized=false;netStatus('🔴 Verbinding verbroken.');net.online=false;});
   net.socket.on('connect_error',()=>netStatus('Server niet bereikbaar. Open de game via de online server, niet als los HTML-bestand.'));
   net.socket.on('room-created',d=>{onlineRosterUpsert(d);netStatus('Kamer gemaakt! Deel code '+d.code+' met je vrienden.');});
@@ -1998,7 +2015,7 @@ function applyRemoteHit(d){
 function startOnlineMatch(data){
  if(!built)throw new Error('3D is nog niet klaar');
  const roster=data.players||[];
- net.roundScore=[0,0];net.roundNumber=1;net.online=true;net.room=data.code||net.room;net.remotes.clear();net.sendT=0;
+ net.roundScore=[0,0];net.roundNumber=1;net.online=true;if(data.visibility)net.privateRoom=data.visibility==='private';net.room=data.code||net.room;net.remotes.clear();net.sendT=0;
  buildLayout(data.settings?.map||"duel");
  mode=3;cfg.bots=0;cfg.diff=data.settings?.diff||'normal';cfg.limit=+(data.settings?.limit||15);
  audio();ensureFx();
@@ -2093,7 +2110,7 @@ $('shAgain').addEventListener('click',()=>startMatch(mode));
 $('shToMenu').addEventListener('click',showMenu);
 $('shViews').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.shChip');if(!b)return;const v=b.closest('.shView'),p=players[+v.dataset.p];if(!p)return;if(b.dataset.a==='crouch')p.crouchTog=!p.crouchTog;else if(b.dataset.a==='scope')p.scopeTog=!p.scopeTog;});
 addEventListener('keydown',e=>{
- if(!active)return;const code=e.code;
+ if(!active||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||document.getElementById('fredAdminOverlay')?.style.display==='flex')return;const code=e.code;
  if(running&&!ended&&['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Slash','Quote'].includes(code))e.preventDefault();
  K[code]=true;
  
@@ -2102,6 +2119,8 @@ addEventListener('keydown',e=>{
  players.forEach((p,i)=>{if(!p.alive)return;const m=i?KM2:KM1;
   if(code===m.reload)reload(p);
   else if(code===m.scope){p.scopeTog=!p.scopeTog;}
+  else if(i===0&&code===m.quickMelee){if(p.w!==p.kit[2])setWeapon(p,p.kit[2]);}
+  else if(i===0&&code===m.quickUtility){if(p.w!==p.kit[3])setWeapon(p,p.kit[3]);}
   else if(code===m.next)cycleWeapon(p,1);
   else if(code===m.prev)cycleWeapon(p,-1);
   else if(i===0){const d=/^Digit([1-4])$/.exec(code);if(d)setWeapon(p,p.kit[+d[1]-1]);}});
@@ -2114,7 +2133,7 @@ cvs.addEventListener('contextmenu',e=>e.preventDefault());
 cvs.addEventListener('wheel',e=>{if(!active||!running||paused||ended)return;e.preventDefault();cycleWeapon(players[0],e.deltaY>0?1:-1);},{passive:false});
 addEventListener('mousemove',e=>{
  if(!active||!running||paused||ended||!players[0]||!(locked||lockFailed))return;
- const p=players[0];if(!p.alive)return;const k=cam[0]?cam[0].fov/FOV:1;
+ const p=players[0];if(!p.alive||getAimbotTarget(p))return;const k=cam[0]?cam[0].fov/FOV:1;
  p.yaw-=(e.movementX||0)*.0022*k;p.pitch=clamp(p.pitch-(e.movementY||0)*.0022*k,-1.45,1.45);});
 })();
 
@@ -2238,7 +2257,7 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  const configs={shooters:{aimbot:'Aimbot',invincible:'Godmode',fly:'Vliegen'},gta:{fly:'Vliegende auto',unlock:'Alle auto’s',rpg:'RPG',repair:'Automatisch repareren',boost:'Onbeperkte boost'},gunsim:{free:'Gratis aankopen',skins:'Alle skins',unlock:'Alle wapens',ammo:'Onbeperkte munitie',speed:'Sneller lopen',aimbot:'NPC Aimbot',fly:'Vliegen'},dice:{luck:'Altijd winnen',unlock:'Achievements'},slots:{luck:'Geluk',points:'Extra punten'},wrongright:{luck:'Juiste tegel',unlock:'Achievements'},coinflip:{luck:'Juiste voorspelling',unlock:'Achievements'}};window.FRED_ADMIN={shooters:flags,gta:{},gunsim:{},dice:{},slot:{},wrong:{},coin:{}};const key=t=>({slots:'slot',wrongright:'wrong',coinflip:'coin'}[t]||t);let mode='shooters';const syncGun=()=>document.getElementById('gunsimFrame').contentWindow?.postMessage({type:'fredAdminGun',flags:window.FRED_ADMIN.gunsim},'*');document.getElementById('gunsimFrame').addEventListener('load',syncGun);const render=()=>{document.querySelector('#fredAdminBox h2').textContent='🔐 '+mode.toUpperCase()+' ADMIN';const box=document.getElementById('ownerCheats');box.replaceChildren();for(const [k,label] of Object.entries(configs[mode]||{})){const b=document.createElement('button');b.dataset.cheat=k;b.textContent=label+': '+(window.FRED_ADMIN[key(mode)][k]?'AAN':'UIT');box.append(b);}};
  const reset=()=>{Object.values(window.FRED_ADMIN).forEach(f=>Object.keys(f).forEach(k=>f[k]=false));syncGun();document.querySelectorAll('[data-cheat]').forEach(b=>b.textContent=b.textContent.split(':')[0]+': UIT');};
  document.getElementById('ownerCheats').onclick=e=>{const b=e.target.closest('[data-cheat]');if(!b||!authenticated)return;const k=b.dataset.cheat;const f=window.FRED_ADMIN[key(mode)];f[k]=!f[k];if(mode==='shooters')adminSocket?.emit('admin-tools',{...flags});if(mode==='gunsim')syncGun();render();};
- const show=(forced)=>{mode=forced||document.querySelector('.tabbtn.active')?.dataset.tab||'shooters';render();if(document.pointerLockElement)document.exitPointerLock();overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');};const close=()=>{overlay.style.display='none';overlay.setAttribute('aria-hidden','true');};
+ const show=(forced)=>{mode=forced||document.querySelector('.tabbtn.active')?.dataset.tab||'shooters';render();if(document.pointerLockElement)document.exitPointerLock();overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');};const close=()=>{const wasOpen=overlay.style.display==='flex';overlay.style.display='none';overlay.setAttribute('aria-hidden','true');if(wasOpen&&mode==='shooters'){const pause=document.getElementById('shPause');if(pause?.style.display==='flex')pause.click();}};
  document.getElementById('fredAdminClose').onclick=close;window.addEventListener('message',e=>{if(e.source===document.getElementById('gunsimFrame').contentWindow&&e.origin===location.origin&&e.data?.type==='openFredAdmin')show('gunsim');});
  document.addEventListener('keydown',e=>{if((e.key==='F8'||(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.altKey&&!e.metaKey))&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();show();}if(e.key==='Escape')close();});
  const sockReady=()=>window.io&&window.io();let adminSocket=null;

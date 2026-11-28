@@ -231,7 +231,7 @@ io.on("connection", (socket) => {
     room.score=[0,0];room.round=1;room.roundOver=false;
     const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
     room.protectUntil=Date.now()+1500;
-    io.to(room.code).emit("match-start", { code: room.code, players: roster, settings: room.settings });
+    io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings });
   });
 
   socket.on("player-state", (state = {}) => {
@@ -273,7 +273,12 @@ io.on("connection", (socket) => {
     const a=attacker.pose,b=target.pose;
     if(!a||!b)return;
     const dist=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-    if([6,7,10].includes(weapon)&&dist>({6:3,7:3.7,10:4}[weapon]))return;
+    if([6,7,10].includes(weapon)){
+      const reach={6:1.8,7:2.1,10:2.2}[weapon];
+      if(dist>reach||Math.abs(a.y-b.y)>1.2)return;
+      const dx=b.x-a.x,dz=b.z-a.z,flat=Math.hypot(dx,dz);
+      if(flat>.001&&(-Math.sin(a.yaw)*dx-Math.cos(a.yaw)*dz)/flat<.45)return;
+    }
     const rear=(a.x-b.x)*Math.sin(b.yaw)+(a.z-b.z)*Math.cos(b.yaw);
     const backstab=weapon===6&&rear>Math.hypot(a.x-b.x,a.z-b.z)*.65;
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
