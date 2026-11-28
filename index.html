@@ -327,7 +327,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
 <div id="start"><div id="panel"><div class="logo-lockup"><span class="dice-logo" aria-hidden="true"></span><span>FRED'S MADNESS</span></div><p>Word de ultieme getaway-driver! Pak de overvaller op, ontwijk de politie en breng hem naar het groene safehouse om $500 te verdienen.</p><p><b>Besturing:</b> WASD / pijltjes, spatie = rem, M = achterom, B = shop, F = slaan, 1/2/3 = auto kopen, Shift = boost, spatie + sturen = driften. <b>Splitscreen:</b> speler 1 = WASD, speler 2 = pijltjes (Enter = rem, M = achterom, 7/8/9 = auto kopen, rechter Shift = boost).</p><button id="play">START GAME</button> <button id="play2">👥 SPLITSCREEN (2 spelers)</button><p style="font-size:12px">Laadt Three.js via internet. Open dit bestand in Chrome of Edge.</p></div></div>
 <div id="boostfx"></div><div id="boostfx2"></div><div id="flash"></div><div id="p2ui"><div id="divider"></div><div id="missionHud2"><strong>SPELER 2</strong><br><span id="objective2"></span><br>Cash: $<span id="cash2">0</span><br>Schade<div id="damageTrack2"><div id="damageFill2"></div></div><span id="damageText2">0%</span><br>Knockback<div id="knockTrack2"><div id="knockFill2"></div></div><span id="knockText2">0%</span><br>Boost<div id="boostTrack2"><div id="boostFill2"></div></div></div><div id="message2"></div><div id="wanted2"></div></div>
 <div id="error"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/vendor/three.min.js"></script>
 <script>
 (() => {
 const errorBox=document.getElementById('error');
@@ -1115,7 +1115,7 @@ function namePlate(T,name){const c=document.createElement('canvas');c.width=512;
 function peerModels(T,scene,car){const models=new Map();return peers=>{for(const [id,m] of models)if(!peers.has(id)){scene.remove(m);models.delete(id);}for(const [id,p] of peers){let m=models.get(id);if(!m){m=new T.Group();const vehicle=new T.Group(),human=new T.Group();const part=(g,w,h,d,x,y,z,color)=>{const a=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));a.position.set(x,y,z);g.add(a);return a;};part(vehicle,2,.75,4,0,0,0,0xe34b50);part(vehicle,1.55,.7,1.9,0,.68,-.1,0x263e55);for(const x of [-1,1])for(const z of [-1,1]){const w=new T.Mesh(new T.CylinderGeometry(.38,.38,.24,16),new T.MeshStandardMaterial({color:0x171717}));w.rotation.z=Math.PI/2;w.position.set(x*.98,-.28,z*1.25);vehicle.add(w);}for(const x of [-.65,.65])part(vehicle,.4,.18,.05,x,.1,-2.02,0xffeeaa);part(human,.65,.7,.35,0,1.05,0,0x3479b8);part(human,.45,.45,.45,0,1.65,0,0xe2b48c);for(const x of [-.22,.22])part(human,.25,.65,.28,x,.35,0,0x263348);for(const x of [-.43,.43])part(human,.2,.65,.23,x,1.05,0,0xe2b48c);m.add(vehicle,human);m.userData={vehicle,human};const tag=namePlate(T,p.name);tag.position.y=2.35;m.add(tag);scene.add(m);models.set(id,m);}m.userData.vehicle.visible=car&&p.driving;m.userData.human.visible=!m.userData.vehicle.visible;m.position.set(p.x,p.y,p.z);m.rotation.y=p.yaw;}};}
 
 window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:yaw,score:cash,driving:!!inCar}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{if(!started)startGame(false,false);say("Online gestart. Klik in het spel om te sturen.");});});
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);const gtaOn=document.getElementById('gta').classList.contains('active');if(started&&!gameOver&&gtaOn)update(dt);robberMarker.visible=!carrying;robberMarker.rotation.z+=dt*.8;safeRing.rotation.z+=dt*.8;coins.forEach(c=>{if(c.visible)c.rotation.z+=dt*1.8;});updateFx(dt);flash=Math.max(0,flash-dt*1.6);document.getElementById('flash').style.opacity=flash;camShake=Math.max(0,camShake-dt*2.2);wt1.offset.x+=dt*.03;wt2.offset.y+=dt*.03;wheels.forEach(w=>{w.g.rotation.z+=dt*.22;w.pods.forEach(p=>p.rotation.z=-w.g.rotation.z);});rotors.forEach(r=>r.rotation.y+=dt*18);
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);const gtaOn=document.getElementById('gta').classList.contains('active');if(!gtaOn)return;if(started&&!gameOver&&gtaOn)update(dt);robberMarker.visible=!carrying;robberMarker.rotation.z+=dt*.8;safeRing.rotation.z+=dt*.8;coins.forEach(c=>{if(c.visible)c.rotation.z+=dt*1.8;});updateFx(dt);flash=Math.max(0,flash-dt*1.6);document.getElementById('flash').style.opacity=flash;camShake=Math.max(0,camShake-dt*2.2);wt1.offset.x+=dt*.03;wt2.offset.y+=dt*.03;wheels.forEach(w=>{w.g.rotation.z+=dt*.22;w.pods.forEach(p=>p.rotation.z=-w.g.rotation.z);});rotors.forEach(r=>r.rotation.y+=dt*18);
  if(split){p2.mk.visible=!p2.carrying;p2.mk.rotation.z+=dt*.8;p2.ring.rotation.z+=dt*.8;}
  const fl=(performance.now()/160|0)%2;police.concat(blocks).forEach(c=>{if(c.bar){c.bar.material.emissive.setHex(fl?0xff0010:0x0030ff);c.bar.material.color.setHex(fl?0xff2030:0x2a50ff);}});
  if(gtaOn)renderAll();}
@@ -1503,9 +1503,11 @@ function buildLayout(id){
  for(let i=0;i<2000&&validPts.length<160;i++){const x=rnd(-ARENA+4,ARENA-4),z=rnd(-ARENA+4,ARENA-4);if(!blockedAt(x,z,0,1.8,1.6)&&groundAt(x,z,0)===0)validPts.push({x,z});}renderer.shadowMap.needsUpdate=true;
 }
 function build(){
- renderer=new T.WebGLRenderer({canvas:cvs,antialias:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+ renderer=new T.WebGLRenderer({canvas:cvs,antialias:false,powerPreference:"high-performance"});
+ cvs.addEventListener("webglcontextlost",e=>{e.preventDefault();reportShooterError(new Error("Grafische context verloren. Wacht op herstel of vernieuw de pagina."),"WebGL");});
+ cvs.addEventListener("webglcontextrestored",()=>{SW=SHh=0;$("shRuntimeError")?.remove();});
+ renderer.setPixelRatio(1);
+ renderer.shadowMap.enabled=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  scene=new T.Scene();scene.background=new T.Color(0x9ccbe8);scene.fog=new T.Fog(0x9ccbe8,80,210);
  scene.add(new T.HemisphereLight(0xdcefff,0x6a6f58,1.05));
  sun=new T.DirectionalLight(0xfff1d6,1.15);sun.position.set(-45,80,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
@@ -1577,6 +1579,7 @@ function selectedKit(){return ['shLoadout','shSecondary','shMelee','shUtility'].
 function spawn(c){
  let best=validPts[0],bs=-1;
  for(let i=0;i<14;i++){const p=validPts[Math.floor(Math.random()*validPts.length)];let md=1e9;for(const o of chars){if(o===c||!o.alive)continue;md=Math.min(md,Math.hypot(o.x-p.x,o.z-p.z));}if(md>bs){bs=md;best=p;}}
+ if(!best)throw new Error("Geen geldig spawnpunt voor deze arena");
  c.x=best.x;c.z=best.z;c.y=0;c.camY=0;c.vx=c.vz=c.vy=0;c.onGround=true;c.yaw=Math.atan2(c.x,c.z)+(Math.random()-.5)*.6;c.pitch=0;c.hp=100;c.alive=true;c.fall=0;c.cr=0;c.spawnProt=1.5;
  c.ammo=WEAPONS.map(w=>({mag:w.mag,res:w.res}));c.reloadT=0;c.cool=.3;c.scopeTog=c.scopeHold=false;c.scoped=false;c.zoomK=0;c.target=null;c.seen=0;c.vis=false;c.wp=null;c.hitKill=false;c.recoil=0;
  c.shieldT=0;c.hornT=0;c.scytheCD=0;c.dashT=0;c.prevAbility=false;c.slideT=0;c.slideCD=0;c.prevCrouch=false;c.aimTarget=null;c.model.g.rotation.set(0,c.yaw,0);c.model.g.visible=true;c.model.g.position.set(c.x,c.y,c.z);c.model.g.scale.set(1,1,1);c.model.visual=false;
@@ -1920,16 +1923,18 @@ function vmUpdate(c,dt){
 function renderView(pi,x,y,w,h,dt){
  const c=players[pi],cm=cam[pi],W=WEAPONS[c.w];
  if(getAimbotTarget(c))updateAimbot(c,dt);
+ if(![c.x,c.y,c.z,c.yaw,c.pitch,c.camY].every(Number.isFinite)){spawn(c);}
  const targetFov=FOV+(W.zoom-FOV)*c.zoomK+(c.zoomK<.1?(c.slideT>0?7:c.sprinting?4:0):0);c.smoothFov=(c.smoothFov||FOV)+(targetFov-(c.smoothFov||FOV))*(1-Math.exp(-12*dt));const tf=c.smoothFov;cm.fov=tf;cm.aspect=w/h;cm.updateProjectionMatrix();
  c.camY+=(c.y-c.camY)*Math.min(1,18*dt);
  const targetEye=1.65-.6*c.cr;c.smoothEye=(c.smoothEye||1.65)+(targetEye-(c.smoothEye||1.65))*(1-Math.exp(-18*dt));let eh=c.smoothEye;if(!c.alive)eh*=1-.75*c.fall;
  cm.position.set(c.x,c.camY+eh,c.z);
  cm.rotation.y=c.yaw+(getAimbotTarget(c)?0:c.swayY);cm.rotation.x=clamp(c.pitch+(getAimbotTarget(c)?0:c.recoil+c.swayX),-1.5,1.5)+(c.alive?0:-.5*c.fall);
- vmUpdate(c,dt);
+ try{vmUpdate(c,dt);}catch(e){console.error("Viewmodel",e);c.vm.g.visible=false;}
  c.model.g.visible=false;
- renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);renderer.setScissorTest(true);try{renderer.render(scene,cm);}finally{c.model.g.visible=true;}}
+ renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);renderer.setScissorTest(true);try{renderer.clear(true,true,true);renderer.render(scene,cm);}finally{c.model.g.visible=true;}}
 function render(dt){
- const W=pane.clientWidth||800,H=pane.clientHeight||600;
+ const W=pane.clientWidth,H=pane.clientHeight;
+ if(W<2||H<2||renderer.getContext().isContextLost())return;
  if(W!==SW||H!==SHh){SW=W;SHh=H;renderer.setSize(W,H,false);}
  renderer.shadowMap.needsUpdate=true;
  if(!running||!players.length){menuT+=dt;const a=menuT*.15;orbitCam.aspect=W/H;orbitCam.updateProjectionMatrix();orbitCam.position.set(Math.cos(a)*72,26,Math.sin(a)*72);orbitCam.lookAt(0,3,0);
