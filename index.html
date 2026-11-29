@@ -1368,12 +1368,12 @@ animate();
  function updateModeLabels(){$('qState').textContent='Q MAX: '+(highest?'AAN':'UIT');$('tState').textContent='T ×50: '+(luck?'AAN':'UIT');}
  const hotkeysDown=new Set();
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.isContentEditable)return;
-  const k=e.key.toLowerCase();if(!['q','t'].includes(k)||hotkeysDown.has(k))return;
+  if(typeof e.key!=='string')return; const k=e.key.toLowerCase();if(!['q','t'].includes(k)||hotkeysDown.has(k))return;
   if(document.getElementById('dice').classList.contains('active')){
    hotkeysDown.add(k);if(k==='q')highest=!highest;else luck=!luck;updateModeLabels();
   }
  });
- addEventListener('keyup',e=>hotkeysDown.delete(e.key.toLowerCase())); updateModeLabels();
+ addEventListener('keyup',e=>{if(typeof e.key==='string')hotkeysDown.delete(e.key.toLowerCase());}); updateModeLabels();
  // Slot machine follows the original points, weighted symbols and payout rules.
  const names=['cherry','lemon','grapes','watermelon','bell','star','seven'],weights=[24,16,14,12,10,8,4],weightTotal=88;
  let points=100,spinning=false;
@@ -2279,7 +2279,7 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  document.getElementById('ownerCheats').onclick=e=>{const b=e.target.closest('[data-cheat]');if(!b||!authenticated)return;const k=b.dataset.cheat;const f=window.FRED_ADMIN[key(mode)];f[k]=!f[k];if(mode==='shooters')adminSocket?.emit('admin-tools',{...flags});if(mode==='gunsim')syncGun();render();};
  const show=(forced)=>{mode=forced||document.querySelector('.tabbtn.active')?.dataset.tab||'shooters';render();if(document.pointerLockElement)document.exitPointerLock();overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');};const close=()=>{const wasOpen=overlay.style.display==='flex';overlay.style.display='none';overlay.setAttribute('aria-hidden','true');if(wasOpen&&mode==='shooters'){const pause=document.getElementById('shPause');if(pause?.style.display==='flex')pause.click();}};
  document.getElementById('fredAdminClose').onclick=close;window.addEventListener('message',e=>{if(e.source===document.getElementById('gunsimFrame').contentWindow&&e.origin===location.origin&&e.data?.type==='openFredAdmin')show('gunsim');});
- document.addEventListener('keydown',e=>{if((e.key==='F8'||(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.altKey&&!e.metaKey))&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();show();}if(e.key==='Escape')close();});
+ document.addEventListener('keydown',e=>{if((e.key==='F8'||((typeof e.key==='string'&&e.key.toLowerCase()==='v')&&!e.ctrlKey&&!e.altKey&&!e.metaKey))&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();show();}if(e.key==='Escape')close();});
  const sockReady=()=>window.io&&window.io();let adminSocket=null;
  function connectAdmin(){if(!adminSocket&&window.io){adminSocket=window.FRED_SHOOTER_SOCKET||window.io({transports:['websocket','polling']});adminSocket.on('disconnect',()=>{authenticated=false;reset();tools.style.display='none';login.style.display='flex';});adminSocket.on('admin-login-result',d=>{status.textContent=d.message||(d.ok?'Ingelogd.':'Inloggen mislukt.');if(d.ok){authenticated=true;login.style.display='none';tools.style.display='block';adminSocket.emit('admin-list-players');}});adminSocket.on('admin-player-list',players=>{if(!authenticated)return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(p.id.slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">KICK</button></div>').join():'<p>Geen spelers online.</p>';});adminSocket.on('admin-action-result',d=>{status.textContent=d.message||'';});adminSocket.on('admin-kicked',d=>{status.textContent=d.message||'Je bent verwijderd.';});}}
  function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
