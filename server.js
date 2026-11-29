@@ -29,7 +29,7 @@ const WEAPON_RULES = [
  {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null
 ];
 
-app.get("/vendor/three.min.js", (_req, res) => res.sendFile(require.resolve("three/build/three.min.js")));
+app.get("/vendor/three.min.js", (_req, res) => res.sendFile(path.join(path.dirname(require.resolve("three")), "three.min.js")));
 app.use(express.static(__dirname, { extensions: ["html"] }));
 app.get("/health", (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 
