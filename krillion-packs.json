@@ -1,1 +1,1276 @@
-{"Classic": [{"q": "Name a fruit?", "a": {"apple": 10, "banana": 10, "orange": 10, "grape": 30, "strawberry": 30, "pear": 30, "peach": 60, "mango": 60, "kiwi": 60, "plum": 85, "fig": 85, "papaya": 85, "guava": 100, "lychee": 100, "quince": 100}, "cat": "Classic"}, {"q": "Name a vegetable?", "a": {"carrot": 10, "potato": 10, "onion": 10, "broccoli": 30, "cabbage": 30, "spinach": 60, "lettuce": 60, "celery": 60, "radish": 85, "turnip": 85, "parsnip": 100, "okra": 100}, "cat": "Classic"}, {"q": "Name a pet?", "a": {"dog": 10, "cat": 10, "fish": 30, "hamster": 30, "rabbit": 60, "parrot": 60, "guinea pig": 85, "ferret": 85, "gecko": 100, "axolotl": 100}, "cat": "Classic"}, {"q": "Name a sea animal?", "a": {"shark": 10, "whale": 10, "dolphin": 10, "octopus": 30, "crab": 30, "lobster": 60, "jellyfish": 60, "seal": 60, "squid": 85, "stingray": 85, "urchin": 100, "krill": 100}, "cat": "Classic"}, {"q": "Name a sport?", "a": {"football": 10, "basketball": 10, "tennis": 10, "swimming": 30, "volleyball": 30, "golf": 30, "rugby": 60, "hockey": 60, "boxing": 85, "cycling": 85, "fencing": 85, "archery": 100, "squash": 100}, "cat": "Classic"}, {"q": "Name a musical instrument?", "a": {"guitar": 10, "piano": 10, "drums": 10, "violin": 30, "flute": 30, "trumpet": 30, "saxophone": 60, "clarinet": 60, "cello": 85, "harp": 85, "oboe": 85, "bassoon": 100, "tuba": 100}, "cat": "Classic"}, {"q": "Name a vehicle?", "a": {"car": 10, "bus": 10, "truck": 10, "bicycle": 30, "motorcycle": 30, "train": 60, "boat": 60, "helicopter": 60, "tractor": 85, "scooter": 85, "tram": 100, "submarine": 100}, "cat": "Classic"}, {"q": "Name a color?", "a": {"red": 10, "blue": 10, "green": 10, "yellow": 30, "orange": 30, "purple": 30, "pink": 60, "black": 60, "white": 60, "brown": 85, "gray": 85, "teal": 85, "cyan": 100, "magenta": 100, "indigo": 100}, "cat": "Classic"}, {"q": "Name a European country?", "a": {"france": 10, "germany": 10, "spain": 10, "italy": 30, "netherlands": 30, "belgium": 30, "portugal": 60, "poland": 60, "sweden": 60, "norway": 85, "finland": 85, "greece": 85, "malta": 100, "estonia": 100, "slovenia": 100}, "cat": "Classic"}, {"q": "Name a breakfast food?", "a": {"toast": 10, "eggs": 10, "cereal": 10, "pancakes": 30, "waffles": 30, "yogurt": 60, "oatmeal": 60, "bacon": 85, "croissant": 85, "granola": 100, "muesli": 100}, "cat": "Classic"}, {"q": "Name a school subject?", "a": {"math": 10, "english": 10, "history": 10, "geography": 30, "science": 30, "art": 60, "music": 60, "physics": 60, "chemistry": 85, "biology": 85, "economics": 100, "drama": 100}, "cat": "Classic"}, {"q": "Name a Minecraft mob?", "a": {"zombie": 10, "skeleton": 10, "creeper": 10, "spider": 30, "enderman": 30, "pig": 30, "cow": 60, "sheep": 60, "chicken": 60, "witch": 85, "slime": 85, "blaze": 85, "ghast": 100, "shulker": 100}, "cat": "Classic"}, {"q": "Name a board game?", "a": {"monopoly": 10, "chess": 10, "checkers": 30, "scrabble": 30, "risk": 60, "clue": 60, "catan": 85, "backgammon": 85, "go": 100, "othello": 100}, "cat": "Classic"}, {"q": "Name a bird?", "a": {"eagle": 10, "parrot": 10, "pigeon": 10, "duck": 30, "owl": 30, "swan": 30, "goose": 60, "crow": 60, "robin": 85, "flamingo": 85, "pelican": 85, "heron": 100, "kingfisher": 100}, "cat": "Classic"}, {"q": "Name a big cat?", "a": {"lion": 10, "tiger": 10, "leopard": 30, "jaguar": 30, "cheetah": 60, "cougar": 85, "lynx": 85, "snow leopard": 100}, "cat": "Classic"}, {"q": "Name a pizza topping?", "a": {"cheese": 10, "pepperoni": 10, "mushroom": 30, "onion": 30, "ham": 60, "pineapple": 60, "olive": 85, "bacon": 85, "anchovy": 100, "artichoke": 100}, "cat": "Classic"}, {"q": "Name a kitchen utensil?", "a": {"spoon": 10, "fork": 10, "knife": 30, "spatula": 30, "whisk": 60, "ladle": 60, "tongs": 85, "peeler": 85, "grater": 100, "colander": 100}, "cat": "Classic"}, {"q": "Name a job?", "a": {"doctor": 10, "teacher": 10, "police officer": 10, "firefighter": 30, "chef": 30, "pilot": 60, "nurse": 60, "engineer": 60, "plumber": 85, "carpenter": 85, "architect": 100, "librarian": 100}, "cat": "Classic"}, {"q": "Name a movie genre?", "a": {"action": 10, "comedy": 10, "horror": 30, "romance": 30, "drama": 60, "science fiction": 60, "fantasy": 85, "thriller": 85, "western": 100, "musical": 100}, "cat": "Classic"}, {"q": "Name a weather condition?", "a": {"rain": 10, "snow": 10, "sunshine": 30, "fog": 30, "wind": 60, "hail": 60, "thunderstorm": 85, "sleet": 85, "drizzle": 100, "frost": 100}, "cat": "Classic"}, {"q": "Name a clothing item?", "a": {"shirt": 10, "pants": 10, "jeans": 10, "jacket": 30, "coat": 30, "socks": 60, "shoes": 60, "hat": 60, "scarf": 85, "gloves": 85, "vest": 100, "cardigan": 100}, "cat": "Classic"}, {"q": "Name a dessert?", "a": {"ice cream": 10, "cake": 10, "pie": 30, "brownie": 30, "cookie": 60, "pudding": 60, "cheesecake": 85, "tiramisu": 85, "sorbet": 100, "macaron": 100}, "cat": "Classic"}, {"q": "Name a drink?", "a": {"water": 10, "milk": 10, "juice": 30, "tea": 30, "coffee": 60, "lemonade": 60, "soda": 85, "smoothie": 85, "hot chocolate": 100, "iced tea": 100}, "cat": "Classic"}, {"q": "Name a tree?", "a": {"oak": 10, "pine": 10, "birch": 30, "maple": 30, "willow": 60, "cedar": 60, "elm": 85, "ash": 85, "beech": 100, "redwood": 100}, "cat": "Classic"}, {"q": "Name a flower?", "a": {"rose": 10, "tulip": 10, "daisy": 30, "sunflower": 30, "lily": 60, "orchid": 60, "lavender": 85, "iris": 85, "daffodil": 100, "peony": 100}, "cat": "Classic"}, {"q": "Name a body part?", "a": {"hand": 10, "foot": 10, "head": 10, "arm": 30, "leg": 30, "nose": 30, "ear": 60, "eye": 60, "elbow": 85, "knee": 85, "ankle": 85, "wrist": 100, "chin": 100}, "cat": "Classic"}, {"q": "Name a computer accessory?", "a": {"mouse": 10, "keyboard": 10, "monitor": 30, "headphones": 30, "speakers": 60, "webcam": 60, "microphone": 85, "printer": 85, "scanner": 100, "trackball": 100}, "cat": "Classic"}, {"q": "Name a fruit starting with P?", "a": {"pear": 30, "peach": 60, "plum": 85, "papaya": 85}, "cat": "Classic"}, {"q": "Name a vegetable starting with C?", "a": {"carrot": 10, "cabbage": 30, "celery": 60}, "cat": "Classic"}, {"q": "Name a sea animal starting with S?", "a": {"shark": 10, "seal": 60, "squid": 85, "stingray": 85}, "cat": "Classic"}, {"q": "Name a vehicle starting with B?", "a": {"bus": 10, "bicycle": 30, "boat": 60}, "cat": "Classic"}, {"q": "Name a vehicle starting with T?", "a": {"truck": 10, "train": 60, "tractor": 85, "tram": 100}, "cat": "Classic"}, {"q": "Name a color starting with B?", "a": {"blue": 10, "black": 60, "brown": 85}, "cat": "Classic"}, {"q": "Name a European country starting with S?", "a": {"spain": 10, "sweden": 60, "slovenia": 100}, "cat": "Classic"}, {"q": "Name a Minecraft mob starting with C?", "a": {"creeper": 10, "cow": 60, "chicken": 60}, "cat": "Classic"}, {"q": "Name a Minecraft mob starting with S?", "a": {"skeleton": 10, "spider": 30, "sheep": 60, "slime": 85, "shulker": 100}, "cat": "Classic"}, {"q": "Name a board game starting with C?", "a": {"chess": 10, "checkers": 30, "clue": 60, "catan": 85}, "cat": "Classic"}, {"q": "Name a bird starting with P?", "a": {"parrot": 10, "pigeon": 10, "pelican": 85}, "cat": "Classic"}, {"q": "Name a big cat starting with L?", "a": {"lion": 10, "leopard": 30, "lynx": 85}, "cat": "Classic"}, {"q": "Name a job starting with P?", "a": {"police officer": 10, "pilot": 60, "plumber": 85}, "cat": "Classic"}, {"q": "Name a weather condition starting with S?", "a": {"snow": 10, "sunshine": 30, "sleet": 85}, "cat": "Classic"}, {"q": "Name a clothing item starting with S?", "a": {"shirt": 10, "socks": 60, "shoes": 60, "scarf": 85}, "cat": "Classic"}, {"q": "Name a dessert starting with C?", "a": {"cake": 10, "cookie": 60, "cheesecake": 85}, "cat": "Classic"}, {"q": "Name a body part starting with E?", "a": {"ear": 60, "eye": 60, "elbow": 85}, "cat": "Classic"}, {"q": "Name a computer accessory starting with M?", "a": {"mouse": 10, "monitor": 30, "microphone": 85}, "cat": "Classic"}], "Brawl Stars": [{"q": "Name a brawler with a close-range attack?", "a": {"el primo": 10, "bull": 10, "shelly": 10, "rosa": 30, "edgar": 30, "jacky": 30, "bibi": 60, "sam": 60, "darryl": 85, "buzz": 85, "kit": 85, "kenji": 100, "draco": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can throw attacks over walls?", "a": {"dynamike": 10, "barley": 10, "tick": 30, "sprout": 30, "grom": 60, "willow": 60, "larry & lawrie": 85, "berry": 85, "juju": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can heal teammates?", "a": {"poco": 10, "pam": 10, "byron": 30, "gus": 60, "berry": 85, "kit": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a long-range basic attack?", "a": {"piper": 10, "brock": 10, "bea": 10, "belle": 30, "mandy": 30, "nani": 60, "angelo": 60, "maisie": 85, "colt": 85, "8-bit": 100, "r-t": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles?", "a": {"shelly": 10, "colt": 10, "bull": 10, "rico": 30, "darryl": 30, "griff": 30, "lola": 60, "bo": 60, "leon": 60, "spike": 85, "gene": 85, "crow": 85, "max": 100, "8-bit": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can summon something with their Super?", "a": {"nita": 10, "jessie": 10, "penny": 10, "mr. p": 30, "bo": 30, "tick": 60, "tara": 60, "eve": 85, "charlie": 85, "larry & lawrie": 100, "juju": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can jump or dash using their Super?", "a": {"el primo": 10, "edgar": 10, "bull": 10, "darryl": 30, "stu": 30, "mortis": 60, "fang": 60, "melodie": 60, "kit": 85, "bonnie": 85, "kenji": 100, "mico": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super?", "a": {"shelly": 10, "brock": 10, "bull": 10, "el primo": 30, "dynamike": 30, "colt": 60, "griff": 60, "frank": 85, "bo": 85, "surge": 100, "maisie": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack pierces enemies?", "a": {"poco": 10, "nita": 10, "frank": 10, "bibi": 30, "jacky": 30, "rosa": 60, "emz": 60, "sandy": 60, "amber": 85, "janet": 85, "mortis": 100, "sam": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a slowing ability?", "a": {"spike": 10, "crow": 10, "emz": 10, "bea": 30, "shelly": 30, "frank": 60, "barley": 60, "gale": 60, "lou": 85, "squeak": 85, "otis": 100, "willow": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a stun ability?", "a": {"frank": 10, "bo": 10, "buzz": 30, "dynamike": 30, "nita": 60, "gale": 60, "maisie": 85, "lou": 85, "fang": 100, "kit": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a shield ability?", "a": {"rosa": 10, "bull": 10, "darryl": 10, "bibi": 30, "edgar": 30, "jacky": 60, "bonnie": 60, "gus": 85, "colette": 85, "max": 100, "leon": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who uses a gun or blaster?", "a": {"colt": 10, "shelly": 10, "bull": 10, "brock": 30, "rico": 30, "8-bit": 60, "belle": 60, "piper": 60, "griff": 85, "lola": 85, "maisie": 100, "r-t": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who attacks with their body or fists?", "a": {"el primo": 10, "rosa": 10, "edgar": 30, "sam": 30, "buzz": 60, "mico": 85, "kit": 85, "kenji": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can knock enemies back?", "a": {"shelly": 10, "bull": 10, "el primo": 10, "frank": 30, "bibi": 30, "gale": 60, "surge": 60, "maisie": 85, "colette": 85, "stu": 100, "emz": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who uses fire or explosives?", "a": {"brock": 10, "dynamike": 10, "tick": 30, "barley": 30, "amber": 60, "bonnie": 60, "griff": 85, "penny": 85, "grom": 100, "stu": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can move quickly using an ability?", "a": {"max": 10, "stu": 10, "mortis": 10, "edgar": 30, "bull": 30, "darryl": 60, "fang": 60, "melodie": 85, "leon": 85, "sam": 100, "kenji": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose attack can hit several enemies?", "a": {"shelly": 10, "colt": 10, "nita": 10, "poco": 10, "frank": 30, "bibi": 30, "jacky": 30, "rosa": 60, "emz": 60, "sandy": 60, "amber": 60, "janet": 85, "mortis": 85, "sam": 85, "spike": 100, "barley": 100, "dynamike": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler whose main attack fires multiple projectiles.", "a": {"bull": 30, "shelly": 60, "darryl": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler who can jump or dash using their Super.", "a": {"el primo": 30, "bull": 30, "edgar": 60, "darryl": 85, "kit": 85, "kenji": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler who can break walls using their Super.", "a": {"el primo": 30, "bull": 60, "shelly": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler whose main attack pierces enemies.", "a": {"rosa": 30, "jacky": 60, "bibi": 85, "sam": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler with a shield ability.", "a": {"bull": 30, "rosa": 30, "edgar": 60, "jacky": 85, "bibi": 85, "darryl": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler who attacks with their body or fists.", "a": {"el primo": 30, "rosa": 30, "edgar": 60, "sam": 60, "buzz": 85, "kit": 85, "kenji": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler who can knock enemies back.", "a": {"el primo": 30, "bull": 60, "shelly": 85, "bibi": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler who can move quickly using an ability.", "a": {"bull": 30, "edgar": 30, "sam": 60, "darryl": 85, "kenji": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"shelly": 30, "rosa": 30, "jacky": 60, "bibi": 85, "sam": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can throw attacks over walls; it must also fit: name a brawler who can summon something with their Super.", "a": {"tick": 30, "larry & lawrie": 60, "juju": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can throw attacks over walls; it must also fit: name a brawler who uses fire or explosives.", "a": {"dynamike": 30, "barley": 60, "tick": 85, "grom": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a long-range basic attack; it must also fit: name a brawler who can break walls using their Super.", "a": {"brock": 30, "maisie": 60, "colt": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a long-range basic attack; it must also fit: name a brawler who uses a gun or blaster.", "a": {"piper": 30, "brock": 30, "belle": 60, "maisie": 60, "colt": 85, "8-bit": 85, "r-t": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles; it must also fit: name a brawler who can break walls using their Super.", "a": {"shelly": 30, "colt": 30, "bull": 60, "griff": 85, "bo": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles; it must also fit: name a brawler with a slowing ability.", "a": {"shelly": 30, "spike": 60, "crow": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles; it must also fit: name a brawler with a shield ability.", "a": {"bull": 30, "darryl": 60, "leon": 85, "max": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles; it must also fit: name a brawler who uses a gun or blaster.", "a": {"shelly": 30, "colt": 30, "bull": 60, "rico": 60, "griff": 85, "lola": 85, "8-bit": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles; it must also fit: name a brawler who can move quickly using an ability.", "a": {"bull": 30, "darryl": 60, "leon": 85, "max": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack fires multiple projectiles; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"shelly": 30, "colt": 60, "spike": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can jump or dash using their Super; it must also fit: name a brawler with a shield ability.", "a": {"edgar": 30, "bull": 60, "darryl": 85, "bonnie": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can jump or dash using their Super; it must also fit: name a brawler who attacks with their body or fists.", "a": {"el primo": 30, "edgar": 30, "kit": 60, "kenji": 85, "mico": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can jump or dash using their Super; it must also fit: name a brawler who can knock enemies back.", "a": {"el primo": 30, "bull": 60, "stu": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can jump or dash using their Super; it must also fit: name a brawler who can move quickly using an ability.", "a": {"edgar": 30, "bull": 30, "darryl": 60, "stu": 60, "mortis": 85, "fang": 85, "melodie": 100, "kenji": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super; it must also fit: name a brawler with a stun ability.", "a": {"dynamike": 30, "frank": 60, "bo": 85, "maisie": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super; it must also fit: name a brawler who uses a gun or blaster.", "a": {"shelly": 30, "brock": 30, "bull": 60, "colt": 85, "griff": 85, "maisie": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super; it must also fit: name a brawler who can knock enemies back.", "a": {"shelly": 30, "bull": 30, "el primo": 60, "frank": 85, "surge": 85, "maisie": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super; it must also fit: name a brawler who uses fire or explosives.", "a": {"brock": 30, "dynamike": 60, "griff": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"shelly": 30, "dynamike": 60, "colt": 85, "frank": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack pierces enemies; it must also fit: name a brawler with a shield ability.", "a": {"bibi": 30, "jacky": 60, "rosa": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack pierces enemies; it must also fit: name a brawler who can knock enemies back.", "a": {"frank": 30, "bibi": 60, "emz": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose main attack pierces enemies; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"poco": 30, "nita": 30, "frank": 30, "bibi": 60, "jacky": 60, "rosa": 60, "emz": 85, "sandy": 85, "amber": 85, "janet": 100, "mortis": 100, "sam": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a slowing ability; it must also fit: name a brawler with a stun ability.", "a": {"frank": 30, "gale": 60, "lou": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a slowing ability; it must also fit: name a brawler who can knock enemies back.", "a": {"emz": 30, "shelly": 60, "frank": 85, "gale": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a slowing ability; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"spike": 30, "emz": 30, "shelly": 60, "frank": 85, "barley": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a stun ability; it must also fit: name a brawler who can knock enemies back.", "a": {"frank": 30, "gale": 60, "maisie": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a stun ability; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"frank": 30, "dynamike": 60, "nita": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a shield ability; it must also fit: name a brawler who can knock enemies back.", "a": {"bull": 30, "bibi": 60, "colette": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a shield ability; it must also fit: name a brawler who can move quickly using an ability.", "a": {"bull": 30, "darryl": 30, "edgar": 60, "max": 85, "leon": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a shield ability; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"rosa": 30, "bibi": 60, "jacky": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who uses a gun or blaster; it must also fit: name a brawler who can knock enemies back.", "a": {"shelly": 30, "bull": 60, "maisie": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who attacks with their body or fists; it must also fit: name a brawler who can move quickly using an ability.", "a": {"edgar": 30, "sam": 60, "kenji": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can knock enemies back; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"shelly": 30, "frank": 60, "bibi": 85, "emz": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who uses fire or explosives; it must also fit: name a brawler whose attack can hit several enemies.", "a": {"dynamike": 30, "barley": 60, "amber": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a close-range attack starting with B?", "a": {"bull": 10, "bibi": 60, "buzz": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a long-range basic attack starting with B?", "a": {"brock": 10, "bea": 10, "belle": 30}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can jump or dash using their Super starting with M?", "a": {"mortis": 60, "melodie": 60, "mico": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can break walls using their Super starting with B?", "a": {"brock": 10, "bull": 10, "bo": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a slowing ability starting with S?", "a": {"spike": 10, "shelly": 30, "squeak": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler with a shield ability starting with B?", "a": {"bull": 10, "bibi": 30, "bonnie": 60}, "cat": "Brawl Stars"}, {"q": "Name a brawler who uses a gun or blaster starting with B?", "a": {"bull": 10, "brock": 30, "belle": 60}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can knock enemies back starting with S?", "a": {"shelly": 10, "surge": 60, "stu": 100}, "cat": "Brawl Stars"}, {"q": "Name a brawler who uses fire or explosives starting with B?", "a": {"brock": 10, "barley": 30, "bonnie": 60}, "cat": "Brawl Stars"}, {"q": "Name a brawler who can move quickly using an ability starting with M?", "a": {"max": 10, "mortis": 10, "melodie": 85}, "cat": "Brawl Stars"}, {"q": "Name a brawler whose attack can hit several enemies starting with S?", "a": {"shelly": 10, "sandy": 60, "sam": 85, "spike": 100}, "cat": "Brawl Stars"}], "Clash Royale": [{"q": "Name a tank troop?", "a": {"giant": 10, "golem": 10, "p.e.k.k.a": 10, "mega knight": 30, "royal giant": 30, "goblin giant": 60, "electro giant": 60, "lava hound": 85, "giant skeleton": 85, "bowler": 100, "rune giant": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that targets buildings?", "a": {"giant": 10, "hog rider": 10, "royal giant": 10, "golem": 30, "lava hound": 30, "balloon": 30, "ram rider": 60, "battle ram": 60, "royal hogs": 85, "goblin giant": 85, "electro giant": 85, "wall breakers": 100, "rune giant": 100}, "cat": "Clash Royale"}, {"q": "Name a flying troop?", "a": {"minions": 10, "minion horde": 10, "baby dragon": 10, "inferno dragon": 30, "electro dragon": 30, "mega minion": 60, "bats": 60, "balloon": 60, "lava hound": 85, "skeleton dragons": 85, "flying machine": 100, "phoenix": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air?", "a": {"archers": 10, "musketeer": 10, "wizard": 10, "witch": 10, "minions": 30, "bats": 30, "baby dragon": 30, "electro dragon": 60, "inferno dragon": 60, "mega minion": 60, "spear goblins": 60, "firecracker": 85, "magic archer": 85, "hunter": 85, "executioner": 100, "flying machine": 100, "phoenix": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that deals area damage?", "a": {"wizard": 10, "witch": 10, "baby dragon": 10, "valkyrie": 30, "bowler": 30, "mega knight": 30, "executioner": 60, "dark prince": 60, "firecracker": 60, "magic archer": 85, "electro dragon": 85, "skeleton dragons": 85, "ice wizard": 100, "royal ghost": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with a ranged attack?", "a": {"archers": 10, "musketeer": 10, "wizard": 10, "witch": 30, "spear goblins": 30, "firecracker": 30, "magic archer": 60, "hunter": 60, "executioner": 60, "flying machine": 85, "ice wizard": 85, "princess": 85, "dart goblin": 100, "bowler": 100, "royal giant": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 3 elixir?", "a": {"knight": 10, "archers": 10, "minions": 10, "skeleton army": 30, "goblin gang": 30, "dart goblin": 30, "princess": 60, "ice wizard": 60, "mega minion": 85, "firecracker": 85, "royal ghost": 85, "bandit": 100, "fisherman": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 4 elixir?", "a": {"musketeer": 10, "valkyrie": 10, "hog rider": 10, "baby dragon": 30, "mini p.e.k.k.a": 30, "dark prince": 30, "hunter": 60, "magic archer": 60, "inferno dragon": 60, "electro wizard": 85, "flying machine": 85, "battle ram": 85, "skeleton dragons": 100, "phoenix": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 5 elixir?", "a": {"giant": 10, "wizard": 10, "witch": 10, "prince": 30, "balloon": 30, "bowler": 60, "executioner": 60, "ram rider": 85, "royal hogs": 85, "cannon cart": 100, "electro dragon": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 2 elixir or less?", "a": {"skeletons": 10, "ice spirit": 10, "fire spirit": 10, "electro spirit": 30, "heal spirit": 30, "goblins": 60, "spear goblins": 60, "bats": 85, "ice golem": 85, "wall breakers": 100, "bomber": 100}, "cat": "Clash Royale"}, {"q": "Name a spell card?", "a": {"fireball": 10, "arrows": 10, "zap": 10, "the log": 30, "poison": 30, "rocket": 30, "lightning": 60, "freeze": 60, "rage": 60, "tornado": 85, "earthquake": 85, "snowball": 85, "clone": 100, "mirror": 100, "void": 100}, "cat": "Clash Royale"}, {"q": "Name a building card?", "a": {"cannon": 10, "tesla": 10, "inferno tower": 10, "bomb tower": 30, "mortar": 30, "x-bow": 30, "goblin hut": 60, "barbarian hut": 60, "tombstone": 85, "furnace": 85, "elixir collector": 85, "goblin cage": 100, "goblin drill": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that spawns other troops?", "a": {"witch": 10, "night witch": 10, "lava hound": 30, "golem": 30, "goblin giant": 60, "skeleton barrel": 85, "battle ram": 85, "elixir golem": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that carries a weapon?", "a": {"knight": 10, "mini p.e.k.k.a": 10, "p.e.k.k.a": 10, "prince": 30, "dark prince": 30, "valkyrie": 30, "musketeer": 60, "archers": 60, "princess": 60, "magic archer": 85, "executioner": 85, "hunter": 85, "guards": 100, "royal ghost": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that uses electricity?", "a": {"electro wizard": 10, "electro dragon": 30, "electro giant": 60, "zappies": 85, "electro spirit": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can charge or dash?", "a": {"prince": 10, "dark prince": 10, "bandit": 30, "battle ram": 60, "ram rider": 60, "golden knight": 85, "mega knight": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with a shield?", "a": {"guards": 10, "dark prince": 30, "royal recruits": 85}, "cat": "Clash Royale"}, {"q": "Name a troop with skeletons?", "a": {"skeletons": 10, "skeleton army": 10, "guards": 30, "skeleton dragons": 30, "skeleton barrel": 60, "giant skeleton": 60, "witch": 85, "bomber": 85, "wall breakers": 100}, "cat": "Clash Royale"}, {"q": "Name a tank troop; it must also fit: name a troop that targets buildings.", "a": {"giant": 30, "golem": 30, "royal giant": 60, "goblin giant": 60, "electro giant": 85, "lava hound": 85, "rune giant": 100}, "cat": "Clash Royale"}, {"q": "Name a tank troop; it must also fit: name a troop that spawns other troops.", "a": {"golem": 30, "goblin giant": 60, "lava hound": 85}, "cat": "Clash Royale"}, {"q": "Name a troop that targets buildings; it must also fit: name a troop that costs 5 elixir.", "a": {"giant": 30, "balloon": 60, "ram rider": 85, "royal hogs": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that targets buildings; it must also fit: name a troop that spawns other troops.", "a": {"golem": 30, "lava hound": 60, "battle ram": 85, "goblin giant": 100}, "cat": "Clash Royale"}, {"q": "Name a flying troop; it must also fit: name a troop that can attack air.", "a": {"minions": 30, "baby dragon": 30, "inferno dragon": 60, "electro dragon": 60, "mega minion": 85, "bats": 85, "flying machine": 100, "phoenix": 100}, "cat": "Clash Royale"}, {"q": "Name a flying troop; it must also fit: name a troop that deals area damage.", "a": {"baby dragon": 30, "electro dragon": 60, "skeleton dragons": 85}, "cat": "Clash Royale"}, {"q": "Name a flying troop; it must also fit: name a troop that costs 4 elixir.", "a": {"baby dragon": 30, "inferno dragon": 30, "skeleton dragons": 60, "flying machine": 85, "phoenix": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air; it must also fit: name a troop that deals area damage.", "a": {"wizard": 30, "witch": 30, "baby dragon": 60, "electro dragon": 60, "firecracker": 85, "magic archer": 85, "executioner": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air; it must also fit: name a troop with a ranged attack.", "a": {"archers": 30, "musketeer": 30, "wizard": 30, "witch": 60, "spear goblins": 60, "firecracker": 85, "magic archer": 85, "hunter": 85, "executioner": 100, "flying machine": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air; it must also fit: name a troop that costs 3 elixir.", "a": {"archers": 30, "minions": 60, "mega minion": 85, "firecracker": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air; it must also fit: name a troop that costs 4 elixir.", "a": {"musketeer": 30, "baby dragon": 30, "inferno dragon": 60, "magic archer": 60, "hunter": 85, "flying machine": 85, "phoenix": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air; it must also fit: name a troop that costs 5 elixir.", "a": {"wizard": 30, "witch": 60, "electro dragon": 85, "executioner": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air; it must also fit: name a troop that carries a weapon.", "a": {"archers": 30, "musketeer": 30, "magic archer": 60, "hunter": 85, "executioner": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that deals area damage; it must also fit: name a troop with a ranged attack.", "a": {"wizard": 30, "witch": 30, "bowler": 60, "executioner": 60, "firecracker": 85, "magic archer": 85, "ice wizard": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that deals area damage; it must also fit: name a troop that costs 3 elixir.", "a": {"firecracker": 30, "ice wizard": 60, "royal ghost": 85}, "cat": "Clash Royale"}, {"q": "Name a troop that deals area damage; it must also fit: name a troop that costs 4 elixir.", "a": {"baby dragon": 30, "valkyrie": 30, "dark prince": 60, "magic archer": 85, "skeleton dragons": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that deals area damage; it must also fit: name a troop that costs 5 elixir.", "a": {"wizard": 30, "witch": 30, "bowler": 60, "executioner": 85, "electro dragon": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that deals area damage; it must also fit: name a troop that carries a weapon.", "a": {"valkyrie": 30, "executioner": 30, "dark prince": 60, "magic archer": 85, "royal ghost": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with a ranged attack; it must also fit: name a troop that costs 3 elixir.", "a": {"archers": 30, "firecracker": 30, "ice wizard": 60, "princess": 85, "dart goblin": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with a ranged attack; it must also fit: name a troop that costs 4 elixir.", "a": {"musketeer": 30, "magic archer": 60, "hunter": 85, "flying machine": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with a ranged attack; it must also fit: name a troop that costs 5 elixir.", "a": {"wizard": 30, "witch": 60, "executioner": 85, "bowler": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with a ranged attack; it must also fit: name a troop that carries a weapon.", "a": {"archers": 30, "musketeer": 30, "magic archer": 60, "hunter": 85, "executioner": 85, "princess": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 3 elixir; it must also fit: name a troop that carries a weapon.", "a": {"knight": 30, "archers": 60, "princess": 85, "royal ghost": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 4 elixir; it must also fit: name a troop that carries a weapon.", "a": {"musketeer": 30, "valkyrie": 30, "mini p.e.k.k.a": 60, "dark prince": 85, "hunter": 85, "magic archer": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 2 elixir or less; it must also fit: name a troop with skeletons.", "a": {"skeletons": 30, "wall breakers": 60, "bomber": 85}, "cat": "Clash Royale"}, {"q": "Name a tank troop starting with G?", "a": {"giant": 10, "golem": 10, "goblin giant": 60, "giant skeleton": 85}, "cat": "Clash Royale"}, {"q": "Name a troop that targets buildings starting with G?", "a": {"giant": 10, "golem": 30, "goblin giant": 85}, "cat": "Clash Royale"}, {"q": "Name a troop that targets buildings starting with R?", "a": {"royal giant": 10, "ram rider": 60, "royal hogs": 85, "rune giant": 100}, "cat": "Clash Royale"}, {"q": "Name a flying troop starting with B?", "a": {"baby dragon": 10, "bats": 60, "balloon": 60}, "cat": "Clash Royale"}, {"q": "Name a flying troop starting with M?", "a": {"minions": 10, "minion horde": 10, "mega minion": 60}, "cat": "Clash Royale"}, {"q": "Name a troop that can attack air starting with M?", "a": {"musketeer": 10, "minions": 30, "mega minion": 60, "magic archer": 85}, "cat": "Clash Royale"}, {"q": "Name a troop that costs 4 elixir starting with M?", "a": {"musketeer": 10, "mini p.e.k.k.a": 30, "magic archer": 60}, "cat": "Clash Royale"}, {"q": "Name a building card starting with G?", "a": {"goblin hut": 60, "goblin cage": 100, "goblin drill": 100}, "cat": "Clash Royale"}, {"q": "Name a troop that carries a weapon starting with M?", "a": {"mini p.e.k.k.a": 10, "musketeer": 60, "magic archer": 85}, "cat": "Clash Royale"}, {"q": "Name a troop that carries a weapon starting with P?", "a": {"p.e.k.k.a": 10, "prince": 30, "princess": 60}, "cat": "Clash Royale"}, {"q": "Name a troop that uses electricity starting with E?", "a": {"electro wizard": 10, "electro dragon": 30, "electro giant": 60, "electro spirit": 100}, "cat": "Clash Royale"}, {"q": "Name a troop with skeletons starting with S?", "a": {"skeletons": 10, "skeleton army": 10, "skeleton dragons": 30, "skeleton barrel": 60}, "cat": "Clash Royale"}]}
+{
+  "Classic": [
+    {
+      "q": "Name a fruit?",
+      "a": {
+        "apple": 10,
+        "banana": 10,
+        "orange": 10,
+        "grape": 30,
+        "strawberry": 30,
+        "pear": 30,
+        "peach": 60,
+        "mango": 60,
+        "kiwi": 60,
+        "plum": 85,
+        "fig": 85,
+        "papaya": 85,
+        "guava": 100,
+        "lychee": 100,
+        "quince": 100,
+        "pineapple": 60,
+        "watermelon": 60,
+        "melon": 60,
+        "lemon": 60,
+        "lime": 60,
+        "apricot": 60,
+        "cherry": 60,
+        "raspberry": 60,
+        "blueberry": 60,
+        "blackberry": 60,
+        "pomegranate": 60,
+        "passion fruit": 60,
+        "dragon fruit": 60,
+        "nectarine": 60,
+        "coconut": 60,
+        "date": 60,
+        "persimmon": 60,
+        "mandarin": 60,
+        "grapefruit": 60,
+        "cantaloupe": 60,
+        "mulberry": 60,
+        "gooseberry": 60,
+        "cranberry": 60,
+        "starfruit": 60,
+        "jackfruit": 60,
+        "durian": 60,
+        "rambutan": 60,
+        "soursop": 60
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a vegetable?",
+      "a": {
+        "carrot": 10,
+        "potato": 10,
+        "onion": 10,
+        "broccoli": 30,
+        "cabbage": 30,
+        "spinach": 60,
+        "lettuce": 60,
+        "celery": 60,
+        "radish": 85,
+        "turnip": 85,
+        "parsnip": 100,
+        "okra": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a pet?",
+      "a": {
+        "dog": 10,
+        "cat": 10,
+        "fish": 30,
+        "hamster": 30,
+        "rabbit": 60,
+        "parrot": 60,
+        "guinea pig": 85,
+        "ferret": 85,
+        "gecko": 100,
+        "axolotl": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a sea animal?",
+      "a": {
+        "shark": 10,
+        "whale": 10,
+        "dolphin": 10,
+        "octopus": 30,
+        "crab": 30,
+        "lobster": 60,
+        "jellyfish": 60,
+        "seal": 60,
+        "squid": 85,
+        "stingray": 85,
+        "urchin": 100,
+        "krill": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a sport?",
+      "a": {
+        "football": 10,
+        "basketball": 10,
+        "tennis": 10,
+        "swimming": 30,
+        "volleyball": 30,
+        "golf": 30,
+        "rugby": 60,
+        "hockey": 60,
+        "boxing": 85,
+        "cycling": 85,
+        "fencing": 85,
+        "archery": 100,
+        "squash": 100,
+        "baseball": 60,
+        "softball": 60,
+        "cricket": 60,
+        "badminton": 60,
+        "table tennis": 60,
+        "judo": 60,
+        "karate": 60,
+        "taekwondo": 60,
+        "wrestling": 60,
+        "rowing": 60,
+        "skiing": 60,
+        "snowboarding": 60,
+        "surfing": 60,
+        "skateboarding": 60,
+        "handball": 60,
+        "water polo": 60,
+        "lacrosse": 60,
+        "curling": 60,
+        "darts": 60,
+        "bowling": 60,
+        "gymnastics": 60,
+        "athletics": 60,
+        "sailing": 60,
+        "triathlon": 60
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a musical instrument?",
+      "a": {
+        "guitar": 10,
+        "piano": 10,
+        "drums": 10,
+        "violin": 30,
+        "flute": 30,
+        "trumpet": 30,
+        "saxophone": 60,
+        "clarinet": 60,
+        "cello": 85,
+        "harp": 85,
+        "oboe": 85,
+        "bassoon": 100,
+        "tuba": 100,
+        "accordion": 60,
+        "organ": 60,
+        "keyboard": 60,
+        "harmonica": 60,
+        "banjo": 60,
+        "ukulele": 60,
+        "mandolin": 60,
+        "trombone": 60,
+        "french horn": 60,
+        "piccolo": 60,
+        "xylophone": 60,
+        "marimba": 60,
+        "tambourine": 60,
+        "triangle": 60,
+        "bagpipes": 60,
+        "recorder": 60,
+        "euphonium": 60,
+        "sitar": 60,
+        "double bass": 60,
+        "bass guitar": 60,
+        "viola": 60,
+        "cornet": 60
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a vehicle?",
+      "a": {
+        "car": 10,
+        "bus": 10,
+        "truck": 10,
+        "bicycle": 30,
+        "motorcycle": 30,
+        "train": 60,
+        "boat": 60,
+        "helicopter": 60,
+        "tractor": 85,
+        "scooter": 85,
+        "tram": 100,
+        "submarine": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a color?",
+      "a": {
+        "red": 10,
+        "blue": 10,
+        "green": 10,
+        "yellow": 30,
+        "orange": 30,
+        "purple": 30,
+        "pink": 60,
+        "black": 60,
+        "white": 60,
+        "brown": 85,
+        "gray": 85,
+        "teal": 85,
+        "cyan": 100,
+        "magenta": 100,
+        "indigo": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a European country?",
+      "a": {
+        "france": 10,
+        "germany": 10,
+        "spain": 10,
+        "italy": 30,
+        "netherlands": 30,
+        "belgium": 30,
+        "portugal": 60,
+        "poland": 60,
+        "sweden": 60,
+        "norway": 85,
+        "finland": 85,
+        "greece": 85,
+        "malta": 100,
+        "estonia": 100,
+        "slovenia": 100,
+        "albania": 60,
+        "andorra": 60,
+        "austria": 60,
+        "belarus": 60,
+        "bosnia and herzegovina": 60,
+        "bulgaria": 60,
+        "croatia": 60,
+        "cyprus": 60,
+        "czechia": 60,
+        "czech republic": 60,
+        "denmark": 60,
+        "hungary": 60,
+        "iceland": 60,
+        "ireland": 60,
+        "latvia": 60,
+        "liechtenstein": 60,
+        "lithuania": 60,
+        "luxembourg": 60,
+        "moldova": 60,
+        "monaco": 60,
+        "montenegro": 60,
+        "north macedonia": 60,
+        "romania": 60,
+        "russia": 60,
+        "san marino": 60,
+        "serbia": 60,
+        "slovakia": 60,
+        "switzerland": 60,
+        "turkey": 60,
+        "ukraine": 60,
+        "united kingdom": 60,
+        "vatican city": 60,
+        "kosovo": 60
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a breakfast food?",
+      "a": {
+        "toast": 10,
+        "eggs": 10,
+        "cereal": 10,
+        "pancakes": 30,
+        "waffles": 30,
+        "yogurt": 60,
+        "oatmeal": 60,
+        "bacon": 85,
+        "croissant": 85,
+        "granola": 100,
+        "muesli": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a school subject?",
+      "a": {
+        "math": 10,
+        "english": 10,
+        "history": 10,
+        "geography": 30,
+        "science": 30,
+        "art": 60,
+        "music": 60,
+        "physics": 60,
+        "chemistry": 85,
+        "biology": 85,
+        "economics": 100,
+        "drama": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a Minecraft mob?",
+      "a": {
+        "zombie": 10,
+        "skeleton": 10,
+        "creeper": 10,
+        "spider": 30,
+        "enderman": 30,
+        "pig": 30,
+        "cow": 60,
+        "sheep": 60,
+        "chicken": 60,
+        "witch": 85,
+        "slime": 85,
+        "blaze": 85,
+        "ghast": 100,
+        "shulker": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a board game?",
+      "a": {
+        "monopoly": 10,
+        "chess": 10,
+        "checkers": 30,
+        "scrabble": 30,
+        "risk": 60,
+        "clue": 60,
+        "catan": 85,
+        "backgammon": 85,
+        "go": 100,
+        "othello": 100,
+        "connect four": 60,
+        "ticket to ride": 60,
+        "carcassonne": 60,
+        "pandemic": 60,
+        "sorry": 60,
+        "trivial pursuit": 60,
+        "battleship": 60,
+        "azul": 60,
+        "dixit": 60,
+        "stratego": 60,
+        "patchwork": 60,
+        "wingspan": 60
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a bird?",
+      "a": {
+        "eagle": 10,
+        "parrot": 10,
+        "pigeon": 10,
+        "duck": 30,
+        "owl": 30,
+        "swan": 30,
+        "goose": 60,
+        "crow": 60,
+        "robin": 85,
+        "flamingo": 85,
+        "pelican": 85,
+        "heron": 100,
+        "kingfisher": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a big cat?",
+      "a": {
+        "lion": 10,
+        "tiger": 10,
+        "leopard": 30,
+        "jaguar": 30,
+        "cheetah": 60,
+        "cougar": 85,
+        "lynx": 85,
+        "snow leopard": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a pizza topping?",
+      "a": {
+        "cheese": 10,
+        "pepperoni": 10,
+        "mushroom": 30,
+        "onion": 30,
+        "ham": 60,
+        "pineapple": 60,
+        "olive": 85,
+        "bacon": 85,
+        "anchovy": 100,
+        "artichoke": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a kitchen utensil?",
+      "a": {
+        "spoon": 10,
+        "fork": 10,
+        "knife": 30,
+        "spatula": 30,
+        "whisk": 60,
+        "ladle": 60,
+        "tongs": 85,
+        "peeler": 85,
+        "grater": 100,
+        "colander": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a job?",
+      "a": {
+        "doctor": 10,
+        "teacher": 10,
+        "police officer": 10,
+        "firefighter": 30,
+        "chef": 30,
+        "pilot": 60,
+        "nurse": 60,
+        "engineer": 60,
+        "plumber": 85,
+        "carpenter": 85,
+        "architect": 100,
+        "librarian": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a movie genre?",
+      "a": {
+        "action": 10,
+        "comedy": 10,
+        "horror": 30,
+        "romance": 30,
+        "drama": 60,
+        "science fiction": 60,
+        "fantasy": 85,
+        "thriller": 85,
+        "western": 100,
+        "musical": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a weather condition?",
+      "a": {
+        "rain": 10,
+        "snow": 10,
+        "sunshine": 30,
+        "fog": 30,
+        "wind": 60,
+        "hail": 60,
+        "thunderstorm": 85,
+        "sleet": 85,
+        "drizzle": 100,
+        "frost": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a clothing item?",
+      "a": {
+        "shirt": 10,
+        "pants": 10,
+        "jeans": 10,
+        "jacket": 30,
+        "coat": 30,
+        "socks": 60,
+        "shoes": 60,
+        "hat": 60,
+        "scarf": 85,
+        "gloves": 85,
+        "vest": 100,
+        "cardigan": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a dessert?",
+      "a": {
+        "ice cream": 10,
+        "cake": 10,
+        "pie": 30,
+        "brownie": 30,
+        "cookie": 60,
+        "pudding": 60,
+        "cheesecake": 85,
+        "tiramisu": 85,
+        "sorbet": 100,
+        "macaron": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a drink?",
+      "a": {
+        "water": 10,
+        "milk": 10,
+        "juice": 30,
+        "tea": 30,
+        "coffee": 60,
+        "lemonade": 60,
+        "soda": 85,
+        "smoothie": 85,
+        "hot chocolate": 100,
+        "iced tea": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a tree?",
+      "a": {
+        "oak": 10,
+        "pine": 10,
+        "birch": 30,
+        "maple": 30,
+        "willow": 60,
+        "cedar": 60,
+        "elm": 85,
+        "ash": 85,
+        "beech": 100,
+        "redwood": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a flower?",
+      "a": {
+        "rose": 10,
+        "tulip": 10,
+        "daisy": 30,
+        "sunflower": 30,
+        "lily": 60,
+        "orchid": 60,
+        "lavender": 85,
+        "iris": 85,
+        "daffodil": 100,
+        "peony": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a body part?",
+      "a": {
+        "hand": 10,
+        "foot": 10,
+        "head": 10,
+        "arm": 30,
+        "leg": 30,
+        "nose": 30,
+        "ear": 60,
+        "eye": 60,
+        "elbow": 85,
+        "knee": 85,
+        "ankle": 85,
+        "wrist": 100,
+        "chin": 100
+      },
+      "cat": "Classic"
+    },
+    {
+      "q": "Name a computer accessory?",
+      "a": {
+        "mouse": 10,
+        "keyboard": 10,
+        "monitor": 30,
+        "headphones": 30,
+        "speakers": 60,
+        "webcam": 60,
+        "microphone": 85,
+        "printer": 85,
+        "scanner": 100,
+        "trackball": 100
+      },
+      "cat": "Classic"
+    }
+  ],
+  "Brawl Stars": [
+    {
+      "q": "Name a brawler listed with a base attack range of 3.4 tiles or less.",
+      "a": {
+        "alli": 60,
+        "buzz": 85,
+        "damian": 60,
+        "doug": 60,
+        "edgar": 30,
+        "el primo": 10,
+        "fang": 60,
+        "gigi": 60,
+        "hank": 60,
+        "jacky": 30,
+        "kaze": 60,
+        "kenji": 100,
+        "lily": 60,
+        "mortis": 60,
+        "sam": 60,
+        "trunk": 60
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can throw attacks over walls?",
+      "a": {
+        "dynamike": 10,
+        "barley": 10,
+        "tick": 30,
+        "sprout": 30,
+        "grom": 60,
+        "willow": 60,
+        "larry & lawrie": 85,
+        "berry": 85,
+        "juju": 100,
+        "mr. p": 60
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can heal teammates?",
+      "a": {
+        "poco": 10,
+        "pam": 10,
+        "byron": 30,
+        "gus": 60,
+        "berry": 85,
+        "kit": 100,
+        "doug": 60,
+        "gene": 60,
+        "sandy": 60,
+        "jae-yong": 60
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler listed with a base attack range of at least 9.5 tiles.",
+      "a": {
+        "8-bit": 100,
+        "angelo": 60,
+        "bea": 10,
+        "belle": 30,
+        "byron": 60,
+        "pierce": 60,
+        "piper": 10,
+        "r-t": 100,
+        "leon": 60,
+        "rico": 60
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler whose main attack fires multiple projectiles?",
+      "a": {
+        "shelly": 10,
+        "colt": 10,
+        "bull": 10,
+        "rico": 30,
+        "darryl": 30,
+        "griff": 30,
+        "lola": 60,
+        "bo": 60,
+        "leon": 60,
+        "spike": 85,
+        "gene": 85,
+        "crow": 85,
+        "max": 100,
+        "8-bit": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can summon something with their Super?",
+      "a": {
+        "nita": 10,
+        "jessie": 10,
+        "penny": 10,
+        "mr. p": 30,
+        "tick": 60,
+        "tara": 60,
+        "eve": 85,
+        "charlie": 85,
+        "larry & lawrie": 100,
+        "juju": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can jump or dash using their Super?",
+      "a": {
+        "el primo": 10,
+        "edgar": 10,
+        "bull": 10,
+        "darryl": 30,
+        "stu": 30,
+        "fang": 60,
+        "melodie": 60,
+        "kit": 85,
+        "bonnie": 85,
+        "kenji": 100,
+        "mico": 100,
+        "crow": 60,
+        "piper": 60,
+        "janet": 60,
+        "buzz": 60,
+        "chuck": 60,
+        "lily": 60,
+        "alli": 60
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can break walls using their Super?",
+      "a": {
+        "shelly": 10,
+        "brock": 10,
+        "bull": 10,
+        "el primo": 30,
+        "dynamike": 30,
+        "colt": 60,
+        "griff": 60,
+        "frank": 85,
+        "bo": 85,
+        "surge": 100,
+        "maisie": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler whose main attack pierces enemies?",
+      "a": {
+        "poco": 10,
+        "nita": 10,
+        "frank": 10,
+        "bibi": 30,
+        "jacky": 30,
+        "rosa": 60,
+        "emz": 60,
+        "sandy": 60,
+        "amber": 85,
+        "janet": 85,
+        "mortis": 100,
+        "sam": 100,
+        "buster": 60
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler with a slowing ability?",
+      "a": {
+        "spike": 10,
+        "crow": 10,
+        "emz": 10,
+        "bea": 30,
+        "shelly": 30,
+        "frank": 60,
+        "barley": 60,
+        "gale": 60,
+        "lou": 85,
+        "squeak": 85,
+        "otis": 100,
+        "willow": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler with a stun ability?",
+      "a": {
+        "frank": 10,
+        "bo": 10,
+        "buzz": 30,
+        "dynamike": 30,
+        "nita": 60,
+        "gale": 60,
+        "maisie": 85,
+        "lou": 85,
+        "fang": 100,
+        "kit": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler with a shield ability?",
+      "a": {
+        "rosa": 10,
+        "bull": 10,
+        "darryl": 10,
+        "bibi": 30,
+        "edgar": 30,
+        "jacky": 60,
+        "bonnie": 60,
+        "gus": 85,
+        "colette": 85,
+        "max": 100,
+        "leon": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who uses a gun or blaster?",
+      "a": {
+        "colt": 10,
+        "shelly": 10,
+        "bull": 10,
+        "brock": 30,
+        "rico": 30,
+        "8-bit": 60,
+        "belle": 60,
+        "piper": 60,
+        "griff": 85,
+        "lola": 85,
+        "maisie": 100,
+        "r-t": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who attacks with their body or fists?",
+      "a": {
+        "el primo": 10,
+        "rosa": 10,
+        "edgar": 30,
+        "sam": 30,
+        "buzz": 60,
+        "mico": 85,
+        "kit": 85,
+        "kenji": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can knock enemies back?",
+      "a": {
+        "shelly": 10,
+        "bull": 10,
+        "el primo": 10,
+        "frank": 30,
+        "bibi": 30,
+        "gale": 60,
+        "surge": 60,
+        "maisie": 85,
+        "colette": 85,
+        "stu": 100,
+        "emz": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who uses fire or explosives?",
+      "a": {
+        "brock": 10,
+        "dynamike": 10,
+        "tick": 30,
+        "barley": 30,
+        "amber": 60,
+        "bonnie": 60,
+        "griff": 85,
+        "penny": 85,
+        "grom": 100,
+        "stu": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler who can move quickly using an ability?",
+      "a": {
+        "max": 10,
+        "stu": 10,
+        "mortis": 10,
+        "edgar": 30,
+        "bull": 30,
+        "darryl": 60,
+        "fang": 60,
+        "melodie": 85,
+        "leon": 85,
+        "sam": 100,
+        "kenji": 100
+      },
+      "cat": "Brawl Stars"
+    },
+    {
+      "q": "Name a brawler whose attack can hit several enemies?",
+      "a": {
+        "shelly": 10,
+        "colt": 10,
+        "nita": 10,
+        "poco": 10,
+        "frank": 30,
+        "bibi": 30,
+        "jacky": 30,
+        "rosa": 60,
+        "emz": 60,
+        "sandy": 60,
+        "amber": 60,
+        "janet": 85,
+        "mortis": 85,
+        "sam": 85,
+        "spike": 100,
+        "barley": 100,
+        "dynamike": 100
+      },
+      "cat": "Brawl Stars"
+    }
+  ],
+  "Clash Royale": [
+    {
+      "q": "Name a tank troop?",
+      "a": {
+        "giant": 10,
+        "golem": 10,
+        "p.e.k.k.a": 10,
+        "mega knight": 30,
+        "royal giant": 30,
+        "goblin giant": 60,
+        "electro giant": 60,
+        "lava hound": 85,
+        "giant skeleton": 85,
+        "bowler": 100,
+        "rune giant": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that targets buildings?",
+      "a": {
+        "giant": 10,
+        "hog rider": 10,
+        "royal giant": 10,
+        "golem": 30,
+        "lava hound": 30,
+        "balloon": 30,
+        "ram rider": 60,
+        "battle ram": 60,
+        "royal hogs": 85,
+        "goblin giant": 85,
+        "electro giant": 85,
+        "wall breakers": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a flying troop?",
+      "a": {
+        "minions": 10,
+        "minion horde": 10,
+        "baby dragon": 10,
+        "inferno dragon": 30,
+        "electro dragon": 30,
+        "mega minion": 60,
+        "bats": 60,
+        "balloon": 60,
+        "lava hound": 85,
+        "skeleton dragons": 85,
+        "flying machine": 100,
+        "phoenix": 100,
+        "skeleton barrel": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that can attack air?",
+      "a": {
+        "archers": 10,
+        "musketeer": 10,
+        "wizard": 10,
+        "witch": 10,
+        "minions": 30,
+        "bats": 30,
+        "baby dragon": 30,
+        "electro dragon": 60,
+        "inferno dragon": 60,
+        "mega minion": 60,
+        "spear goblins": 60,
+        "firecracker": 85,
+        "magic archer": 85,
+        "hunter": 85,
+        "executioner": 100,
+        "flying machine": 100,
+        "phoenix": 100,
+        "dart goblin": 60,
+        "princess": 60,
+        "electro wizard": 60,
+        "zappies": 60,
+        "little prince": 60,
+        "archer queen": 60,
+        "mother witch": 60,
+        "ice wizard": 60,
+        "goblin machine": 60,
+        "goblinstein": 60,
+        "skeleton dragons": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that deals area damage?",
+      "a": {
+        "wizard": 10,
+        "witch": 10,
+        "baby dragon": 10,
+        "valkyrie": 30,
+        "bowler": 30,
+        "mega knight": 30,
+        "executioner": 60,
+        "dark prince": 60,
+        "firecracker": 60,
+        "magic archer": 85,
+        "electro dragon": 85,
+        "skeleton dragons": 85,
+        "ice wizard": 100,
+        "royal ghost": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop with a ranged attack?",
+      "a": {
+        "archers": 10,
+        "musketeer": 10,
+        "wizard": 10,
+        "witch": 30,
+        "spear goblins": 30,
+        "firecracker": 30,
+        "magic archer": 60,
+        "hunter": 60,
+        "executioner": 60,
+        "flying machine": 85,
+        "ice wizard": 85,
+        "princess": 85,
+        "dart goblin": 100,
+        "bowler": 100,
+        "royal giant": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that costs 3 elixir?",
+      "a": {
+        "knight": 10,
+        "archers": 10,
+        "minions": 10,
+        "skeleton army": 30,
+        "goblin gang": 30,
+        "dart goblin": 30,
+        "princess": 60,
+        "ice wizard": 60,
+        "mega minion": 85,
+        "firecracker": 85,
+        "royal ghost": 85,
+        "bandit": 100,
+        "fisherman": 100,
+        "miner": 60,
+        "elixir golem": 60,
+        "skeleton barrel": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that costs 4 elixir?",
+      "a": {
+        "musketeer": 10,
+        "valkyrie": 10,
+        "hog rider": 10,
+        "baby dragon": 30,
+        "mini p.e.k.k.a": 30,
+        "dark prince": 30,
+        "hunter": 60,
+        "magic archer": 60,
+        "inferno dragon": 60,
+        "electro wizard": 85,
+        "flying machine": 85,
+        "battle ram": 85,
+        "skeleton dragons": 100,
+        "phoenix": 100,
+        "lumberjack": 60,
+        "night witch": 60,
+        "mother witch": 60,
+        "golden knight": 60,
+        "mighty miner": 60,
+        "skeleton king": 60,
+        "battle healer": 60,
+        "rune giant": 60,
+        "goblin demolisher": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that costs 5 elixir?",
+      "a": {
+        "giant": 10,
+        "wizard": 10,
+        "witch": 10,
+        "prince": 30,
+        "balloon": 30,
+        "bowler": 60,
+        "executioner": 60,
+        "ram rider": 85,
+        "royal hogs": 85,
+        "cannon cart": 100,
+        "electro dragon": 100,
+        "barbarians": 60,
+        "minion horde": 60,
+        "rascals": 60,
+        "archer queen": 60,
+        "monk": 60,
+        "goblin machine": 60,
+        "goblinstein": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that costs 2 elixir or less?",
+      "a": {
+        "skeletons": 10,
+        "ice spirit": 10,
+        "fire spirit": 10,
+        "electro spirit": 30,
+        "heal spirit": 30,
+        "goblins": 60,
+        "spear goblins": 60,
+        "bats": 85,
+        "ice golem": 85,
+        "wall breakers": 100,
+        "bomber": 100,
+        "suspicious bush": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a spell card?",
+      "a": {
+        "fireball": 10,
+        "arrows": 10,
+        "zap": 10,
+        "the log": 30,
+        "poison": 30,
+        "rocket": 30,
+        "lightning": 60,
+        "freeze": 60,
+        "rage": 60,
+        "tornado": 85,
+        "earthquake": 85,
+        "snowball": 85,
+        "clone": 100,
+        "mirror": 100,
+        "void": 100,
+        "giant snowball": 60,
+        "goblin barrel": 60,
+        "barbarian barrel": 60,
+        "graveyard": 60,
+        "royal delivery": 60,
+        "goblin curse": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a building card?",
+      "a": {
+        "cannon": 10,
+        "tesla": 10,
+        "inferno tower": 10,
+        "bomb tower": 30,
+        "mortar": 30,
+        "x-bow": 30,
+        "goblin hut": 60,
+        "barbarian hut": 60,
+        "tombstone": 85,
+        "furnace": 85,
+        "elixir collector": 85,
+        "goblin cage": 100,
+        "goblin drill": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that spawns other troops?",
+      "a": {
+        "witch": 10,
+        "night witch": 10,
+        "lava hound": 30,
+        "golem": 30,
+        "goblin giant": 60,
+        "skeleton barrel": 85,
+        "battle ram": 85,
+        "elixir golem": 100,
+        "mother witch": 60,
+        "skeleton king": 60,
+        "goblinstein": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that carries a weapon?",
+      "a": {
+        "knight": 10,
+        "mini p.e.k.k.a": 10,
+        "p.e.k.k.a": 10,
+        "prince": 30,
+        "dark prince": 30,
+        "valkyrie": 30,
+        "musketeer": 60,
+        "archers": 60,
+        "princess": 60,
+        "magic archer": 85,
+        "executioner": 85,
+        "hunter": 85,
+        "guards": 100,
+        "royal ghost": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that uses electricity?",
+      "a": {
+        "electro wizard": 10,
+        "electro dragon": 30,
+        "electro giant": 60,
+        "zappies": 85,
+        "electro spirit": 100
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop that can charge or dash?",
+      "a": {
+        "prince": 10,
+        "dark prince": 10,
+        "bandit": 30,
+        "battle ram": 60,
+        "ram rider": 60,
+        "golden knight": 85
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop with a shield?",
+      "a": {
+        "guards": 10,
+        "dark prince": 30,
+        "royal recruits": 85,
+        "cannon cart": 60
+      },
+      "cat": "Clash Royale"
+    },
+    {
+      "q": "Name a troop with skeletons?",
+      "a": {
+        "skeletons": 10,
+        "skeleton army": 10,
+        "guards": 30,
+        "skeleton dragons": 30,
+        "skeleton barrel": 60,
+        "giant skeleton": 60,
+        "witch": 85,
+        "bomber": 85,
+        "wall breakers": 100
+      },
+      "cat": "Clash Royale"
+    }
+  ]
+}
