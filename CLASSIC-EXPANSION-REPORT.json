@@ -1,0 +1,631 @@
+{
+  "base": "Freds_Madness_Classic_Answers_Expanded_2.zip",
+  "old_classic": 169,
+  "new_classic": 251,
+  "added_questions": 82,
+  "new_questions_answer_total": 226835,
+  "classic_answer_total_before": 8393,
+  "classic_answer_total_after": 236755,
+  "new_min": 514,
+  "new_max": 21701,
+  "existing_expanded": [
+    {
+      "question": "Name a job.",
+      "before": 145,
+      "after": 669,
+      "source": "Faker 40.1.2 en_US job provider static occupation titles; excluded compound entries; existing bank retained."
+    },
+    {
+      "question": "Name an animal.",
+      "before": 469,
+      "after": 734,
+      "source": "Manually curated real animal taxa / common species names; not individually internet-verified. Broader taxa retained because the question permits them."
+    },
+    {
+      "question": "Name a video game.",
+      "before": 363,
+      "after": 637,
+      "source": "Manually curated released video game titles, primarily Nintendo, Pokémon, Sega, fighting and indie games; not individually internet-verified."
+    },
+    {
+      "question": "Name a football club.",
+      "before": 257,
+      "after": 721,
+      "source": "Manually curated actual football club names, with UEFA club coefficients (https://www.uefa.com/nationalassociations/uefarankings/club/) and FootballDatabase club index (https://footballdatabase.com/clubs-index) consulted as reference sources; not individually online-verified. Current and historic clubs allowed."
+    }
+  ],
+  "new_questions": [
+    {
+      "question": "Name a Pokémon.",
+      "nl": "Noem een Pokémon.",
+      "answers": 1025,
+      "source": "National Pokédex #1–1025; original 151 from source ZIP, remaining species manually transcribed; reference: https://www.pokemon.com/pokedex/ and https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_National_Pok%C3%A9dex_number",
+      "exact_only": false
+    },
+    {
+      "question": "Name a first name.",
+      "nl": "Noem een voornaam.",
+      "answers": 9950,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a boy’s first name.",
+      "nl": "Noem een jongensnaam.",
+      "answers": 5353,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a girl’s first name.",
+      "nl": "Noem een meisjesnaam.",
+      "answers": 4566,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a surname.",
+      "nl": "Noem een achternaam.",
+      "answers": 14112,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a surname used in the Netherlands.",
+      "nl": "Noem een Nederlandse achternaam.",
+      "answers": 1069,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a first name used in the United States.",
+      "nl": "Noem een voornaam die in de Verenigde Staten voorkomt.",
+      "answers": 690,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a surname used in the United States.",
+      "nl": "Noem een Amerikaanse achternaam.",
+      "answers": 1000,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a first name used in Germany.",
+      "nl": "Noem een voornaam die in Duitsland voorkomt.",
+      "answers": 1968,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a first name used in Spain.",
+      "nl": "Noem een voornaam die in Spanje voorkomt.",
+      "answers": 918,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a surname used in Spain.",
+      "nl": "Noem een Spaanse achternaam.",
+      "answers": 1034,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a first name beginning with A.",
+      "nl": "Noem een voornaam die begint met A.",
+      "answers": 1045,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name beginning with C.",
+      "nl": "Noem een voornaam die begint met C.",
+      "answers": 514,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name beginning with E.",
+      "nl": "Noem een voornaam die begint met E.",
+      "answers": 536,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name beginning with M.",
+      "nl": "Noem een voornaam die begint met M.",
+      "answers": 831,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name beginning with S.",
+      "nl": "Noem een voornaam die begint met S.",
+      "answers": 711,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with B.",
+      "nl": "Noem een achternaam die begint met B.",
+      "answers": 1095,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with C.",
+      "nl": "Noem een achternaam die begint met C.",
+      "answers": 927,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with D.",
+      "nl": "Noem een achternaam die begint met D.",
+      "answers": 784,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with H.",
+      "nl": "Noem een achternaam die begint met H.",
+      "answers": 815,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with L.",
+      "nl": "Noem een achternaam die begint met L.",
+      "answers": 717,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with M.",
+      "nl": "Noem een achternaam die begint met M.",
+      "answers": 1528,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with P.",
+      "nl": "Noem een achternaam die begint met P.",
+      "answers": 815,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with R.",
+      "nl": "Noem een achternaam die begint met R.",
+      "answers": 633,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a surname beginning with S.",
+      "nl": "Noem een achternaam die begint met S.",
+      "answers": 1267,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name ending in A.",
+      "nl": "Noem een voornaam die eindigt op A.",
+      "answers": 2397,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name ending in E.",
+      "nl": "Noem een voornaam die eindigt op E.",
+      "answers": 1267,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name ending in N.",
+      "nl": "Noem een voornaam die eindigt op N.",
+      "answers": 1220,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name ending in R.",
+      "nl": "Noem een voornaam die eindigt op R.",
+      "answers": 576,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a first name ending in S.",
+      "nl": "Noem een voornaam die eindigt op S.",
+      "answers": 626,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a girl’s name ending in A.",
+      "nl": "Noem een meisjesnaam die eindigt op A.",
+      "answers": 2073,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a girl’s name ending in E.",
+      "nl": "Noem een meisjesnaam die eindigt op E.",
+      "answers": 923,
+      "source": "Faker 40.1.2 static person-provider lists for 38 locales (https://faker.readthedocs.io/en/master/index.html); not generated combinations or verified civil registry records.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a city, town or village.",
+      "nl": "Noem een stad of dorp.",
+      "answers": 21701,
+      "source": "Faker static address locale datasets and GeoNames land_coords list (CC BY 3.0; https://www.geonames.org/; https://faker.readthedocs.io/en/master/providers/faker.providers.geo.html). Populated-place names, not generated city names.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a city, town or village in Europe.",
+      "nl": "Noem een stad of dorp in Europa.",
+      "answers": 20684,
+      "source": "Faker static address locale datasets and GeoNames land_coords list (CC BY 3.0; https://www.geonames.org/; https://faker.readthedocs.io/en/master/providers/faker.providers.geo.html). Populated-place names, not generated city names.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a city, town or village in the Netherlands.",
+      "nl": "Noem een stad of dorp in Nederland.",
+      "answers": 2422,
+      "source": "Faker static address locale datasets and GeoNames land_coords list (CC BY 3.0; https://www.geonames.org/; https://faker.readthedocs.io/en/master/providers/faker.providers.geo.html). Populated-place names, not generated city names.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a city, town or village in Italy.",
+      "nl": "Noem een stad of dorp in Italië.",
+      "answers": 16520,
+      "source": "Faker static address locale datasets and GeoNames land_coords list (CC BY 3.0; https://www.geonames.org/; https://faker.readthedocs.io/en/master/providers/faker.providers.geo.html). Populated-place names, not generated city names.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a city, town or village in Denmark.",
+      "nl": "Noem een stad of dorp in Denemarken.",
+      "answers": 557,
+      "source": "Faker static address locale datasets and GeoNames land_coords list (CC BY 3.0; https://www.geonames.org/; https://faker.readthedocs.io/en/master/providers/faker.providers.geo.html). Populated-place names, not generated city names.",
+      "exact_only": false
+    },
+    {
+      "question": "Name an English word.",
+      "nl": "Noem een Engels woord.",
+      "answers": 19088,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English noun.",
+      "nl": "Noem een Engels zelfstandig naamwoord.",
+      "answers": 9093,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English verb.",
+      "nl": "Noem een Engels werkwoord.",
+      "answers": 5583,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English adjective.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord.",
+      "answers": 3228,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English adverb.",
+      "nl": "Noem een Engels bijwoord.",
+      "answers": 895,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with A.",
+      "nl": "Noem een Engels woord dat begint met A.",
+      "answers": 1279,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with B.",
+      "nl": "Noem een Engels woord dat begint met B.",
+      "answers": 979,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with C.",
+      "nl": "Noem een Engels woord dat begint met C.",
+      "answers": 1894,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with D.",
+      "nl": "Noem een Engels woord dat begint met D.",
+      "answers": 1313,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with E.",
+      "nl": "Noem een Engels woord dat begint met E.",
+      "answers": 955,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with F.",
+      "nl": "Noem een Engels woord dat begint met F.",
+      "answers": 912,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with G.",
+      "nl": "Noem een Engels woord dat begint met G.",
+      "answers": 526,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with H.",
+      "nl": "Noem een Engels woord dat begint met H.",
+      "answers": 559,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with I.",
+      "nl": "Noem een Engels woord dat begint met I.",
+      "answers": 945,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with L.",
+      "nl": "Noem een Engels woord dat begint met L.",
+      "answers": 598,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with M.",
+      "nl": "Noem een Engels woord dat begint met M.",
+      "answers": 828,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with P.",
+      "nl": "Noem een Engels woord dat begint met P.",
+      "answers": 1493,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with R.",
+      "nl": "Noem een Engels woord dat begint met R.",
+      "answers": 1211,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with S.",
+      "nl": "Noem een Engels woord dat begint met S.",
+      "answers": 2241,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with T.",
+      "nl": "Noem een Engels woord dat begint met T.",
+      "answers": 938,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word beginning with W.",
+      "nl": "Noem een Engels woord dat begint met W.",
+      "answers": 542,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in D.",
+      "nl": "Noem een Engels woord dat eindigt op D.",
+      "answers": 2840,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in E.",
+      "nl": "Noem een Engels woord dat eindigt op E.",
+      "answers": 2480,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in G.",
+      "nl": "Noem een Engels woord dat eindigt op G.",
+      "answers": 1956,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in L.",
+      "nl": "Noem een Engels woord dat eindigt op L.",
+      "answers": 765,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in N.",
+      "nl": "Noem een Engels woord dat eindigt op N.",
+      "answers": 1273,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in R.",
+      "nl": "Noem een Engels woord dat eindigt op R.",
+      "answers": 962,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in S.",
+      "nl": "Noem een Engels woord dat eindigt op S.",
+      "answers": 4018,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in T.",
+      "nl": "Noem een Engels woord dat eindigt op T.",
+      "answers": 1391,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word ending in Y.",
+      "nl": "Noem een Engels woord dat eindigt op Y.",
+      "answers": 1830,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 4 letters.",
+      "nl": "Noem een Engels woord van 4 letters.",
+      "answers": 1319,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 5 letters.",
+      "nl": "Noem een Engels woord van 5 letters.",
+      "answers": 2083,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 6 letters.",
+      "nl": "Noem een Engels woord van 6 letters.",
+      "answers": 2784,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 7 letters.",
+      "nl": "Noem een Engels woord van 7 letters.",
+      "answers": 3133,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 8 letters.",
+      "nl": "Noem een Engels woord van 8 letters.",
+      "answers": 2903,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 9 letters.",
+      "nl": "Noem een Engels woord van 9 letters.",
+      "answers": 2437,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word with 10 letters.",
+      "nl": "Noem een Engels woord van 10 letters.",
+      "answers": 1747,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word containing LL.",
+      "nl": "Noem een Engels woord waarin LL voorkomt.",
+      "answers": 692,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word containing SS.",
+      "nl": "Noem een Engels woord waarin SS voorkomt.",
+      "answers": 703,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word containing TH.",
+      "nl": "Noem een Engels woord waarin TH voorkomt.",
+      "answers": 555,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word containing SH.",
+      "nl": "Noem een Engels woord waarin SH voorkomt.",
+      "answers": 553,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word containing CH.",
+      "nl": "Noem een Engels woord waarin CH voorkomt.",
+      "answers": 594,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name an English word containing ING.",
+      "nl": "Noem een Engels woord waarin ING voorkomt.",
+      "answers": 2054,
+      "source": "Intersection of TextBlob 0.19.0 en-spelling + en-lexicon and CMUdict 1.1.3; see https://textblob.readthedocs.io/en/latest/quickstart.html and https://www.nltk.org/api/nltk.corpus.reader.cmudict.html. Proper-name tags excluded; corpus not an exhaustive dictionary.",
+      "exact_only": true
+    },
+    {
+      "question": "Name a living language.",
+      "nl": "Noem een taal die nog wordt gesproken of gebruikt.",
+      "answers": 6796,
+      "source": "pycountry ISO 639-3 local language registry data; living individual languages and macrolanguages only; https://iso639-3.sil.org/code_tables/download_tables.",
+      "exact_only": false
+    },
+    {
+      "question": "Name a Dutch word.",
+      "nl": "Noem een Nederlands woord.",
+      "answers": 998,
+      "source": "Faker nl_NL lorem static list based on https://nl.wiktionary.org/wiki/WikiWoordenboek:Lijst_met_1000_basiswoorden (source attribution in provider docs).",
+      "exact_only": true
+    }
+  ],
+  "limitations": [
+    "300 new questions not reached: direct internet dataset downloads failed and a large number of variants would not fit the requested diverse question style.",
+    "Existing small answer lists retained; existing accuracy not fully checked.",
+    "The data sources were consulted online, but the data were mostly available locally. Individual names, place names, vocabulary and manual additions have not all been independently verified online.",
+    "Some correct answers may still be missing. Place and name lists are not complete official registers.",
+    "Word and spelling-pattern questions require exact normalized answers to prevent changing valid but nonmatching words into another answer. Dutch and English UI translations included; English word questions intentionally require English words.",
+    "Rarity uses corpus frequency where available and provisional ordering elsewhere, not player statistics.",
+    "Proper names retain original spelling; new occupations and animals do not all have Dutch aliases.",
+    "No live browser/device/multiplayer test."
+  ],
+  "tests": {
+    "zip_integrity": "passed",
+    "javascript_syntax": "passed: krillion-autocorrect.js, krillion-race.js, krillion-language.js, inline Krillion script",
+    "answer_matcher": "335 assertions passed (3 valid answers and one invalid input for every new question, plus 7 regression tests including Bolt and Dutch translation)",
+    "bank_structure": "82 new questions with >=500 unique normalized keys each; one score=100 per Classic question; 67+67 unchanged",
+    "browser": "attempt blocked by browser administrator policy (localhost navigation); no live browser test completed",
+    "multiplayer": "see node mock test result; no live server test"
+  }
+}

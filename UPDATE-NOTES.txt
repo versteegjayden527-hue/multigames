@@ -1,1 +1,4 @@
 Community update: 63 Brawl Stars questions. Opinion questions accept the existing roster; rarity is synthetic, not live survey data. Narrow questions removed. Ability lists are curated, not exhaustive. Sources: https://brawltime.ninja/tier-list/ranked and https://brawltime.ninja/tier-list/brawler
+
+
+Classic Large Expansion: 82 new Classic questions, each >=500 distinct normalized answer keys. See CLASSIC-EXPANSION-REPORT.json for counts, sources and limitations. Spelling-specific questions use exact normalized matching.
