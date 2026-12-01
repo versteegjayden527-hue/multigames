@@ -1,0 +1,1 @@
+Experimental update. All active questions have 50+ listed answers and exactly one 100-point answer. Rosters are incomplete and not independently verified; many game questions are name-letter filters. Mobile controls and pixel art are prototypes, not browser tested. Existing race server retained.

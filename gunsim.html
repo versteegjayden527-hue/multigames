@@ -436,5 +436,5 @@ try{const sv=JSON.parse(localStorage.getItem('gunsim_v1')||'null');if(sv){hits=s
 setInterval(()=>{try{localStorage.setItem('gunsim_v1',JSON.stringify({hits,coins,stock,up,skin}));}catch(e){}},3000);
 setSkin(skin);hud();animate();
 </script>
-<script>function openGunAdmin(){if(document.pointerLockElement)document.exitPointerLock();parent.postMessage({type:'openFredAdmin'},location.origin);}document.getElementById('bAdmin').onclick=openGunAdmin;document.getElementById('startAdmin').onclick=openGunAdmin;document.addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();openGunAdmin();}});</script></body>
+<script>function openGunAdmin(){if(document.pointerLockElement)document.exitPointerLock();parent.postMessage({type:'openFredAdmin'},location.origin);}document.getElementById('bAdmin').onclick=openGunAdmin;document.getElementById('startAdmin').onclick=openGunAdmin;document.addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();openGunAdmin();}});</script><script src="mobile-controls.js"></script></body>
 </html>

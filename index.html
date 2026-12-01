@@ -2061,7 +2061,7 @@ function leaveOnlineRoom(){
 }
 
 // ===== Match-beheer =====
-function lockPointer(){try{const r=cvs.requestPointerLock&&cvs.requestPointerLock();if(r&&r.catch)r.catch(()=>{if(!everLocked){lockFailed=true;setPause(false);}});}catch(e){if(!everLocked){lockFailed=true;setPause(false);}}}
+function lockPointer(){if(matchMedia("(pointer:coarse)").matches){lockFailed=true;setPause(false);return;}try{const r=cvs.requestPointerLock&&cvs.requestPointerLock();if(r&&r.catch)r.catch(()=>{if(!everLocked){lockFailed=true;setPause(false);}});}catch(e){if(!everLocked){lockFailed=true;setPause(false);}}}
 function setPause(p){paused=p&&running&&!ended;$('shPause').style.display=paused?'flex':'none';if(paused){mouseFire=false;players.forEach(c=>{c.scopeHold=false;});}}
 function startMatch(m){
  try{startMatchImpl(m);}catch(e){showMenu();reportShooterError(e,"Startfout");}
@@ -2292,5 +2292,5 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 })();
 </script>
 <script>document.querySelector('[data-tab="krillion"]').addEventListener("click",()=>{const f=document.getElementById("krillFrame");if(!f.getAttribute("src"))f.src="/krillion.html";});</script>
-</body>
+<script src="mobile-controls.js"></script></body>
 </html>
