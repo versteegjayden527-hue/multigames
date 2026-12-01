@@ -217,6 +217,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
   <button class="tabbtn" data-tab="coinflip">🪙 Coinflip</button>
   <button class="tabbtn" data-tab="shooters">🎯 Shooters</button>
   <button class="tabbtn" data-tab="gunsim">🔫 Gun Simulator</button>
+  <button class="tabbtn" data-tab="krillion">🦐 Krillion</button>
 </header>
 <section id="gta" class="pane active"><canvas id="game"></canvas><div id="shopOverlay"><div class="shop-overlay-inner"><div class="shop-overlay-top"><div><h1>🛒 Fred's Auto Shop</h1><p>Open/sluit de shop met <span class="shop-key">B</span>. Je geld en auto's blijven opgeslagen.</p></div><div><span class="shop-cash">💰 $<span id="shopCash">0</span></span> <button class="shop-close" id="shopClose">Sluiten (B)</button></div></div><div id="carShopGrid" class="car-shop-grid"></div><div class="shop-note">Missies geven $500 en gevonden munten $25. Zwaardere auto's vliegen minder snel weg bij botsingen.</div></div></div></section>
 <section id="dice" class="pane">
@@ -322,6 +323,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
  </div>
 </section>
 
+<section id="krillion" class="pane" style="overflow:hidden"><iframe id="krillFrame" title="Krillion" style="width:100%;height:100%;border:0"></iframe></section>
 <section id="gunsim" class="pane" style="overflow:hidden"><iframe id="gunsimFrame" title="Gun Simulator" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;background:#9bd8ff"></iframe></section>
 
 <div id="hud"><div id="title">FRED'S MADNESS</div><div id="stats">Botsingen: 0<br>Voertuig: te voet</div></div>
@@ -2289,5 +2291,6 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  list.addEventListener('click',e=>{const b=e.target.closest('button[data-kick]');if(!b||!authenticated)return;if(confirm('Deze speler uit de game verwijderen?'))adminSocket.emit('admin-kick-player',{id:b.dataset.kick});});
 })();
 </script>
+<script>document.querySelector('[data-tab="krillion"]').addEventListener("click",()=>{const f=document.getElementById("krillFrame");if(!f.getAttribute("src"))f.src="/krillion.html";});</script>
 </body>
 </html>
