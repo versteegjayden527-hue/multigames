@@ -53,7 +53,7 @@ window.fredError=function(e,phase){console.error(phase,e);let p=document.getElem
 addEventListener('error',e=>{if(e.message)fredError(e.error||e.message,'JavaScript');else if(e.target?.tagName==='SCRIPT')fredError(e.target.src,'Script laden');},true);
 addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
 </script>
-<script src="/socket.io/socket.io.js"></script><style>@media(pointer:coarse){#btns{top:8px;bottom:auto;right:8px;gap:4px;flex-wrap:wrap;max-width:50%;justify-content:flex-end}#btns button{font-size:10px;padding:5px 7px}#help{display:none}#btns{display:none}}</style></head>
+<script src="/socket.io/socket.io.js"></script><style>@media(pointer:coarse){#btns{top:8px;bottom:auto;right:8px;gap:4px;flex-wrap:wrap;max-width:50%;justify-content:flex-end}#btns button{font-size:10px;padding:5px 7px}#help{display:none}#btns{display:none}}</style><style>@media(pointer:coarse){#fredTouch,#fredTouch *,#btns,#btns button,canvas{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent;touch-action:none} }</style></head>
 <body>
 <div id="hud">
  <div id="stats" class="panel">
@@ -379,7 +379,7 @@ const clock=new THREE.Clock();let frame=0,scoped=false;
 function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
  const sock=io();gunSocket=sock;const peers=new Map();let room=null,activeCode=null;
  const panel=document.createElement('div');panel.style.cssText='position:absolute;right:12px;top:80px;z-index:1000;background:#102038ed;color:white;padding:12px;border-radius:10px;font:13px Arial;width:260px;max-height:70vh;overflow:auto;pointer-events:auto';
- panel.innerHTML='<b>ONLINE ROOMS</b><br><input placeholder="Naam" maxlength="18"><input placeholder="Kamercode" maxlength="6"><select><option value="public">Openbaar</option><option value="private">Privé</option></select><br><button>Maak</button> <button>Join</button> <button>Verlaat</button><button>Zoek public rooms</button><button disabled>START</button><div></div><div></div>';root.appendChild(panel);
+ panel.innerHTML='<b>ONLINE ROOMS</b><br><input placeholder="Naam" maxlength="18"><input placeholder="Kamercode" maxlength="6"><select><option value="public">Openbaar</option><option value="private">Privé</option></select><br><button>Maak</button> <button>Join</button> <button>Verlaat</button><button>Zoek public rooms</button><button disabled>START</button><div></div><div></div>';root.appendChild(panel);panel.className='fredSideRoom';const syncPanel=()=>{const menu=document.getElementById('start');panel.style.display=menu&&getComputedStyle(menu).display==='none'?'none':'';};setInterval(syncPanel,100);syncPanel();
  const [name,join]=panel.querySelectorAll('input'),[make,enter,leave,search,start]=panel.querySelectorAll('button'),status=panel.children[panel.children.length-2],results=panel.lastChild;
  panel.addEventListener('keydown',e=>e.stopPropagation());panel.addEventListener('keyup',e=>e.stopPropagation());
  const refresh=()=>{if(sock.connected)sock.emit('side-list',{mode});};
