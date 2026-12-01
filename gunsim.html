@@ -53,7 +53,7 @@ window.fredError=function(e,phase){console.error(phase,e);let p=document.getElem
 addEventListener('error',e=>{if(e.message)fredError(e.error||e.message,'JavaScript');else if(e.target?.tagName==='SCRIPT')fredError(e.target.src,'Script laden');},true);
 addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
 </script>
-<script src="/socket.io/socket.io.js"></script></head>
+<script src="/socket.io/socket.io.js"></script><style>@media(pointer:coarse){#btns{top:8px;bottom:auto;right:8px;gap:4px;flex-wrap:wrap;max-width:50%;justify-content:flex-end}#btns button{font-size:10px;padding:5px 7px}#help{display:none}#btns{display:none}}</style></head>
 <body>
 <div id="hud">
  <div id="stats" class="panel">
