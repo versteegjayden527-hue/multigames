@@ -1,5 +1,4 @@
 const express = require("express");
-const compression = require("compression");
 const http = require("http");
 const path = require("path");
 const crypto = require("crypto");
@@ -31,7 +30,6 @@ const WEAPON_RULES = [
 ];
 
 app.get("/vendor/three.min.js", (_req, res) => res.sendFile(path.join(path.dirname(require.resolve("three")), "three.min.js")));
-app.use(["/krillion-packs.json", "/krillion-data/classic-:part.json"], compression());
 app.use(express.static(__dirname, { extensions: ["html"] }));
 app.get("/health", (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 

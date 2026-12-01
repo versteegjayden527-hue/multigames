@@ -1,14 +1,1 @@
-KRILLION CLASSIC — 1 december 2026
-
-500 Classic-vragen in het Nederlands en Engels, met 1.287.790 antwoordvermeldingen.
-Elke vraag heeft minstens 500 unieke antwoorden en één antwoord voor 100 punten.
-Typefouten geven hoogstens een suggestie. De speler bevestigt die door het antwoord in te dienen.
-De oorspronkelijke Brawl Stars- en Clash Royale-vragen en scores zijn opgenomen.
-Het ontbrekende categorielabel van één Brawl Stars-vraag is hersteld voor soloduiken.
-De andere spellen, launcher en mobiele besturing komen uit de aangeleverde ZIP.
-
-Controleer de bank met npm test. Bronnen, licenties en dekking staan in krillion-data/BRONNEN.md.
-
-Historische notities uit de aangeleverde ZIP
-
 Community update: 63 Brawl Stars questions. Opinion questions accept the existing roster; rarity is synthetic, not live survey data. Narrow questions removed. Ability lists are curated, not exhaustive. Sources: https://brawltime.ninja/tier-list/ranked and https://brawltime.ninja/tier-list/brawler

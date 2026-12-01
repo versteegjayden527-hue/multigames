@@ -34,12 +34,4 @@ De game moet via de URL van deze server worden geopend. Open het HTML-bestand ni
 ## Belangrijke technische noot
 Dit is een eerste speelbare multiplayer-basis. De server beheert kamers, spelerstoegang en relayeert positie- en hit-events. De hitdetectie zelf gebeurt nog op de client, dus dit is niet cheat-proof zoals een volledig server-authoritative shooter. Voor een publieke competitieve release is een server-authoritative simulatie en extra abuse-beveiliging de volgende stap.
 
-## One in a Krillion
-
-Classic bevat 500 vragen in het Nederlands en Engels, elk met minstens 500 unieke antwoorden en één antwoord voor 100 punten. De vragen behandelen plaatsnamen, voornamen, vogels, dagelijkse categorieën en spelling. Brawl Stars en Clash Royale hebben ieder hun eigen pakket.
-
-Een typefout kan een suggestie opleveren. Dien de volledige suggestie in om punten te krijgen. Dezelfde antwoordcontrole wordt gebruikt in solo en online races.
-
-Gebruik `npm ci`, `npm test` en `npm start` voor installatie, controles en lokaal spelen. Pak de ZIP uit en zet de inhoud van de ZIP in de hoofdmap van je GitHub-repository. Gebruik een Node.js-webservice zoals Render om online kamers te hosten.
-
-Zie [Bronnen en spelregels](krillion-data/BRONNEN.md) voor de gegevens, dekking en instructies om de bank opnieuw op te bouwen.
+Update: 29 broad questions; scores are assigned, not measured. Brawl roster reference: https://brawls.wiki/brawlers/ and https://www.exitlag.com/blog/brawl-stars-brawlers/. Clash roster remains incomplete. Browser and device testing pending.
