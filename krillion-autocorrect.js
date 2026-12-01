@@ -1,8 +1,213 @@
-(function(root){
+(function(root) {
 'use strict';
-const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
-function distance(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=0;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
-const dutch=[["nederland", "netherlands"], ["duitsland", "germany"], ["frankrijk", "france"], ["spanje", "spain"], ["italië", "italy"], ["belgië", "belgium"], ["zwitserland", "switzerland"], ["oostenrijk", "austria"], ["zweden", "sweden"], ["noorwegen", "norway"], ["denemarken", "denmark"], ["finland", "finland"], ["ijsland", "iceland"], ["griekenland", "greece"], ["polen", "poland"], ["verenigd koninkrijk", "united kingdom"], ["engeland", "england"], ["verenigde staten", "united states"], ["amerika", "united states"], ["zuid afrika", "south africa"], ["nieuw zeeland", "new zealand"], ["australië", "australia"], ["japan", "japan"], ["china", "china"], ["rusland", "russia"], ["turkije", "turkey"], ["egypte", "egypt"], ["marokko", "morocco"], ["brazilië", "brazil"], ["argentinië", "argentina"], ["ierland", "ireland"], ["tsjechië", "czech republic"], ["hongarije", "hungary"], ["roemenië", "romania"], ["oekraïne", "ukraine"], ["filipijnen", "philippines"], ["leeuw", "lion"], ["tijger", "tiger"], ["olifant", "elephant"], ["hond", "dog"], ["kat", "cat"], ["paard", "horse"], ["koe", "cow"], ["varken", "pig"], ["schaap", "sheep"], ["geit", "goat"], ["konijn", "rabbit"], ["haas", "hare"], ["muis", "mouse"], ["rat", "rat"], ["beer", "bear"], ["ijsbeer", "polar bear"], ["bruine beer", "brown bear"], ["wolf", "wolf"], ["vos", "fox"], ["aap", "monkey"], ["giraf", "giraffe"], ["nijlpaard", "hippopotamus"], ["neushoorn", "rhinoceros"], ["krokodil", "crocodile"], ["schildpad", "turtle"], ["slang", "snake"], ["hagedis", "lizard"], ["kikker", "frog"], ["pad", "toad"], ["haai", "shark"], ["walvis", "whale"], ["dolfijn", "dolphin"], ["zeehond", "seal"], ["walrus", "walrus"], ["otter", "otter"], ["bever", "beaver"], ["das", "badger"], ["egel", "hedgehog"], ["eekhoorn", "squirrel"], ["stokstaartje", "meerkat"], ["fret", "ferret"], ["spin", "spider"], ["raaf", "raven"], ["garnaal", "shrimp"], ["krab", "crab"], ["kreeft", "lobster"], ["inktvis", "squid"], ["octopus", "octopus"], ["vlinder", "butterfly"], ["bij", "bee"], ["wesp", "wasp"], ["mier", "ant"], ["vlieg", "fly"], ["mug", "mosquito"], ["kever", "beetle"], ["eend", "duck"], ["gans", "goose"], ["zwaan", "swan"], ["kip", "chicken"], ["haan", "rooster"], ["uil", "owl"], ["arend", "eagle"], ["havik", "hawk"], ["valk", "falcon"], ["papegaai", "parrot"], ["duif", "pigeon"], ["mus", "sparrow"], ["specht", "woodpecker"], ["reiger", "heron"], ["ijsvogel", "kingfisher"], ["nachtegaal", "nightingale"], ["pinguïn", "penguin"], ["struisvogel", "ostrich"], ["appel", "apple"], ["peer", "pear"], ["banaan", "banana"], ["sinaasappel", "orange"], ["aardbei", "strawberry"], ["bosbes", "blueberry"], ["blauwe bes", "blueberry"], ["framboos", "raspberry"], ["braam", "blackberry"], ["druif", "grape"], ["druiven", "grapes"], ["watermeloen", "watermelon"], ["meloen", "melon"], ["ananas", "pineapple"], ["perzik", "peach"], ["pruim", "plum"], ["kers", "cherry"], ["citroen", "lemon"], ["limoen", "lime"], ["mandarijn", "tangerine"], ["kokosnoot", "coconut"], ["aardappel", "potato"], ["wortel", "carrot"], ["ui", "onion"], ["knoflook", "garlic"], ["komkommer", "cucumber"], ["tomaat", "tomato"], ["sla", "lettuce"], ["bloemkool", "cauliflower"], ["kool", "cabbage"], ["spinazie", "spinach"], ["maïs", "corn"], ["erwt", "pea"], ["erwten", "peas"], ["boon", "bean"], ["bonen", "beans"], ["brood", "bread"], ["kaas", "cheese"], ["melk", "milk"], ["boter", "butter"], ["ei", "egg"], ["rijst", "rice"], ["vlees", "meat"], ["vis", "fish"], ["koekje", "cookie"], ["ijs", "ice cream"], ["chocolade", "chocolate"], ["suiker", "sugar"], ["zout", "salt"], ["peper", "pepper"], ["water", "water"], ["thee", "tea"], ["koffie", "coffee"], ["bier", "beer"], ["wijn", "wine"], ["rood", "red"], ["blauw", "blue"], ["groen", "green"], ["geel", "yellow"], ["zwart", "black"], ["wit", "white"], ["paars", "purple"], ["roze", "pink"], ["bruin", "brown"], ["grijs", "gray"], ["grijs", "grey"], ["oranje", "orange"], ["goud", "gold"], ["zilver", "silver"], ["koper", "copper"], ["ijzer", "iron"], ["zuurstof", "oxygen"], ["waterstof", "hydrogen"], ["stikstof", "nitrogen"], ["koolstof", "carbon"], ["lood", "lead"], ["kwik", "mercury"], ["zwavel", "sulfur"], ["natrium", "sodium"], ["kalium", "potassium"], ["hoofd", "head"], ["hand", "hand"], ["voet", "foot"], ["been", "leg"], ["arm", "arm"], ["vinger", "finger"], ["teen", "toe"], ["oog", "eye"], ["oor", "ear"], ["neus", "nose"], ["mond", "mouth"], ["tong", "tongue"], ["tand", "tooth"], ["hart", "heart"], ["long", "lung"], ["lever", "liver"], ["nier", "kidney"], ["hersenen", "brain"], ["rug", "back"], ["nek", "neck"], ["knie", "knee"], ["elleboog", "elbow"], ["schouder", "shoulder"], ["wervelkolom", "spine"], ["boer", "farmer"], ["dokter", "doctor"], ["arts", "doctor"], ["tandarts", "dentist"], ["leraar", "teacher"], ["schrijver", "writer"], ["zanger", "singer"], ["bakker", "baker"], ["slager", "butcher"], ["kok", "chef"], ["brandweerman", "firefighter"], ["politieagent", "police officer"], ["verpleegkundige", "nurse"], ["schilder", "painter"], ["timmerman", "carpenter"], ["slotmaker", "locksmith"], ["astronoom", "astronomer"], ["voetbal", "football"], ["voetbal", "soccer"], ["basketbal", "basketball"], ["zwemmen", "swimming"], ["hardlopen", "running"], ["wielrennen", "cycling"], ["schaatsen", "ice skating"], ["worstelen", "wrestling"], ["gewichtheffen", "weightlifting"], ["boksen", "boxing"], ["boogschieten", "archery"], ["paardrijden", "horse riding"], ["trompet", "trumpet"], ["gitaar", "guitar"], ["viool", "violin"], ["fluit", "flute"], ["trommel", "drum"], ["harp", "harp"], ["hamer", "hammer"], ["zaag", "saw"], ["schroevendraaier", "screwdriver"], ["boor", "drill"], ["tang", "pliers"], ["koelkast", "refrigerator"], ["koelkast", "fridge"], ["lepel", "spoon"], ["vork", "fork"], ["mes", "knife"], ["bord", "plate"], ["kopje", "cup"], ["pan", "pan"], ["oven", "oven"], ["stoel", "chair"], ["tafel", "table"], ["bed", "bed"], ["deur", "door"], ["raam", "window"], ["boom", "tree"], ["eik", "oak"], ["berk", "birch"], ["beuk", "beech"], ["wilg", "willow"], ["den", "pine"], ["spar", "fir"], ["maan", "moon"], ["zon", "sun"], ["aarde", "earth"], ["vuur", "fire"], ["lucht", "air"], ["regen", "rain"], ["sneeuw", "snow"], ["wind", "wind"], ["bliksem", "lightning"], ["donder", "thunder"], ["berg", "mountain"], ["rivier", "river"], ["zee", "sea"], ["oceaan", "ocean"], ["meer", "lake"], ["woestijn", "desert"], ["bos", "forest"], ["reus", "giant"], ["koninklijke reus", "royal giant"], ["meg ridder", "mega knight"], ["mega ridder", "mega knight"], ["ridder", "knight"], ["boogschutters", "archers"], ["boogschutterskoningin", "archer queen"], ["boogschutterkoningin", "archer queen"], ["pijlen", "arrows"], ["vuurbal", "fireball"], ["raket", "rocket"], ["gif", "poison"], ["boomstam", "the log"], ["tornado", "tornado"], ["spiegel", "mirror"], ["woede", "rage"], ["bevriezing", "freeze"], ["skeletten", "skeletons"], ["skelettenleger", "skeleton army"], ["skeletleger", "skeleton army"], ["skeletkoning", "skeleton king"], ["vleermuizen", "bats"], ["barbaren", "barbarians"], ["elitebarbaren", "elite barbarians"], ["barbarenloop", "barbarian barrel"], ["barbaren ton", "barbarian barrel"], ["babydraak", "baby dragon"], ["baby draak", "baby dragon"], ["elektrodraak", "electro dragon"], ["skeletdraken", "skeleton dragons"], ["ballon", "balloon"], ["bandiet", "bandit"], ["visser", "fisherman"], ["jager", "hunter"], ["heks", "witch"], ["nachtheks", "night witch"], ["moederheks", "mother witch"], ["tovenaar", "wizard"], ["ijstovenaar", "ice wizard"], ["elektrotovenaar", "electro wizard"], ["prins", "prince"], ["donkere prins", "dark prince"], ["prinses", "princess"], ["musketier", "musketeer"], ["drie musketiers", "three musketeers"], ["varkensruiter", "hog rider"], ["varkensrijder", "hog rider"], ["ramruiter", "ram rider"], ["kanon", "cannon"], ["mortier", "mortar"], ["kruisboog", "x-bow"], ["bomtoren", "bomb tower"], ["grafsteen", "tombstone"], ["oven", "furnace"], ["gouden ridder", "golden knight"], ["monnik", "monk"], ["kleine prins", "little prince"], ["machtige mijnwerker", "mighty miner"], ["vuurgeest", "fire spirit"], ["ijsgeest", "ice spirit"], ["elektrogeest", "electro spirit"], ["genezingsgeest", "heal spirit"], ["reuzen sneeuwbal", "giant snowball"], ["sneeuwbal", "giant snowball"], ["ijsgolem", "ice golem"], ["elixirgolem", "elixir golem"], ["lavahond", "lava hound"], ["koninklijke geest", "royal ghost"], ["koninklijke rekruten", "royal recruits"], ["bewakers", "guards"], ["beul", "executioner"], ["muurbrekers", "wall breakers"], ["bomgooier", "bomber"], ["genezende krijger", "battle healer"], ["strijdgenezer", "battle healer"], ["gevechtsram", "battle ram"], ["goblinkooi", "goblin cage"], ["goblinhut", "goblin hut"], ["goblinreus", "goblin giant"], ["speer goblins", "spear goblins"], ["edelstenen grijpen", "gem grab"], ["knokbal", "brawl ball"], ["overval", "heist"], ["hete zone", "hot zone"], ["uitschakeling", "knockout"], ["premiejacht", "bounty"], ["solo confrontatie", "solo showdown"], ["duo confrontatie", "duo showdown"]];
-function match(map,input){if(typeof input!=='string'||input.length>160)return null;const a=norm(input);if(!a)return null;const entries=Object.entries(map||{}).map(([answer,score])=>({answer,score,key:norm(answer)}));const exact=entries.find(x=>x.key===a);if(exact)return exact;const aliases=dutch.map(([nl,en])=>({nl:norm(nl),entry:entries.find(x=>x.key===norm(en))})).filter(x=>x.entry);const unique=xs=>[...new Map(xs.map(x=>[x.entry.key,x.entry])).values()];const translated=unique(aliases.filter(x=>x.nl===a));if(translated.length)return translated.length===1?translated[0]:null;if(a.length>=4){const close=aliases.map(x=>({...x,d:distance(a,x.nl)})).filter(x=>x.d<=(a.length>=8?2:1)|| (x.nl.startsWith(a)&&a.length/x.nl.length>=0.65)).map(x=>({...x,d:x.nl.startsWith(a)?0:x.d})).sort((x,y)=>x.d-y.d);if(close.length){const best=unique(close.filter(x=>x.d===close[0].d));if(best.length===1)return best[0];return null;}}if(a.length<3)return null;const prefixes=entries.filter(x=>x.key.startsWith(a)&&a.length/x.key.length>=0.45);if(prefixes.length===1)return prefixes[0];if(prefixes.length>1)return null;const limit=a.length>=10?3:a.length>=5?2:1;const near=entries.filter(x=>Math.abs(x.key.length-a.length)<=limit).map(x=>({...x,d:distance(a,x.key)})).filter(x=>x.d<=limit).sort((x,y)=>x.d-y.d);return near.length&&(!near[1]||near[0].d<near[1].d)?near[0]:null}
-if(typeof module==='object'&&module.exports)module.exports=match;else root.krillionMatch=match;
-})(typeof globalThis==='object'?globalThis:this);
+
+const caches = new WeakMap();
+const MARKS = /\p{M}/gu;
+
+function normalize(value) {
+  return value.trim().normalize('NFC').toLowerCase()
+    .replace(/[’‘]/g, "'").replace(/[‐‑–—]/g, '-').replace(/\s+/gu, ' ');
+}
+
+function accentless(value) {
+  return value.normalize('NFD').replace(MARKS, '');
+}
+
+function add(index, key, answer) {
+  if (index.has(key) && index.get(key) !== answer) index.set(key, null);
+  else if (!index.has(key)) index.set(key, answer);
+}
+
+function getIndex(question) {
+  if (caches.has(question)) return caches.get(question);
+  const exact = new Map(), aliases = new Map(), plain = new Map();
+  for (const answer of Object.keys(question.a)) add(exact, normalize(answer), answer);
+  for (const [alias, answer] of Object.entries(question.aliases || {})) {
+    if (Object.hasOwn(question.a, answer)) add(aliases, normalize(alias), answer);
+  }
+  for (const [alias, canonical] of packAliases[question.cat] || []) {
+    const answer = exact.get(normalize(canonical));
+    if (answer) add(aliases, normalize(alias), answer);
+  }
+  if (!question.word) {
+    for (const [key, answer] of exact) add(plain, accentless(key), answer);
+    for (const [key, answer] of aliases) add(plain, accentless(key), answer);
+  }
+  const index = {exact, aliases, plain};
+  caches.set(question, index);
+  return index;
+}
+
+function readInput(input) {
+  return typeof input === 'string' && input.length <= 160 ? normalize(input) : '';
+}
+
+function match(question, input) {
+  const value = readInput(input);
+  if (!value) return null;
+  const {exact, aliases, plain} = getIndex(question);
+  const unmarked = accentless(value);
+  let answer;
+  if (exact.has(value)) answer = exact.get(value);
+  else if (aliases.has(value)) answer = aliases.get(value);
+  else if (value === unmarked) answer = plain.get(value);
+  return answer ? {answer, score: question.a[answer], label: question.labels?.[answer] || answer} : null;
+}
+
+// Suggestions never score. Allow a single substitution, omission, insertion or transposition.
+function oneEdit(a, b) {
+  if (a.length > b.length) return oneEdit(b, a);
+  if (b.length - a.length > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (b.length > a.length) return a.slice(i) === b.slice(i + 1);
+  if (i === a.length) return false;
+  return a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+match.suggest = function(question, input) {
+  const value = readInput(input);
+  if (value.length < 5 || !/\p{L}/u.test(value)) return null;
+  const {exact, aliases} = getIndex(question);
+  let suggestion = null;
+  for (const index of [exact, aliases]) {
+    for (const [key, answer] of index) {
+      if (!answer || !oneEdit(value, key)) continue;
+      if (suggestion && suggestion !== answer) return null;
+      suggestion = answer;
+    }
+  }
+  return suggestion ? {answer: suggestion, label: question.labels?.[suggestion] || suggestion} : null;
+};
+
+match.pickRounds = function(pool, random = Math.random) {
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+  const shuffled = shuffle([...pool]);
+  const themes = new Set(), selected = new Set();
+  for (const question of shuffled) {
+    if (question.theme && !themes.has(question.theme) && selected.size < 7) {
+      themes.add(question.theme);
+      selected.add(question);
+    }
+  }
+  for (const question of shuffled) {
+    if (selected.size === 7) break;
+    selected.add(question);
+  }
+  return shuffle([...selected]);
+};
+
+const packAliases = {
+  'Brawl Stars': [
+    ["edelstenen grijpen", "gem grab"],
+    ["knokbal", "brawl ball"],
+    ["overval", "heist"],
+    ["hete zone", "hot zone"],
+    ["uitschakeling", "knockout"],
+    ["premiejacht", "bounty"],
+    ["solo confrontatie", "solo showdown"],
+    ["duo confrontatie", "duo showdown"],
+    ["8 bit", "8-bit"],
+    ["8bit", "8-bit"],
+    ["mr p", "mr. p"],
+    ["r t", "r-t"],
+    ["rt", "r-t"],
+    ["larry and lawrie", "larry & lawrie"]
+  ],
+  'Clash Royale': [
+    ["reus", "giant"],
+    ["koninklijke reus", "royal giant"],
+    ["meg ridder", "mega knight"],
+    ["mega ridder", "mega knight"],
+    ["ridder", "knight"],
+    ["boogschutters", "archers"],
+    ["boogschutterskoningin", "archer queen"],
+    ["boogschutterkoningin", "archer queen"],
+    ["pijlen", "arrows"],
+    ["vuurbal", "fireball"],
+    ["raket", "rocket"],
+    ["gif", "poison"],
+    ["boomstam", "the log"],
+    ["tornado", "tornado"],
+    ["spiegel", "mirror"],
+    ["woede", "rage"],
+    ["bevriezing", "freeze"],
+    ["skeletten", "skeletons"],
+    ["skelettenleger", "skeleton army"],
+    ["skeletleger", "skeleton army"],
+    ["skeletkoning", "skeleton king"],
+    ["vleermuizen", "bats"],
+    ["barbaren", "barbarians"],
+    ["elitebarbaren", "elite barbarians"],
+    ["barbarenloop", "barbarian barrel"],
+    ["barbaren ton", "barbarian barrel"],
+    ["babydraak", "baby dragon"],
+    ["baby draak", "baby dragon"],
+    ["elektrodraak", "electro dragon"],
+    ["skeletdraken", "skeleton dragons"],
+    ["ballon", "balloon"],
+    ["bandiet", "bandit"],
+    ["visser", "fisherman"],
+    ["jager", "hunter"],
+    ["heks", "witch"],
+    ["nachtheks", "night witch"],
+    ["moederheks", "mother witch"],
+    ["tovenaar", "wizard"],
+    ["ijstovenaar", "ice wizard"],
+    ["elektrotovenaar", "electro wizard"],
+    ["prins", "prince"],
+    ["donkere prins", "dark prince"],
+    ["prinses", "princess"],
+    ["musketier", "musketeer"],
+    ["drie musketiers", "three musketeers"],
+    ["varkensruiter", "hog rider"],
+    ["varkensrijder", "hog rider"],
+    ["ramruiter", "ram rider"],
+    ["kanon", "cannon"],
+    ["mortier", "mortar"],
+    ["kruisboog", "x-bow"],
+    ["bomtoren", "bomb tower"],
+    ["grafsteen", "tombstone"],
+    ["oven", "furnace"],
+    ["gouden ridder", "golden knight"],
+    ["monnik", "monk"],
+    ["kleine prins", "little prince"],
+    ["machtige mijnwerker", "mighty miner"],
+    ["vuurgeest", "fire spirit"],
+    ["ijsgeest", "ice spirit"],
+    ["elektrogeest", "electro spirit"],
+    ["genezingsgeest", "heal spirit"],
+    ["reuzen sneeuwbal", "giant snowball"],
+    ["sneeuwbal", "giant snowball"],
+    ["ijsgolem", "ice golem"],
+    ["elixirgolem", "elixir golem"],
+    ["lavahond", "lava hound"],
+    ["koninklijke geest", "royal ghost"],
+    ["koninklijke rekruten", "royal recruits"],
+    ["bewakers", "guards"],
+    ["beul", "executioner"],
+    ["muurbrekers", "wall breakers"],
+    ["bomgooier", "bomber"],
+    ["genezende krijger", "battle healer"],
+    ["strijdgenezer", "battle healer"],
+    ["gevechtsram", "battle ram"],
+    ["goblinkooi", "goblin cage"],
+    ["goblinhut", "goblin hut"],
+    ["goblinreus", "goblin giant"],
+    ["speer goblins", "spear goblins"],
+    ["xbow", "x-bow"],
+    ["x bow", "x-bow"],
+    ["log", "the log"]
+  ]
+};
+
+if (typeof module === 'object' && module.exports) module.exports = match;
+else root.krillionMatch = match;
+})(typeof globalThis === 'object' ? globalThis : this);
