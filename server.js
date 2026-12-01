@@ -325,6 +325,7 @@ function clampNum(v, min, max) {
   return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : min;
 }
 
+require("./krillion-race")(io);
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Fred's Madness multiplayer server draait op poort ${PORT}`);
 });
