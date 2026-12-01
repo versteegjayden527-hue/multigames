@@ -740,7 +740,7 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
 addEventListener('keyup',e=>{keys[kc(e.code)]=false;});
 function captureCarPointer(){try{const p=canvas.requestPointerLock?.();p?.catch?.(()=>{});}catch(e){}}
 let mouseDown=false;canvas.addEventListener('click',()=>{if(document.pointerLockElement!==canvas&&!split)captureCarPointer();});
-addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!inCar)yaw-=e.movementX*.0025;});
+addEventListener('mousemove',e=>{if((document.pointerLockElement===canvas||matchMedia("(pointer:coarse)").matches)&&!inCar)yaw-=e.movementX*.0025;});
 function say(t){document.getElementById('message').textContent=t;messageTimer=1.7;}
 function toggleCar(){
  if(carAirborne||deadT>0)return;

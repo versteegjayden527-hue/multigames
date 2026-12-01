@@ -33,3 +33,5 @@ De game moet via de URL van deze server worden geopend. Open het HTML-bestand ni
 
 ## Belangrijke technische noot
 Dit is een eerste speelbare multiplayer-basis. De server beheert kamers, spelerstoegang en relayeert positie- en hit-events. De hitdetectie zelf gebeurt nog op de client, dus dit is niet cheat-proof zoals een volledig server-authoritative shooter. Voor een publieke competitieve release is een server-authoritative simulatie en extra abuse-beveiliging de volgende stap.
+
+Update: 29 broad questions; scores are assigned, not measured. Brawl roster reference: https://brawls.wiki/brawlers/ and https://www.exitlag.com/blog/brawl-stars-brawlers/. Clash roster remains incomplete. Browser and device testing pending.
