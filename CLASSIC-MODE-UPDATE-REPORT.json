@@ -1,0 +1,935 @@
+{
+  "base_questions": 564,
+  "base_answers": 769672,
+  "expanded": [
+    {
+      "question": "Name an animal.",
+      "before": 799,
+      "after": 12799,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a job.",
+      "before": 680,
+      "after": 1580,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a musical artist or band.",
+      "before": 744,
+      "after": 8744,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a city.",
+      "before": 838,
+      "after": 5338,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a video game.",
+      "before": 1349,
+      "after": 10349,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a sport.",
+      "before": 53,
+      "after": 91,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a musical instrument.",
+      "before": 55,
+      "after": 171,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a bird.",
+      "before": 118,
+      "after": 11118,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a mammal.",
+      "before": 142,
+      "after": 892,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a tool used for building or repairs.",
+      "before": 59,
+      "after": 319,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can find in a kitchen.",
+      "before": 70,
+      "after": 136,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a dog breed.",
+      "before": 60,
+      "after": 220,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of tree.",
+      "before": 60,
+      "after": 850,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a vegetable or edible leafy green.",
+      "before": 52,
+      "after": 142,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a Minecraft block.",
+      "before": 61,
+      "after": 1051,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a board game.",
+      "before": 39,
+      "after": 9539,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a piece of clothing.",
+      "before": 44,
+      "after": 474,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of footwear.",
+      "before": 24,
+      "after": 69,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of hat.",
+      "before": 20,
+      "after": 50,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of vehicle.",
+      "before": 32,
+      "after": 432,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of flower.",
+      "before": 49,
+      "after": 469,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of fabric.",
+      "before": 29,
+      "after": 229,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of kitchen appliance.",
+      "before": 21,
+      "after": 49,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of building.",
+      "before": 30,
+      "after": 230,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of hand tool.",
+      "before": 18,
+      "after": 158,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of furniture.",
+      "before": 20,
+      "after": 170,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of jewelry.",
+      "before": 13,
+      "after": 33,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a car brand.",
+      "before": 90,
+      "after": 94,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a fast food chain.",
+      "before": 66,
+      "after": 68,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something in a bathroom.",
+      "before": 76,
+      "after": 92,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something in a bedroom.",
+      "before": 72,
+      "after": 85,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you take to school.",
+      "before": 66,
+      "after": 80,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a social media platform.",
+      "before": 15,
+      "after": 23,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you see at a beach.",
+      "before": 64,
+      "after": 76,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a chocolate bar brand.",
+      "before": 15,
+      "after": 20,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a soft drink brand.",
+      "before": 14,
+      "after": 21,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a multiplayer video game.",
+      "before": 18,
+      "after": 28,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a piece of playground equipment.",
+      "before": 10,
+      "after": 21,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a sport played with a ball.",
+      "before": 16,
+      "after": 27,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can put on a pancake.",
+      "before": 15,
+      "after": 27,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a living room.",
+      "before": 72,
+      "after": 84,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a football club from the Netherlands.",
+      "before": 19,
+      "after": 49,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can do on a rainy day indoors.",
+      "before": 14,
+      "after": 26,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a common sandwich filling.",
+      "before": 16,
+      "after": 27,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you see at a birthday party.",
+      "before": 63,
+      "after": 74,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a shoe brand.",
+      "before": 72,
+      "after": 78,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a character from Mario games.",
+      "before": 16,
+      "after": 25,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a park.",
+      "before": 64,
+      "after": 74,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a topping for fries.",
+      "before": 13,
+      "after": 23,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of shop.",
+      "before": 14,
+      "after": 26,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can see in the sky.",
+      "before": 14,
+      "after": 25,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you take on holiday.",
+      "before": 64,
+      "after": 75,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a streaming service.",
+      "before": 13,
+      "after": 21,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of pet accessory.",
+      "before": 12,
+      "after": 22,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a chip brand.",
+      "before": 21,
+      "after": 25,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a clothing brand.",
+      "before": 149,
+      "after": 154,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a supermarket chain.",
+      "before": 146,
+      "after": 147,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a footballer.",
+      "before": 692,
+      "after": 30692,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a classroom.",
+      "before": 45,
+      "after": 56,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can put in a salad.",
+      "before": 43,
+      "after": 52,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a garage.",
+      "before": 70,
+      "after": 80,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a character from SpongeBob SquarePants.",
+      "before": 21,
+      "after": 24,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can find on a desk.",
+      "before": 39,
+      "after": 49,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a fridge.",
+      "before": 112,
+      "after": 122,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you wear in winter.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you take to a swimming pool.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find at a train station.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a hospital.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a cinema.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a restaurant.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a hotel room.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find on a farm.",
+      "before": 20,
+      "after": 28,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find at a football stadium.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a gym.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a pencil case.",
+      "before": 49,
+      "after": 57,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a toolbox.",
+      "before": 73,
+      "after": 203,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you find in a garden.",
+      "before": 76,
+      "after": 86,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can put in a smoothie.",
+      "before": 80,
+      "after": 88,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can put in a burger.",
+      "before": 58,
+      "after": 65,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can put in a taco.",
+      "before": 20,
+      "after": 31,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a fruit that can be red.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name an animal with four legs.",
+      "before": 20,
+      "after": 32,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name an animal you might see at a zoo.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a sport played in water.",
+      "before": 20,
+      "after": 28,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a sport played with a racket.",
+      "before": 12,
+      "after": 15,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a Nintendo video game series.",
+      "before": 20,
+      "after": 26,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a Minecraft food item.",
+      "before": 24,
+      "after": 40,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a character from the Toy Story films.",
+      "before": 20,
+      "after": 27,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a character from the Harry Potter films.",
+      "before": 20,
+      "after": 28,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a character from the Shrek films.",
+      "before": 20,
+      "after": 23,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a character from the main Super Mario games.",
+      "before": 20,
+      "after": 26,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a type of shop you might find in a shopping mall.",
+      "before": 23,
+      "after": 33,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something that needs batteries.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can recycle.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can do at the beach.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can draw with.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can find at an airport.",
+      "before": 20,
+      "after": 29,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can find in a car.",
+      "before": 20,
+      "after": 30,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name something you can find in a backpack.",
+      "before": 61,
+      "after": 70,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a football club.",
+      "before": 944,
+      "after": 1614,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a theme park.",
+      "before": 20,
+      "after": 24,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a game console.",
+      "before": 26,
+      "after": 35,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a movie.",
+      "before": 1190,
+      "after": 19190,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a song.",
+      "before": 639,
+      "after": 16639,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name an actor or actress.",
+      "before": 784,
+      "after": 16784,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name a sportsperson.",
+      "before": 985,
+      "after": 16985,
+      "source": "classic-extra/BRONNEN.txt"
+    },
+    {
+      "question": "Name an animal.",
+      "before": 12799,
+      "after": 14228,
+      "source": "krillion-data/BRONNEN.md"
+    },
+    {
+      "question": "Name a bird.",
+      "before": 11118,
+      "after": 11130,
+      "source": "krillion-data/BRONNEN.md"
+    },
+    {
+      "question": "Name a mammal.",
+      "before": 892,
+      "after": 897,
+      "source": "krillion-data/BRONNEN.md"
+    },
+    {
+      "question": "Name a type of tree.",
+      "before": 850,
+      "after": 852,
+      "source": "krillion-data/BRONNEN.md"
+    }
+  ],
+  "new": [
+    {
+      "question": "Name a plant.",
+      "answers": 3749,
+      "gold": "zucchini",
+      "source": "krillion-data/BRONNEN.md: WordNet / Open Dutch WordNet"
+    },
+    {
+      "question": "Name a material.",
+      "answers": 3096,
+      "gold": "zymase",
+      "source": "krillion-data/BRONNEN.md: WordNet / Open Dutch WordNet"
+    },
+    {
+      "question": "Name a man-made object.",
+      "answers": 8193,
+      "gold": "zori",
+      "source": "krillion-data/BRONNEN.md: WordNet / Open Dutch WordNet"
+    },
+    {
+      "question": "Name a book.",
+      "answers": 9707,
+      "gold": "The Glass Bead Game",
+      "source": "classic-extra/BRONNEN.txt: Goodbooks-10k"
+    },
+    {
+      "question": "Name a movie whose title begins with A.",
+      "answers": 2358,
+      "gold": "At the Heart of Gold: Inside the USA Gymnastics Scandal",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a movie whose title begins with B.",
+      "answers": 2164,
+      "gold": "Bumchoiwaui junjaeng: Nabbeunnomdeul jeonsungshidae",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a movie whose title begins with C.",
+      "answers": 1760,
+      "gold": "Céline Dion: All the Way... A Decade of Song &amp; Video",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a movie whose title begins with M.",
+      "answers": 2137,
+      "gold": "My Little Pony: Equestria Girls - Friendship Games",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a movie whose title begins with S.",
+      "answers": 3030,
+      "gold": "Supernova: The Knight, the Princess &amp; Shooting Star",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a movie whose title begins with T.",
+      "answers": 3500,
+      "gold": "Travolti da un insolito destino nell'azzurro mare d'agosto",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a song whose title begins with A.",
+      "answers": 2068,
+      "gold": "Azukita (Steve Aoki, Daddy Yankee, Play-N-Skillz & Elvis Crespo) (feat. Elvis Crespo)",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a song whose title begins with B.",
+      "answers": 2536,
+      "gold": "BZRP Music Sessions, Vol. 3 (feat. Paco Amoroso)",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a song whose title begins with C.",
+      "answers": 2216,
+      "gold": "Cuando Nos Volvamos a Encontrar - Live from Spotify",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a song whose title begins with S.",
+      "answers": 3500,
+      "gold": "Sweet Child O' Mine - feat. Myles Kennedy and The Conspirators; Live at Spotify, London",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a song whose title begins with T.",
+      "answers": 3500,
+      "gold": "Two-Ten, Six-Eighteen (Doesn't Anybody Know My Name)",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a video game whose title begins with A.",
+      "answers": 523,
+      "gold": "Atelier Sophie: The Alchemist of the Mysterious Book",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a video game whose title begins with B.",
+      "answers": 637,
+      "gold": "Buffy the Vampire Slayer: Wrath of the Darkhul King",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a video game whose title begins with M.",
+      "answers": 1007,
+      "gold": "My Virtual Tutor: Reading Adventure Pre-K to Kindergarten",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a video game whose title begins with S.",
+      "answers": 1450,
+      "gold": "Super Run For Money Tousouchuu Atsumare! Saikyou no Tousou Monotachi",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a video game whose title begins with T.",
+      "answers": 1175,
+      "gold": "TV Anime Idolm@ster: Cinderella Girls G4U! Pack Vol.9",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a board game whose title begins with C.",
+      "answers": 746,
+      "gold": "Custer's Final Campaign: 7th Cavalry at Little Bighorn",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a board game whose title begins with S.",
+      "answers": 952,
+      "gold": "Swords of Sovereignty: Bouvines 1214 – Worringen 1288",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a board game whose title begins with T.",
+      "answers": 1198,
+      "gold": "Twilight of the Ottomans: World War I in the Middle East",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with A.",
+      "answers": 3500,
+      "gold": "Aleksander Damnjanovic Nilsson",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with B.",
+      "answers": 1749,
+      "gold": "Bautista Barros Schelotto",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with C.",
+      "answers": 1872,
+      "gold": "Christ-Emmanuel Letono Mbondi",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with D.",
+      "answers": 3192,
+      "gold": "Donaldoni Zambou Nguemechieu",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with M.",
+      "answers": 3500,
+      "gold": "Michael Schjönning-Larsen",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with R.",
+      "answers": 2446,
+      "gold": "Romeo Arrhenius Leandersson",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a footballer whose name begins with S.",
+      "answers": 3273,
+      "gold": "Stefanos Papoutsogiannopoulos",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a musical artist or band whose name begins with A.",
+      "answers": 705,
+      "gold": "A.B. Quintanilla III Y Los Kumbia Kings",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a musical artist or band whose name begins with B.",
+      "answers": 666,
+      "gold": "Bad Boys The Original Motion Picture Soundtrack",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a musical artist or band whose name begins with M.",
+      "answers": 895,
+      "gold": "Morten Hampenberg & Alexander Brown",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a musical artist or band whose name begins with S.",
+      "answers": 911,
+      "gold": "Sharam featuring Daniel Bedingfield",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name an actor or actress whose name begins with A.",
+      "answers": 3500,
+      "gold": "Anastasia Sanidopoulos Mousis",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name an actor or actress whose name begins with B.",
+      "answers": 2716,
+      "gold": "Bec-Kana-Re Dos Santos Kaiapo",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name an actor or actress whose name begins with J.",
+      "answers": 3500,
+      "gold": "Jody Smith 'The Supertrainer'",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name an actor or actress whose name begins with M.",
+      "answers": 3500,
+      "gold": "Miguel Angel Varela Fimbres",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a bird whose English name begins with B.",
+      "answers": 1490,
+      "gold": "Buff-breasted Paradise Kingfisher",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a bird whose English name begins with C.",
+      "answers": 909,
+      "gold": "Chestnut-throated Monal-Partridge",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a bird whose English name begins with S.",
+      "answers": 1372,
+      "gold": "Streak-breasted Scimitar Babbler",
+      "source": "classic-extra/BRONNEN.txt (filtered source list)"
+    },
+    {
+      "question": "Name a book whose title begins with A.",
+      "answers": 681,
+      "gold": "Awakening the Buddha Within: Tibetan Wisdom for the Western World",
+      "source": "classic-extra/BRONNEN.txt: Goodbooks-10k"
+    },
+    {
+      "question": "Name a book whose title begins with S.",
+      "answers": 706,
+      "gold": "Systematic Theology: An Introduction to Biblical Doctrine",
+      "source": "classic-extra/BRONNEN.txt: Goodbooks-10k"
+    },
+    {
+      "question": "Name a book whose title begins with T.",
+      "answers": 3164,
+      "gold": "Two Years Before the Mast: A Sailor's Life at Sea",
+      "source": "classic-extra/BRONNEN.txt: Goodbooks-10k"
+    }
+  ],
+  "total_questions": 608,
+  "total_answers": 1034259,
+  "new_questions": 44
+}
