@@ -16,3 +16,6 @@ De ingezonden antwoorden van spelers zijn niet gebruikt om zeldzaamheid te berek
 
 Voorbeelden van gecontroleerde zeldzame begrippen:
 - Diamantstof: https://cloudatlas.wmo.int/en/diamond-dust.html
+
+## Extra vragen en antwoorden
+Nieuwe categorieën gebruiken de betekenisrelaties uit [Princeton WordNet 3.0](https://wordnet.princeton.edu/) gepaard met Nederlandse en Engelse schrijfvarianten uit [Open Dutch WordNet](https://omwn.org/); licenties staan in `krillion-data/`. Voor plaatsnamen wordt dezelfde [GeoNames](https://www.geonames.org/export/) momentopname gebruikt. Alledaagse vragen en veel van de opvallende 100-puntenkeuzes zijn redactioneel toegevoegd. Extra films, liedjes, spellen, spelers en andere grotere categorieën komen uit de vorige bijbehorende Classic-bronlijsten, beschreven in `classic-extra/BRONNEN.txt`. Databanklabels zijn niet allemaal handmatig nagekeken.

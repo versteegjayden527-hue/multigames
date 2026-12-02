@@ -1,1 +1,4 @@
-module.exports = require('./krillion-dive-scores')(require('./krillion-packs.json'));
+const applyDiveScores = require('./krillion-dive-scores');
+const packs = require('./krillion-packs.json');
+const classic = require('./krillion-classic-deep.json');
+module.exports = applyDiveScores({...packs, Classic: packs.Classic.concat(classic)});

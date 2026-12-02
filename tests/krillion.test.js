@@ -45,3 +45,14 @@ test('new translated prompts and wider Supercell rounds are playable',()=>{
     for(let i=0;i<20;i++) assert.ok(select(rows,Math.random,7).every(q=>Object.keys(q.a).length>=12));
  }
 });
+test('the split bank includes the expanded titles, new prompts and Dutch matches',()=>{
+ const raw = require('../krillion-packs.json');
+ const classic = require('../krillion-classic-deep.json');
+ assert.equal(packs.Classic.length,raw.Classic.length+classic.length);
+ const film=packs.Classic.find(q=>q.q==='Name a movie.');
+ assert.ok(Object.keys(film.a).length>=33000);
+ const camping=packs.Classic.find(q=>q.q==='Name something you find at a campsite.');
+ assert.equal(score(camping,'scheerlijnspanner')?.score,100);
+ const butterfly=packs.Classic.find(q=>q.q==='Name a type of butterfly.');
+ assert.equal(score(butterfly,'mourning cloak')?.score,100);
+});

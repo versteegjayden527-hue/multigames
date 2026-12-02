@@ -1,0 +1,19 @@
+{
+  "Classic": {
+    "new_questions": 92,
+    "new_answers": 40274,
+    "expanded_answers": 176455,
+    "total_questions": 759,
+    "total_answers": 1366136
+  },
+  "Clash Royale": {
+    "new_questions": 4,
+    "new_answers": 262,
+    "total_questions": 88,
+    "total_answers": 2533
+  },
+  "Brawl Stars": {
+    "total_questions": 81,
+    "total_answers": 4954
+  }
+}

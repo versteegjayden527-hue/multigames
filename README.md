@@ -10,13 +10,17 @@
 
 De server is een Node.js-webservice met WebSockets, geen statische website. Voor een nieuwe Render-service: Node.js 20+, build `npm ci`, start `npm start`. Gebruik voor adminfuncties de bestaande Render-omgevingsvariabele `ADMIN_PASSWORD`; zet geen wachtwoord in de bestanden of in GitHub.
 
+## Meer Krillion-vragen
+
+Upload **beide** databestanden: `krillion-packs.json` en `krillion-classic-deep.json`. Ze horen bij elkaar. De bijgevoegde server en spelpagina lezen ze allebei.
+
 ## Wat is veranderd?
 
 - Touchbediening in Shooters, Auto en Gun Simulator. De desktopbediening blijft beschikbaar.
 - Adminfuncties in Shooters en Gun Simulator. Online controleert de server of je bent ingelogd als eigenaar.
 - Krillion toont bij de duik leesbare puntenlijnen, een meebewegende diepteteller en een herkenbare landing. Na zeven vragen kun je iedere vraag openklappen en zoeken of filteren in de geaccepteerde antwoordlijst. Variantspellingen en vertalingen staan niet als aparte categorieën in die lijst.
 - In multiplayer blijven spelers na **Opnieuw duiken** in dezelfde kamer. De host kan de modus kiezen en een nieuw potje starten.
-- Deze versie heeft 667 Classic-vragen (+59), 81 Brawl Stars-vragen (+14) en 84 Clash Royale-vragen (+17), met in totaal meer dan 116.000 extra vermeldingen in de antwoordlijsten. Classic is nog niet op de gewenste 5.000 vragen. Elke vraag heeft één 100-puntenantwoord. Zeldzaamheid is ingeschat, niet gemeten bij spelers. Zie `KRILLION-UPDATE-BRONNEN.md`.
+- Meer tweetalige open vragen en uitgebreidere antwoordenlijsten. Zie `KRILLION-MEER-RAPPORT.json` voor de aantallen. Elke vraag heeft één 100-puntenantwoord. Zeldzaamheid is ingeschat, niet gemeten bij spelers.
 
 ## Lokaal spelen en testen
 
