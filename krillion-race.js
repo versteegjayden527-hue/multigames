@@ -1,6 +1,6 @@
 const selectRounds = require('./krillion-select.js');
 const matchAnswer = require('./krillion-autocorrect.js');
-const packs = require('./krillion-packs.json');
+const packs = require('./krillion-dive-scores')(require('./krillion-packs.json'));
 module.exports = function(io, options = {}) {
   const n = io.of('/krillion'), rooms = new Map();
   const roundMs = options.roundMs ?? 25000, transitionMs = options.transitionMs ?? 2300, openingMs = options.openingMs ?? 100;
@@ -8,7 +8,7 @@ module.exports = function(io, options = {}) {
   const reply = (ack, result) => { if(typeof ack === 'function') ack(result); };
   const current = s => rooms.get(s.data.code);
   function state(r) {
-    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,phase:r.phase,matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done})=>({id,name,depth,done}))});
+    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,phase:r.phase,...(r.phase==='finished' ? {review:r.questions.map(q=>({q:q.q,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done})=>({id,name,depth,done}))});
   }
   function leave(s) {
     const r = current(s); if(!r)return;
