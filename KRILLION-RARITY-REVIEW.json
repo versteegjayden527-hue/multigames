@@ -1,0 +1,5618 @@
+{
+  "questions": 698,
+  "changed": 589,
+  "byMode": {
+    "Classic": {
+      "questions": 564,
+      "changed": 478
+    },
+    "Brawl Stars": {
+      "questions": 67,
+      "changed": 61
+    },
+    "Clash Royale": {
+      "questions": 67,
+      "changed": 50
+    }
+  },
+  "methods": {
+    "editorial": 224,
+    "editorial-pool": 83,
+    "uncommon-form-heuristic": 133,
+    "corpus-frequency": 108,
+    "number-pattern": 16,
+    "game-editorial-and-usage-proxy": 134
+  },
+  "limitations": "Editorial and heuristic selections, not observed quiz-answer frequencies. Existing answer lists not revalidated. For games, selected recent gameplay usage as a partial proxy, not a proof of recall.",
+  "sources": [
+    "https://brawldeck.org/meta",
+    "https://deckroyale.gg/cards",
+    "TextBlob en-spelling.txt (local word frequency corpus)"
+  ],
+  "details": [
+    {
+      "mode": "Classic",
+      "question": "Name a country.",
+      "old": "iceland",
+      "new": "nauru",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal.",
+      "old": "badger",
+      "new": "tenrec",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job.",
+      "old": "farmer",
+      "new": "orthoptist",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a food.",
+      "old": "corn",
+      "new": "ugni",
+      "oldNewScore": 10,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a musical artist or band.",
+      "old": "journey",
+      "new": "ekseption",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city.",
+      "old": "seoul",
+      "new": "majuro",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game.",
+      "old": "braid",
+      "new": "pokemon ranger shadows of almia",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sport.",
+      "old": "karate",
+      "new": "luge",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a musical instrument.",
+      "old": "trumpet",
+      "new": "shakuhachi",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a bird.",
+      "old": "woodpecker",
+      "new": "whimbrel",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a mammal.",
+      "old": "otter",
+      "new": "potto",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a fruit.",
+      "old": "mangosteen",
+      "new": "ugni",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a tool used for building or repairs.",
+      "old": "vice",
+      "new": "awl",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can find in a kitchen.",
+      "old": "tongs",
+      "new": "pestle",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a fish.",
+      "old": "tilapia",
+      "new": "sculpin",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a dog breed.",
+      "old": "great dane",
+      "new": "basenji",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a body part.",
+      "old": "kidney",
+      "new": "spleen",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of tree.",
+      "old": "pear tree",
+      "new": "casuarina",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a vegetable or edible leafy green.",
+      "old": "moringa leaves",
+      "new": "scorzonera",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of pasta.",
+      "old": "lorighittas",
+      "new": "lorighittas",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from the original 151 Pokemon species.",
+      "old": "mew",
+      "new": "tangela",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Disney Animation or Pixar feature film.",
+      "old": "the good dinosaur",
+      "new": "make mine music",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Minecraft block.",
+      "old": "amethyst block",
+      "new": "purpur block",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Minecraft mob.",
+      "old": "strider",
+      "new": "endermite",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club that has played in the English Premier League.",
+      "old": "wimbledon",
+      "new": "oldham athletic",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a cheese.",
+      "old": "limburger",
+      "new": "limburger",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a month of the year.",
+      "old": "december",
+      "new": "september",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of bread.",
+      "old": "white bread",
+      "new": "pumpernickel",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of soup.",
+      "old": "mushroom soup",
+      "new": "ribollita",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of dance.",
+      "old": "jive",
+      "new": "jive",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a board game.",
+      "old": "battleship",
+      "new": "mancala",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of weather.",
+      "old": "blizzard",
+      "new": "sleet",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a piece of clothing.",
+      "old": "beanie",
+      "new": "waistcoat",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of footwear.",
+      "old": "hiking boots",
+      "new": "espadrilles",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of hat.",
+      "old": "helmet",
+      "new": "beret",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of vehicle.",
+      "old": "trolleybus",
+      "new": "trolleybus",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of flower.",
+      "old": "sunflower",
+      "new": "delphinium",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a herb used in cooking.",
+      "old": "sage",
+      "new": "chervil",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a spice.",
+      "old": "celery seed",
+      "new": "asafoetida",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of fabric.",
+      "old": "fleece",
+      "new": "lyocell",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of sandwich.",
+      "old": "tuna sandwich",
+      "new": "muffuletta",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of cake.",
+      "old": "marble cake",
+      "new": "chiffon cake",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of pizza topping.",
+      "old": "artichoke",
+      "new": "capers",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of reptile.",
+      "old": "alligator",
+      "new": "tuatara",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of insect.",
+      "old": "grasshopper",
+      "new": "caddisfly",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of ice cream flavor.",
+      "old": "ube",
+      "new": "black sesame",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of public transport.",
+      "old": "commuter rail",
+      "new": "funicular",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of school subject.",
+      "old": "english",
+      "new": "sociology",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of kitchen appliance.",
+      "old": "food processor",
+      "new": "ice cream maker",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of building.",
+      "old": "skyscraper",
+      "new": "synagogue",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of film genre.",
+      "old": "animation",
+      "new": "biographical",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of farm animal.",
+      "old": "rabbit",
+      "new": "quail",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of garden tool.",
+      "old": "trowel",
+      "new": "cultivator",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of hand tool.",
+      "old": "level",
+      "new": "rasp",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of power tool.",
+      "old": "circular saw",
+      "new": "planer",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of furniture.",
+      "old": "desk",
+      "new": "sideboard",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of room in a house.",
+      "old": "attic",
+      "new": "pantry",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of cleaning tool.",
+      "old": "scrubber",
+      "new": "squeegee",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of personal hygiene product.",
+      "old": "shampoo",
+      "new": "dental floss",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of jewelry.",
+      "old": "bangle",
+      "new": "cufflinks",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of hobby.",
+      "old": "cycling",
+      "new": "collecting stamps",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of camping equipment.",
+      "old": "matches",
+      "new": "mess kit",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of outdoor recreation.",
+      "old": "surfing",
+      "new": "orienteering",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of pet.",
+      "old": "gecko",
+      "new": "chinchilla",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of cooking method.",
+      "old": "sauteing",
+      "new": "blanching",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of egg dish.",
+      "old": "tamagoyaki",
+      "new": "tamagoyaki",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of breakfast food.",
+      "old": "bacon",
+      "new": "breakfast burrito",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of nonalcoholic drink.",
+      "old": "iced tea",
+      "new": "horchata",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of coffee drink.",
+      "old": "iced coffee",
+      "new": "ristretto",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of sauce.",
+      "old": "teriyaki",
+      "new": "hoisin",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of dessert.",
+      "old": "fruit salad",
+      "new": "trifle",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of candy.",
+      "old": "lollipop",
+      "new": "peanut brittle",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of pasta sauce.",
+      "old": "aglio e olio",
+      "new": "alla norma",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of fruit juice.",
+      "old": "orange juice",
+      "new": "guava juice",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of cookie or biscuit.",
+      "old": "oatmeal cookie",
+      "new": "snickerdoodle",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of pie.",
+      "old": "key lime pie",
+      "new": "mince pie",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of salad.",
+      "old": "coleslaw",
+      "new": "fattoush",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of sausage.",
+      "old": "frankfurter",
+      "new": "linguica",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of sandwich spread.",
+      "old": "marmalade",
+      "new": "tahini",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of jam or preserve flavor.",
+      "old": "blueberry",
+      "new": "quince",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a country in Europe.",
+      "old": "russia",
+      "new": "moldova",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a car brand.",
+      "old": "saab",
+      "new": "proton",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a fast food chain.",
+      "old": "quick",
+      "new": "quick",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something in a bathroom.",
+      "old": "shower curtain",
+      "new": "drain stopper",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something in a bedroom.",
+      "old": "laundry basket",
+      "new": "humidifier",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you take to school.",
+      "old": "compass",
+      "new": "protractor",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a social media platform.",
+      "old": "mastodon",
+      "new": "mastodon",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you see at a beach.",
+      "old": "driftwood",
+      "new": "driftwood",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chocolate bar brand.",
+      "old": "dove",
+      "new": "dove",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a soft drink brand.",
+      "old": "jarritos",
+      "new": "jarritos",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiplayer video game.",
+      "old": "deep rock galactic",
+      "new": "deep rock galactic",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a supermarket.",
+      "old": "yeast",
+      "new": "yeast",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a piece of playground equipment.",
+      "old": "spring rider",
+      "new": "spring rider",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sport played with a ball.",
+      "old": "korfball",
+      "new": "korfball",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can put on a pancake.",
+      "old": "cinnamon",
+      "new": "cinnamon",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a living room.",
+      "old": "vase",
+      "new": "coaster",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal that lives in water.",
+      "old": "manatee",
+      "new": "sculpin",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club from the Netherlands.",
+      "old": "telstar",
+      "new": "telstar",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can do on a rainy day indoors.",
+      "old": "sew",
+      "new": "sew",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a common sandwich filling.",
+      "old": "smoked salmon",
+      "new": "smoked salmon",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you see at a birthday party.",
+      "old": "pinata",
+      "new": "pinata",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a shoe brand.",
+      "old": "mizuno",
+      "new": "mizuno",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from Mario games.",
+      "old": "birdo",
+      "new": "birdo",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a park.",
+      "old": "gazebo",
+      "new": "gazebo",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a topping for fries.",
+      "old": "vinegar",
+      "new": "vinegar",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of shop.",
+      "old": "hardware store",
+      "new": "hardware store",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can see in the sky.",
+      "old": "comet",
+      "new": "comet",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of snack.",
+      "old": "rice cakes",
+      "new": "rice cakes",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you take on holiday.",
+      "old": "travel pillow",
+      "new": "travel pillow",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a streaming service.",
+      "old": "mubi",
+      "new": "mubi",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of pet accessory.",
+      "old": "clicker",
+      "new": "clicker",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chip brand.",
+      "old": "seabrook",
+      "new": "seabrook",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a clothing brand.",
+      "old": "armani",
+      "new": "issey miyake",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a supermarket chain.",
+      "old": "trader joes",
+      "new": "puregold",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a footballer.",
+      "old": "ruud van nistelrooy",
+      "new": "yui hasegawa",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a classroom.",
+      "old": "blinds",
+      "new": "blinds",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can put in a salad.",
+      "old": "vinegar",
+      "new": "pumpkin seeds",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a garage.",
+      "old": "flashlight",
+      "new": "reciprocating saw",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from SpongeBob SquarePants.",
+      "old": "dirty bubble",
+      "new": "dirty bubble",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can find on a desk.",
+      "old": "tablet",
+      "new": "envelope",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a fridge.",
+      "old": "cottage cheese",
+      "new": "cottage cheese",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a freezer.",
+      "old": "edamame",
+      "new": "edamame",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you wear in winter.",
+      "old": "snow boots",
+      "new": "snow boots",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you take to a swimming pool.",
+      "old": "earplugs",
+      "new": "earplugs",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find at a train station.",
+      "old": "information desk",
+      "new": "information desk",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a hospital.",
+      "old": "defibrillator",
+      "new": "defibrillator",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a cinema.",
+      "old": "subwoofer",
+      "new": "subwoofer",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a restaurant.",
+      "old": "coaster",
+      "new": "coaster",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a hotel room.",
+      "old": "luggage rack",
+      "new": "luggage rack",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find on a farm.",
+      "old": "silo",
+      "new": "silo",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find at a football stadium.",
+      "old": "press box",
+      "new": "press box",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a gym.",
+      "old": "step platform",
+      "new": "step platform",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a pencil case.",
+      "old": "fineliner",
+      "new": "craft knife",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a toolbox.",
+      "old": "center punch",
+      "new": "center punch",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you find in a garden.",
+      "old": "trellis",
+      "new": "trellis",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can put in a smoothie.",
+      "old": "flaxseed",
+      "new": "flaxseed",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can put in a burger.",
+      "old": "blue cheese",
+      "new": "kimchi",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can put in a taco.",
+      "old": "radish",
+      "new": "radish",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a fruit that can be red.",
+      "old": "prickly pear",
+      "new": "prickly pear",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal with four legs.",
+      "old": "armadillo",
+      "new": "armadillo",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal that can fly.",
+      "old": "kingfisher",
+      "new": "whimbrel",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal you might see at a zoo.",
+      "old": "tapir",
+      "new": "tapir",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sport played in water.",
+      "old": "freediving",
+      "new": "underwater rugby",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sport played with a racket.",
+      "old": "speed badminton",
+      "new": "strung racketball",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Nintendo video game series.",
+      "old": "excitebike",
+      "new": "excitebike",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Minecraft food item.",
+      "old": "rabbit stew",
+      "new": "chorus fruit",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from the Toy Story films.",
+      "old": "emperor zurg",
+      "new": "stinky pete",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from the Harry Potter films.",
+      "old": "oliver wood",
+      "new": "oliver wood",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from the Shrek films.",
+      "old": "kitty softpaws",
+      "new": "brogan",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from the main Super Mario games.",
+      "old": "petey piranha",
+      "new": "nabbit",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a type of shop you might find in a shopping mall.",
+      "old": "luggage shop",
+      "new": "luggage shop",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something that needs batteries.",
+      "old": "metronome",
+      "new": "metronome",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can recycle.",
+      "old": "printer cartridge",
+      "new": "printer cartridge",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you might give as a birthday present.",
+      "old": "photo album",
+      "new": "photo album",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can do at the beach.",
+      "old": "metal detecting",
+      "new": "metal detecting",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can draw with.",
+      "old": "graphite stick",
+      "new": "graphite stick",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can find in a library.",
+      "old": "microfilm",
+      "new": "microfilm",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can find at an airport.",
+      "old": "aircraft tug",
+      "new": "aircraft tug",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can find in a car.",
+      "old": "parcel shelf",
+      "new": "parcel shelf",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can find in a backpack.",
+      "old": "rain cover",
+      "new": "rain cover",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club.",
+      "old": "ferencvaros",
+      "new": "audace cerignola",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with C.",
+      "old": "californium",
+      "new": "copernicium",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with H.",
+      "old": "hassium",
+      "new": "hassium",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with S.",
+      "old": "seaborgium",
+      "new": "seaborgium",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with N.",
+      "old": "nobelium",
+      "new": "nihonium",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with P.",
+      "old": "plutonium",
+      "new": "protactinium",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a theme park.",
+      "old": "bobbejaanland",
+      "new": "liseberg",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a game console.",
+      "old": "ps vita",
+      "new": "sega saturn",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a national football team.",
+      "old": "qatar",
+      "new": "new caledonia",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Pokémon.",
+      "old": "florges",
+      "new": "bruxish",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name.",
+      "old": "moritz",
+      "new": "atenulf",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name.",
+      "old": "hans-michael",
+      "new": "heinz-jürgen",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name.",
+      "old": "anja",
+      "new": "ruxanda",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname.",
+      "old": "haugland",
+      "new": "haugland",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname used in the Netherlands.",
+      "old": "van duyvenvoorde",
+      "new": "robbrechts bruijne",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name used in the United States.",
+      "old": "kaitlyn",
+      "new": "johnathan",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname used in the United States.",
+      "old": "rogers",
+      "new": "blankenship",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name used in Germany.",
+      "old": "cynthia",
+      "new": "ingetraud",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name used in Spain.",
+      "old": "ceferino",
+      "new": "ezequiel",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname used in Spain.",
+      "old": "llamas",
+      "new": "isern",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name beginning with A.",
+      "old": "agripina",
+      "new": "abdulkadir",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name beginning with C.",
+      "old": "cipriana",
+      "new": "crescencia",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name beginning with E.",
+      "old": "eugen",
+      "new": "esperanza",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name beginning with M.",
+      "old": "mar",
+      "new": "malgorzata",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name beginning with S.",
+      "old": "stein",
+      "new": "szilveszter",
+      "oldNewScore": 60,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with B.",
+      "old": "bergeron",
+      "new": "brandstetter",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with C.",
+      "old": "celmiņa",
+      "new": "canevascini",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with D.",
+      "old": "dima",
+      "new": "dudo",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with H.",
+      "old": "hope",
+      "new": "huijzing",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with L.",
+      "old": "lelièvre",
+      "new": "lamborghini",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with M.",
+      "old": "mészáros",
+      "new": "mcentaggart",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with P.",
+      "old": "peško",
+      "new": "pudjiastuti",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with R.",
+      "old": "roach",
+      "new": "randazzo",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname beginning with S.",
+      "old": "østergaard",
+      "new": "spallanzani",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name ending in A.",
+      "old": "conchita",
+      "new": "alexandrina",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name ending in E.",
+      "old": "malte",
+      "new": "gustavo henrique",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name ending in N.",
+      "old": "jaclyn",
+      "new": "sebastiaan",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name ending in R.",
+      "old": "uğur",
+      "new": "françois-xavier",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name ending in S.",
+      "old": "matúš",
+      "new": "jean-jacques",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s name ending in A.",
+      "old": "anica",
+      "new": "agnieszka",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s name ending in E.",
+      "old": "adriane",
+      "new": "friedlinde",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village.",
+      "old": "kundla",
+      "new": "olba",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Europe.",
+      "old": "olba",
+      "new": "olba",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands.",
+      "old": "parrega",
+      "new": "parrega",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Italy.",
+      "old": "sizzano",
+      "new": "sizzano",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Denmark.",
+      "old": "sunds",
+      "new": "sunds",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word.",
+      "old": "chandeliers",
+      "new": "telecommunication",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun.",
+      "old": "waterway",
+      "new": "disqualification",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb.",
+      "old": "succumbs",
+      "new": "interconnected",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective.",
+      "old": "proficient",
+      "new": "disproportionate",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adverb.",
+      "old": "ardently",
+      "new": "philosophically",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with A.",
+      "old": "allowances",
+      "new": "authoritatively",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with B.",
+      "old": "beacon",
+      "new": "beneficiaries",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with C.",
+      "old": "chaplain",
+      "new": "circumspection",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with D.",
+      "old": "deterred",
+      "new": "disorganization",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with E.",
+      "old": "epiphany",
+      "new": "embarrassments",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with F.",
+      "old": "fashions",
+      "new": "fibrillation",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with G.",
+      "old": "godmother",
+      "new": "generalizations",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with H.",
+      "old": "hustling",
+      "new": "hallucinations",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with I.",
+      "old": "ideological",
+      "new": "inappropriately",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with L.",
+      "old": "lyric",
+      "new": "longshoremen",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with M.",
+      "old": "marvelously",
+      "new": "mathematicians",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with P.",
+      "old": "perpetuating",
+      "new": "philanthropist",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with R.",
+      "old": "reeling",
+      "new": "reconsideration",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with S.",
+      "old": "shoveled",
+      "new": "sentimentality",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with T.",
+      "old": "temperamental",
+      "new": "thoughtfulness",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word beginning with W.",
+      "old": "wrack",
+      "new": "wholeheartedly",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in D.",
+      "old": "feathered",
+      "new": "industrialized",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in E.",
+      "old": "presentable",
+      "new": "interchangeable",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in G.",
+      "old": "reinstating",
+      "new": "disintegrating",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in L.",
+      "old": "optional",
+      "new": "inconsequential",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in N.",
+      "old": "liaison",
+      "new": "nonintervention",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in R.",
+      "old": "bidder",
+      "new": "perpendicular",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in S.",
+      "old": "casualties",
+      "new": "ineffectiveness",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in T.",
+      "old": "dost",
+      "new": "discouragement",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word ending in Y.",
+      "old": "ungodly",
+      "new": "respectability",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 4 letters.",
+      "old": "taxi",
+      "new": "wand",
+      "oldNewScore": 10,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 5 letters.",
+      "old": "tiers",
+      "new": "selle",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 6 letters.",
+      "old": "adrift",
+      "new": "expire",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 7 letters.",
+      "old": "prosaic",
+      "new": "prodigy",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 8 letters.",
+      "old": "treetops",
+      "new": "confront",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 9 letters.",
+      "old": "engulfing",
+      "new": "childless",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 10 letters.",
+      "old": "conductors",
+      "new": "borrowings",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing LL.",
+      "old": "gallon",
+      "new": "professionally",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing SS.",
+      "old": "assassinated",
+      "new": "reconnaissance",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing TH.",
+      "old": "rebirth",
+      "new": "authorization",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing SH.",
+      "old": "fashions",
+      "new": "overshadowing",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing CH.",
+      "old": "chemise",
+      "new": "archaeological",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing ING.",
+      "old": "whitening",
+      "new": "incapacitating",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a living language.",
+      "old": "ossetian",
+      "new": "ossetian",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Dutch word.",
+      "old": "hoe",
+      "new": "openlijk",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie.",
+      "old": "following",
+      "new": "make mine music",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a song.",
+      "old": "pennyroyal tea",
+      "new": "pennyroyal tea",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an actor or actress.",
+      "old": "barnard hughes",
+      "new": "barnard hughes",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson.",
+      "old": "johan olav koss",
+      "new": "johan olav koss",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element.",
+      "old": "oganesson",
+      "new": "oganesson",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with A.",
+      "old": "americium",
+      "new": "actinium",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with B.",
+      "old": "bohrium",
+      "new": "bohrium",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with M.",
+      "old": "moscovium",
+      "new": "meitnerium",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with F.",
+      "old": "flerovium",
+      "new": "flerovium",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a chemical element whose English name begins with T.",
+      "old": "tennessine",
+      "new": "thulium",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series.",
+      "old": "the legend of korra",
+      "new": "clarissa explains it all",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a film or TV series.",
+      "old": "how i met your father",
+      "new": "make mine music",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club.",
+      "old": "columbus blue jackets",
+      "new": "audace cerignola",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club or national football team.",
+      "old": "algeria",
+      "new": "new caledonia",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a game, including board games and video games.",
+      "old": "simcity 3000",
+      "new": "excitebike",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a song, musical artist or band.",
+      "old": "adele",
+      "new": "ekseption",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an actor, musician, band or sportsperson.",
+      "old": "itzy",
+      "new": "barnard hughes",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson or a sports team.",
+      "old": "yverdon-sport",
+      "new": "audace cerignola",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can eat or drink.",
+      "old": "lime juice",
+      "new": "canistel",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an object, tool or piece of equipment.",
+      "old": "scoreboard",
+      "new": "awl",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal or a plant.",
+      "old": "fir",
+      "new": "tenrec",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an animal, a physical object or something edible.",
+      "old": "gruyere",
+      "new": "tenrec",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium.",
+      "old": "peer",
+      "new": "aineffe",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands or Belgium.",
+      "old": "aineffe",
+      "new": "aineffe",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or municipality outside Europe.",
+      "old": "ipil",
+      "new": "ipil",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a province, state or other official region of a country.",
+      "old": "ibaraki",
+      "new": "matabeleland south",
+      "oldNewScore": 30,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name or type an emoji.",
+      "old": "fire engine",
+      "new": "abacus",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name used in Belgium.",
+      "old": "piet",
+      "new": "yolande",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname used in Italy.",
+      "old": "pastine",
+      "new": "pastine",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name used in Ireland.",
+      "old": "seana",
+      "new": "seana",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname used in Ireland.",
+      "old": "tansey",
+      "new": "tansey",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name used in Sweden.",
+      "old": "maria",
+      "new": "wilhelmina",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname used in the United Kingdom.",
+      "old": "hall",
+      "new": "forster",
+      "oldNewScore": 10,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a whole number from 1 to 1000.",
+      "old": "383",
+      "new": "193",
+      "oldNewScore": 85,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a three-digit number.",
+      "old": "891",
+      "new": "387",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a four-digit number.",
+      "old": "4896",
+      "new": "1357",
+      "oldNewScore": 60,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an even number from 1 to 2000.",
+      "old": "970",
+      "new": "1648",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an odd number from 1 to 2000.",
+      "old": "1665",
+      "new": "1745",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 3 from 1 to 3000.",
+      "old": "1134",
+      "new": "1842",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 4 from 1 to 4000.",
+      "old": "2804",
+      "new": "2036",
+      "oldNewScore": 60,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 5 from 1 to 5000.",
+      "old": "4785",
+      "new": "2715",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 6 from 1 to 6000.",
+      "old": "5280",
+      "new": "4752",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 7 from 1 to 7000.",
+      "old": "4032",
+      "new": "2618",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 8 from 1 to 8000.",
+      "old": "5664",
+      "new": "3976",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 9 from 1 to 9000.",
+      "old": "4950",
+      "new": "3879",
+      "oldNewScore": 85,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 10 from 1 to 10000.",
+      "old": "5620",
+      "new": "1260",
+      "oldNewScore": 60,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 12 from 1 to 12000.",
+      "old": "7704",
+      "new": "10572",
+      "oldNewScore": 60,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 15 from 1 to 15000.",
+      "old": "6120",
+      "new": "12705",
+      "oldNewScore": 30,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a multiple of 20 from 1 to 20000.",
+      "old": "17740",
+      "new": "16780",
+      "oldNewScore": 60,
+      "method": "number-pattern"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can eat or drink with the letter E in its name.",
+      "old": "campanelle",
+      "new": "campanelle",
+      "oldNewScore": 100,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club with the letter A in its name.",
+      "old": "cd alcoyano",
+      "new": "team altamura",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter A in its name.",
+      "old": "kristiane",
+      "new": "marja-leena",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter E in its name.",
+      "old": "la-roche-en-ardenne",
+      "new": "scherpenheuvel-zichem",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a footballer with the letter A in its name.",
+      "old": "nani",
+      "new": "andressa alves",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter O in its name.",
+      "old": "hoofddorp",
+      "new": "hazerswoude-rijndijk",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a food whose name is one word.",
+      "old": "hagelslag",
+      "new": "bilimbi",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job with the letter R in its name.",
+      "old": "environmental consultant",
+      "new": "radiation protection practitioner",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series whose title consists of at least two words.",
+      "old": "clarissa explains it all",
+      "new": "the adventures of pete & pete",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter I in its title.",
+      "old": "crimson peak",
+      "new": "melody time",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Pokémon with the letter O in its name.",
+      "old": "skiddo",
+      "new": "minior",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Dutch word containing the letter E.",
+      "old": "wie",
+      "new": "openlijk",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter R.",
+      "old": "gruff",
+      "new": "conversational",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a musical artist or band with the letter E in its name.",
+      "old": "the smashing pumpkins",
+      "new": "guru josh project",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an object, tool or piece of equipment whose name is one word.",
+      "old": "birdhouse",
+      "new": "caliper",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter S.",
+      "old": "starts",
+      "new": "discriminated",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun ending in S.",
+      "old": "liveliness",
+      "new": "administrators",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name ends in O.",
+      "old": "vezzano sul crostolo",
+      "new": "comezzano cizzago",
+      "oldNewScore": 60,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter A in its name.",
+      "old": "călin",
+      "new": "marcos vinicius",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an actor or actress with the letter A in its name.",
+      "old": "mandy moore",
+      "new": "peter mayhew",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter J in its name.",
+      "old": "jāzeps",
+      "new": "heinz-joachim",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter A in its name.",
+      "old": "kaulig racing",
+      "new": "fidelis andria",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter I.",
+      "old": "reconsider",
+      "new": "infrastructure",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter M in its title.",
+      "old": "microsoft flight simulator 2020",
+      "new": "pokemon ranger guardian signs",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with 6 letters.",
+      "old": "vidoni",
+      "new": "junitz",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson with the letter E in its name.",
+      "old": "marc cucurella",
+      "new": "jan-ove waldner",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can eat or drink whose name is one word.",
+      "old": "marmalade",
+      "new": "corzetti",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club with the letter E in its name.",
+      "old": "dunfermline athletic",
+      "new": "pergolettese",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter R in its name.",
+      "old": "beriye",
+      "new": "terezija",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter R in its name.",
+      "old": "zerkegem",
+      "new": "wasmes-audemez-briffoeil",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a footballer whose name consists of at least two words.",
+      "old": "florian wirtz",
+      "new": "ona batlle",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter I in its name.",
+      "old": "hardinxveld-giessendam",
+      "new": "winterswijk kotten",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a food with the letter A in its name.",
+      "old": "radiatori",
+      "new": "malloreddus",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job with the letter T in its name.",
+      "old": "site engineer",
+      "new": "occupational hygienist",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter I in its title.",
+      "old": "the powerpuff girls",
+      "new": "the wild thornberrys",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter A in its title.",
+      "old": "castle in the sky",
+      "new": "saludos amigos",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Pokémon whose name is one word.",
+      "old": "steenee",
+      "new": "pyukumuku",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter U.",
+      "old": "laborious",
+      "new": "communicative",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an object, tool or piece of equipment with the letter A in its name.",
+      "old": "saltshaker",
+      "new": "pruning shears",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter F.",
+      "old": "flamed",
+      "new": "foreshadowed",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun with 5 letters.",
+      "old": "creed",
+      "new": "bobby",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name begins with G.",
+      "old": "goutroux",
+      "new": "gaurain-ramecroix",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter K in its name.",
+      "old": "eskinalp",
+      "new": "cakrabirawa",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an actor or actress whose name consists of at least two words.",
+      "old": "rock hudson",
+      "new": "terry gilliam",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with 4 letters.",
+      "old": "oluş",
+      "new": "jost",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter R in its name.",
+      "old": "glasgow warriors",
+      "new": "yverdon-sport",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter S.",
+      "old": "reconstructed",
+      "new": "eccentricities",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter E in its title.",
+      "old": "pokémon yellow",
+      "new": "earthbound",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter G in its name.",
+      "old": "bottigliero",
+      "new": "leonhartsberger",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson with the letter A in its name.",
+      "old": "kieran tierney",
+      "new": "ma lin",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name something you can eat or drink with the letter A in its name.",
+      "old": "saltimbocca",
+      "new": "doro wat",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club with the letter R in its name.",
+      "old": "saarbrücken",
+      "new": "barletta",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter I in its name.",
+      "old": "meyhanim",
+      "new": "marja-liisa",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter N in its name.",
+      "old": "olen",
+      "new": "hérinnes-lez-pecq",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter K in its name.",
+      "old": "bakel",
+      "new": "sint-maartensdijk",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job with the letter I in its name.",
+      "old": "orthoptist",
+      "new": "control and instrumentation engineer",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter H in its title.",
+      "old": "ned's declassified school survival guide",
+      "new": "moesha",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter L in its title.",
+      "old": "hotel transylvania transformania",
+      "new": "the three caballeros",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Pokémon with the letter E in its name.",
+      "old": "revavroom",
+      "new": "dhelmise",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter G.",
+      "old": "grotesque",
+      "new": "organizational",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an object, tool or piece of equipment with the letter E in its name.",
+      "old": "motor scooter",
+      "new": "spirit level",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb beginning with C.",
+      "old": "choke",
+      "new": "consolidating",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter P.",
+      "old": "scrape",
+      "new": "implementation",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name is one word.",
+      "old": "dyat‚äôkovo",
+      "new": "broekhuizenvorst",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter N in its name.",
+      "old": "hunter",
+      "new": "luiz henrique",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an actor or actress with the letter E in its name.",
+      "old": "lea seydoux",
+      "new": "peter van den begin",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter K in its name.",
+      "old": "bekbay",
+      "new": "maksimiljan",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter E in its name.",
+      "old": "alfa romeo f1 team",
+      "new": "saarbrücken",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter E.",
+      "old": "detour",
+      "new": "overwhelmingly",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter A in its title.",
+      "old": "the legend of zelda twilight princess",
+      "new": "jet set radio",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname ending in E.",
+      "old": "cosgrove",
+      "new": "cosgrove",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson with the letter O in its name.",
+      "old": "carli lloyd",
+      "new": "timo boll",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club whose name consists of at least two words.",
+      "old": "vejle bk",
+      "new": "kolding if",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter N in its name.",
+      "old": "annica",
+      "new": "purificación",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter S in its name.",
+      "old": "vivegnis",
+      "new": "strépy-bracquegnies",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter D in its name.",
+      "old": "noordhorn",
+      "new": "winterswijk woold",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job whose name consists of at least two words.",
+      "old": "scientist, biomedical",
+      "new": "planning and development surveyor",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter R in its title.",
+      "old": "horrible histories",
+      "new": "as told by ginger",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter O in its title.",
+      "old": "balto",
+      "new": "the adventures of ichabod and mr. toad",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Pokémon with the letter R in its name.",
+      "old": "revavroom",
+      "new": "crabominable",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter D.",
+      "old": "damaging",
+      "new": "discriminatory",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an object, tool or piece of equipment with the letter R in its name.",
+      "old": "prayer rug",
+      "new": "center punch",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter D.",
+      "old": "deter",
+      "new": "misunderstood",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter M.",
+      "old": "chairman",
+      "new": "improvisations",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name ends in T.",
+      "old": "grevenbicht",
+      "new": "morlanwelz-mariemont",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name ending in N.",
+      "old": "nolan",
+      "new": "bayzettin",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an actor or actress with the letter N in its name.",
+      "old": "halina reijn",
+      "new": "sven de ridder",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with 7 letters.",
+      "old": "nichole",
+      "new": "jędrzej",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter S in its name.",
+      "old": "sc verl",
+      "new": "pergolettese",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter B.",
+      "old": "bail",
+      "new": "uncontrollably",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter L in its title.",
+      "old": "wasteland",
+      "new": "pokemon ranger shadows of almia",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter E in its name.",
+      "old": "argenti",
+      "new": "devereaux deaueroux",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson whose name consists of at least two words.",
+      "old": "paulo ferreira",
+      "new": "johan olav koss",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a football club with the letter N in its name.",
+      "old": "kolding if",
+      "new": "yverdon-sport",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name ending in A.",
+      "old": "bruna",
+      "new": "zsuzsanna",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter U in its name.",
+      "old": "neufmaison",
+      "new": "steenhuize-wijnhuize",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter S in its name.",
+      "old": "heelsum",
+      "new": "wijk bij duurstede",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job with the letter A in its name.",
+      "old": "teaching laboratory technician",
+      "new": "conservation officer, nature",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter L in its title.",
+      "old": "george lopez",
+      "new": "horrible histories",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter T in its title.",
+      "old": "bedtime stories",
+      "new": "the secret of nimh",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a Pokémon with the letter A in its name.",
+      "old": "cinderace",
+      "new": "relicanth",
+      "oldNewScore": 10,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter A.",
+      "old": "affable",
+      "new": "irreconcilable",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb ending in D.",
+      "old": "thundered",
+      "new": "incapacitated",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter L.",
+      "old": "bully",
+      "new": "disinclination",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter Z in its name.",
+      "old": "rezzoaglio",
+      "new": "valmozzola stazione",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter H in its name.",
+      "old": "albrecht",
+      "new": "christoffer",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter H in its name.",
+      "old": "udarsh",
+      "new": "joão guilherme",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter N in its name.",
+      "old": "kansas city chiefs",
+      "new": "fidelis andria",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word with 11 letters.",
+      "old": "captivating",
+      "new": "subscribers",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game whose title consists of at least two words.",
+      "old": "contraband police",
+      "new": "f-zero gx",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname ending in A.",
+      "old": "oja",
+      "new": "passalacqua",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson with the letter R in its name.",
+      "old": "keira walsh",
+      "new": "jan-ove waldner",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with 7 letters.",
+      "old": "nazende",
+      "new": "zsanett",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium whose name ends in E.",
+      "old": "la-roche-en-ardenne",
+      "new": "glabbeek-zuurbemde",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter N in its name.",
+      "old": "stavoren",
+      "new": "hardinxveld-giessendam",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a job with the letter E in its name.",
+      "old": "event organiser",
+      "new": "geographical information systems officer",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter S in its title.",
+      "old": "pretty little liars: original sin",
+      "new": "wayward pines",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter E in its title.",
+      "old": "the banshees of inisherin",
+      "new": "fun and fancy free",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter I.",
+      "old": "dispassionate",
+      "new": "conspiratorial",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter P.",
+      "old": "pinned",
+      "new": "participating",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter Y.",
+      "old": "youths",
+      "new": "profitability",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter W in its name.",
+      "old": "siegerswoude",
+      "new": "winterswijk henxel",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name ending in O.",
+      "old": "hans-otto",
+      "new": "luiz fernando",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter C in its name.",
+      "old": "cheryl",
+      "new": "jean-françois",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter L in its name.",
+      "old": "pergolettese",
+      "new": "team altamura",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter D.",
+      "old": "shipbuilding",
+      "new": "accommodations",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter O in its title.",
+      "old": "pokémon ultra moon",
+      "new": "hob",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter T in its name.",
+      "old": "den teuling",
+      "new": "martinkovičová",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson with the letter N in its name.",
+      "old": "ben white",
+      "new": "ma lin",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter S in its name.",
+      "old": "kjersti",
+      "new": "yashodhara",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter L in its name.",
+      "old": "vloesberg",
+      "new": "hemptinne-lez-florennes",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter A in its name.",
+      "old": "balkbrug",
+      "new": "westerhaar-vriezenveensewijk",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter A in its title.",
+      "old": "ultimate spider-man",
+      "new": "ned's declassified school survival guide",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter R in its title.",
+      "old": "notorious",
+      "new": "the black cauldron",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter E.",
+      "old": "inflated",
+      "new": "disconcerting",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb beginning with R.",
+      "old": "reject",
+      "new": "reverberating",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter B.",
+      "old": "rebel",
+      "new": "collaboration",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name ends in R.",
+      "old": "goor",
+      "new": "bhalswa jahangir pur",
+      "oldNewScore": 60,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter O in its name.",
+      "old": "ionuț",
+      "new": "luiz gustavo",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter V in its name.",
+      "old": "veda",
+      "new": "joão vitor",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter I in its name.",
+      "old": "ael limassol",
+      "new": "kolding if",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter W.",
+      "old": "swam",
+      "new": "untrustworthy",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter R in its title.",
+      "old": "pokemon ranger shadows of almia",
+      "new": "earthbound",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname ending in R.",
+      "old": "brandstetter",
+      "new": "hölzenbecher",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sportsperson with the letter I in its name.",
+      "old": "anderson silva",
+      "new": "timo boll",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with 8 letters.",
+      "old": "valerija",
+      "new": "ljiljana",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter H in its name.",
+      "old": "huizingen",
+      "new": "vaulx-lez-chimay",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands whose name ends in N.",
+      "old": "arriën",
+      "new": "nieuwlande coevorden",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter E in its title.",
+      "old": "cowboy bebop",
+      "new": "the critic",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter S in its title.",
+      "old": "neighbors 2 sorority rising",
+      "new": "the pagemaster",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective with 8 letters.",
+      "old": "rightful",
+      "new": "resonant",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb with 7 letters.",
+      "old": "usurped",
+      "new": "stemmed",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun beginning with C.",
+      "old": "counterattack",
+      "new": "congratulation",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name ends in E.",
+      "old": "san martino delle scale",
+      "new": "palazzolo acreide",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter R in its name.",
+      "old": "traian",
+      "new": "heinz-werner",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter Y in its name.",
+      "old": "aysoy",
+      "new": "heyvetullah",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter T in its name.",
+      "old": "renault f1 team",
+      "new": "barletta",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter F.",
+      "old": "prefers",
+      "new": "clarification",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter T in its title.",
+      "old": "total war pharaoh",
+      "new": "jet set radio",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with 10 letters.",
+      "old": "timmermans",
+      "new": "gianinazzi",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter G in its name.",
+      "old": "mahigül",
+      "new": "mariangela",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter G in its name.",
+      "old": "hingeon",
+      "new": "groot-bijgaarden",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands whose name is one word.",
+      "old": "nieuwebrug",
+      "new": "zuidoostbeemster",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter O in its title.",
+      "old": "love, death & robots",
+      "new": "hard knocks",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter H in its title.",
+      "old": "the devil wears prada",
+      "new": "the banshees of inisherin",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter P.",
+      "old": "impious",
+      "new": "precautionary",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter G.",
+      "old": "shying",
+      "new": "nationalizing",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun with 10 letters.",
+      "old": "receptions",
+      "new": "repression",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter C in its name.",
+      "old": "schiavon",
+      "new": "czechowice-dziedzice",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with 6 letters.",
+      "old": "wenzel",
+      "new": "jaiman",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter O in its name.",
+      "old": "aron",
+      "new": "gianfrancesco",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club whose name consists of at least two words.",
+      "old": "team spirit",
+      "new": "team altamura",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter V.",
+      "old": "elusive",
+      "new": "environmental",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter S in its title.",
+      "old": "street fighter v",
+      "new": "pokemon ranger guardian signs",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname ending in S.",
+      "old": "marques",
+      "new": "ariens ansems",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter U in its name.",
+      "old": "kahurangi",
+      "new": "hayrünnisa",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter M in its name.",
+      "old": "noville-sur-méhaigne",
+      "new": "chastre-villeroux-blanmont",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter R in its name.",
+      "old": "brunssum",
+      "new": "klazienaveen-noord",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter N in its title.",
+      "old": "austin & ally",
+      "new": "clarissa explains it all",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie whose title consists of at least two words.",
+      "old": "eat pray love",
+      "new": "melody time",
+      "oldNewScore": 85,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter C.",
+      "old": "acrimonious",
+      "new": "contemplative",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter L.",
+      "old": "calculate",
+      "new": "miscalculated",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun ending in Y.",
+      "old": "sherry",
+      "new": "inconsistency",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter Y in its name.",
+      "old": "malé ripňany",
+      "new": "žabokreky nad nitrou",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter I in its name.",
+      "old": "louis",
+      "new": "heinz-günther",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter P in its name.",
+      "old": "gaspar",
+      "new": "jean-baptiste",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a sports team or club with the letter O in its name.",
+      "old": "atlanta falcons",
+      "new": "pergolettese",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter K.",
+      "old": "hickory",
+      "new": "statesmanlike",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter I in its title.",
+      "old": "wild bastards",
+      "new": "excitebike",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter V in its name.",
+      "old": "o'devenny",
+      "new": "melicheríková",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter Y in its name.",
+      "old": "hayleigh",
+      "new": "gülnaziye",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter A in its name.",
+      "old": "koolskamp",
+      "new": "bienne-lez-happart",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter T in its name.",
+      "old": "vondelingenplaat rotterdam",
+      "new": "winterswijk ratum",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a TV or streaming series with the letter T in its title.",
+      "old": "the man in the high castle",
+      "new": "the adventures of pete & pete",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a movie with the letter N in its title.",
+      "old": "moneyball",
+      "new": "following",
+      "oldNewScore": 60,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective ending in E.",
+      "old": "discernible",
+      "new": "insupportable",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb with 9 letters.",
+      "old": "cultivate",
+      "new": "expelling",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter G.",
+      "old": "grid",
+      "new": "irregularities",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter J in its name.",
+      "old": "winterswijk ratum",
+      "new": "jastrzębie-zdrój",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter U in its name.",
+      "old": "fortunato",
+      "new": "buenaventura",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter I in its name.",
+      "old": "kalevi",
+      "new": "pedro henrique",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter H.",
+      "old": "sympathize",
+      "new": "unhesitatingly",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a video game with the letter N in its title.",
+      "old": "pokémon snap",
+      "new": "earthbound",
+      "oldNewScore": 30,
+      "method": "editorial-pool"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter S in its name.",
+      "old": "singer",
+      "new": "feichtenschlager",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter T in its name.",
+      "old": "teresia",
+      "new": "maj-britt",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter T in its name.",
+      "old": "plancenoit",
+      "new": "sint-joris-weert",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter U in its name.",
+      "old": "broekhuizenvorst",
+      "new": "sint maartensbrug",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter O.",
+      "old": "combative",
+      "new": "reconstructed",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter E.",
+      "old": "braved",
+      "new": "misunderstand",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter T.",
+      "old": "contentment",
+      "new": "preoccupations",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter V in its name.",
+      "old": "chvalová",
+      "new": "chvalová",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with 7 letters.",
+      "old": "atenulf",
+      "new": "lazzaro",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter T in its name.",
+      "old": "egbert",
+      "new": "anastazja",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter T.",
+      "old": "lets",
+      "new": "protectionists",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with 5 letters.",
+      "old": "leban",
+      "new": "jordá",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter E in its name.",
+      "old": "alberta",
+      "new": "kreszenz",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter I in its name.",
+      "old": "opprebais",
+      "new": "marche-lez-ecaussinnes",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter E in its name.",
+      "old": "eemshaven",
+      "new": "winterswijk brinkheurne",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter N.",
+      "old": "noxious",
+      "new": "complementary",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter O.",
+      "old": "soak",
+      "new": "commiserating",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter E.",
+      "old": "molecule",
+      "new": "discontinuance",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name begins with L.",
+      "old": "lumellogno",
+      "new": "lumezzane pieve",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with 5 letters.",
+      "old": "qasim",
+      "new": "aljaž",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name ending in O.",
+      "old": "eutimio",
+      "new": "bartolomeo",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter O.",
+      "old": "bedrooms",
+      "new": "ostentatiously",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter U in its name.",
+      "old": "gabud",
+      "new": "velazquez",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with the letter M in its name.",
+      "old": "romane",
+      "new": "jamie-leigh",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter B in its name.",
+      "old": "dourbes",
+      "new": "sint-huibrechts-lille",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter G in its name.",
+      "old": "garderen",
+      "new": "zevenbergschen hoek",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter M.",
+      "old": "unemployed",
+      "new": "unaccompanied",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter U.",
+      "old": "counteracted",
+      "new": "perpetuating",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter A.",
+      "old": "outlays",
+      "new": "congratulating",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village with the letter A in its name.",
+      "old": "čata",
+      "new": "czerwionka-leszczyny",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter L in its name.",
+      "old": "til",
+      "new": "gael henrique",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter Z in its name.",
+      "old": "özger",
+      "new": "heinz-georg",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter L.",
+      "old": "tangle",
+      "new": "intermittently",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter K in its name.",
+      "old": "lajčáková",
+      "new": "lajčáková",
+      "oldNewScore": 100,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name beginning with A.",
+      "old": "ana clara",
+      "new": "anunciación",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in Belgium with the letter O in its name.",
+      "old": "meyerode",
+      "new": "péronnes-lez-binche",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter H in its name.",
+      "old": "hee",
+      "new": "twijzelerheide",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter S.",
+      "old": "stubby",
+      "new": "unjustifiable",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb containing the letter V.",
+      "old": "deserves",
+      "new": "rediscovered",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter C.",
+      "old": "couches",
+      "new": "mathematician",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name begins with P.",
+      "old": "pszczyna",
+      "new": "parmezzana calzana",
+      "oldNewScore": 60,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter D in its name.",
+      "old": "derkay",
+      "new": "heinz dieter",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter S in its name.",
+      "old": "niks",
+      "new": "julio césar",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter P.",
+      "old": "epilepsy",
+      "new": "disproportionately",
+      "oldNewScore": 85,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname with the letter B in its name.",
+      "old": "berlusconi",
+      "new": "heissenberger",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name ending in E.",
+      "old": "merete",
+      "new": "clémentine",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter M in its name.",
+      "old": "tzummarum",
+      "new": "gasselternijveenschemond",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter T.",
+      "old": "discriminatory",
+      "new": "complimentary",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English verb beginning with D.",
+      "old": "drifted",
+      "new": "deteriorated",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English noun containing the letter H.",
+      "old": "pathology",
+      "new": "metamorphosis",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village whose name ends in Y.",
+      "old": "solčany",
+      "new": "libramont-chevigny",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a boy’s first name with the letter B in its name.",
+      "old": "ambrosio",
+      "new": "sebastijan",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a first name with the letter M in its name.",
+      "old": "madeleine",
+      "new": "hermann josef",
+      "oldNewScore": 30,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English word containing the letter N.",
+      "old": "bridging",
+      "new": "anniversaries",
+      "oldNewScore": 60,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a surname ending in T.",
+      "old": "wilmart",
+      "new": "nordqvist",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a girl’s first name with 5 letters.",
+      "old": "çisem",
+      "new": "jenni",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a city, town or village in the Netherlands with the letter L in its name.",
+      "old": "ammerstol",
+      "new": "winterswijk huppel",
+      "oldNewScore": 85,
+      "method": "uncommon-form-heuristic"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name an English adjective containing the letter L.",
+      "old": "leviathan",
+      "new": "undisciplined",
+      "oldNewScore": 30,
+      "method": "corpus-frequency"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a fictional character from a movie, TV series, book or video game.",
+      "old": "mama coco",
+      "new": "beric dondarrion",
+      "oldNewScore": 85,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a fictional character from a video game.",
+      "old": "zyg",
+      "new": "peppy hare",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Classic",
+      "question": "Name a character from an animated movie or series.",
+      "old": "mrs. potato head",
+      "new": "mole (wind in the willows)",
+      "oldNewScore": 60,
+      "method": "editorial"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a playable Brawl Stars brawler.",
+      "old": "surge",
+      "new": "cosmo",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Tank.",
+      "old": "darryl",
+      "new": "ash",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Assassin.",
+      "old": "mortis",
+      "new": "sam",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Support.",
+      "old": "byron",
+      "new": "ruffs",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Artillery.",
+      "old": "tick",
+      "new": "grom",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Marksman.",
+      "old": "mandy",
+      "new": "bonnie",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Controller.",
+      "old": "sirius",
+      "new": "cosmo",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose official class is Damage Dealer.",
+      "old": "spike",
+      "new": "lola",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler with a short-range main attack, including punches or close-range blasts.",
+      "old": "shade",
+      "new": "sam",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose main attack can be thrown over walls.",
+      "old": "juju",
+      "new": "willow",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a mode that has featured a shrinking poison cloud.",
+      "old": "knockout",
+      "new": "knockout",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a classic Showdown map.",
+      "old": "scorched stone",
+      "new": "scorched stone",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a classic Gem Grab map.",
+      "old": "deathcap trap",
+      "new": "deathcap trap",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a classic Brawl Ball map.",
+      "old": "sneaky fields",
+      "new": "goalkeeper's dream",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a classic Heist map.",
+      "old": "gg mortuary",
+      "new": "gg mortuary",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a classic Knockout map.",
+      "old": "deep end",
+      "new": "deep end",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a classic Hot Zone map.",
+      "old": "split",
+      "new": "parallel plays",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose main attack can pass through multiple enemies.",
+      "old": "shade",
+      "new": "ash",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you consider underrated.",
+      "old": "ziggy",
+      "new": "ruffs",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you consider overrated.",
+      "old": "ziggy",
+      "new": "eve",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you consider forgotten.",
+      "old": "ziggy",
+      "new": "otis",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think is popular.",
+      "old": "ziggy",
+      "new": "cosmo",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think takes a lot of skill.",
+      "old": "ruffs",
+      "new": "ollie",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think is easy to learn.",
+      "old": "buster",
+      "new": "ruffs",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would like to see buffed.",
+      "old": "otis",
+      "new": "lola",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would like to see nerfed.",
+      "old": "moe",
+      "new": "eve",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think has a great skin.",
+      "old": "cordelius",
+      "new": "grom",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think deserves more skins.",
+      "old": "lou",
+      "new": "sam",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you enjoy playing with friends.",
+      "old": "leon",
+      "new": "pearl",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you find annoying to face.",
+      "old": "belle",
+      "new": "ash",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think has a unique Super.",
+      "old": "carl",
+      "new": "otis",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose as your main.",
+      "old": "buster",
+      "new": "ruffs",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you think is difficult to counter.",
+      "old": "buster",
+      "new": "cosmo",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would recommend to a beginner.",
+      "old": "tick",
+      "new": "eve",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Gem Grab.",
+      "old": "otis",
+      "new": "lola",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Gem Grab.",
+      "old": "hank",
+      "new": "grom",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Brawl Ball.",
+      "old": "otis",
+      "new": "eve",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Brawl Ball.",
+      "old": "charlie",
+      "new": "ruffs",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Solo Showdown.",
+      "old": "vince",
+      "new": "sprout",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Solo Showdown.",
+      "old": "bibi",
+      "new": "pearl",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Duo Showdown.",
+      "old": "starr nova",
+      "new": "lola",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Duo Showdown.",
+      "old": "stu",
+      "new": "ash",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Heist.",
+      "old": "juju",
+      "new": "willow",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Heist.",
+      "old": "willow",
+      "new": "grom",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Knockout.",
+      "old": "barley",
+      "new": "sam",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Knockout.",
+      "old": "fang",
+      "new": "ruffs",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Hot Zone.",
+      "old": "trunk",
+      "new": "eve",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Hot Zone.",
+      "old": "rosa",
+      "new": "pearl",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Bounty.",
+      "old": "r-t",
+      "new": "ollie",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Bounty.",
+      "old": "maisie",
+      "new": "ash",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Wipeout.",
+      "old": "lou",
+      "new": "ruffs",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Wipeout.",
+      "old": "meeple",
+      "new": "lola",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would choose for Ranked.",
+      "old": "tara",
+      "new": "eve",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler you would avoid playing in Ranked.",
+      "old": "trunk",
+      "new": "otis",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a current or historical Brawl Stars game mode.",
+      "old": "wipeout",
+      "new": "payload",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a Brawl Stars mode you enjoy playing.",
+      "old": "bounty",
+      "new": "hunters",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a Brawl Stars mode you wish appeared more often.",
+      "old": "ranked",
+      "new": "payload",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a Brawl Stars mode you find challenging.",
+      "old": "big game",
+      "new": "trophy thieves",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler who can heal themselves or a teammate using an ability.",
+      "old": "gray",
+      "new": "ash",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler who can destroy walls using an ability.",
+      "old": "mandy",
+      "new": "gray",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler who can summon a creature or deploy an object.",
+      "old": "leon",
+      "new": "ruffs",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler who can jump or dash using their Super.",
+      "old": "darryl",
+      "new": "janet",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler whose main attack can hit several enemies in one shot.",
+      "old": "gale",
+      "new": "ash",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler in our December 1, 2026 BrawlDeck sample with a win rate above 55%.",
+      "old": "vince",
+      "new": "cosmo",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler in our December 1, 2026 BrawlDeck sample with a pick rate below 1%.",
+      "old": "starr nova",
+      "new": "cosmo",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler in our December 1, 2026 BrawlDeck sample with a win rate above 55% and pick rate below 1%.",
+      "old": "starr nova",
+      "new": "cosmo",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Brawl Stars",
+      "question": "Name a brawler in our December 1, 2026 BrawlDeck sample with a pick rate above 2%.",
+      "old": "squeak",
+      "new": "squeak",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a Clash Royale battle deck card.",
+      "old": "royal ghost",
+      "new": "barbarian hut",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop card.",
+      "old": "firecracker",
+      "new": "goblin machine",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that is not a spell.",
+      "old": "barbarians",
+      "new": "rune giant",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that is not a building.",
+      "old": "electro giant",
+      "new": "goblin machine",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that is not a Champion.",
+      "old": "royal giant",
+      "new": "goblin machine",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a ground troop.",
+      "old": "mega knight",
+      "new": "goblin machine",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a ground troop or building.",
+      "old": "princess",
+      "new": "barbarian hut",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card other than a Champion troop.",
+      "old": "zappies",
+      "new": "rune giant",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card other than a flying troop.",
+      "old": "zappies",
+      "new": "barbarian hut",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a ground troop or spell card.",
+      "old": "zappies",
+      "new": "void",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a non-Champion troop or building.",
+      "old": "zappies",
+      "new": "barbarian hut",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a non-Champion troop or spell.",
+      "old": "zappies",
+      "new": "goblin machine",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that targets buildings with its normal attack.",
+      "old": "rune giant",
+      "new": "rune giant",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a spell that directly damages enemy troops.",
+      "old": "goblin curse",
+      "new": "void",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that flies.",
+      "old": "flying machine",
+      "new": "flying machine",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a defensive building card.",
+      "old": "furnace",
+      "new": "barbarian hut",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a spirit troop card.",
+      "old": "heal spirit",
+      "new": "heal spirit",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a Champion troop card.",
+      "old": "goblinstein",
+      "new": "goblinstein",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 1 elixir.",
+      "old": "skeletons",
+      "new": "heal spirit",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 2 elixir.",
+      "old": "bats",
+      "new": "suspicious bush",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 3 elixir.",
+      "old": "void",
+      "new": "void",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 4 elixir.",
+      "old": "freeze",
+      "new": "rune giant",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 5 elixir.",
+      "old": "rascals",
+      "new": "cannon cart",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 6 elixir.",
+      "old": "elixir collector",
+      "new": "elixir collector",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with a base cost of 7 elixir.",
+      "old": "electro giant",
+      "new": "royal recruits",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that deploys multiple separate troops immediately.",
+      "old": "spear goblins",
+      "new": "zappies",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that carries a shield.",
+      "old": "guards",
+      "new": "royal recruits",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that uses a bow.",
+      "old": "princess",
+      "new": "magic archer",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that uses a sword.",
+      "old": "knight",
+      "new": "royal ghost",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that throws a projectile from the air.",
+      "old": "phoenix",
+      "new": "flying machine",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Goblin in its English name.",
+      "old": "goblin hut",
+      "new": "goblin machine",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Skeleton in its English name.",
+      "old": "skeleton king",
+      "new": "skeleton dragons",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Royal in its English name.",
+      "old": "royal recruits",
+      "new": "royal delivery",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Dragon in its English name.",
+      "old": "skeleton dragons",
+      "new": "skeleton dragons",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Giant in its English name.",
+      "old": "giant snowball",
+      "new": "rune giant",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Ice in its English name.",
+      "old": "ice golem",
+      "new": "ice golem",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Fire in its English name.",
+      "old": "fire spirit",
+      "new": "fire spirit",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Electro in its English name.",
+      "old": "electro wizard",
+      "new": "electro dragon",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Barbarian in its English name.",
+      "old": "elite barbarians",
+      "new": "barbarian hut",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Knight in its English name.",
+      "old": "knight",
+      "new": "golden knight",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Witch in its English name.",
+      "old": "night witch",
+      "new": "mother witch",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Prince in its English name.",
+      "old": "princess",
+      "new": "dark prince",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Barrel in its English name.",
+      "old": "skeleton barrel",
+      "new": "skeleton barrel",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Spirit in its English name.",
+      "old": "electro spirit",
+      "new": "heal spirit",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card with Tower in its English name.",
+      "old": "bomb tower",
+      "new": "bomb tower",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can produce skeletons after deployment.",
+      "old": "skeleton barrel",
+      "new": "skeleton barrel",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can produce goblins after deployment.",
+      "old": "goblin barrel",
+      "new": "goblin cage",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that deploys or summons bats.",
+      "old": "night witch",
+      "new": "night witch",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that has a death bomb.",
+      "old": "giant skeleton",
+      "new": "bomb tower",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can split into smaller units when defeated.",
+      "old": "golem",
+      "new": "elixir golem",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that uses a continuous ramping damage beam.",
+      "old": "inferno tower",
+      "new": "inferno dragon",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can stun enemies with electricity.",
+      "old": "electro wizard",
+      "new": "zappies",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that slows enemies with ice.",
+      "old": "ice wizard",
+      "new": "ice golem",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can knock back enemies with its normal attack or spell effect.",
+      "old": "fireball",
+      "new": "monk",
+      "oldNewScore": 10,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can pull enemy troops toward a location.",
+      "old": "tornado",
+      "new": "fisherman",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can heal friendly troops.",
+      "old": "battle healer",
+      "new": "heal spirit",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can charge toward enemies or buildings.",
+      "old": "prince",
+      "new": "battle ram",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can become invisible during its normal behavior.",
+      "old": "royal ghost",
+      "new": "suspicious bush",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that attacks by throwing bombs.",
+      "old": "bomb tower",
+      "new": "bomb tower",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a building that spawns troops.",
+      "old": "goblin hut",
+      "new": "barbarian hut",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a building with a long-range siege attack.",
+      "old": "x-bow",
+      "new": "mortar",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a spell that can be used to spawn troops.",
+      "old": "clone",
+      "new": "royal delivery",
+      "oldNewScore": 60,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a spell that changes troop movement or attack speed.",
+      "old": "earthquake",
+      "new": "earthquake",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that can attack both air and ground with its normal ranged attack.",
+      "old": "electro dragon",
+      "new": "flying machine",
+      "oldNewScore": 30,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that attacks only buildings and travels through the air.",
+      "old": "balloon",
+      "new": "lava hound",
+      "oldNewScore": 85,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a card that features a mounted rider.",
+      "old": "dark prince",
+      "new": "dark prince",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    },
+    {
+      "mode": "Clash Royale",
+      "question": "Name a troop that can damage multiple enemies with a melee swing.",
+      "old": "monk",
+      "new": "monk",
+      "oldNewScore": 100,
+      "method": "game-editorial-and-usage-proxy"
+    }
+  ]
+}
