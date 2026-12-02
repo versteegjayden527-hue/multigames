@@ -53,7 +53,19 @@ window.fredError=function(e,phase){console.error(phase,e);let p=document.getElem
 addEventListener('error',e=>{if(e.message)fredError(e.error||e.message,'JavaScript');else if(e.target?.tagName==='SCRIPT')fredError(e.target.src,'Script laden');},true);
 addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
 </script>
-<script src="/socket.io/socket.io.js"></script><style>@media(pointer:coarse){#btns{top:8px;bottom:auto;right:8px;gap:4px;flex-wrap:wrap;max-width:50%;justify-content:flex-end}#btns button{font-size:10px;padding:5px 7px}#help{display:none}#btns{display:none}}</style><style>@media(pointer:coarse){#fredTouch,#fredTouch *,#btns,#btns button,canvas{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent;touch-action:none} }</style></head>
+<script src="/socket.io/socket.io.js"></script><style>@media(pointer:coarse){#btns{top:8px;bottom:auto;right:8px;gap:4px;flex-wrap:wrap;max-width:50%;justify-content:flex-end}#btns button{font-size:10px;padding:5px 7px}#help{display:none}#btns{display:none}}</style><style>@media(pointer:coarse){#fredTouch,#fredTouch *,#btns,#btns button,canvas{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent;touch-action:none} }</style><style>@media(pointer:coarse){
+  #start { flex-direction:column; justify-content:flex-start; padding:10px; overflow:auto }
+  #start .box {max-height:initial;width:100%;max-width:540px}
+  #start .box p:not(:first-of-type){display:none}
+  #start .box h1 {font-size:clamp(20px,7vw,32px)}
+  #bar{bottom:calc(145px + env(safe-area-inset-bottom)); width:min(94vw,670px); gap:3px; justify-content:center}
+  #bar .slot{min-width:0;width:8%; padding:4px 1px}
+  #bar .nm{display:none}
+  
+  #start>.fredSideRoom {position:static!important;box-sizing:border-box;width:100%!important;max-width:540px;max-height:none!important;margin:10px auto 0}
+  .fredSideRoom input,.fredSideRoom select{box-sizing:border-box;width:min(100%,126px);margin:3px;font-size:16px}
+  .fredSideRoom button{font-size:13px;min-height:44px;padding:5px 9px;margin:2px}
+  }</style></head>
 <body>
 <div id="hud">
  <div id="stats" class="panel">
@@ -87,8 +99,14 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
 <script src="/vendor/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const ADMIN={aimbot:false,speed:false,fly:false,invincible:false,ammo:false,god:false,unlock:false,free:false,skins:false};
-addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;if(e.data&&e.data.type==='fredAdminGun'){Object.assign(ADMIN,e.data.flags||{});ADMIN.god=!!ADMIN.invincible;if(started){hud();if(curMenu==='shop')renderShop();if(curMenu==='chars')renderChars();}}});
+const ADMIN={aimbot:false,speed:false,fly:false,ammo:false,unlock:false,free:false,skins:false};
+window.FRED_GUN_TOOLS=ADMIN;
+addEventListener('message',e=>{
+ if(e.source!==parent||parent===window||e.origin!==location.origin||e.data?.type!=='fredAdminGun')return;
+ for(const tag of Object.keys(ADMIN))ADMIN[tag]=e.data.authenticated===true&&e.data.flags?.[tag]===true;
+ if(started){hud();if(curMenu==='shop')renderShop();if(curMenu==='chars')renderChars();}
+ dispatchEvent(new Event('fred-touch-refresh'));
+});
 if(!window.THREE){$('msg').textContent='Three.js kon niet laden. Zet je internet aan en vernieuw de pagina.';throw new Error('no THREE');}
 addEventListener('error',e=>{$('msg').textContent='Fout: '+e.message;});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -97,11 +115,11 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd8ff);scene.fog=new THREE.Fog(0x9bd8ff,70,230);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,300);
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));
+renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.25:2));renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));
 renderer.shadowMap.enabled=true;document.body.insertBefore(renderer.domElement,document.body.firstChild);
 const dom=renderer.domElement;
 scene.add(new THREE.HemisphereLight(0xffffff,0x5d7a4a,1.3));
-const sun=new THREE.DirectionalLight(0xfff3d6,1.4);sun.position.set(40,70,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sun=new THREE.DirectionalLight(0xfff3d6,1.4);sun.position.set(40,70,25);sun.castShadow=true;const shadowSize=matchMedia("(pointer:coarse)").matches?1024:2048;sun.shadow.mapSize.set(shadowSize,shadowSize);
 Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,far:200});scene.add(sun);
 const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 function box(x,y,z,sx,sy,sz,m,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
@@ -342,16 +360,16 @@ function updateShots(dt){
 
 
 // ---------- besturing ----------
-const keys={};let locked=false,down=null,flyDir=0;
+const keys={};let locked=false,down=null;
 const look=(dx,dy)=>{const s=scoped?.3:1;player.yaw-=dx*.0025*s;player.pitch=clamp(player.pitch-dy*.0025*s,-.5,.9);};
 addEventListener('keydown',e=>{
+ if(e.target?.closest?.('input,textarea,select'))return;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(e.code==='KeyB'&&!e.repeat&&started){openMenu('shop');return;}
  if(e.code==='KeyC'&&!e.repeat&&started){openMenu('chars');return;}
  if(shopOpen){if(e.code==='Escape')closeShop();return;}
  keys[e.code]=true;if(e.repeat)return;
- if(ADMIN.fly&&e.code==='Digit1'){flyDir=1;return;}
- if(ADMIN.fly&&e.code==='Digit2'){flyDir=-1;return;}
+ if(ADMIN.fly&&['Digit1','Digit2'].includes(e.code))return;
  if(e.code==='KeyF'&&!GUNS[sel].auto)fireGun();if(e.code==='KeyQ')cycle(1);if(e.code==='KeyZ')scopeOn=!scopeOn;
  if(/^Digit[0-9]$/.test(e.code) && !(ADMIN.fly&&(e.code==='Digit1'||e.code==='Digit2')))selectType((+e.code[5]+9)%10);
  if(e.code==='Space'&&started&&player.y<=.001&&!ADMIN.fly)player.vy=8;});
@@ -359,10 +377,11 @@ addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===dom;});
 dom.addEventListener('mousedown',e=>{if(!started||paused)return;if(e.button===2)scopeOn=true;down={x:e.clientX,y:e.clientY,moved:false,btn:e.button};
- if(!locked){try{const p=dom.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}}});
+ if(!locked&&!matchMedia('(pointer:coarse)').matches){try{const p=dom.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}}});
 addEventListener('mousemove',e=>{if(!started||paused)return;
  if(locked){look(e.movementX||0,e.movementY||0);return;}
  if(down){if(Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>4)down.moved=true;if(down.moved)look(e.movementX||0,e.movementY||0);}});
+addEventListener('fred-touch-look',e=>{if(started&&!paused&&e.detail.mode==='gun')look(e.detail.dx*2,e.detail.dy*2);});
 addEventListener('mouseup',e=>{if(e.button===2)scopeOn=false;if(down&&!down.moved&&down.btn===0&&!GUNS[sel].auto)fireGun();down=null;});
 dom.addEventListener('contextmenu',e=>e.preventDefault());
 $('bThrow').onclick=()=>fireGun();
@@ -379,7 +398,7 @@ const clock=new THREE.Clock();let frame=0,scoped=false;
 function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
  const sock=io();gunSocket=sock;const peers=new Map();let room=null,activeCode=null;
  const panel=document.createElement('div');panel.style.cssText='position:absolute;right:12px;top:80px;z-index:1000;background:#102038ed;color:white;padding:12px;border-radius:10px;font:13px Arial;width:260px;max-height:70vh;overflow:auto;pointer-events:auto';
- panel.innerHTML='<b>ONLINE ROOMS</b><br><input placeholder="Naam" maxlength="18"><input placeholder="Kamercode" maxlength="6"><select><option value="public">Openbaar</option><option value="private">Privé</option></select><br><button>Maak</button> <button>Join</button> <button>Verlaat</button><button>Zoek public rooms</button><button disabled>START</button><div></div><div></div>';root.appendChild(panel);panel.className='fredSideRoom';const syncPanel=()=>{const menu=document.getElementById('start');panel.style.display=menu&&getComputedStyle(menu).display==='none'?'none':'';};setInterval(syncPanel,100);syncPanel();
+ panel.innerHTML='<b>ONLINE ROOMS</b><br><input placeholder="Naam" maxlength="18"><input placeholder="Kamercode" maxlength="6"><select><option value="public">Openbaar</option><option value="private">Privé</option></select><br><button>Maak</button> <button>Join</button> <button>Verlaat</button><button>Zoek public rooms</button><button disabled>START</button><div></div><div></div>';panel.className='fredSideRoom';const startMenu=document.getElementById('start');(matchMedia('(pointer:coarse)').matches&&startMenu?startMenu:root).appendChild(panel);const syncPanel=()=>{const menu=document.getElementById('start');panel.style.display=menu&&getComputedStyle(menu).display==='none'?'none':'';};setInterval(syncPanel,100);syncPanel();
  const [name,join]=panel.querySelectorAll('input'),[make,enter,leave,search,start]=panel.querySelectorAll('button'),status=panel.children[panel.children.length-2],results=panel.lastChild;
  panel.addEventListener('keydown',e=>e.stopPropagation());panel.addEventListener('keyup',e=>e.stopPropagation());
  const refresh=()=>{if(sock.connected)sock.emit('side-list',{mode});};
@@ -406,7 +425,7 @@ function animate(){
   if(keys.KeyW)mv.add(fw);if(keys.KeyS)mv.sub(fw);if(keys.KeyD)mv.add(rt);if(keys.KeyA)mv.sub(rt);
   const moving=mv.lengthSq()>0;if(moving){mv.normalize();const sp=((keys.ShiftLeft||keys.ShiftRight)?10:6)*(ADMIN.speed?2.1:1);player.x+=mv.x*sp*dt;player.z+=mv.z*sp*dt;player.walk+=dt*(sp*1.7);}
   collide(player,.5);
-  if(!ADMIN.fly){player.vy-=22*dt;player.y=Math.max(0,player.y+player.vy*dt);if(player.y===0&&player.vy<0)player.vy=0;}else{player.vy=0;}if(ADMIN.fly&&((keys.Digit1?1:0)||(keys.Digit2?-1:0)||flyDir)&&keys.Space)player.y=clamp(player.y+((keys.Digit1?1:0)||(keys.Digit2?-1:0)||flyDir)*24*dt,0,25);
+  if(!ADMIN.fly){player.vy-=22*dt;player.y=Math.max(0,player.y+player.vy*dt);if(player.y===0&&player.vy<0)player.vy=0;}else{player.vy=0;}if(ADMIN.fly){const vertical=(keys.Digit1||keys.Space?1:0)-(keys.Digit2||keys.ControlLeft?1:0);player.y=clamp(player.y+vertical*24*dt,0,25);}
   if(player.throwAnim>0)player.throwAnim-=dt;
   cd=Math.max(0,cd-dt);
   npcAim();

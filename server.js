@@ -179,6 +179,7 @@ io.on("connection", (socket) => {
   socket.on("admin-logout", () => {
     socket.data.isAdmin = false;socket.data.adminTools={};
     adminSessions.delete(socket.id);
+    socket.emit("admin-logout-result");
   });
 
   socket.on("create-room", (data = {}) => {

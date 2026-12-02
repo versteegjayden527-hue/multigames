@@ -2,6 +2,7 @@
 function createDiveScene(canvas, counter, tierName) {
   const ctx = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const SETTLE_MS = 1540;
   const bands = [[10,'#e1edf4'],[30,'#80e8c6'],[60,'#83caff'],[85,'#d7adff'],[100,'#ffda79']];
   const sprite = document.createElement('canvas');
   sprite.width = 19; sprite.height = 16;
@@ -24,13 +25,13 @@ function createDiveScene(canvas, counter, tierName) {
   new ResizeObserver(resize).observe(canvas);
   function draw(now){
     frame=0;
-    const p=motion.matches?1:Math.min(1,Math.max(0,(now-start)/1480));
+    const p=motion.matches?1:Math.min(1,Math.max(0,(now-start)/SETTLE_MS));
     const eased=p*p*(3-2*p);
     shown=from+(target-from)*eased;
     if(Math.round(shown)!==last){ last=Math.round(shown); counter.textContent=last+' m'; }
     const t=motion.matches?0:now/1000;
     const anchor=h*.5, spacing=Math.max(.48,Math.min(1.05,h/660));
-    const surface=h*.43-shown*spacing;
+    const surface=h*.47-shown*spacing;
     const shade=Math.min(.76,shown/3400);
     const blue=ctx.createLinearGradient(0,0,0,h);
     blue.addColorStop(0,'rgb('+[25,65,91].map(v=>Math.round(v*(1-shade))).join(',')+')');
@@ -68,9 +69,13 @@ function createDiveScene(canvas, counter, tierName) {
         for(const [points,color] of bands){
           const y=anchor+(target-score*10+points*10-shown)*spacing;
           if(y<16||y>h-8)continue;
-          ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=points===score?2:1;
-          ctx.setLineDash(points===score?[]:[4,5]);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
-          ctx.fillText(tierName(points)+'  +'+points,right-4,y-(points===score && w<480 ? 19 : 7));
+          const reached=points===score && p>.86;
+          ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=reached?2.5:1;
+          ctx.globalAlpha=reached?1:.52;
+          ctx.setLineDash(reached?[]:[4,6]);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+          ctx.globalAlpha=reached?1:.85;
+          ctx.fillText(tierName(points)+'  +'+points+' pt',right-6,y-(reached && w<480 ? 23 : 8),Math.min(w*.38,190));
+          ctx.globalAlpha=1;
         }
         ctx.setLineDash([]);
       }
@@ -86,18 +91,21 @@ function createDiveScene(canvas, counter, tierName) {
         }
         ctx.globalAlpha=1;
       }
-      if(score>0 && answer){
-        const color=bands.find(band=>band[0]===score)[1];
+      if(score>0 && answer && p>.57){
+        const color=bands.find(band=>band[0]===score)?.[1] || '#e1edf4';
+        ctx.globalAlpha=motion.matches?1:Math.min(1,(p-.57)*4.5);
         ctx.font='bold 14px monospace';ctx.textAlign='center';
-        const width=Math.min(w*.58,ctx.measureText(answer).width+22);
-        const center=Math.min(w-width/2-6,Math.max(width/2+6,x));
-        ctx.fillStyle='#101f30';ctx.fillRect(center-width/2,y+22,width,26);
-        ctx.fillStyle=color;ctx.fillText(answer,center,y+40,width-12);
+        const width=Math.min(w*.66,Math.max(124,ctx.measureText(answer).width+26));
+        const center=Math.min(w-width/2-8,Math.max(width/2+8,x));
+        ctx.fillStyle='#0b1c2be8';ctx.fillRect(center-width/2,y+24,width,46);
+        ctx.fillStyle=color;ctx.fillText(tierName(score),center,y+41,width-12);
+        ctx.fillStyle='#eafaff';ctx.fillText(answer,center,y+59,width-12);
+        ctx.globalAlpha=1;
       }
       ctx.save();ctx.translate(x,y);ctx.rotate(score && !motion.matches ? .16*Math.sin(Math.PI*p):0);
       ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,-20,-17,40,34);ctx.restore();
     }
-    if(!motion.matches)schedule();
+    if(!motion.matches && (active || p<1))schedule();
   }
   motion.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
   return {

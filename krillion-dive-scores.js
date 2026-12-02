@@ -4,7 +4,7 @@ function applyDiveScores(packs) {
   "Name a tool used for building or repairs.": "plumb bob",
   "Name a body part.": "stapes",
   "Name a type of dance.": "bharatanatyam",
-  "Name a type of weather.": "thundersnow",
+  "Name a type of weather.": "diamond dust",
   "Name a type of hat.": "tam o'shanter",
   "Name a type of kitchen appliance.": "raclette grill",
   "Name a shoe brand.": "karhu"

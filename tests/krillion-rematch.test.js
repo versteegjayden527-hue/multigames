@@ -1,5 +1,5 @@
 const test=require('node:test');const assert=require('node:assert/strict');
-const install=require('../krillion-race');const packs=require('../krillion-packs.json');
+const install=require('../krillion-race');const packs=require('../krillion-load.cjs');
 // In-memory Socket.IO interface: exercise real server event handlers with two clients.
 function harness(){const sockets=[];let connect;const n={on:(ev,fn)=>{if(ev==='connection')connect=fn},to:code=>({emit:(ev,data)=>{for(const s of sockets)if(s.groups.has(code))s.events.push({ev,data})}})};install({of:()=>n},{roundMs:1000,transitionMs:1,openingMs:1});function add(id){const handlers={},s={id,data:{},groups:new Set(),events:[],on:(ev,fn)=>handlers[ev]=fn,join:c=>s.groups.add(c),leave:c=>s.groups.delete(c),send:(ev,data)=>{let response;handlers[ev](data,r=>response=r);return response},state:()=>s.events.filter(e=>e.ev==='state').at(-1)?.data,question:()=>s.events.filter(e=>e.ev==='question').at(-1)?.data};sockets.push(s);connect(s);return s;}return {add};}
 const wait=async(fn)=>{for(let i=0;i<150;i++){const x=fn();if(x)return x;await new Promise(r=>setTimeout(r,3));}throw Error('timed out')};

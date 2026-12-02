@@ -1,43 +1,23 @@
-# Fred's Madness – Online Multiplayer
+# Fred’s Madness
 
-Deze map bevat de aangepaste game en de Node.js-server voor online Shooters.
+## Eén keer uploaden via GitHub
 
-## Wat zit erin?
-- Privékamers met een code
-- Openbare kamers en snel deelnemen
-- Maximaal 4 spelers per kamer
-- Host kan een potje starten
-- Realtime synchronisatie van spelers, posities, wapens, schade en score
-- Bestaande singleplayer, lokale splitscreen en andere Fred's Madness-spellen blijven beschikbaar
+1. Download en **pak de ZIP uit**.
+2. Open de bestaande repository op GitHub, in de map met `package.json` en `index.html`.
+3. Kies **Add file → Upload files**. Sleep **de inhoud** van de uitgepakte map naar GitHub, inclusief de mappen `tests`, `krillion-data` en `classic-extra`. Upload niet de ZIP zelf of de omringende map.
+4. Commit de update op de branch die Render gebruikt. Laat bestaande bestanden staan.
+5. Als Render niet automatisch uitrolt: open de service en kies **Manual Deploy → Deploy latest commit**. Wacht tot de nieuwe deploy live staat.
 
-## Lokaal testen
-1. Installeer Node.js 20 of nieuwer.
-2. Open een terminal in deze map.
-3. Voer uit:
-   ```bash
-   npm install
-   npm start
-   ```
-4. Open `http://localhost:3000` in Chrome of Edge.
-5. Open dezelfde URL op een tweede computer in hetzelfde netwerk, of gebruik een publieke hosting-URL.
-6. In Shooters maak je een privékamer of openbare kamer aan. Je vriend voert de code in of kiest de openbare kamer. De host klikt op **START ONLINE POTJE**.
+De server is een Node.js-webservice met WebSockets, geen statische website. Voor een nieuwe Render-service: Node.js 20+, build `npm ci`, start `npm start`. Gebruik voor adminfuncties de bestaande Render-omgevingsvariabele `ADMIN_PASSWORD`; zet geen wachtwoord in de bestanden of in GitHub.
 
-## Online publiceren
-Upload deze volledige map naar een Node.js-host die WebSockets ondersteunt (bijvoorbeeld Render als Web Service):
-- Build command: `npm install`
-- Start command: `npm start`
-- Node versie: 20+
-- Voeg geen statische-site deployment toe; de Node-server moet blijven draaien en WebSocket-verbindingen accepteren.
+## Wat is veranderd?
 
-De game moet via de URL van deze server worden geopend. Open het HTML-bestand niet rechtstreeks met `file://`.
+- Touchbediening in Shooters, Auto en Gun Simulator. De desktopbediening blijft beschikbaar.
+- Adminfuncties in Shooters en Gun Simulator. Online controleert de server of je bent ingelogd als eigenaar.
+- Krillion toont bij de duik leesbare puntenlijnen, een meebewegende diepteteller en een herkenbare landing. Na zeven vragen kun je iedere vraag openklappen en zoeken of filteren in de geaccepteerde antwoordlijst. Variantspellingen en vertalingen staan niet als aparte categorieën in die lijst.
+- In multiplayer blijven spelers na **Opnieuw duiken** in dezelfde kamer. De host kan de modus kiezen en een nieuw potje starten.
+- Deze versie heeft 667 Classic-vragen (+59), 81 Brawl Stars-vragen (+14) en 84 Clash Royale-vragen (+17), met in totaal meer dan 116.000 extra vermeldingen in de antwoordlijsten. Classic is nog niet op de gewenste 5.000 vragen. Elke vraag heeft één 100-puntenantwoord. Zeldzaamheid is ingeschat, niet gemeten bij spelers. Zie `KRILLION-UPDATE-BRONNEN.md`.
 
-## Belangrijke technische noot
-Dit is een eerste speelbare multiplayer-basis. De server beheert kamers, spelerstoegang en relayeert positie- en hit-events. De hitdetectie zelf gebeurt nog op de client, dus dit is niet cheat-proof zoals een volledig server-authoritative shooter. Voor een publieke competitieve release is een server-authoritative simulatie en extra abuse-beveiliging de volgende stap.
+## Lokaal spelen en testen
 
-Update: 29 broad questions; scores are assigned, not measured. Brawl roster reference: https://brawls.wiki/brawlers/ and https://www.exitlag.com/blog/brawl-stars-brawlers/. Clash roster remains incomplete. Browser and device testing pending.
-
-## Krillion: rematch en Classic-uitbreiding (2 december 2026)
-- Na de einduitslag kiest een speler opnieuw duiken. Alle spelers blijven in dezelfde kamer. Alleen de host kiest de volgende modus (Classic, Brawl Stars, Clash Royale); de server synchroniseert de keuze. De gast ziet dezelfde modus. Start daarna de race opnieuw.
-- 44 nieuwe Classic-vragen, elk met minimaal 500 genormaliseerde antwoordlabels. De bestaande Classic-vragen zijn uitgebreid met beschikbare bronlijsten uit `classic-extra/` en `krillion-data/`. Nieuwe lettervragen accepteren exacte antwoorden; de taalvoorwaarde staat in de vraag. De eerder toegekende punten blijven behouden, nieuwe 100-puntenkeuzes zijn schattingen.
-- De bronbestanden en licenties zijn behouden; zie `CLASSIC-MODE-UPDATE-REPORT.json`, `classic-extra/BRONNEN.txt` en `krillion-data/BRONNEN.md`. De bronlabels zijn niet allemaal handmatig of online individueel geverifieerd; de aantallen betreffen antwoordvermeldingen per vraag, geen wereldwijd unieke feiten.
-- Test de actieve bank en gesimuleerde multiplayer-server met `npm test`. Dit is geen live browser- of Render-test.
+Gebruik Node.js 20 of nieuwer: `npm ci`, dan `npm start`. Open http://localhost:3000 in een browser. Open HTML-bestanden niet rechtstreeks vanaf je schijf. `npm test` test de actieve vragenbank en de rematch tussen twee spelers.
