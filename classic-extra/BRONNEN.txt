@@ -1,0 +1,17 @@
+Aanvulling op Freds_Madness_Classic_Expansion_2. De uitbreiding bevat alleen antwoordlabels. Namen, woorden en titels kunnen op meerdere vragen passen. Nieuwe antwoorden leveren 30 punten op. De oorspronkelijke scores staan in krillion-packs.json.
+
+Bronnen en selecties
+- GeoNames cities500 en countryInfo, https://www.geonames.org/export/ — huidige bewoonde plaatsen, met land- en continentfilter. Voor de stadsvraag minimaal 100.000 inwoners. Afgeleide data CC BY 4.0.
+- US Social Security Administration, https://www.ssa.gov/oact/babynames/limits.html — geregistreerde voornamen per geslacht.
+- Stichting OpenTaal, https://github.com/OpenTaal/opentaal-wordlist — alfabetische, gecontroleerde Nederlandse basiswoorden. Zie OpenTaal-LICENSE.txt.
+- Princeton WordNet 3.0 via NLTK — lemma's per woordsoort, letterfilters en naamwoorden binnen geselecteerde categorieën. Zie WordNet-LICENSE.txt.
+- BirdNET+ Taxonomy, https://birdnet.cornell.edu/taxonomy/download — Engelse vogelnamen uit soortrecords. Afgeleide data CC BY-SA 4.0.
+- O*NET 30.0, https://www.onetcenter.org/database.html — beroepstitels, zonder verzamelrubrieken. O*NET Resource Center, CC BY 4.0.
+- https://github.com/dcaribou/transfermarkt-datasets — spelers- en clubnamen.
+- https://github.com/rfordatascience/tidytuesday — namen uit olympics.csv (27 juli 2021), zonder kunstwedstrijden, Billboard en Spotify voor muziek.
+- https://github.com/sidooms/MovieTweetings — filmtitels.
+- TMDB 5000 Movie Dataset, https://github.com/carmengcm/TMDB_5000_Movie_Dataset_PythonAnalysis — namen uit de cast.
+- VGChartz via https://github.com/a-foote/VGsalesDashboard — gametitels.
+- https://github.com/PrismarineJS/minecraft-data — bloknamen in Minecraft Java 1.21.4.
+- Epicurious via https://github.com/travisdhuang/Epicurious_Recipes — recepttitels en gerechtcategorieën.
+- Open Food Facts — Engelse categorieën van voedingsmiddelen op basis van hun bovenliggende categorieën; afgeleide gegevens ODbL. https://world.openfoodfacts.org/data
