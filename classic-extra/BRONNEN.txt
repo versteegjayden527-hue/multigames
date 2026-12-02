@@ -15,3 +15,16 @@ Bronnen en selecties
 - https://github.com/PrismarineJS/minecraft-data — bloknamen in Minecraft Java 1.21.4.
 - Epicurious via https://github.com/travisdhuang/Epicurious_Recipes — recepttitels en gerechtcategorieën.
 - Open Food Facts — Engelse categorieën van voedingsmiddelen op basis van hun bovenliggende categorieën; afgeleide gegevens ODbL. https://world.openfoodfacts.org/data
+
+Uitbreiding 4 richt zich op de vragen die bij uitbreiding 3 nog geen bijkomende antwoorden kregen.
+- Achternamen: historische Amerikaanse Census-tabel zoals gepubliceerd in https://github.com/fivethirtyeight/data/tree/master/most-common-name (bestand surnames.csv). Ook gefilterd op de gevraagde beginletter.
+- Voor- en achternamen per land: spelersnamen uit transfermarkt-datasets met het opgegeven geboorteland.
+- Bordspellen: BoardGameGeek via TidyTuesday, 25 januari 2022. Selectie op bordmechanismen zoals een modulair speelbord, tegels of verplaatsingen op een raster.
+- Hondenrassen: AKC via TidyTuesday, 1 februari 2022.
+- Nationale voetbalteams: https://github.com/martj42/international_results. De selectie omvat teams die aan de geselecteerde internationale competities hebben deelgenomen.
+- Scala aan levende talen: ISO 639-3, individuele levende talen, via iso-codes. Nederlandse landnamen: Unicode CLDR via Intl.DisplayNames.
+- Minecraft: voedsel- en mobgegevens voor Java 1.21.4 van PrismarineJS.
+- Elementsymbolen: https://github.com/Bowserinator/Periodic-Table-JSON. Een symbool verwijst naar de bestaande elementnaam en behoudt de oorspronkelijke score.
+- Disney en Pixar: https://disneyanimation.com/films/ en https://www.pixar.com/feature-films/.
+- Boeken als cadeau en bibliotheektitels: https://github.com/zygmuntz/goodbooks-10k. Speltitels als cadeau: VGChartz via VGsalesDashboard.
+- Diverse alledaagse antwoorden zijn redactioneel toegevoegd, vooral in het Nederlands. Plaatsgebonden vragen accepteren voorwerpen die je er kunt aantreffen.

@@ -1,8 +1,12 @@
 (function(root){
   const additions = new WeakMap();
   const recent = new Map();
+  const aliases = new WeakMap();
   const normalize = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
   function attach(packs, parts) {
+    for (const question of packs.Classic) {
+      if (question.answerAliases) aliases.set(question.a, new Map(Object.entries(question.answerAliases)));
+    }
     for (const part of parts) {
       for (const [id, words] of Object.entries(part)) {
         const bank = packs.Classic[id].a;
@@ -13,6 +17,10 @@
     return packs;
   }
   function lookup(bank, normalized) {
+    const canonical = aliases.get(bank)?.get(normalized);
+    if (canonical && Object.hasOwn(bank,canonical)) {
+      return {answer:canonical, score:bank[canonical], key:normalized};
+    }
     if (!additions.has(bank)) return null;
     if (!recent.has(bank)) {
       if (recent.size >= 4) recent.delete(recent.keys().next().value);
