@@ -1,0 +1,183 @@
+{
+  "base": "Freds_Madness_Classic_Large_Expansion.zip",
+  "before_questions": 251,
+  "after_questions": 261,
+  "before_answers": 236755,
+  "after_answers": 242444,
+  "new_questions": [
+    {
+      "q": "Name a movie.",
+      "nl": "Noem een film.",
+      "answers": 554,
+      "exactOnly": false
+    },
+    {
+      "q": "Name a song.",
+      "nl": "Noem een liedje.",
+      "answers": 639,
+      "exactOnly": false
+    },
+    {
+      "q": "Name an actor or actress.",
+      "nl": "Noem een acteur of actrice.",
+      "answers": 784,
+      "exactOnly": false
+    },
+    {
+      "q": "Name a sportsperson.",
+      "nl": "Noem een sporter.",
+      "answers": 985,
+      "exactOnly": false
+    },
+    {
+      "q": "Name a chemical element.",
+      "nl": "Noem een chemisch element.",
+      "answers": 118,
+      "exactOnly": "element"
+    },
+    {
+      "q": "Name a chemical element whose English name begins with A.",
+      "nl": "Noem een chemisch element waarvan de Engelse naam begint met A.",
+      "answers": 7,
+      "exactOnly": "element"
+    },
+    {
+      "q": "Name a chemical element whose English name begins with B.",
+      "nl": "Noem een chemisch element waarvan de Engelse naam begint met B.",
+      "answers": 7,
+      "exactOnly": "element"
+    },
+    {
+      "q": "Name a chemical element whose English name begins with M.",
+      "nl": "Noem een chemisch element waarvan de Engelse naam begint met M.",
+      "answers": 7,
+      "exactOnly": "element"
+    },
+    {
+      "q": "Name a chemical element whose English name begins with F.",
+      "nl": "Noem een chemisch element waarvan de Engelse naam begint met F.",
+      "answers": 4,
+      "exactOnly": "element"
+    },
+    {
+      "q": "Name a chemical element whose English name begins with T.",
+      "nl": "Noem een chemisch element waarvan de Engelse naam begint met T.",
+      "answers": 11,
+      "exactOnly": "element"
+    }
+  ],
+  "expanded_questions": [
+    {
+      "q": "Name a musical artist or band.",
+      "before": 347,
+      "after": 744
+    },
+    {
+      "q": "Name a city.",
+      "before": 62,
+      "after": 838
+    },
+    {
+      "q": "Name a video game.",
+      "before": 637,
+      "after": 971
+    },
+    {
+      "q": "Name a Disney Animation or Pixar feature film.",
+      "before": 67,
+      "after": 92
+    },
+    {
+      "q": "Name something in a bedroom.",
+      "before": 15,
+      "after": 72
+    },
+    {
+      "q": "Name something you take to school.",
+      "before": 15,
+      "after": 66
+    },
+    {
+      "q": "Name something you see at a beach.",
+      "before": 14,
+      "after": 64
+    },
+    {
+      "q": "Name something you find in a supermarket.",
+      "before": 15,
+      "after": 124
+    },
+    {
+      "q": "Name something you find in a living room.",
+      "before": 14,
+      "after": 72
+    },
+    {
+      "q": "Name something you see at a birthday party.",
+      "before": 14,
+      "after": 63
+    },
+    {
+      "q": "Name something you find in a park.",
+      "before": 14,
+      "after": 64
+    },
+    {
+      "q": "Name something you take on holiday.",
+      "before": 14,
+      "after": 64
+    },
+    {
+      "q": "Name a footballer.",
+      "before": 262,
+      "after": 692
+    },
+    {
+      "q": "Name something you find in a garden.",
+      "before": 20,
+      "after": 76
+    },
+    {
+      "q": "Name something you can put in a burger.",
+      "before": 20,
+      "after": 58
+    },
+    {
+      "q": "Name something you can find in a backpack.",
+      "before": 20,
+      "after": 61
+    },
+    {
+      "q": "Name a chemical element whose English name begins with C.",
+      "before": 11,
+      "after": 12
+    },
+    {
+      "q": "Name a chemical element whose English name begins with N.",
+      "before": 7,
+      "after": 8
+    }
+  ],
+  "method": "Hand-curated lists from general knowledge, existing bank and RDKit periodic table. Web references consulted: AFI film catalog, Official Charts, IUPAC periodic table. Bulk external data download unavailable. Not an exhaustive or individually internet-verified answer bank. Scores are estimates; translations are partial.",
+  "sources": [
+    "https://www.afi.com/afi-lists/",
+    "https://aficatalog.afi.com/faq/",
+    "https://www.officialcharts.com/chart-news/biggest-songs-streaming-era/",
+    "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "RDKit Chem.GetPeriodicTable (local)"
+  ],
+  "notes": "Rarity estimates for new entries, not actual player data. Many answers are manually curated. Athlete list overlaps footballer list. No blanket guarantee of completeness.",
+  "classic_category_repairs": [
+    "Name a sport.",
+    "Name a musical instrument."
+  ],
+  "validation": {
+    "exact_answer_tests": 3116,
+    "targeted_tests": 177,
+    "all_classic_one_100_point_answer": true,
+    "new_broad_minimum_500": true,
+    "normalized_duplicates": 0,
+    "browser_tested": false,
+    "multiplayer_live_tested": false
+  }
+}

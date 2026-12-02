@@ -1,0 +1,2509 @@
+{
+  "base": "Freds_Madness_Classic_Expansion_2.zip",
+  "before_classic_questions": 261,
+  "after_classic_questions": 564,
+  "new_questions": [
+    {
+      "q": "Name a TV or streaming series.",
+      "nl": "Noem een tv-serie of streamingserie.",
+      "answers": 1227,
+      "topic": "series",
+      "source": "Hand-compiled real TV/streaming show titles, including animation and factual entertainment; not individually online verified.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a film or TV series.",
+      "nl": "Noem een film of tv-serie.",
+      "answers": 2406,
+      "topic": "series",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a sports team or club.",
+      "nl": "Noem een sportteam of sportclub.",
+      "answers": 1279,
+      "topic": "sport",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a football club or national football team.",
+      "nl": "Noem een voetbalclub of nationaal voetbalteam.",
+      "answers": 1128,
+      "topic": "sport",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a game, including board games and video games.",
+      "nl": "Noem een spel, bijvoorbeeld een bordspel of videogame.",
+      "answers": 1388,
+      "topic": "games",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a song, musical artist or band.",
+      "nl": "Noem een liedje, artiest of band.",
+      "answers": 1382,
+      "topic": "music",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name an actor, musician, band or sportsperson.",
+      "nl": "Noem een acteur, muzikant, band of sporter.",
+      "answers": 2510,
+      "topic": "people",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a sportsperson or a sports team.",
+      "nl": "Noem een sporter of sportteam.",
+      "answers": 2264,
+      "topic": "sport",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name something you can eat or drink.",
+      "nl": "Noem iets wat je kunt eten of drinken.",
+      "answers": 860,
+      "topic": "food",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name an object, tool or piece of equipment.",
+      "nl": "Noem een voorwerp, gereedschap of apparaat.",
+      "answers": 1023,
+      "topic": "daily",
+      "source": "Existing curated physical-object questions and selected ImageNet labels; some entries are specific types.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name an animal or a plant.",
+      "nl": "Noem een dier of plant.",
+      "answers": 982,
+      "topic": "nature",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name an animal, a physical object or something edible.",
+      "nl": "Noem een dier, een voorwerp of iets eetbaars.",
+      "answers": 2620,
+      "topic": "daily",
+      "source": "Existing ZIP plus supplementary lists; not individual online verification.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a city, town or village in Belgium.",
+      "nl": "Noem een stad of dorp in België.",
+      "answers": 2735,
+      "topic": "places",
+      "source": "Faker nl_BE real locality list.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands or Belgium.",
+      "nl": "Noem een stad of dorp in Nederland of België.",
+      "answers": 5134,
+      "topic": "places",
+      "source": "Faker NL and BE locality lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a city, town or municipality outside Europe.",
+      "nl": "Noem een stad, dorp of gemeente buiten Europa.",
+      "answers": 2964,
+      "topic": "places",
+      "source": "GeoNames sample and Faker municipality lists; exclude transcontinental countries from sample.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a province, state or other official region of a country.",
+      "nl": "Noem een provincie, staat of andere officiële regio van een land.",
+      "answers": 3771,
+      "topic": "places",
+      "source": "ISO 3166-2 via pycountry.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name or type an emoji.",
+      "nl": "Noem of typ een emoji.",
+      "answers": 1699,
+      "topic": "daily",
+      "source": "Faker Unicode glyph list cross-matched with Rich emoji short names; skin-tone variants not counted.",
+      "exactOnly": "emoji"
+    },
+    {
+      "q": "Name a first name used in Belgium.",
+      "nl": "Noem een voornaam die in België voorkomt.",
+      "answers": 978,
+      "topic": "names",
+      "source": "Faker localized first-name lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a surname used in Italy.",
+      "nl": "Noem een achternaam die in Italië voorkomt.",
+      "answers": 1163,
+      "topic": "names",
+      "source": "Faker localized surname lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a first name used in Ireland.",
+      "nl": "Noem een voornaam die in Ierland voorkomt.",
+      "answers": 783,
+      "topic": "names",
+      "source": "Faker localized first-name lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a surname used in Ireland.",
+      "nl": "Noem een achternaam die in Ierland voorkomt.",
+      "answers": 2302,
+      "topic": "names",
+      "source": "Faker localized surname lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a first name used in Sweden.",
+      "nl": "Noem een voornaam die in Zweden voorkomt.",
+      "answers": 980,
+      "topic": "names",
+      "source": "Faker localized first-name lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a surname used in the United Kingdom.",
+      "nl": "Noem een achternaam die in het Verenigd Koninkrijk voorkomt.",
+      "answers": 500,
+      "topic": "names",
+      "source": "Faker localized surname lists.",
+      "exactOnly": false
+    },
+    {
+      "q": "Name a whole number from 1 to 1000.",
+      "nl": "Noem een geheel getal van 1 t/m 1000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a three-digit number.",
+      "nl": "Noem een getal met drie cijfers.",
+      "answers": 900,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a four-digit number.",
+      "nl": "Noem een getal met vier cijfers.",
+      "answers": 9000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name an even number from 1 to 2000.",
+      "nl": "Noem een even getal van 1 t/m 2000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name an odd number from 1 to 2000.",
+      "nl": "Noem een oneven getal van 1 t/m 2000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 3 from 1 to 3000.",
+      "nl": "Noem een veelvoud van 3 van 1 t/m 3000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 4 from 1 to 4000.",
+      "nl": "Noem een veelvoud van 4 van 1 t/m 4000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 5 from 1 to 5000.",
+      "nl": "Noem een veelvoud van 5 van 1 t/m 5000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 6 from 1 to 6000.",
+      "nl": "Noem een veelvoud van 6 van 1 t/m 6000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 7 from 1 to 7000.",
+      "nl": "Noem een veelvoud van 7 van 1 t/m 7000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 8 from 1 to 8000.",
+      "nl": "Noem een veelvoud van 8 van 1 t/m 8000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 9 from 1 to 9000.",
+      "nl": "Noem een veelvoud van 9 van 1 t/m 9000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 10 from 1 to 10000.",
+      "nl": "Noem een veelvoud van 10 van 1 t/m 10000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 12 from 1 to 12000.",
+      "nl": "Noem een veelvoud van 12 van 1 t/m 12000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 15 from 1 to 15000.",
+      "nl": "Noem een veelvoud van 15 van 1 t/m 15000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name a multiple of 20 from 1 to 20000.",
+      "nl": "Noem een veelvoud van 20 van 1 t/m 20000.",
+      "answers": 1000,
+      "topic": "numbers",
+      "source": "Exhaustive enumeration of the stated integer range.",
+      "exactOnly": "number"
+    },
+    {
+      "q": "Name something you can eat or drink with the letter E in its name.",
+      "nl": "Noem iets wat je kunt eten of drinken met de letter E in de Engelse naam.",
+      "answers": 504,
+      "topic": "food",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a football club with the letter A in its name.",
+      "nl": "Noem een voetbalclub met de letter A in de naam.",
+      "answers": 625,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter A in its name.",
+      "nl": "Noem een meisjesnaam met de letter A in de naam.",
+      "answers": 3407,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter E in its name.",
+      "nl": "Noem een stad of dorp in België met de letter E in de naam.",
+      "answers": 2302,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a footballer with the letter A in its name.",
+      "nl": "Noem een voetballer met de letter A in de naam.",
+      "answers": 574,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter O in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter O in de naam.",
+      "answers": 949,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a food whose name is one word.",
+      "nl": "Noem iets eetbaars waarvan de Engelse naam uit één woord bestaat.",
+      "answers": 572,
+      "topic": "food",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a job with the letter R in its name.",
+      "nl": "Noem een beroep met de letter R in de Engelse naam.",
+      "answers": 583,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series whose title consists of at least two words.",
+      "nl": "Noem een tv- of streamingserie waarvan de titel uit minstens twee woorden bestaat.",
+      "answers": 926,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter I in its title.",
+      "nl": "Noem een film met de letter I in de titel.",
+      "answers": 756,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a Pokémon with the letter O in its name.",
+      "nl": "Noem een Pokémon met de letter O in de naam.",
+      "answers": 501,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a Dutch word containing the letter E.",
+      "nl": "Noem een Nederlands woord met de letter E.",
+      "answers": 625,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter R.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter R.",
+      "answers": 1586,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a musical artist or band with the letter E in its name.",
+      "nl": "Noem een artiest of band met de letter E in de naam.",
+      "answers": 502,
+      "topic": "music",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an object, tool or piece of equipment whose name is one word.",
+      "nl": "Noem een voorwerp, gereedschap of apparaat waarvan de Engelse naam uit één woord bestaat.",
+      "answers": 605,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter S.",
+      "nl": "Noem een Engels werkwoord met de letter S.",
+      "answers": 2171,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun ending in S.",
+      "nl": "Noem een Engels zelfstandig naamwoord dat op S eindigt.",
+      "answers": 3161,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name ends in O.",
+      "nl": "Noem een stad of dorp waarvan de naam op O eindigt.",
+      "answers": 6859,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter A in its name.",
+      "nl": "Noem een jongensnaam met de letter A in de naam.",
+      "answers": 3367,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an actor or actress with the letter A in its name.",
+      "nl": "Noem een acteur of actrice met de letter A in de naam.",
+      "answers": 635,
+      "topic": "people",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter J in its name.",
+      "nl": "Noem een voornaam met de letter J in de naam.",
+      "answers": 877,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter A in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter A in de naam.",
+      "answers": 876,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter I.",
+      "nl": "Noem een Engels woord met de letter I.",
+      "answers": 9748,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter M in its title.",
+      "nl": "Noem een videogame met de letter M in de titel.",
+      "answers": 510,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with 6 letters.",
+      "nl": "Noem een achternaam met 6 letters.",
+      "answers": 2898,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson with the letter E in its name.",
+      "nl": "Noem een sporter met de letter E in de naam.",
+      "answers": 716,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name something you can eat or drink whose name is one word.",
+      "nl": "Noem iets wat je kunt eten of drinken waarvan de Engelse naam uit één woord bestaat.",
+      "answers": 594,
+      "topic": "food",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a football club with the letter E in its name.",
+      "nl": "Noem een voetbalclub met de letter E in de naam.",
+      "answers": 647,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter R in its name.",
+      "nl": "Noem een meisjesnaam met de letter R in de naam.",
+      "answers": 1799,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter R in its name.",
+      "nl": "Noem een stad of dorp in België met de letter R in de naam.",
+      "answers": 1466,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a footballer whose name consists of at least two words.",
+      "nl": "Noem een voetballer waarvan de naam uit minstens twee woorden bestaat.",
+      "answers": 642,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter I in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter I in de naam.",
+      "answers": 950,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a food with the letter A in its name.",
+      "nl": "Noem iets eetbaars met de letter A in de Engelse naam.",
+      "answers": 541,
+      "topic": "food",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a job with the letter T in its name.",
+      "nl": "Noem een beroep met de letter T in de Engelse naam.",
+      "answers": 536,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter I in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter I in de titel.",
+      "answers": 690,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter A in its title.",
+      "nl": "Noem een film met de letter A in de titel.",
+      "answers": 817,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a Pokémon whose name is one word.",
+      "nl": "Noem een Pokémon waarvan de naam uit één woord bestaat.",
+      "answers": 995,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter U.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter U.",
+      "answers": 1054,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an object, tool or piece of equipment with the letter A in its name.",
+      "nl": "Noem een voorwerp, gereedschap of apparaat met de letter A in de Engelse naam.",
+      "answers": 605,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter F.",
+      "nl": "Noem een Engels werkwoord met de letter F.",
+      "answers": 562,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun with 5 letters.",
+      "nl": "Noem een Engels zelfstandig naamwoord met 5 letters.",
+      "answers": 1224,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name begins with G.",
+      "nl": "Noem een stad of dorp waarvan de naam met G begint.",
+      "answers": 1123,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter K in its name.",
+      "nl": "Noem een jongensnaam met de letter K in de naam.",
+      "answers": 810,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an actor or actress whose name consists of at least two words.",
+      "nl": "Noem een acteur of actrice waarvan de naam uit minstens twee woorden bestaat.",
+      "answers": 771,
+      "topic": "people",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with 4 letters.",
+      "nl": "Noem een voornaam met 4 letters.",
+      "answers": 1194,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter R in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter R in de naam.",
+      "answers": 821,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter S.",
+      "nl": "Noem een Engels woord met de letter S.",
+      "answers": 8829,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter E in its title.",
+      "nl": "Noem een videogame met de letter E in de titel.",
+      "answers": 917,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter G in its name.",
+      "nl": "Noem een achternaam met de letter G in de naam.",
+      "answers": 2155,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson with the letter A in its name.",
+      "nl": "Noem een sporter met de letter A in de naam.",
+      "answers": 795,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name something you can eat or drink with the letter A in its name.",
+      "nl": "Noem iets wat je kunt eten of drinken met de letter A in de Engelse naam.",
+      "answers": 564,
+      "topic": "food",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a football club with the letter R in its name.",
+      "nl": "Noem een voetbalclub met de letter R in de naam.",
+      "answers": 576,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter I in its name.",
+      "nl": "Noem een meisjesnaam met de letter I in de naam.",
+      "answers": 2643,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter N in its name.",
+      "nl": "Noem een stad of dorp in België met de letter N in de naam.",
+      "answers": 1417,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter K in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter K in de naam.",
+      "answers": 519,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a job with the letter I in its name.",
+      "nl": "Noem een beroep met de letter I in de Engelse naam.",
+      "answers": 551,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter H in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter H in de titel.",
+      "answers": 560,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter L in its title.",
+      "nl": "Noem een film met de letter L in de titel.",
+      "answers": 510,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a Pokémon with the letter E in its name.",
+      "nl": "Noem een Pokémon met de letter E in de naam.",
+      "answers": 507,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter G.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter G.",
+      "answers": 537,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an object, tool or piece of equipment with the letter E in its name.",
+      "nl": "Noem een voorwerp, gereedschap of apparaat met de letter E in de Engelse naam.",
+      "answers": 674,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb beginning with C.",
+      "nl": "Noem een Engels werkwoord dat met C begint.",
+      "answers": 540,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter P.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter P.",
+      "answers": 1855,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name is one word.",
+      "nl": "Noem een stad of dorp waarvan de naam uit één woord bestaat.",
+      "answers": 19876,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter N in its name.",
+      "nl": "Noem een jongensnaam met de letter N in de naam.",
+      "answers": 2295,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an actor or actress with the letter E in its name.",
+      "nl": "Noem een acteur of actrice met de letter E in de naam.",
+      "answers": 583,
+      "topic": "people",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter K in its name.",
+      "nl": "Noem een voornaam met de letter K in de naam.",
+      "answers": 1303,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter E in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter E in de naam.",
+      "answers": 892,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter E.",
+      "nl": "Noem een Engels woord met de letter E.",
+      "answers": 12603,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter A in its title.",
+      "nl": "Noem een videogame met de letter A in de titel.",
+      "answers": 954,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname ending in E.",
+      "nl": "Noem een achternaam die op E eindigt.",
+      "answers": 1000,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson with the letter O in its name.",
+      "nl": "Noem een sporter met de letter O in de naam.",
+      "answers": 585,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a football club whose name consists of at least two words.",
+      "nl": "Noem een voetbalclub waarvan de naam uit minstens twee woorden bestaat.",
+      "answers": 551,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter N in its name.",
+      "nl": "Noem een meisjesnaam met de letter N in de naam.",
+      "answers": 2044,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter S in its name.",
+      "nl": "Noem een stad of dorp in België met de letter S in de naam.",
+      "answers": 1111,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter D in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter D in de naam.",
+      "answers": 926,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a job whose name consists of at least two words.",
+      "nl": "Noem een beroep waarvan de Engelse naam uit minstens twee woorden bestaat.",
+      "answers": 501,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter R in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter R in de titel.",
+      "answers": 747,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter O in its title.",
+      "nl": "Noem een film met de letter O in de titel.",
+      "answers": 711,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a Pokémon with the letter R in its name.",
+      "nl": "Noem een Pokémon met de letter R in de naam.",
+      "answers": 514,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter D.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter D.",
+      "answers": 848,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an object, tool or piece of equipment with the letter R in its name.",
+      "nl": "Noem een voorwerp, gereedschap of apparaat met de letter R in de Engelse naam.",
+      "answers": 534,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter D.",
+      "nl": "Noem een Engels werkwoord met de letter D.",
+      "answers": 2911,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter M.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter M.",
+      "answers": 1790,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name ends in T.",
+      "nl": "Noem een stad of dorp waarvan de naam op T eindigt.",
+      "answers": 623,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name ending in N.",
+      "nl": "Noem een jongensnaam die op N eindigt.",
+      "answers": 898,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an actor or actress with the letter N in its name.",
+      "nl": "Noem een acteur of actrice met de letter N in de naam.",
+      "answers": 547,
+      "topic": "people",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with 7 letters.",
+      "nl": "Noem een voornaam met 7 letters.",
+      "answers": 1757,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter S in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter S in de naam.",
+      "answers": 718,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter B.",
+      "nl": "Noem een Engels woord met de letter B.",
+      "answers": 2203,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter L in its title.",
+      "nl": "Noem een videogame met de letter L in de titel.",
+      "answers": 611,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter E in its name.",
+      "nl": "Noem een achternaam met de letter E in de naam.",
+      "answers": 7374,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson whose name consists of at least two words.",
+      "nl": "Noem een sporter waarvan de naam uit minstens twee woorden bestaat.",
+      "answers": 935,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a football club with the letter N in its name.",
+      "nl": "Noem een voetbalclub met de letter N in de naam.",
+      "answers": 540,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name ending in A.",
+      "nl": "Noem een meisjesnaam die op A eindigt.",
+      "answers": 2073,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter U in its name.",
+      "nl": "Noem een stad of dorp in België met de letter U in de naam.",
+      "answers": 769,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter S in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter S in de naam.",
+      "answers": 896,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a job with the letter A in its name.",
+      "nl": "Noem een beroep met de letter A in de Engelse naam.",
+      "answers": 521,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter L in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter L in de titel.",
+      "answers": 534,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter T in its title.",
+      "nl": "Noem een film met de letter T in de titel.",
+      "answers": 794,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a Pokémon with the letter A in its name.",
+      "nl": "Noem een Pokémon met de letter A in de naam.",
+      "answers": 574,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter A.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter A.",
+      "answers": 1735,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb ending in D.",
+      "nl": "Noem een Engels werkwoord dat op D eindigt.",
+      "answers": 2217,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter L.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter L.",
+      "answers": 2560,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter Z in its name.",
+      "nl": "Noem een stad of dorp met de letter Z in de naam.",
+      "answers": 2792,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter H in its name.",
+      "nl": "Noem een jongensnaam met de letter H in de naam.",
+      "answers": 838,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter H in its name.",
+      "nl": "Noem een voornaam met de letter H in de naam.",
+      "answers": 1528,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter N in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter N in de naam.",
+      "answers": 773,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word with 11 letters.",
+      "nl": "Noem een Engels woord met 11 letters.",
+      "answers": 1098,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game whose title consists of at least two words.",
+      "nl": "Noem een videogame waarvan de titel uit minstens twee woorden bestaat.",
+      "answers": 1141,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname ending in A.",
+      "nl": "Noem een achternaam die op A eindigt.",
+      "answers": 1984,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson with the letter R in its name.",
+      "nl": "Noem een sporter met de letter R in de naam.",
+      "answers": 667,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with 7 letters.",
+      "nl": "Noem een meisjesnaam met 7 letters.",
+      "answers": 851,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium whose name ends in E.",
+      "nl": "Noem een stad of dorp in België waarvan de naam op E eindigt.",
+      "answers": 845,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter N in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter N in de naam.",
+      "answers": 1328,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a job with the letter E in its name.",
+      "nl": "Noem een beroep met de letter E in de Engelse naam.",
+      "answers": 584,
+      "topic": "daily",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter S in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter S in de titel.",
+      "answers": 706,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter E in its title.",
+      "nl": "Noem een film met de letter E in de titel.",
+      "answers": 934,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter I.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter I.",
+      "answers": 1817,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter P.",
+      "nl": "Noem een Engels werkwoord met de letter P.",
+      "answers": 1146,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter Y.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter Y.",
+      "answers": 890,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter W in its name.",
+      "nl": "Noem een stad of dorp met de letter W in de naam.",
+      "answers": 1046,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name ending in O.",
+      "nl": "Noem een jongensnaam die op O eindigt.",
+      "answers": 692,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter C in its name.",
+      "nl": "Noem een voornaam met de letter C in de naam.",
+      "answers": 1352,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter L in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter L in de naam.",
+      "answers": 598,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter D.",
+      "nl": "Noem een Engels woord met de letter D.",
+      "answers": 5761,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter O in its title.",
+      "nl": "Noem een videogame met de letter O in de titel.",
+      "answers": 895,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter T in its name.",
+      "nl": "Noem een achternaam met de letter T in de naam.",
+      "answers": 3332,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson with the letter N in its name.",
+      "nl": "Noem een sporter met de letter N in de naam.",
+      "answers": 633,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter S in its name.",
+      "nl": "Noem een meisjesnaam met de letter S in de naam.",
+      "answers": 1118,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter L in its name.",
+      "nl": "Noem een stad of dorp in België met de letter L in de naam.",
+      "answers": 1212,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter A in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter A in de naam.",
+      "answers": 961,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter A in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter A in de titel.",
+      "answers": 797,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter R in its title.",
+      "nl": "Noem een film met de letter R in de titel.",
+      "answers": 774,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter E.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter E.",
+      "answers": 2122,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb beginning with R.",
+      "nl": "Noem een Engels werkwoord dat met R begint.",
+      "answers": 511,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter B.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter B.",
+      "answers": 1042,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name ends in R.",
+      "nl": "Noem een stad of dorp waarvan de naam op R eindigt.",
+      "answers": 505,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter O in its name.",
+      "nl": "Noem een jongensnaam met de letter O in de naam.",
+      "answers": 1825,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter V in its name.",
+      "nl": "Noem een voornaam met de letter V in de naam.",
+      "answers": 843,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter I in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter I in de naam.",
+      "answers": 672,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter W.",
+      "nl": "Noem een Engels woord met de letter W.",
+      "answers": 1252,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter R in its title.",
+      "nl": "Noem een videogame met de letter R in de titel.",
+      "answers": 890,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname ending in R.",
+      "nl": "Noem een achternaam die op R eindigt.",
+      "answers": 1292,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sportsperson with the letter I in its name.",
+      "nl": "Noem een sporter met de letter I in de naam.",
+      "answers": 649,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with 8 letters.",
+      "nl": "Noem een meisjesnaam met 8 letters.",
+      "answers": 578,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter H in its name.",
+      "nl": "Noem een stad of dorp in België met de letter H in de naam.",
+      "answers": 652,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands whose name ends in N.",
+      "nl": "Noem een stad of dorp in Nederland waarvan de naam op N eindigt.",
+      "answers": 528,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter E in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter E in de titel.",
+      "answers": 959,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter S in its title.",
+      "nl": "Noem een film met de letter S in de titel.",
+      "answers": 650,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective with 8 letters.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met 8 letters.",
+      "answers": 532,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb with 7 letters.",
+      "nl": "Noem een Engels werkwoord met 7 letters.",
+      "answers": 1159,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun beginning with C.",
+      "nl": "Noem een Engels zelfstandig naamwoord dat met C begint.",
+      "answers": 1017,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name ends in E.",
+      "nl": "Noem een stad of dorp waarvan de naam op E eindigt.",
+      "answers": 4824,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter R in its name.",
+      "nl": "Noem een jongensnaam met de letter R in de naam.",
+      "answers": 2424,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter Y in its name.",
+      "nl": "Noem een voornaam met de letter Y in de naam.",
+      "answers": 1042,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter T in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter T in de naam.",
+      "answers": 608,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter F.",
+      "nl": "Noem een Engels woord met de letter F.",
+      "answers": 1986,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter T in its title.",
+      "nl": "Noem een videogame met de letter T in de titel.",
+      "answers": 839,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with 10 letters.",
+      "nl": "Noem een achternaam met 10 letters.",
+      "answers": 688,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter G in its name.",
+      "nl": "Noem een meisjesnaam met de letter G in de naam.",
+      "answers": 504,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter G in its name.",
+      "nl": "Noem een stad of dorp in België met de letter G in de naam.",
+      "answers": 619,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands whose name is one word.",
+      "nl": "Noem een stad of dorp in Nederland waarvan de naam uit één woord bestaat.",
+      "answers": 2195,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter O in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter O in de titel.",
+      "answers": 703,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter H in its title.",
+      "nl": "Noem een film met de letter H in de titel.",
+      "answers": 614,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter P.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter P.",
+      "answers": 602,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter G.",
+      "nl": "Noem een Engels werkwoord met de letter G.",
+      "answers": 1932,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun with 10 letters.",
+      "nl": "Noem een Engels zelfstandig naamwoord met 10 letters.",
+      "answers": 782,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter C in its name.",
+      "nl": "Noem een stad of dorp met de letter C in de naam.",
+      "answers": 8721,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with 6 letters.",
+      "nl": "Noem een jongensnaam met 6 letters.",
+      "answers": 1238,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter O in its name.",
+      "nl": "Noem een voornaam met de letter O in de naam.",
+      "answers": 2691,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club whose name consists of at least two words.",
+      "nl": "Noem een sportteam of sportclub waarvan de naam uit minstens twee woorden bestaat.",
+      "answers": 852,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter V.",
+      "nl": "Noem een Engels woord met de letter V.",
+      "answers": 1729,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter S in its title.",
+      "nl": "Noem een videogame met de letter S in de titel.",
+      "answers": 753,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname ending in S.",
+      "nl": "Noem een achternaam die op S eindigt.",
+      "answers": 1121,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter U in its name.",
+      "nl": "Noem een meisjesnaam met de letter U in de naam.",
+      "answers": 768,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter M in its name.",
+      "nl": "Noem een stad of dorp in België met de letter M in de naam.",
+      "answers": 829,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter R in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter R in de naam.",
+      "answers": 1398,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter N in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter N in de titel.",
+      "answers": 672,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie whose title consists of at least two words.",
+      "nl": "Noem een film waarvan de titel uit minstens twee woorden bestaat.",
+      "answers": 948,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter C.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter C.",
+      "answers": 935,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter L.",
+      "nl": "Noem een Engels werkwoord met de letter L.",
+      "answers": 1454,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun ending in Y.",
+      "nl": "Noem een Engels zelfstandig naamwoord dat op Y eindigt.",
+      "answers": 656,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter Y in its name.",
+      "nl": "Noem een stad of dorp met de letter Y in de naam.",
+      "answers": 1092,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter I in its name.",
+      "nl": "Noem een jongensnaam met de letter I in de naam.",
+      "answers": 2445,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter P in its name.",
+      "nl": "Noem een voornaam met de letter P in de naam.",
+      "answers": 563,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a sports team or club with the letter O in its name.",
+      "nl": "Noem een sportteam of sportclub met de letter O in de naam.",
+      "answers": 694,
+      "topic": "sport",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter K.",
+      "nl": "Noem een Engels woord met de letter K.",
+      "answers": 985,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter I in its title.",
+      "nl": "Noem een videogame met de letter I in de titel.",
+      "answers": 741,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter V in its name.",
+      "nl": "Noem een achternaam met de letter V in de naam.",
+      "answers": 2534,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter Y in its name.",
+      "nl": "Noem een meisjesnaam met de letter Y in de naam.",
+      "answers": 540,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter A in its name.",
+      "nl": "Noem een stad of dorp in België met de letter A in de naam.",
+      "answers": 1207,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter T in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter T in de naam.",
+      "answers": 810,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a TV or streaming series with the letter T in its title.",
+      "nl": "Noem een tv- of streamingserie met de letter T in de titel.",
+      "answers": 740,
+      "topic": "series",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a movie with the letter N in its title.",
+      "nl": "Noem een film met de letter N in de titel.",
+      "answers": 724,
+      "topic": "films",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective ending in E.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord dat op E eindigt.",
+      "answers": 647,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb with 9 letters.",
+      "nl": "Noem een Engels werkwoord met 9 letters.",
+      "answers": 811,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter G.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter G.",
+      "answers": 1409,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter J in its name.",
+      "nl": "Noem een stad of dorp met de letter J in de naam.",
+      "answers": 910,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter U in its name.",
+      "nl": "Noem een jongensnaam met de letter U in de naam.",
+      "answers": 1107,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter I in its name.",
+      "nl": "Noem een voornaam met de letter I in de naam.",
+      "answers": 5125,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter H.",
+      "nl": "Noem een Engels woord met de letter H.",
+      "answers": 2753,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a video game with the letter N in its title.",
+      "nl": "Noem een videogame met de letter N in de titel.",
+      "answers": 745,
+      "topic": "games",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter S in its name.",
+      "nl": "Noem een achternaam met de letter S in de naam.",
+      "answers": 4446,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter T in its name.",
+      "nl": "Noem een meisjesnaam met de letter T in de naam.",
+      "answers": 1095,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter T in its name.",
+      "nl": "Noem een stad of dorp in België met de letter T in de naam.",
+      "answers": 956,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter U in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter U in de naam.",
+      "answers": 699,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter O.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter O.",
+      "answers": 1198,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter E.",
+      "nl": "Noem een Engels werkwoord met de letter E.",
+      "answers": 4174,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter T.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter T.",
+      "answers": 4276,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter V in its name.",
+      "nl": "Noem een stad of dorp met de letter V in de naam.",
+      "answers": 5978,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with 7 letters.",
+      "nl": "Noem een jongensnaam met 7 letters.",
+      "answers": 880,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter T in its name.",
+      "nl": "Noem een voornaam met de letter T in de naam.",
+      "answers": 2493,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter T.",
+      "nl": "Noem een Engels woord met de letter T.",
+      "answers": 8533,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with 5 letters.",
+      "nl": "Noem een achternaam met 5 letters.",
+      "answers": 2280,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter E in its name.",
+      "nl": "Noem een meisjesnaam met de letter E in de naam.",
+      "answers": 2384,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter I in its name.",
+      "nl": "Noem een stad of dorp in België met de letter I in de naam.",
+      "answers": 1245,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter E in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter E in de naam.",
+      "answers": 2012,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter N.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter N.",
+      "answers": 1486,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter O.",
+      "nl": "Noem een Engels werkwoord met de letter O.",
+      "answers": 1692,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter E.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter E.",
+      "answers": 5642,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name begins with L.",
+      "nl": "Noem een stad of dorp waarvan de naam met L begint.",
+      "answers": 1297,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with 5 letters.",
+      "nl": "Noem een jongensnaam met 5 letters.",
+      "answers": 1320,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name ending in O.",
+      "nl": "Noem een voornaam die op O eindigt.",
+      "answers": 731,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter O.",
+      "nl": "Noem een Engels woord met de letter O.",
+      "answers": 7090,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter U in its name.",
+      "nl": "Noem een achternaam met de letter U in de naam.",
+      "answers": 2815,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with the letter M in its name.",
+      "nl": "Noem een meisjesnaam met de letter M in de naam.",
+      "answers": 898,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter B in its name.",
+      "nl": "Noem een stad of dorp in België met de letter B in de naam.",
+      "answers": 596,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter G in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter G in de naam.",
+      "answers": 527,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter M.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter M.",
+      "answers": 577,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter U.",
+      "nl": "Noem een Engels werkwoord met de letter U.",
+      "answers": 1208,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter A.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter A.",
+      "answers": 4365,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village with the letter A in its name.",
+      "nl": "Noem een stad of dorp met de letter A in de naam.",
+      "answers": 19108,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter L in its name.",
+      "nl": "Noem een jongensnaam met de letter L in de naam.",
+      "answers": 1643,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter Z in its name.",
+      "nl": "Noem een voornaam met de letter Z in de naam.",
+      "answers": 613,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter L.",
+      "nl": "Noem een Engels woord met de letter L.",
+      "answers": 6269,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter K in its name.",
+      "nl": "Noem een achternaam met de letter K in de naam.",
+      "answers": 2703,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name beginning with A.",
+      "nl": "Noem een meisjesnaam die met A begint.",
+      "answers": 506,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in Belgium with the letter O in its name.",
+      "nl": "Noem een stad of dorp in België met de letter O in de naam.",
+      "answers": 1162,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter H in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter H in de naam.",
+      "answers": 655,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter S.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter S.",
+      "answers": 1263,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb containing the letter V.",
+      "nl": "Noem een Engels werkwoord met de letter V.",
+      "answers": 522,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter C.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter C.",
+      "answers": 2692,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name begins with P.",
+      "nl": "Noem een stad of dorp waarvan de naam met P begint.",
+      "answers": 2102,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter D in its name.",
+      "nl": "Noem een jongensnaam met de letter D in de naam.",
+      "answers": 1110,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter S in its name.",
+      "nl": "Noem een voornaam met de letter S in de naam.",
+      "answers": 2714,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter P.",
+      "nl": "Noem een Engels woord met de letter P.",
+      "answers": 3767,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname with the letter B in its name.",
+      "nl": "Noem een achternaam met de letter B in de naam.",
+      "answers": 2044,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name ending in E.",
+      "nl": "Noem een meisjesnaam die op E eindigt.",
+      "answers": 923,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter M in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter M in de naam.",
+      "answers": 608,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter T.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter T.",
+      "answers": 1597,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English verb beginning with D.",
+      "nl": "Noem een Engels werkwoord dat met D begint.",
+      "answers": 503,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English noun containing the letter H.",
+      "nl": "Noem een Engels zelfstandig naamwoord met de letter H.",
+      "answers": 1336,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village whose name ends in Y.",
+      "nl": "Noem een stad of dorp waarvan de naam op Y eindigt.",
+      "answers": 517,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a boy’s first name with the letter B in its name.",
+      "nl": "Noem een jongensnaam met de letter B in de naam.",
+      "answers": 604,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a first name with the letter M in its name.",
+      "nl": "Noem een voornaam met de letter M in de naam.",
+      "answers": 2031,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English word containing the letter N.",
+      "nl": "Noem een Engels woord met de letter N.",
+      "answers": 8899,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a surname ending in T.",
+      "nl": "Noem een achternaam die op T eindigt.",
+      "answers": 564,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a girl’s first name with 5 letters.",
+      "nl": "Noem een meisjesnaam met 5 letters.",
+      "answers": 1018,
+      "topic": "names",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a city, town or village in the Netherlands with the letter L in its name.",
+      "nl": "Noem een stad of dorp in Nederland met de letter L in de naam.",
+      "answers": 995,
+      "topic": "places",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name an English adjective containing the letter L.",
+      "nl": "Noem een Engels bijvoeglijk naamwoord met de letter L.",
+      "answers": 1464,
+      "topic": "words",
+      "source": "Filtered existing and supplementary factual name/title/word list; exact letter/word condition verified.",
+      "exactOnly": "strict"
+    },
+    {
+      "q": "Name a fictional character from a movie, TV series, book or video game.",
+      "nl": "Noem een fictief personage uit een film, serie, boek of videogame.",
+      "answers": 4191,
+      "topic": "characters",
+      "source": "Hand-compiled fictional character names; not individually online verified; aliases excluded where identified.",
+      "exactOnly": "character"
+    },
+    {
+      "q": "Name a fictional character from a video game.",
+      "nl": "Noem een fictief personage uit een videogame.",
+      "answers": 1378,
+      "topic": "games",
+      "source": "Hand-compiled fictional character names; not individually online verified; aliases excluded where identified.",
+      "exactOnly": "character"
+    },
+    {
+      "q": "Name a character from an animated movie or series.",
+      "nl": "Noem een personage uit een animatiefilm of tekenfilmserie.",
+      "answers": 1277,
+      "topic": "characters",
+      "source": "Hand-compiled fictional character names; not individually online verified; aliases excluded where identified.",
+      "exactOnly": "character"
+    }
+  ],
+  "extended_questions": [
+    {
+      "q": "Name a movie.",
+      "before": 554,
+      "after": 1190,
+      "source": "Hand-compiled released film titles; not individually online verified."
+    },
+    {
+      "q": "Name a video game.",
+      "before": 971,
+      "after": 1349,
+      "source": "Hand-compiled game titles; excludes known DLC and aliases."
+    },
+    {
+      "q": "Name a football club.",
+      "before": 721,
+      "after": 944,
+      "source": "Hand-compiled historical and current club names, not a current league roster."
+    },
+    {
+      "q": "Name a city, town or village.",
+      "before": 21701,
+      "after": 27101,
+      "source": "Faker land_coords (GeoNames CC BY 3.0) and bundled real locality lists."
+    },
+    {
+      "q": "Name a city, town or village in Europe.",
+      "before": 20684,
+      "after": 26087,
+      "source": "Faker real locality lists and GeoNames land_coords."
+    },
+    {
+      "q": "Name a job.",
+      "before": 669,
+      "after": 680,
+      "source": "Faker English occupation lists, fixed entries."
+    },
+    {
+      "q": "Name an animal.",
+      "before": 734,
+      "after": 799,
+      "source": "ImageNet animal labels from TorchVision; dog breed block omitted and obvious synonyms excluded."
+    }
+  ],
+  "before_classic_answer_options": 242444,
+  "after_classic_answer_options": 769672,
+  "new_question_answer_options": 515112,
+  "topics": {
+    "series": 13,
+    "sport": 27,
+    "games": 18,
+    "music": 2,
+    "people": 5,
+    "food": 6,
+    "daily": 13,
+    "nature": 1,
+    "places": 52,
+    "names": 71,
+    "numbers": 16,
+    "films": 11,
+    "words": 66,
+    "characters": 2
+  },
+  "limitations": [
+    "300+ target pursued using broad new categories plus many simple letter/name/title and number questions. A count of answer options is not a count of globally unique facts.",
+    "Bulk web downloads failed DNS/network; hand-compiled titles, teams and game names were not individually online verified. Existing lists inherited; may contain omissions and aliases.",
+    "Rarity estimates, not actual player frequency. Dutch translations provided for questions; exact alias coverage incomplete.",
+    "Mathematics questions have complete answer lists for stated bounds."
+  ],
+  "validation": {
+    "automated_match_and_round_tests": 2229,
+    "letter_and_number_answer_checks": 466188,
+    "min_new_answers": 500,
+    "all_old_answers_and_scores_preserved": true,
+    "other_packs_unchanged": true,
+    "javascript_syntax_passed": true,
+    "live_browser_test": false
+  }
+}

@@ -1,0 +1,6 @@
+Classic Expansion 3
+303 new Classic questions, 500 or more normalized answer entries each.
+564 Classic questions; 698 total. 769,672 Classic answer slots (not globally distinct facts).
+Preserves all older answers and scores. Brawl Stars and Clash Royale unchanged.
+Shared Classic round picker favors a mixture of topics and at least four unconstrained questions where possible. New letter and number questions use exact matching; some translations and aliases are accepted. Character and emoji questions accept listed aliases.
+New questions rely heavily on spelling, names, geography and title filters; not 303 entirely unrelated categories. Source lists are incomplete; semantic aliases and factual errors may remain. Rarity is estimated. No live browser or multiplayer test. Full details in CLASSIC-EXPANSION-3-REPORT.json.
