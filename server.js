@@ -232,7 +232,7 @@ io.on("connection", (socket) => {
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
     room.score=[0,0];room.round=1;room.roundOver=false;
-    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
     room.protectUntil=Date.now()+1500;
     io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings });
   });
@@ -240,11 +240,16 @@ io.on("connection", (socket) => {
   socket.on("player-state", (state = {}) => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || !room.started || !room.players.has(socket.id)) return;
+    if (!state || ![state.x,state.y,state.z,state.yaw,state.pitch].every(Number.isFinite)) return;
+    if (state.round != null && state.round !== room.round) return;
+    const player=room.players.get(socket.id);
+    if (Number.isSafeInteger(state.seq) && player.lastPoseSeq != null && state.seq <= player.lastPoseSeq) return;
+    if (Number.isSafeInteger(state.seq)) player.lastPoseSeq=state.seq;
     const safe = {
-      id: socket.id,
+      id: socket.id, round: room.round, seq: Number.isSafeInteger(state.seq) ? state.seq : undefined,
       name: room.players.get(socket.id).name,
       x: clampNum(state.x, -60, 60), y: clampNum(state.y, 0, 35), z: clampNum(state.z, -60, 60),
-      yaw: clampNum(state.yaw, -1000, 1000), pitch: clampNum(state.pitch, -2, 2),
+      yaw: Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw)), pitch: clampNum(state.pitch, -2, 2),
       hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: Math.floor(clampNum(state.w, 0, 11)),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
@@ -312,7 +317,7 @@ io.on("connection", (socket) => {
     if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=5;
       io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
-      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
+      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
   });
 
