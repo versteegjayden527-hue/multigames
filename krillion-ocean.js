@@ -4,14 +4,12 @@ function createDiveScene(canvas, counter, tierName) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const SETTLE_MS = 2800;
   const bands = [[10,'#e1edf4'],[30,'#80e8c6'],[60,'#83caff'],[85,'#d7adff'],[100,'#ffda79']];
-  const sprite = document.createElement('canvas');
-  sprite.width = 19; sprite.height = 16;
-  const ink = sprite.getContext('2d');
   const rows = ['..............pp..p','.............p...p','...........pp..pp','......rrrrppppp','....rppphhhpppr','...rpphhhpppwbr','...rpppppppppr','....rrppprrrr','......rpppr','.......rppr','......rpppr','....rrpppr','...rppprr','..prrr'];
-  const colors = {p:'#fa5793',r:'#ab315f',h:'#ff99bb',w:'#fff4f7',b:'#17283c'};
-  rows.forEach((row,y)=>[...row].forEach((pixel,x)=>{
-    if(colors[pixel]) { ink.fillStyle=colors[pixel]; ink.fillRect(x,y,1,1); }
-  }));
+  function makeSprite(colors){const sprite=document.createElement('canvas');sprite.width=19;sprite.height=16;const ink=sprite.getContext('2d');rows.forEach((row,y)=>[...row].forEach((pixel,x)=>{if(colors[pixel]){ink.fillStyle=colors[pixel];ink.fillRect(x,y,1,1);}}));return sprite;}
+  const sprite=makeSprite({p:'#fa5793',r:'#ab315f',h:'#ff99bb',w:'#fff4f7',b:'#17283c'});
+  const goldSprite=makeSprite({p:'#ffcc37',r:'#a66a15',h:'#fff1a0',w:'#fffdf0',b:'#39280a'});
+  let golden=false;
+  function setGolden(value){golden=value;document.documentElement.classList.toggle('golden-krill',golden);}
   let from=0,target=0,shown=0,start=0,score=null,answer="",active=false,last=-1,ready=false;
   let w=1,h=1,frame=0,position=.045,origin=.045,destination=.045,turn=0;
   let onLanded=null;
@@ -122,16 +120,25 @@ function createDiveScene(canvas, counter, tierName) {
       if(ready){x=w*.28;y=h*.31+Math.sin(t*1.7)*3;}
       const size=clamp(w/45,19,30);
       ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(still?0:score!==null&&!ready?.18*Math.sin(raw*Math.PI*4):.08*Math.sin(t*2));
-      ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,-size/2,-size*.42,size,size*.84);ctx.restore();
+      ctx.imageSmoothingEnabled=false;
+      if(golden){
+        // A small permanent golden shimmer, plus a one-time transformation burst.
+        ctx.shadowColor='#ffd15a';ctx.shadowBlur=still?0:10;
+        ctx.drawImage(goldSprite,-size/2,-size*.42,size,size*.84);ctx.shadowBlur=0;
+        for(let n=0;n<7;n++){const a=n*2.4+t*.6,r=size*(.55+.12*Math.sin(t*2+n));ctx.globalAlpha=.35+.55*(.5+.5*Math.sin(t*3+n));ctx.fillStyle=n%2?'#fff5b2':'#ffce3b';ctx.fillRect(Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r*.75),2,2);}
+        ctx.globalAlpha=1;
+        if(score===100&&!ready&&!still){const burst=clamp((raw-.35)/.50,0,1);if(raw>.35&&burst<1){for(let n=0;n<48;n++){const a=n*2.39996,r=burst*(45+n%9*7);ctx.globalAlpha=(1-burst)*.9;ctx.fillStyle=n%3?'#ffd24a':'#fff6bd';ctx.fillRect(Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r),n%4===0?4:2,n%4===0?4:2);}ctx.globalAlpha=1;}}
+      }else ctx.drawImage(sprite,-size/2,-size*.42,size,size*.84);
+      ctx.restore();
       if(score!==null&&raw>=1&&!ready){ready=true;const cb=onLanded;onLanded=null;if(cb)cb();}
     }
     if(!still&&(active||raw<1))schedule();
   }
   motion.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
   return {
-    reset(value=0){position=origin=destination=.045;from=target=shown=value;score=null;active=false;ready=false;onLanded=null;schedule();},
+    reset(value=0){setGolden(false);position=origin=destination=.045;from=target=shown=value;score=null;active=false;ready=false;onLanded=null;schedule();},
     question(){origin=position;destination=.045;turn=performance.now();from=shown=target;score=null;active=true;ready=false;onLanded=null;schedule();},
-    dive(value,points,label,landed){answer=label;origin=position;destination=.5;turn=performance.now();from=shown;target=value;score=points;start=performance.now();active=true;ready=false;onLanded=landed;schedule();},
+    dive(value,points,label,landed){if(points===100)setGolden(true);answer=label;origin=position;destination=.5;turn=performance.now();from=shown;target=value;score=points;start=performance.now();active=true;ready=false;onLanded=landed;schedule();},
     end(){from=shown=target;score=null;active=false;ready=false;onLanded=null;schedule();}
   };
 }

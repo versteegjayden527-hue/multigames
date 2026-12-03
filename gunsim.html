@@ -76,7 +76,7 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
  <div id="cross"></div>
  <div id="msg">Klik of druk F om te schieten!</div>
  <div id="bar"></div>
- <div id="help"><b>WASD</b> lopen · <b>SHIFT</b> rennen · <b>SPATIE</b> springen · <b>1 + SPATIE</b> omhoog / <b>2 + SPATIE</b> omlaag · <b>F</b>/<b>klik</b> = schieten (automatische wapens: ingedrukt houden) · <b>1-9</b>/<b>Q</b>/scrollen = wapen · <b>rechtermuis</b>/<b>Z</b> = scope (sniper) · <b>B</b> = winkel · <b>C</b> = poppetje<br>Kijken: muis (of sleep) of de <b>pijltjestoetsen</b> · ESC = muis loslaten</div>
+ <div id="help"><b>WASD</b> lopen · <b>SHIFT</b> rennen · <b>SPATIE</b> springen · <b>1</b> omhoog / <b>2</b> omlaag (admin fly) · <b>F</b>/<b>klik</b> = schieten (automatische wapens: ingedrukt houden) · <b>1-9</b>/<b>Q</b>/scrollen = wapen · <b>rechtermuis</b>/<b>Z</b> = scope (sniper) · <b>B</b> = winkel · <b>C</b> = poppetje<br>Kijken: muis (of sleep) of de <b>pijltjestoetsen</b> · ESC = muis loslaten</div>
  <div id="btns"><button id="bThrow">🔫 Schieten (F)</button><button id="bChar">🧍 Poppetje (C)</button><button id="bShop">🛒 Winkel (B)</button><button id="bAdmin">🔐 Admin Commands (F8)</button></div>
 </div>
 <div id="start" class="overlay"><div class="box">
@@ -84,7 +84,7 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
  <p>Richt met je crosshair op de <b>witte</b> mensen en schiet ze neer met echte wapens: pistool, SMG, shotgun, sniper, RPG en meer.</p>
  <p>Elke treffer geeft <b>bloed</b> en een <b>kogelgat in het hoofd</b> 💀 Na <b>10 seconden</b> wordt elk slachtoffer vervangen door een nieuwe witte! Headshots leveren dubbele munten op.</p>
  <p>Verdien munten, koop <b>wapens</b>, <b>munitie</b> en <b>upgrades</b> in de winkel (B), en haal levels om een ander <b>poppetje</b> te kiezen (C)!</p>
- <button id="play">SPELEN</button><button id="startAdmin">🔐 Admin Commands</button>
+ <p>Controller: linker stick lopen, rechter stick richten, RT/R2 schieten, LT/L2 scope, A/✕ springen, LB/L1 wapen, RB/R1 sprint, View/Share winkel.</p><button id="play">SPELEN</button><button id="startAdmin">🔐 Admin Commands</button>
 </div></div>
 <div id="shop" class="overlay" style="display:none"><div class="box wide">
  <h1>🛒 Wapenwinkel</h1><div id="coinsShop"></div><div id="shopMsg"></div><div id="shopList"></div>
@@ -96,7 +96,7 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
 </div></div>
 <div id="scope"></div>
 <div id="flash"></div>
-<script src="/vendor/three.min.js"></script>
+<script src="gamepad-controls.js"></script><script src="/vendor/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ADMIN={aimbot:false,speed:false,fly:false,ammo:false,unlock:false,free:false,skins:false};
@@ -385,7 +385,7 @@ addEventListener('fred-touch-look',e=>{if(started&&!paused&&e.detail.mode==='gun
 addEventListener('mouseup',e=>{if(e.button===2)scopeOn=false;if(down&&!down.moved&&down.btn===0&&!GUNS[sel].auto)fireGun();down=null;});
 dom.addEventListener('contextmenu',e=>e.preventDefault());
 $('bThrow').onclick=()=>fireGun();
-$('play').onclick=()=>{try{renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));camera.aspect=Math.max(1,innerWidth)/Math.max(1,innerHeight);camera.updateProjectionMatrix();renderer.render(scene,camera);}catch(e){fredError(e,'Gun Simulator start');return;}started=true;$('start').style.display='none';say('Schiet met klik of F · 1-9 = wapen · B = winkel');try{const p=dom.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}};
+$('play').onclick=()=>{try{renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));camera.aspect=Math.max(1,innerWidth)/Math.max(1,innerHeight);camera.updateProjectionMatrix();renderer.render(scene,camera);}catch(e){fredError(e,'Gun Simulator start');return;}started=true;$('start').style.display='none';say('Schiet met klik/F/RT · LB = wapen · View = winkel');if(window.FredPad.pads().length)return;try{const p=dom.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}};
 $('bShop').onclick=()=>openMenu('shop');$('bChar').onclick=()=>openMenu('chars');$('shopClose').onclick=closeShop;$('charClose').onclick=closeShop;
 $('shopList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up)buyUp(b.dataset.up);else if(b.dataset.buy)buy(b.dataset.buy,+b.dataset.n);});
 $('charList').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b){setSkin(+b.dataset.skin);renderChars();}});
@@ -416,20 +416,27 @@ function namePlate(T,name){const c=document.createElement('canvas');c.width=512;
 function peerModels(T,scene,car){const models=new Map();return peers=>{for(const [id,m] of models)if(!peers.has(id)){scene.remove(m);models.delete(id);}for(const [id,p] of peers){let m=models.get(id);if(!m){m=new T.Group();const vehicle=new T.Group(),human=new T.Group();const part=(g,w,h,d,x,y,z,color)=>{const a=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));a.position.set(x,y,z);g.add(a);return a;};part(vehicle,2,.75,4,0,0,0,0xe34b50);part(vehicle,1.55,.7,1.9,0,.68,-.1,0x263e55);for(const x of [-1,1])for(const z of [-1,1]){const w=new T.Mesh(new T.CylinderGeometry(.38,.38,.24,16),new T.MeshStandardMaterial({color:0x171717}));w.rotation.z=Math.PI/2;w.position.set(x*.98,-.28,z*1.25);vehicle.add(w);}for(const x of [-.65,.65])part(vehicle,.4,.18,.05,x,.1,-2.02,0xffeeaa);part(human,.65,.7,.35,0,1.05,0,0x3479b8);part(human,.45,.45,.45,0,1.65,0,0xe2b48c);for(const x of [-.22,.22])part(human,.25,.65,.28,x,.35,0,0x263348);for(const x of [-.43,.43])part(human,.2,.65,.23,x,1.05,0,0xe2b48c);m.add(vehicle,human);m.userData={vehicle,human};const tag=namePlate(T,p.name);tag.position.y=2.8;m.add(tag);scene.add(m);models.set(id,m);}m.userData.vehicle.visible=car&&p.driving;m.userData.human.visible=!m.userData.vehicle.visible;const h=m.userData.human;const si=Number.isInteger(p.skin)&&SKINS[p.skin]?p.skin:0;if(h.userData.skin!==si){const sk=SKINS[si];h.children[0].material.color.set(sk.b);h.children[1].material.color.set(sk.s);for(let j=2;j<4;j++)h.children[j].material.color.set(sk.l);for(let j=4;j<6;j++)h.children[j].material.color.set(sk.s);if(h.userData.acc)h.remove(h.userData.acc);const a=new T.Group();a.scale.setScalar(.75);a.position.y=-.08;sk.a(a);h.add(a);h.userData.acc=a;h.userData.skin=si;}m.position.set(p.x,p.y,p.z);m.rotation.y=p.yaw;}};}
 
 if(window.io)setupSideRoom('gun',()=>started?{x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,score:hits,skin}:null,peerModels(THREE,scene,false),document.body,()=>{started=true;closeShop();$('start').style.display='none';say('Online verbonden! Klik in het spel om te richten.');});
+const gunPadEdges=window.FredPad.edgeTracker();
 function animate(){
  requestAnimationFrame(animate);if(!innerWidth||!innerHeight)return;const dt=Math.min(clock.getDelta(),.05);frame++;
- if(started&&!paused){
+ const gp=window.FredPad.blocked()?window.FredPad.zero:window.FredPad.state();
+ const press=gunPadEdges.sample(gp,[0,2,3,4,6,7,8,9]);
+ if(started&&gp.connected){if(press(8)){if(shopOpen)closeShop();else openMenu('shop');}if(press(9)&&shopOpen)closeShop();}
+ if(started&&!paused&&!window.FredPad.blocked()){
+  if(press(4)||press(2))cycle(1);if(press(6))scopeOn=!scopeOn;if(press(3))openMenu('chars');
+  if(press(0)&&player.y<=.001&&!ADMIN.fly)player.vy=8;
+  player.yaw-=gp.rx*2.8*dt;player.pitch=clamp(player.pitch-gp.ry*2.2*dt,-.5,.9);
   if(keys.ArrowLeft)player.yaw+=1.9*dt;if(keys.ArrowRight)player.yaw-=1.9*dt;
   if(keys.ArrowUp)player.pitch=clamp(player.pitch+1.4*dt,-.5,.9);if(keys.ArrowDown)player.pitch=clamp(player.pitch-1.4*dt,-.5,.9);
   const fw=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw)),rt=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw)),mv=new THREE.Vector3();
-  if(keys.KeyW)mv.add(fw);if(keys.KeyS)mv.sub(fw);if(keys.KeyD)mv.add(rt);if(keys.KeyA)mv.sub(rt);
-  const moving=mv.lengthSq()>0;if(moving){mv.normalize();const sp=((keys.ShiftLeft||keys.ShiftRight)?10:6)*(ADMIN.speed?2.1:1);player.x+=mv.x*sp*dt;player.z+=mv.z*sp*dt;player.walk+=dt*(sp*1.7);}
+  if(keys.KeyW)mv.add(fw);if(keys.KeyS)mv.sub(fw);if(keys.KeyD)mv.add(rt);if(keys.KeyA)mv.sub(rt);mv.addScaledVector(fw,-gp.y);mv.addScaledVector(rt,gp.x);
+  const moving=mv.lengthSq()>0;if(moving){if(mv.lengthSq()>1)mv.normalize();const sp=((keys.ShiftLeft||keys.ShiftRight||gp.b(10)||gp.b(5))?10:6)*(ADMIN.speed?2.1:1);player.x+=mv.x*sp*dt;player.z+=mv.z*sp*dt;player.walk+=dt*(sp*1.7);}
   collide(player,.5);
-  if(!ADMIN.fly){player.vy-=22*dt;player.y=Math.max(0,player.y+player.vy*dt);if(player.y===0&&player.vy<0)player.vy=0;}else{player.vy=0;}if(ADMIN.fly){const vertical=(keys.Digit1||keys.Space?1:0)-(keys.Digit2||keys.ControlLeft?1:0);player.y=clamp(player.y+vertical*24*dt,0,25);}
+  if(!ADMIN.fly){player.vy-=22*dt;player.y=Math.max(0,player.y+player.vy*dt);if(player.y===0&&player.vy<0)player.vy=0;}else{player.vy=0;}if(ADMIN.fly){const vertical=(keys.Digit1||keys.Space||gp.b(12)?1:0)-(keys.Digit2||keys.ControlLeft||gp.b(13)?1:0);player.y=clamp(player.y+vertical*24*dt,0,25);}
   if(player.throwAnim>0)player.throwAnim-=dt;
   cd=Math.max(0,cd-dt);
   npcAim();
-  if(GUNS[sel].auto&&(keys.KeyF||(down&&locked&&down.btn===0)))fireGun();
+  if(ADMIN.aimbot)npcAim();if((GUNS[sel].auto&&(keys.KeyF||gp.b(7)||(down&&locked&&down.btn===0)))||(!GUNS[sel].auto&&press(7)))fireGun();
   player.legs.forEach((l,i)=>l.rotation.x=moving?Math.sin(player.walk+i*Math.PI)*.7:0);
   model.scale.y=1;model.rotation.y=player.yaw+Math.PI;model.position.y=0;
   if(frame%6===0)hudBelly();}
