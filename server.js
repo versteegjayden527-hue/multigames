@@ -29,8 +29,12 @@ const WEAPON_RULES = [
   { damage: 18, head: 1.4, interval: 900 }, // shotgun (per hit event)
   { damage: 80, head: 2.6, interval: 1200 }, // sniper
   { damage: 50, head: 2.2, interval: 500 }, // revolver
- {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null
+ {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null,
+ ...[{"damage":20,"head":1.8,"interval":85,"pel":1},{"damage":25,"head":1.9,"interval":130,"pel":1},{"damage":33,"head":2,"interval":230,"pel":1},{"damage":18,"head":1.6,"interval":95,"pel":1},{"damage":16,"head":1.6,"interval":77,"pel":1},{"damage":13,"head":1.7,"interval":57,"pel":1,"fall":[20,50,0.4]},{"damage":17,"head":1.8,"interval":87,"pel":1,"fall":[20,50,0.4]},{"damage":12,"head":1.6,"interval":52,"pel":1,"fall":[20,50,0.4]},{"damage":15,"head":1.35,"interval":720,"pel":8,"fall":[4,12,0.12]},{"damage":24,"head":1.3,"interval":1100,"pel":6,"fall":[4,12,0.12]},{"damage":70,"head":1.7,"interval":950,"pel":1},{"damage":95,"head":1.8,"interval":1600,"pel":1},{"damage":45,"head":1.8,"interval":400,"pel":1},{"damage":28,"head":1.9,"interval":190,"pel":1},{"damage":23,"head":1.8,"interval":180,"pel":1,"fall":[30,60,0.55]},{"damage":19,"head":1.7,"interval":140,"pel":1,"fall":[30,60,0.55]},{"damage":44,"head":2,"interval":400,"pel":1},{"damage":58,"head":1.8,"interval":650,"pel":1,"fall":[30,60,0.55]},{"damage":11,"head":1.6,"interval":85,"pel":1,"fall":[30,60,0.55]},{"damage":38,"head":2,"interval":320,"pel":1}]
 ];
+const SHOOTER_KITS=[[1, 2, 3, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], [0, 5, 26, 27, 28, 29, 30, 31], [6, 7, 10], [8, 9, 11]];
+const DEFAULT_KIT=[2,0,6,8];
+const LOADOUT_MS=20000;
 
 app.get("/vendor/three.min.js", (_req, res) => res.sendFile(path.join(path.dirname(require.resolve("three")), "three.min.js")));
 require('./krillion-extra.cjs').register(app);
@@ -79,38 +83,6 @@ function sendRoomUpdate(room) {
     if (s) s.emit("room-update", roomInfo(room, id));
   }
 }
-const ROUND_MS = 90000;
-const BREAK_MS = 10000;
-function startRoundClock(room) {
-  clearTimeout(room.roundTimer);
-  room.roundTimer = setTimeout(() => {
-    const health = [0, 0];
-    for (const player of room.players.values()) health[player.team] += player.hp;
-    finishRound(room, health[0] === health[1] ? null : Number(health[1] > health[0]));
-  }, ROUND_MS);
-}
-function finishRound(room, winner) {
-  if (!room.started || room.roundOver) return;
-  room.roundOver = true;
-  clearTimeout(room.roundTimer);
-  if (winner !== null) room.score[winner]++;
-  const finished = winner !== null && room.score[winner] >= 5;
-  io.to(room.code).emit("round-result", {winner, score:room.score, round:room.round, finished, breakMs:BREAK_MS});
-  if (finished) return;
-  room.roundTimer = setTimeout(() => {
-    room.round++;
-    room.roundOver = false;
-    room.protectUntil = Date.now() + 1500;
-    for (const player of room.players.values()) {
-      player.hp = 100;
-      player.utilityUsed = false;
-      player.shieldUntil = 0;
-      player.pose = null;player.lastPoseSeq = null;
-    }
-    startRoundClock(room);
-    io.to(room.code).emit("round-start", {round:room.round, score:room.score, roundMs:ROUND_MS});
-  }, BREAK_MS);
-}
 function leaveRoom(socket) {
   const code = socket.data.roomCode;
   if (!code) return;
@@ -118,7 +90,6 @@ function leaveRoom(socket) {
   socket.leave(code);
   socket.data.roomCode = null;
   if (!room) return;
-  clearTimeout(room.roundTimer);
   room.players.delete(socket.id);
   io.to(code).emit("player-left", { id: socket.id });
   if (room.players.size === 0) {
@@ -219,6 +190,8 @@ io.on("connection", (socket) => {
   socket.on("admin-tools", (d={})=>{
     const authenticated=socket.data.isAdmin===true&&adminSessions.has(socket.id);
     if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
+    const room=rooms.get(socket.data.roomCode);
+    if(room?.started&&room.visibility!=="private")return socket.emit("admin-tools-result",{ok:false,authenticated:true,flags:socket.data.adminTools,message:"Admin commands werken alleen in training en privékamers."});
     socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true};
     socket.emit("admin-tools-result",{ok:true,authenticated:true,flags:socket.data.adminTools,message:"Admin commands bijgewerkt. Vliegen: 1 omhoog, 2 omlaag."});
   });
@@ -238,7 +211,7 @@ io.on("connection", (socket) => {
       started: false,
       settings: {
         teamSize: [1,2,3].includes(+data.settings?.teamSize)?+data.settings.teamSize:1,
-        map: ["duel","practice","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+        map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : "normal",
         limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : 15
       },
@@ -273,20 +246,30 @@ io.on("connection", (socket) => {
     room.matchId = (room.matchId || 0) + 1;
     room.settings = {
       teamSize:room.settings.teamSize,
-      map: ["duel","practice","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+      map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : room.settings.diff,
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
-    room.score=[0,0];room.round=1;room.roundOver=false;
-    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0x8857d9:0xefbb39;return {id,name:p.name,color:p.color,team:p.team};});
-    room.protectUntil=Date.now()+1500;
-    startRoundClock(room);
-    io.to(room.code).emit("match-start", { roundMs:ROUND_MS, code: room.code, visibility: room.visibility, players: roster, settings: room.settings });
+    room.score=[0,0];room.round=1;room.roundOver=true;room.choosingKit=true;
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.kit=DEFAULT_KIT.slice();p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
+    room.protectUntil=Date.now()+LOADOUT_MS+1500;
+    io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings,loadoutMs:LOADOUT_MS });
+    const matchId=room.matchId;
+    setTimeout(()=>{if(!room.started||room.matchId!==matchId||rooms.get(room.code)!==room)return;
+      room.choosingKit=false;room.roundOver=false;room.protectUntil=Date.now()+1500;
+      for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;}
+      io.to(room.code).emit('round-start',{round:1,score:room.score,kits:Object.fromEntries([...room.players].map(([id,p])=>[id,p.kit]))});
+    },LOADOUT_MS);
   });
 
+  socket.on('shooter-kit',(d={})=>{
+    const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id),kit=d?.kit;
+    if(!r?.started||!r.choosingKit||!p||!Array.isArray(kit)||kit.length!==4||!kit.every((w,i)=>Number.isInteger(w)&&SHOOTER_KITS[i].includes(w)))return;
+    p.kit=kit.slice();
+  });
   socket.on("player-state", (state = {}) => {
     const room = rooms.get(socket.data.roomCode);
-    if (!room || !room.started || !room.players.has(socket.id)) return;
+    if (!room || !room.started || room.choosingKit || !room.players.has(socket.id)) return;
     if (!state || ![state.x,state.y,state.z,state.yaw,state.pitch].every(Number.isFinite)) return;
     if (state.round != null && state.round !== room.round) return;
     const player=room.players.get(socket.id);
@@ -297,10 +280,10 @@ io.on("connection", (socket) => {
       name: room.players.get(socket.id).name,
       x: clampNum(state.x, -60, 60), y: clampNum(state.y, 0, 35), z: clampNum(state.z, -60, 60),
       yaw: Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw)), pitch: clampNum(state.pitch, -2, 2),
-      hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: Math.floor(clampNum(state.w, 0, 11)),
+      hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: player.kit?.includes(state.w)?state.w:(player.kit?.[0]??2),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
-      scoped: !!state.scoped, invincible: socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
+      scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
     };
     room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
@@ -308,7 +291,7 @@ io.on("connection", (socket) => {
 
   socket.on("use-utility", (d={})=>{
     const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id);
-    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||![8,9,11].includes(d.weapon))return;
+    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||![8,9,11].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
     p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else p.hornUntil=Date.now()+5000;
     io.to(r.code).emit('utility-result',{id:socket.id,weapon:d.weapon,hp:p.hp});
   });
@@ -320,10 +303,10 @@ io.on("connection", (socket) => {
     const attacker=room.players.get(socket.id),target=room.players.get(targetId);
     if(attacker.team===target.team||attacker.hp<=0||target.hp<=0||Date.now()<(target.shieldUntil||0))return;
     const targetSocket=io.sockets.sockets.get(targetId);
-    if(targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
+    if(room.visibility==="private"&&targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
     const now = Date.now();
-    const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
-    if(![0,1,2,3,4,5,6,7,10].includes(+data.weapon))return;
+    const weapon = data.weapon;
+    if(!Number.isInteger(weapon)||!WEAPON_RULES[weapon]||!attacker.kit?.includes(weapon))return;
     const rule = WEAPON_RULES[weapon];
     const a=attacker.pose,b=target.pose;
     if(!a||!b)return;
@@ -337,22 +320,17 @@ io.on("connection", (socket) => {
     const rear=(a.x-b.x)*Math.sin(b.yaw)+(a.z-b.z)*Math.cos(b.yaw);
     const backstab=weapon===6&&rear>Math.hypot(a.x-b.x,a.z-b.z)*.65;
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
-    if (weapon === 3) {
-      // A shotgun blast reports separate pellets; allow at most nine pellet hits
-      // inside one 900 ms firing window.
-      if (now - socket.data.shotgunWindowStart >= rule.interval) {
-        socket.data.shotgunWindowStart = now;
-        socket.data.shotgunHitsInWindow = 0;
-      }
-      if (socket.data.shotgunHitsInWindow >= 9) return;
-      socket.data.shotgunHitsInWindow++;
+    if (weapon === 3 || rule.pel>1) {
+      const windows=socket.data.pelletWindows||(socket.data.pelletWindows={});
+      let w=windows[weapon];if(!w||now-w.start>=rule.interval){w=windows[weapon]={start:now,count:0};}
+      if(w.count>=(rule.pel||9))return;w.count++;
     } else {
       if (now - socket.data.lastWeaponShotAt[weapon] < rule.interval * 0.9) return;
       socket.data.lastWeaponShotAt[weapon] = now;
     }
     // The client may report hit location, but cannot choose its own damage value.
     const head = data.head === true;
-    const damage = backstab || (weapon === 4 && head) ? 200 : rule.damage * (head ? rule.head : 1) * (weapon===3?Math.max(.12,1-Math.max(0,dist-4)/12):1);
+    const damage = backstab || (weapon === 4 && head) ? 200 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):weapon===3?Math.max(.12,1-Math.max(0,dist-4)/12):1);
     target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
@@ -362,7 +340,9 @@ io.on("connection", (socket) => {
       weapon
     });
     if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
-      finishRound(room, attacker.team);
+      room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=5;
+      io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
+      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
   });
 
