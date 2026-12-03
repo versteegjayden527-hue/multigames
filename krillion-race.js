@@ -34,23 +34,32 @@ module.exports = function(io, options = {}) {
       r.timer=setTimeout(()=>next(r),roundMs);
     },r.i<0?openingMs:transitionMs);
   }
-  function join(s,r,name){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name||'Player').slice(0,20),depth:0,done:false});}
+  function join(s,r,name,adultConsent=false){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name||'Player').slice(0,20),depth:0,done:false,adultConsent:adultConsent===true});}
   n.on('connection',s=>{
     s.on('create',(d,ack)=>{
       if(!validMode(d?.mode))return reply(ack,{error:'Invalid mode'});
+      if(d.mode==='18+'&&d.adultConsent!==true)return reply(ack,{error:'18+ confirmation required'});
       leave(s);let code;do{code=require('crypto').randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));
-      const r={code,mode:d.mode,host:s.id,phase:'lobby',players:new Map(),i:-1,matchId:0};rooms.set(code,r);join(s,r,d.name);reply(ack,{ok:true});state(r);
+      const r={code,mode:d.mode,host:s.id,phase:'lobby',players:new Map(),i:-1,matchId:0};rooms.set(code,r);join(s,r,d.name,d.adultConsent);reply(ack,{ok:true});state(r);
     });
     s.on('join',(d,ack)=>{
       const r=rooms.get(String(d?.code||'').toUpperCase().trim());
       if(!r||r.phase!=='lobby'||(r.players.size>=8&&s.data.code!==r.code))return reply(ack,{error:'Room unavailable'});
-      if(s.data.code!==r.code){leave(s);join(s,r,d.name);}
+      if(r.mode==='18+'&&d?.adultConsent!==true)return reply(ack,{error:'18+ confirmation required'});
+      if(s.data.code!==r.code){leave(s);join(s,r,d.name,d.adultConsent);}
       reply(ack,{ok:true});state(r);
+    });
+    s.on('adultConsent',(d,ack)=>{
+      const r=current(s),p=r?.players.get(s.id);
+      if(!p||r.phase!=='lobby')return reply(ack,{error:'Only in the lobby'});
+      if(r.mode==='18+'&&d?.allowed!==true)return reply(ack,{error:'Leave the 18+ room first'});
+      p.adultConsent=d?.allowed===true;reply(ack,{ok:true});
     });
     s.on('setMode',(d,ack)=>{
       const r=current(s);
       if(!r||r.phase!=='lobby'||r.host!==s.id)return reply(ack,{error:'Only the host can change mode in the lobby'});
       if(!validMode(d?.mode))return reply(ack,{error:'Invalid mode'});
+      if(d.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent))return reply(ack,{error:'All players must confirm 18+'});
       r.mode=d.mode;state(r);reply(ack,{ok:true,mode:r.mode});
     });
     s.on('rematch',()=>{
@@ -61,6 +70,7 @@ module.exports = function(io, options = {}) {
     });
     s.on('start',()=>{
       const r=current(s);if(!r||r.host!==s.id||r.phase!=='lobby'||r.players.size<2)return;
+      if(r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent))return;
       const pool=packs[r.mode].filter(q=>!q.q.includes(';')&&!q.q.includes('starting with'));
       const questions=selectRounds(pool,Math.random,7);if(questions.length!==7)return;
       clearTimeout(r.timer);r.questions=questions;r.i=-1;r.matchId++;r.phase='playing';next(r);
