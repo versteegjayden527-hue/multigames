@@ -320,11 +320,11 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
   <div id="shBoard"></div><div id="shFeed"></div>
   <div id="shMenu" class="shOverlay"><div class="shPanel">
    <div class="logo-lockup"><span class="dice-logo" aria-hidden="true"></span><span>SHOOTERS</span></div>
-   <p>Arena-shooter met snipers, torens en dekking. Kruip achter een muur, zoom in met je scope en schakel de bots een voor een uit.</p>
+   <p>Arena-shooter met kleine maps, creatieve thema's en ieder level zijn eigen twist. Slide door smalle routes, pak hoogtevoordeel en gebruik dekking slim.</p>
    <div class="shOpts">
     <label>Bots <select id="shBots"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
     <label>Moeilijkheid <select id="shDiff"><option value="easy">Makkelijk</option><option value="normal" selected>Normaal</option><option value="hard">Moeilijk</option></select></label>
-    <label>Arena <select id="shMap"><option value="duel">Duel</option><option value="yard">Container Yard</option><option value="towers">Twin Towers</option></select></label><label>1 · Primary<select id="shLoadout"><option value="2">Rifle</option><option value="1">SMG</option><option value="3">Shotgun</option><option value="4">Sniper</option></select></label><label>2 · Secondary<select id="shSecondary"><option value="0">Pistol</option><option value="5">Revolver</option></select></label><label>3 · Melee<select id="shMelee"><option value="6">Knife</option><option value="7">Bat</option><option value="10">Scythe</option></select></label><label>4 · Utility<select id="shUtility"><option value="8">Medkit</option><option value="9">Shield</option><option value="11">War Horn</option></select></label><label>Online teams<select id="shTeam"><option value="1">1v1</option><option value="2">2v2</option><option value="3">3v3</option></select></label><input id="shLimit" type="hidden" value="5">
+    <label>Arena <select id="shMap"><option value="duel">Duel Core</option><option value="yard">Container Yard</option><option value="towers">Twin Towers</option><option value="neon">Neon Pit</option><option value="temple">Temple Ruins</option><option value="castle">Castle Court</option></select></label><label>1 · Primary<select id="shLoadout"><option value="2">Rifle</option><option value="1">SMG</option><option value="3">Shotgun</option><option value="4">Sniper</option></select></label><label>2 · Secondary<select id="shSecondary"><option value="0">Pistol</option><option value="5">Revolver</option></select></label><label>3 · Melee<select id="shMelee"><option value="6">Knife</option><option value="7">Bat</option><option value="10">Scythe</option></select></label><label>4 · Utility<select id="shUtility"><option value="8">Medkit</option><option value="9">Shield</option><option value="11">War Horn</option></select></label><label>Online teams<select id="shTeam"><option value="1">1v1</option><option value="2">2v2</option><option value="3">3v3</option></select></label><input id="shLimit" type="hidden" value="5">
    </div>
    <div class="shBtns"><button id="shStart1">🎯 SINGLEPLAYER (tegen bots)</button><button id="shStart2">👥 SPLITSCREEN (2 spelers)</button></div>
    <div class="shNet">
@@ -345,7 +345,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
    <div class="shHelp">
     <b>Speler 1:</b> WASD lopen · muis richten · linkermuisknop schieten · <b>rechtermuisknop of Z = scope</b> · <b>C = hurken</b> (vasthouden) · Shift sliden (vasthouden = herhalen) · Spatie springen · R herladen · 1–4 / scrollwiel = wapen kiezen · Q = Quick Melee · E = Quick Utility<br>
     <b>Speler 2 (splitscreen):</b> pijltjes lopen · I J K L richten · Enter schieten · <b>P = scope</b> · <b>rechter Shift = hurken</b> · / springen · . sliden · O herladen · U / Y wapen. Controller: linker stick lopen, rechter stick richten, RT/R2 schieten, LT/L2 scope, A/✕ springen, B/○ hurken, X/□ herladen, LB/L1 wapen, RB/R1 sliden. In splitscreen: één controller voor speler 2, twee voor beide spelers.<br>
-    <b>Wapens:</b> 26 vuurwapens, 3 melee-items en 3 utility-items. Kies je loadout pas na de start. Je ziet schade bij iedere treffer en hoort krachtigere schietgeluiden. Mobiele aimassist is instelbaar in Settings. Admin-aimbot en vliegen zijn aparte functies voor training en privékamers.
+    <b>Wapens:</b> 26 vuurwapens, 3 melee-items en 3 utility-items. Elke map is nu kleiner en heeft een eigen thema of twist. Kies je loadout pas na de start. Je ziet schade bij iedere treffer en hoort krachtigere schietgeluiden. Mobiele aimassist is instelbaar in Settings. Admin-aimbot en vliegen zijn aparte functies voor training en privékamers.
    </div>
    <p style="font-size:12px;color:#8f9bb3">Online spelen: maak een privékamer of openbare kamer aan. Deel de kamercode met vrienden. Maximaal 4 spelers. Splitscreen blijft lokaal beschikbaar. De online versie vereist de meegeleverde server.</p>
   </div></div>
@@ -1484,7 +1484,7 @@ if(!window.THREE||!document.getElementById('shooters'))return;
 const T=THREE,$=id=>document.getElementById(id),pane=$('shooters'),cvs=$('shCanvas');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
 const angDiff=(a,b)=>{let d=a-b;if(!Number.isFinite(d))return 0;return Math.atan2(Math.sin(d),Math.cos(d));};
-const ARENA=23,STEP=.55,RAD=.42,GRAV=24,FOV=72;
+const ARENA=19,STEP=.55,RAD=.42,GRAV=24,FOV=72;
 
 // ===== Wapens =====
 const WEAPONS=[
@@ -1599,19 +1599,62 @@ let arenaObjects=[],arenaBase=0,currentMap='duel';
 function buildLayout(id){
  for(const o of arenaObjects){scene.remove(o);o.geometry?.dispose();}arenaObjects=[];boxes.length=arenaBase;validPts.length=0;
  const before=new Set(scene.children);currentMap=id;
- if(id==='yard'){mir(9,8,(x,z)=>addBox(x,z,4,8,0,3,MT.contR,2));mir(16,0,(x,z)=>addBox(x,z,3,5,0,2,MT.contB,2));addBox(0,0,3,9,0,1.4,MT.conc,2);}
- else if(id==='towers'){tower(-10,0,6,3,[[0,1],[0,-1]]);tower(10,0,6,3,[[0,1],[0,-1]]);mir(4,13,(x,z)=>addBox(x,z,4,3,0,2,MT.contO,2));}
+ if(id==='yard'){
+  // Kleine container-map met zigzag-routes en een open middenlijn.
+  mir(6,8,(x,z)=>addBox(x,z,3.2,6.6,0,2.6,MT.contR,2));
+  mir(11,1,(x,z)=>addBox(x,z,2.8,4.8,0,2.2,MT.contB,2));
+  mir(0,10,(x,z)=>addBox(x,z,5.4,1.4,0,1.3,MT.conc,2));
+  addBox(0,0,2.4,7.5,0,1.5,MT.conc,2);
+  mir(13,11,(x,z)=>addBox(x,z,1.5,1.5,0,1.2,MT.crate,2));
+ }
+ else if(id==='towers'){
+  // Kleine verticale arena: twee hoge platforms en smalle flankroutes.
+  tower(-7.5,0,4.8,2.8,[[0,1],[0,-1]]);
+  tower(7.5,0,4.8,2.8,[[0,1],[0,-1]]);
+  addBox(0,0,3.2,8.2,0,1.4,MT.conc,2);
+  mir(3.6,10.5,(x,z)=>addBox(x,z,3.3,2.4,0,1.8,MT.contO,2));
+  mir(11.5,8.2,(x,z)=>addBox(x,z,1.3,1.3,0,1.1,MT.crate,2));
+ }
+ else if(id==='neon'){
+  // Snelle kleine cross-map met felgekleurde dekking en vier rush-lanes.
+  addBox(0,0,4.6,4.6,0,1.8,MT.steel,2);
+  mir(8.5,0,(x,z)=>addBox(x,z,2.2,6.4,0,1.4,MT.contG,2));
+  mir(0,8.5,(x,z)=>addBox(x,z,6.4,2.2,0,1.4,MT.contO,2));
+  mir(6.8,6.8,(x,z)=>addBox(x,z,2.1,2.1,0,1.2,MT.rail,2));
+  mir(12.2,12.2,(x,z)=>addBox(x,z,1.4,1.4,0,1.2,MT.crate,2));
+ }
+ else if(id==='temple'){
+  // Thema: ruïnes. Middenheiligdom met pilaren en gebroken muren.
+  tower(0,0,5.4,2.2,[]);
+  mir(8.4,0,(x,z)=>addBox(x,z,1.6,1.6,0,2.3,MT.sand,1.5));
+  mir(0,8.4,(x,z)=>addBox(x,z,1.6,1.6,0,2.3,MT.sand,1.5));
+  mir(10.8,5.4,(x,z)=>addBox(x,z,3.6,1.2,0,1.5,MT.conc,2));
+  mir(5.4,10.8,(x,z)=>addBox(x,z,1.2,3.6,0,1.5,MT.conc,2));
+  mir(13.5,0,(x,z)=>addBox(x,z,1.3,4.6,0,1.2,MT.crate,2));
+ }
+ else if(id==='castle'){
+  // Thema: mini-kasteel met poorten, binnenplein en diagonale flankroutes.
+  addBox(0,0,5.4,5.4,0,1.6,MT.steel,2);
+  mir(0,10.8,(x,z)=>addBox(x,z,8.2,1.2,0,2.6,MT.wall,2));
+  mir(10.8,0,(x,z)=>addBox(x,z,1.2,8.2,0,2.6,MT.wall,2));
+  mir(6.2,6.2,(x,z,sx,sz)=>addBox(x+sx*1.6,z+sz*1.6,2.4,1.2,0,1.4,MT.rail,2));
+  mir(13.5,13.5,(x,z)=>addBox(x,z,1.5,1.5,0,1.3,MT.crate,2));
+ }
  else {
- // Compacte symmetrische duel-arena met drie routes en verhoogde dekking.
- tower(0,0,7,2.5,[[0,1],[0,-1]]);
- mir(12,12,(x,z)=>addBox(x,z,5,4,0,2.5,MT.contB,2));
- mir(13,0,(x,z)=>addBox(x,z,2,7,0,2.1,MT.conc,2));
- mir(5,16,(x,z)=>addBox(x,z,3,2,0,1.3,MT.contO,2));
- mir(18,6,(x,z)=>addBox(x,z,2,3,0,1.3,MT.crate,2));
- mir(0,20,(x,z)=>addBox(x,z,5,1,0,1.4,MT.conc,2));
+  // Compacte symmetrische duel-arena met drie routes en verhoogde dekking.
+  tower(0,0,5.8,2.2,[[0,1],[0,-1]]);
+  mir(8.8,8.8,(x,z)=>addBox(x,z,4.2,3.2,0,2.2,MT.contB,2));
+  mir(9.2,0,(x,z)=>addBox(x,z,1.8,5.6,0,1.9,MT.conc,2));
+  mir(4,12.5,(x,z)=>addBox(x,z,2.4,1.8,0,1.2,MT.contO,2));
+  mir(12.8,4.8,(x,z)=>addBox(x,z,1.8,2.4,0,1.1,MT.crate,2));
+  mir(0,14.8,(x,z)=>addBox(x,z,4.2,1,0,1.2,MT.conc,2));
  }
  arenaObjects=scene.children.filter(o=>!before.has(o));
- for(let i=0;i<2000&&validPts.length<160;i++){const x=rnd(-ARENA+4,ARENA-4),z=rnd(-ARENA+4,ARENA-4);if(!blockedAt(x,z,0,1.8,1.6)&&groundAt(x,z,0)===0)validPts.push({x,z});}renderer.shadowMap.needsUpdate=true;
+ for(let i=0;i<2200&&validPts.length<160;i++){
+  const x=rnd(-ARENA+3.5,ARENA-3.5),z=rnd(-ARENA+3.5,ARENA-3.5);
+  if(!blockedAt(x,z,0,1.8,1.6)&&groundAt(x,z,0)===0)validPts.push({x,z});
+ }
+ renderer.shadowMap.needsUpdate=true;
 }
 function build(){
  renderer=new T.WebGLRenderer({canvas:cvs,antialias:false,preserveDrawingBuffer:true,powerPreference:"default"});
