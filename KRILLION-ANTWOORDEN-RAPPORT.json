@@ -1,0 +1,1425 @@
+{
+  "added": 4193593,
+  "on_demand_count": 4189596,
+  "direct_count": 3997,
+  "questions_expanded": 426,
+  "total_answers_per_mode": {
+    "Classic": 5558370,
+    "Brawl Stars": 6298,
+    "Clash Royale": 2548
+  },
+  "shards": 32,
+  "extra_per_question": {
+    "Name a job.": 39,
+    "Name a food.": 16652,
+    "Name a musical artist or band.": 1,
+    "Name a city.": 495,
+    "Name a video game.": 35,
+    "Name a fruit.": 9,
+    "Name a tool used for building or repairs.": 15,
+    "Name a fish.": 5,
+    "Name a dog breed.": 6,
+    "Name a body part.": 1531,
+    "Name a vegetable or edible leafy green.": 3,
+    "Name a type of pasta.": 113,
+    "Name a Disney Animation or Pixar feature film.": 2,
+    "Name a Minecraft block.": 3,
+    "Name a Minecraft mob.": 10,
+    "Name a cheese.": 346,
+    "Name a type of bread.": 157,
+    "Name a type of soup.": 105,
+    "Name a type of dance.": 81,
+    "Name a board game.": 325,
+    "Name a type of weather.": 24,
+    "Name a piece of clothing.": 8,
+    "Name a type of hat.": 1,
+    "Name a type of vehicle.": 33,
+    "Name a herb used in cooking.": 6,
+    "Name a spice.": 110,
+    "Name a type of fabric.": 6,
+    "Name a type of sandwich.": 106,
+    "Name a type of cake.": 547,
+    "Name a type of pizza topping.": 12,
+    "Name a type of reptile.": 271,
+    "Name a type of ice cream flavor.": 11,
+    "Name a type of public transport.": 7,
+    "Name a type of school subject.": 16,
+    "Name a type of film genre.": 15,
+    "Name a type of farm animal.": 12,
+    "Name a type of garden tool.": 8,
+    "Name a type of hand tool.": 6,
+    "Name a type of power tool.": 27,
+    "Name a type of furniture.": 7,
+    "Name a type of room in a house.": 11,
+    "Name a type of cleaning tool.": 6,
+    "Name a type of personal hygiene product.": 9,
+    "Name a type of hobby.": 12,
+    "Name a type of camping equipment.": 10,
+    "Name a type of outdoor recreation.": 11,
+    "Name a type of pet.": 10,
+    "Name a type of cooking method.": 12,
+    "Name a type of egg dish.": 7,
+    "Name a type of breakfast food.": 643,
+    "Name a type of nonalcoholic drink.": 95,
+    "Name a type of coffee drink.": 4,
+    "Name a type of sauce.": 232,
+    "Name a type of dessert.": 3597,
+    "Name a type of candy.": 23,
+    "Name a type of pasta sauce.": 10,
+    "Name a type of fruit juice.": 78,
+    "Name a type of cookie or biscuit.": 116,
+    "Name a type of pie.": 16,
+    "Name a type of salad.": 1193,
+    "Name a type of sausage.": 103,
+    "Name a type of sandwich spread.": 377,
+    "Name a type of jam or preserve flavor.": 48,
+    "Name a country in Europe.": 6,
+    "Name something you find in a supermarket.": 3106,
+    "Name an animal that lives in water.": 505,
+    "Name a type of snack.": 820,
+    "Name something you find in a freezer.": 597,
+    "Name something you find in a toolbox.": 3,
+    "Name an animal that can fly.": 1210,
+    "Name something you can find in a library.": 9707,
+    "Name a national football team.": 34,
+    "Name a first name.": 100265,
+    "Name a boy’s first name.": 42725,
+    "Name a girl’s first name.": 69458,
+    "Name a surname.": 142496,
+    "Name a surname used in the Netherlands.": 1386,
+    "Name a first name used in the United States.": 105276,
+    "Name a surname used in the United States.": 150670,
+    "Name a first name used in Germany.": 531,
+    "Name a first name used in Spain.": 341,
+    "Name a surname used in Spain.": 997,
+    "Name a first name beginning with A.": 10906,
+    "Name a first name beginning with C.": 5639,
+    "Name a first name beginning with E.": 3793,
+    "Name a first name beginning with M.": 7609,
+    "Name a first name beginning with S.": 8160,
+    "Name a surname beginning with B.": 12828,
+    "Name a surname beginning with C.": 8989,
+    "Name a surname beginning with D.": 8046,
+    "Name a surname beginning with H.": 7933,
+    "Name a surname beginning with L.": 7440,
+    "Name a surname beginning with M.": 11533,
+    "Name a surname beginning with P.": 7488,
+    "Name a surname beginning with R.": 6831,
+    "Name a surname beginning with S.": 15753,
+    "Name a first name ending in A.": 28280,
+    "Name a first name ending in E.": 15269,
+    "Name a first name ending in N.": 16201,
+    "Name a first name ending in R.": 3438,
+    "Name a first name ending in S.": 3881,
+    "Name a girl’s name ending in A.": 27604,
+    "Name a girl’s name ending in E.": 12556,
+    "Name a city, town or village.": 238549,
+    "Name a city, town or village in Europe.": 96037,
+    "Name a city, town or village in the Netherlands.": 3496,
+    "Name a city, town or village in Italy.": 5574,
+    "Name a city, town or village in Denmark.": 4661,
+    "Name an English word.": 50096,
+    "Name an English noun.": 35166,
+    "Name an English verb.": 7143,
+    "Name an English adjective.": 13939,
+    "Name an English adverb.": 2743,
+    "Name an English word beginning with A.": 3824,
+    "Name an English word beginning with B.": 2841,
+    "Name an English word beginning with C.": 4832,
+    "Name an English word beginning with D.": 2756,
+    "Name an English word beginning with E.": 1951,
+    "Name an English word beginning with F.": 1790,
+    "Name an English word beginning with G.": 1543,
+    "Name an English word beginning with H.": 2068,
+    "Name an English word beginning with I.": 1917,
+    "Name an English word beginning with L.": 1609,
+    "Name an English word beginning with M.": 2849,
+    "Name an English word beginning with P.": 4305,
+    "Name an English word beginning with R.": 2044,
+    "Name an English word beginning with S.": 5323,
+    "Name an English word beginning with T.": 2524,
+    "Name an English word beginning with W.": 913,
+    "Name an English word ending in D.": 3570,
+    "Name an English word ending in E.": 9599,
+    "Name an English word ending in G.": 1669,
+    "Name an English word ending in L.": 2710,
+    "Name an English word ending in N.": 4047,
+    "Name an English word ending in R.": 4165,
+    "Name an English word ending in S.": 4966,
+    "Name an English word ending in T.": 3386,
+    "Name an English word ending in Y.": 6196,
+    "Name an English word with 4 letters.": 1295,
+    "Name an English word with 5 letters.": 2618,
+    "Name an English word with 6 letters.": 4631,
+    "Name an English word with 7 letters.": 6008,
+    "Name an English word with 8 letters.": 7224,
+    "Name an English word with 9 letters.": 7562,
+    "Name an English word with 10 letters.": 6482,
+    "Name an English word containing LL.": 2429,
+    "Name an English word containing SS.": 3268,
+    "Name an English word containing TH.": 2067,
+    "Name an English word containing SH.": 1646,
+    "Name an English word containing CH.": 2467,
+    "Name an English word containing ING.": 1990,
+    "Name a living language.": 247,
+    "Name a Dutch word.": 164908,
+    "Name a movie.": 54,
+    "Name a song.": 226,
+    "Name an actor or actress.": 15505,
+    "Name a sportsperson.": 138692,
+    "Name a city, town or village in Belgium.": 4500,
+    "Name a city, town or village in the Netherlands or Belgium.": 11595,
+    "Name a city, town or municipality outside Europe.": 24000,
+    "Name a province, state or other official region of a country.": 968,
+    "Name a girl’s first name with the letter A in its name.": 55221,
+    "Name a footballer with the letter A in its name.": 41472,
+    "Name a Dutch word containing the letter E.": 163539,
+    "Name an English adjective containing the letter R.": 6893,
+    "Name an English verb containing the letter S.": 2652,
+    "Name an English noun ending in S.": 3891,
+    "Name a boy’s first name with the letter A in its name.": 27924,
+    "Name an actor or actress with the letter A in its name.": 43140,
+    "Name a first name with the letter J in its name.": 10334,
+    "Name an English word containing the letter I.": 29353,
+    "Name a surname with 6 letters.": 31880,
+    "Name a girl’s first name with the letter R in its name.": 25753,
+    "Name an English adjective containing the letter U.": 4815,
+    "Name an English verb containing the letter F.": 766,
+    "Name an English noun with 5 letters.": 2276,
+    "Name a boy’s first name with the letter K in its name.": 7029,
+    "Name a first name with 4 letters.": 5038,
+    "Name an English word containing the letter S.": 21443,
+    "Name a surname with the letter G in its name.": 24522,
+    "Name a girl’s first name with the letter I in its name.": 37227,
+    "Name an English adjective containing the letter G.": 2613,
+    "Name an English verb beginning with C.": 753,
+    "Name an English noun containing the letter P.": 8839,
+    "Name a boy’s first name with the letter N in its name.": 20797,
+    "Name an actor or actress with the letter E in its name.": 40287,
+    "Name a first name with the letter K in its name.": 15215,
+    "Name an English word containing the letter E.": 33164,
+    "Name a surname ending in E.": 14462,
+    "Name a girl’s first name with the letter N in its name.": 34117,
+    "Name an English adjective containing the letter D.": 4987,
+    "Name an English verb containing the letter D.": 1458,
+    "Name an English noun containing the letter M.": 9087,
+    "Name a boy’s first name ending in N.": 11559,
+    "Name an actor or actress with the letter N in its name.": 35721,
+    "Name a first name with 7 letters.": 26313,
+    "Name an English word containing the letter B.": 8591,
+    "Name a surname with the letter E in its name.": 82520,
+    "Name a girl’s first name ending in A.": 27604,
+    "Name an English adjective containing the letter A.": 8303,
+    "Name an English verb ending in D.": 242,
+    "Name an English noun containing the letter L.": 13325,
+    "Name a boy’s first name with the letter H in its name.": 9597,
+    "Name a first name with the letter H in its name.": 26857,
+    "Name an English word with 11 letters.": 5007,
+    "Name a surname ending in A.": 11174,
+    "Name a girl’s first name with 7 letters.": 19275,
+    "Name an English adjective containing the letter I.": 8777,
+    "Name an English verb containing the letter P.": 1431,
+    "Name an English noun containing the letter Y.": 5687,
+    "Name a boy’s first name ending in O.": 2023,
+    "Name a first name with the letter C in its name.": 12736,
+    "Name an English word containing the letter D.": 12421,
+    "Name a surname with the letter T in its name.": 39080,
+    "Name a girl’s first name with the letter S in its name.": 18579,
+    "Name an English adjective containing the letter E.": 9611,
+    "Name an English verb beginning with R.": 508,
+    "Name an English noun containing the letter B.": 5684,
+    "Name a boy’s first name with the letter O in its name.": 13945,
+    "Name a first name with the letter V in its name.": 7888,
+    "Name an English word containing the letter W.": 3093,
+    "Name a surname ending in R.": 16125,
+    "Name a girl’s first name with 8 letters.": 10961,
+    "Name an English adjective with 8 letters.": 2014,
+    "Name an English verb with 7 letters.": 1046,
+    "Name an English noun beginning with C.": 3535,
+    "Name a boy’s first name with the letter R in its name.": 18508,
+    "Name a first name with the letter Y in its name.": 27002,
+    "Name an English word containing the letter F.": 4954,
+    "Name a surname with 10 letters.": 7500,
+    "Name a girl’s first name with the letter G in its name.": 3523,
+    "Name an English adjective containing the letter P.": 3302,
+    "Name an English verb containing the letter G.": 947,
+    "Name an English noun with 10 letters.": 4056,
+    "Name a boy’s first name with 6 letters.": 13220,
+    "Name a first name with the letter O in its name.": 23476,
+    "Name an English word containing the letter V.": 4207,
+    "Name a surname ending in S.": 11273,
+    "Name a girl’s first name with the letter U in its name.": 6503,
+    "Name an English adjective containing the letter C.": 5729,
+    "Name an English verb containing the letter L.": 2455,
+    "Name an English noun ending in Y.": 2969,
+    "Name a boy’s first name with the letter I in its name.": 18768,
+    "Name a first name with the letter P in its name.": 3017,
+    "Name an English word containing the letter K.": 3682,
+    "Name a surname with the letter V in its name.": 9675,
+    "Name a girl’s first name with the letter Y in its name.": 20742,
+    "Name an English adjective ending in E.": 2405,
+    "Name an English verb with 9 letters.": 853,
+    "Name an English noun containing the letter G.": 7056,
+    "Name a boy’s first name with the letter U in its name.": 6459,
+    "Name a first name with the letter I in its name.": 50742,
+    "Name an English word containing the letter H.": 10859,
+    "Name a surname with the letter S in its name.": 50990,
+    "Name a girl’s first name with the letter T in its name.": 14393,
+    "Name an English adjective containing the letter O.": 6406,
+    "Name an English verb containing the letter E.": 5029,
+    "Name an English noun containing the letter T.": 16917,
+    "Name a boy’s first name with 7 letters.": 9099,
+    "Name a first name with the letter T in its name.": 21201,
+    "Name an English word containing the letter T.": 24695,
+    "Name a surname with 5 letters.": 21402,
+    "Name a girl’s first name with the letter E in its name.": 38884,
+    "Name an English adjective containing the letter N.": 7067,
+    "Name an English verb containing the letter O.": 2513,
+    "Name an English noun containing the letter E.": 22194,
+    "Name a boy’s first name with 5 letters.": 9076,
+    "Name a first name ending in O.": 2397,
+    "Name an English word containing the letter O.": 24559,
+    "Name a surname with the letter U in its name.": 28250,
+    "Name a girl’s first name with the letter M in its name.": 12856,
+    "Name an English adjective containing the letter M.": 3028,
+    "Name an English verb containing the letter U.": 1788,
+    "Name an English noun containing the letter A.": 20199,
+    "Name a boy’s first name with the letter L in its name.": 12510,
+    "Name a first name with the letter Z in its name.": 6584,
+    "Name an English word containing the letter L.": 21900,
+    "Name a surname with the letter K in its name.": 27179,
+    "Name a girl’s first name beginning with A.": 8088,
+    "Name an English adjective containing the letter S.": 5562,
+    "Name an English verb containing the letter V.": 571,
+    "Name an English noun containing the letter C.": 11139,
+    "Name a boy’s first name with the letter D in its name.": 9647,
+    "Name a first name with the letter S in its name.": 27210,
+    "Name an English word containing the letter P.": 12454,
+    "Name a surname with the letter B in its name.": 24897,
+    "Name a girl’s first name ending in E.": 12556,
+    "Name an English adjective containing the letter T.": 7014,
+    "Name an English verb beginning with D.": 600,
+    "Name an English noun containing the letter H.": 8095,
+    "Name a boy’s first name with the letter B in its name.": 3698,
+    "Name a first name with the letter M in its name.": 19271,
+    "Name an English word containing the letter N.": 24223,
+    "Name a surname ending in T.": 6647,
+    "Name a girl’s first name with 5 letters.": 10762,
+    "Name an English adjective containing the letter L.": 6596,
+    "Name a book.": 7516,
+    "Name a movie whose title begins with T.": 2597,
+    "Name a song whose title begins with S.": 711,
+    "Name a song whose title begins with T.": 531,
+    "Name a footballer whose name begins with A.": 2093,
+    "Name a footballer whose name begins with M.": 1932,
+    "Name an actor or actress whose name begins with A.": 828,
+    "Name an actor or actress whose name begins with J.": 3130,
+    "Name an actor or actress whose name begins with M.": 1583,
+    "Name a city, town or village in Argentina.": 4500,
+    "Name a city, town or village in Austria.": 4500,
+    "Name a city, town or village in Australia.": 4500,
+    "Name a city, town or village in Brazil.": 4500,
+    "Name a city, town or village in Canada.": 4500,
+    "Name a city, town or village in Switzerland.": 4500,
+    "Name a city, town or village in Colombia.": 4500,
+    "Name a city, town or village in Czechia.": 4500,
+    "Name a city, town or village in Germany.": 4500,
+    "Name a city, town or village in Spain.": 4500,
+    "Name a city, town or village in Finland.": 4500,
+    "Name a city, town or village in France.": 4500,
+    "Name a city, town or village in the United Kingdom.": 4500,
+    "Name a city, town or village in Greece.": 4500,
+    "Name a city, town or village in Croatia.": 4500,
+    "Name a city, town or village in Indonesia.": 4500,
+    "Name a city, town or village in Ireland.": 4500,
+    "Name a city, town or village in Japan.": 4500,
+    "Name a city, town or village in Mexico.": 4500,
+    "Name a city, town or village in Norway.": 4500,
+    "Name a city, town or village in Poland.": 4500,
+    "Name a city, town or village in Portugal.": 4500,
+    "Name a city, town or village in Romania.": 4500,
+    "Name a city, town or village in Sweden.": 4500,
+    "Name a city, town or village in Thailand.": 4500,
+    "Name a city, town or village in Turkey.": 4500,
+    "Name a city, town or village in the United States.": 4500,
+    "Name an island.": 15513,
+    "Name a river.": 14377,
+    "Name a lake.": 21634,
+    "Name a waterfall.": 3023,
+    "Name a desert.": 111,
+    "Name a volcano.": 747,
+    "Name a city, town or village in Armenia.": 560,
+    "Name a city, town or village in Angola.": 4500,
+    "Name a city, town or village in Ivory Coast.": 4500,
+    "Name a city, town or village in Ecuador.": 4500,
+    "Name a city, town or village in India.": 4500,
+    "Name a city, town or village in Iran.": 4500,
+    "Name a city, town or village in Malaysia.": 4500,
+    "Name a city, town or village in Nigeria.": 4500,
+    "Name a city, town or village in Panama.": 4500,
+    "Name a city, town or village in Peru.": 4500,
+    "Name a city, town or village in the Philippines.": 4500,
+    "Name a city, town or village in Pakistan.": 4500,
+    "Name a city, town or village in Russia.": 4500,
+    "Name a city, town or village in Slovenia.": 4500,
+    "Name a city, town or village in Slovakia.": 3721,
+    "Name a city, town or village in Ukraine.": 4500,
+    "Name a city, town or village in Vietnam.": 4500,
+    "Name a city, town or village in South Africa.": 4500
+  },
+  "direct_per_question_source": [
+    {
+      "question": "Name a river.",
+      "source": "Natural Earth",
+      "added": 906
+    },
+    {
+      "question": "Name a lake.",
+      "source": "Natural Earth",
+      "added": 414
+    },
+    {
+      "question": "Name a Brawl Stars map, including past maps.",
+      "source": "Brawlify",
+      "added": 906
+    },
+    {
+      "question": "Name a current or historical Brawl Stars game mode.",
+      "source": "Brawlify",
+      "added": 46
+    },
+    {
+      "question": "Name a classic Gem Grab map.",
+      "source": "Brawlify",
+      "added": 80
+    },
+    {
+      "question": "Name a classic Showdown map.",
+      "source": "Brawlify",
+      "added": 76
+    },
+    {
+      "question": "Name a classic Heist map.",
+      "source": "Brawlify",
+      "added": 54
+    },
+    {
+      "question": "Name a classic Brawl Ball map.",
+      "source": "Brawlify",
+      "added": 76
+    },
+    {
+      "question": "Name a classic Hot Zone map.",
+      "source": "Brawlify",
+      "added": 56
+    },
+    {
+      "question": "Name a classic Knockout map.",
+      "source": "Brawlify",
+      "added": 50
+    },
+    {
+      "question": "Name a Clash Royale battle deck card.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a troop card.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a card that is not a spell.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a card that is not a building.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a troop that is not a Champion.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a ground troop.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a ground troop or building.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a card other than a Champion troop.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a card other than a flying troop.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a ground troop or spell card.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a non-Champion troop or building.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a non-Champion troop or spell.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a card with a base cost of 6 elixir.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a Clash Royale card with a normal cost of 5 elixir or more.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a card whose normal elixir cost is even.",
+      "source": "RoyaleAPI",
+      "added": 1
+    },
+    {
+      "question": "Name a type of school subject.",
+      "source": "Redactioneel",
+      "added": 13
+    },
+    {
+      "question": "Name a type of nonalcoholic drink.",
+      "source": "Redactioneel",
+      "added": 15
+    },
+    {
+      "question": "Name a type of cleaning tool.",
+      "source": "Redactioneel",
+      "added": 12
+    },
+    {
+      "question": "Name a type of pet accessory.",
+      "source": "Redactioneel",
+      "added": 13
+    },
+    {
+      "question": "Name a type of garden tool.",
+      "source": "Redactioneel",
+      "added": 14
+    },
+    {
+      "question": "Name a type of camping equipment.",
+      "source": "Redactioneel",
+      "added": 12
+    },
+    {
+      "question": "Name something you find on a farm.",
+      "source": "Redactioneel",
+      "added": 11
+    },
+    {
+      "question": "Name something you find in a gym.",
+      "source": "Redactioneel",
+      "added": 10
+    },
+    {
+      "question": "Name something you find in a classroom.",
+      "source": "Redactioneel",
+      "added": 11
+    },
+    {
+      "question": "Name something you find in a fridge.",
+      "source": "Redactioneel",
+      "added": 8
+    },
+    {
+      "question": "Name something you find in a freezer.",
+      "source": "Redactioneel",
+      "added": 6
+    },
+    {
+      "question": "Name something you see at a beach.",
+      "source": "Redactioneel",
+      "added": 13
+    },
+    {
+      "question": "Name something you find at a train station.",
+      "source": "Redactioneel",
+      "added": 13
+    },
+    {
+      "question": "Name something you find in a hotel room.",
+      "source": "Redactioneel",
+      "added": 14
+    },
+    {
+      "question": "Name something you can find on a desk.",
+      "source": "Redactioneel",
+      "added": 14
+    }
+  ],
+  "latest_update": {
+    "new": 437972,
+    "questions_expanded": 99,
+    "new_aliases_not_counted_as_answers": 929,
+    "geonames_archives": [
+      "AM",
+      "AO",
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BR",
+      "CA",
+      "CH",
+      "CI",
+      "CO",
+      "CZ",
+      "DE",
+      "DK",
+      "EC",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "ID",
+      "IE",
+      "IN",
+      "IR",
+      "IS",
+      "IT",
+      "JP",
+      "MX",
+      "MY",
+      "NG",
+      "NL",
+      "NO",
+      "NZ",
+      "PA",
+      "PE",
+      "PH",
+      "PK",
+      "PL",
+      "PT",
+      "RO",
+      "RU",
+      "SE",
+      "SI",
+      "SK",
+      "TH",
+      "TR",
+      "UA",
+      "US",
+      "VN",
+      "ZA"
+    ],
+    "questions": {
+      "Name a city, town or village.": {
+        "before": 199943,
+        "new": 88707,
+        "after": 288650,
+        "sources": {
+          "GeoNames": 88707
+        }
+      },
+      "Name a city, town or village in Europe.": {
+        "before": 99564,
+        "new": 34560,
+        "after": 134124,
+        "sources": {
+          "GeoNames": 34560
+        }
+      },
+      "Name a city, town or municipality outside Europe.": {
+        "before": 2964,
+        "new": 24000,
+        "after": 26964,
+        "sources": {
+          "GeoNames": 24000
+        }
+      },
+      "Name a lake.": {
+        "before": 477,
+        "new": 21634,
+        "after": 22111,
+        "sources": {
+          "GeoNames": 21634
+        }
+      },
+      "Name an island.": {
+        "before": 162,
+        "new": 15513,
+        "after": 15675,
+        "sources": {
+          "GeoNames": 15513
+        }
+      },
+      "Name a river.": {
+        "before": 1100,
+        "new": 14377,
+        "after": 15477,
+        "sources": {
+          "GeoNames": 14377
+        }
+      },
+      "Name a city, town or village in the Netherlands or Belgium.": {
+        "before": 5134,
+        "new": 11595,
+        "after": 16729,
+        "sources": {
+          "GeoNames": 11595
+        }
+      },
+      "Name a book.": {
+        "before": 10402,
+        "new": 6821,
+        "after": 17223,
+        "sources": {
+          "Open Library Subjects": 6821
+        }
+      },
+      "Name a city, town or village in Italy.": {
+        "before": 17594,
+        "new": 4500,
+        "after": 22094,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Denmark.": {
+        "before": 718,
+        "new": 4500,
+        "after": 5218,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Belgium.": {
+        "before": 2735,
+        "new": 4500,
+        "after": 7235,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Argentina.": {
+        "before": 1114,
+        "new": 4500,
+        "after": 5614,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Austria.": {
+        "before": 2817,
+        "new": 4500,
+        "after": 7317,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Australia.": {
+        "before": 1604,
+        "new": 4500,
+        "after": 6104,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Brazil.": {
+        "before": 5382,
+        "new": 4500,
+        "after": 9882,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Canada.": {
+        "before": 2065,
+        "new": 4500,
+        "after": 6565,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Switzerland.": {
+        "before": 1520,
+        "new": 4500,
+        "after": 6020,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Colombia.": {
+        "before": 1045,
+        "new": 4500,
+        "after": 5545,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Czechia.": {
+        "before": 2578,
+        "new": 4500,
+        "after": 7078,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Germany.": {
+        "before": 10683,
+        "new": 4500,
+        "after": 15183,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Spain.": {
+        "before": 7137,
+        "new": 4500,
+        "after": 11637,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Finland.": {
+        "before": 565,
+        "new": 4500,
+        "after": 5065,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in France.": {
+        "before": 14748,
+        "new": 4500,
+        "after": 19248,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in the United Kingdom.": {
+        "before": 5458,
+        "new": 4500,
+        "after": 9958,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Greece.": {
+        "before": 1797,
+        "new": 4500,
+        "after": 6297,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Croatia.": {
+        "before": 1180,
+        "new": 4500,
+        "after": 5680,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Indonesia.": {
+        "before": 7881,
+        "new": 4500,
+        "after": 12381,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Ireland.": {
+        "before": 536,
+        "new": 4500,
+        "after": 5036,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Japan.": {
+        "before": 1878,
+        "new": 4500,
+        "after": 6378,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Mexico.": {
+        "before": 12949,
+        "new": 4500,
+        "after": 17449,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Norway.": {
+        "before": 609,
+        "new": 4500,
+        "after": 5109,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Poland.": {
+        "before": 3239,
+        "new": 4500,
+        "after": 7739,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Portugal.": {
+        "before": 1004,
+        "new": 4500,
+        "after": 5504,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Romania.": {
+        "before": 5600,
+        "new": 4500,
+        "after": 10100,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Sweden.": {
+        "before": 1213,
+        "new": 4500,
+        "after": 5713,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Thailand.": {
+        "before": 1023,
+        "new": 4500,
+        "after": 5523,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Turkey.": {
+        "before": 3393,
+        "new": 4500,
+        "after": 7893,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in the United States.": {
+        "before": 14305,
+        "new": 4500,
+        "after": 18805,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Angola.": {
+        "before": 546,
+        "new": 4500,
+        "after": 5046,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Ivory Coast.": {
+        "before": 4971,
+        "new": 4500,
+        "after": 9471,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Ecuador.": {
+        "before": 500,
+        "new": 4500,
+        "after": 5000,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in India.": {
+        "before": 6886,
+        "new": 4500,
+        "after": 11386,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Iran.": {
+        "before": 2663,
+        "new": 4500,
+        "after": 7163,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Malaysia.": {
+        "before": 729,
+        "new": 4500,
+        "after": 5229,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Nigeria.": {
+        "before": 914,
+        "new": 4500,
+        "after": 5414,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Panama.": {
+        "before": 662,
+        "new": 4500,
+        "after": 5162,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Peru.": {
+        "before": 2039,
+        "new": 4500,
+        "after": 6539,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in the Philippines.": {
+        "before": 3620,
+        "new": 4500,
+        "after": 8120,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Pakistan.": {
+        "before": 559,
+        "new": 4500,
+        "after": 5059,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Russia.": {
+        "before": 4705,
+        "new": 4500,
+        "after": 9205,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Slovenia.": {
+        "before": 594,
+        "new": 4500,
+        "after": 5094,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Ukraine.": {
+        "before": 4379,
+        "new": 4500,
+        "after": 8879,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Vietnam.": {
+        "before": 874,
+        "new": 4500,
+        "after": 5374,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in South Africa.": {
+        "before": 961,
+        "new": 4500,
+        "after": 5461,
+        "sources": {
+          "GeoNames": 4500
+        }
+      },
+      "Name a city, town or village in Slovakia.": {
+        "before": 847,
+        "new": 3721,
+        "after": 4568,
+        "sources": {
+          "GeoNames": 3721
+        }
+      },
+      "Name a city, town or village in the Netherlands.": {
+        "before": 2699,
+        "new": 3496,
+        "after": 6195,
+        "sources": {
+          "GeoNames": 3496
+        }
+      },
+      "Name a waterfall.": {
+        "before": 16,
+        "new": 3023,
+        "after": 3039,
+        "sources": {
+          "GeoNames": 3023
+        }
+      },
+      "Name a province, state or other official region of a country.": {
+        "before": 3771,
+        "new": 968,
+        "after": 4739,
+        "sources": {
+          "GeoNames": 968
+        }
+      },
+      "Name a volcano.": {
+        "before": 27,
+        "new": 747,
+        "after": 774,
+        "sources": {
+          "GeoNames": 498,
+          "NOAA / Smithsonian GVP": 249
+        }
+      },
+      "Name a city, town or village in Armenia.": {
+        "before": 563,
+        "new": 560,
+        "after": 1123,
+        "sources": {
+          "GeoNames": 560
+        }
+      },
+      "Name a desert.": {
+        "before": 32,
+        "new": 111,
+        "after": 143,
+        "sources": {
+          "GeoNames": 111
+        }
+      },
+      "Name a grape variety.": {
+        "before": 21,
+        "new": 96,
+        "after": 117,
+        "sources": {
+          "Bilingual editorial review": 96
+        }
+      },
+      "Name an animal you might see at a zoo.": {
+        "before": 30,
+        "new": 77,
+        "after": 107,
+        "sources": {
+          "Bilingual editorial review": 77
+        }
+      },
+      "Name an apple variety.": {
+        "before": 26,
+        "new": 62,
+        "after": 88,
+        "sources": {
+          "Bilingual editorial review": 62
+        }
+      },
+      "Name an animal with four legs.": {
+        "before": 32,
+        "new": 58,
+        "after": 90,
+        "sources": {
+          "Bilingual editorial review": 58
+        }
+      },
+      "Name something you can put on a pancake.": {
+        "before": 28,
+        "new": 37,
+        "after": 65,
+        "sources": {
+          "Bilingual editorial review": 37
+        }
+      },
+      "Name a type of tea.": {
+        "before": 16,
+        "new": 33,
+        "after": 49,
+        "sources": {
+          "Bilingual editorial review": 33
+        }
+      },
+      "Name something you can put in a taco.": {
+        "before": 32,
+        "new": 32,
+        "after": 64,
+        "sources": {
+          "Bilingual editorial review": 32
+        }
+      },
+      "Name something you can do on a rainy day indoors.": {
+        "before": 27,
+        "new": 31,
+        "after": 58,
+        "sources": {
+          "Bilingual editorial review": 31
+        }
+      },
+      "Name something you pack for a picnic.": {
+        "before": 17,
+        "new": 31,
+        "after": 48,
+        "sources": {
+          "Bilingual editorial review": 31
+        }
+      },
+      "Name something you can see in the sky.": {
+        "before": 26,
+        "new": 29,
+        "after": 55,
+        "sources": {
+          "Bilingual editorial review": 29
+        }
+      },
+      "Name something you find in a hospital.": {
+        "before": 31,
+        "new": 29,
+        "after": 60,
+        "sources": {
+          "Bilingual editorial review": 29
+        }
+      },
+      "Name a sport played with a ball.": {
+        "before": 28,
+        "new": 28,
+        "after": 56,
+        "sources": {
+          "Bilingual editorial review": 28
+        }
+      },
+      "Name something you find in a woodworking workshop.": {
+        "before": 17,
+        "new": 28,
+        "after": 45,
+        "sources": {
+          "Bilingual editorial review": 28
+        }
+      },
+      "Name something you find in a restaurant.": {
+        "before": 30,
+        "new": 27,
+        "after": 57,
+        "sources": {
+          "Bilingual editorial review": 27
+        }
+      },
+      "Name something you find in a bakery window.": {
+        "before": 17,
+        "new": 27,
+        "after": 44,
+        "sources": {
+          "Bilingual editorial review": 27
+        }
+      },
+      "Name something you can find on a building site.": {
+        "before": 17,
+        "new": 27,
+        "after": 44,
+        "sources": {
+          "Bilingual editorial review": 27
+        }
+      },
+      "Name a common sandwich filling.": {
+        "before": 27,
+        "new": 26,
+        "after": 53,
+        "sources": {
+          "Bilingual editorial review": 26
+        }
+      },
+      "Name a citrus fruit.": {
+        "before": 19,
+        "new": 26,
+        "after": 45,
+        "sources": {
+          "Bilingual editorial review": 26
+        }
+      },
+      "Name something you find in an aquarium shop.": {
+        "before": 17,
+        "new": 26,
+        "after": 43,
+        "sources": {
+          "Bilingual editorial review": 26
+        }
+      },
+      "Name something you find in a music rehearsal room.": {
+        "before": 17,
+        "new": 26,
+        "after": 43,
+        "sources": {
+          "Bilingual editorial review": 26
+        }
+      },
+      "Name something you find on a ferry.": {
+        "before": 17,
+        "new": 26,
+        "after": 43,
+        "sources": {
+          "Bilingual editorial review": 26
+        }
+      },
+      "Name something you find at a football stadium.": {
+        "before": 29,
+        "new": 25,
+        "after": 54,
+        "sources": {
+          "Bilingual editorial review": 25
+        }
+      },
+      "Name something you find at a campsite.": {
+        "before": 18,
+        "new": 25,
+        "after": 43,
+        "sources": {
+          "Bilingual editorial review": 25
+        }
+      },
+      "Name something you find in a cinema.": {
+        "before": 29,
+        "new": 24,
+        "after": 53,
+        "sources": {
+          "Bilingual editorial review": 24
+        }
+      },
+      "Name something you find in a pottery studio.": {
+        "before": 17,
+        "new": 24,
+        "after": 41,
+        "sources": {
+          "Bilingual editorial review": 24
+        }
+      },
+      "Name something you find at a flower shop.": {
+        "before": 17,
+        "new": 24,
+        "after": 41,
+        "sources": {
+          "Bilingual editorial review": 24
+        }
+      },
+      "Name something you find in a theatre backstage.": {
+        "before": 17,
+        "new": 24,
+        "after": 41,
+        "sources": {
+          "Bilingual editorial review": 24
+        }
+      },
+      "Name a topping for fries.": {
+        "before": 24,
+        "new": 23,
+        "after": 47,
+        "sources": {
+          "Bilingual editorial review": 23
+        }
+      },
+      "Name a fruit that can be red.": {
+        "before": 29,
+        "new": 22,
+        "after": 51,
+        "sources": {
+          "Bilingual editorial review": 22
+        }
+      },
+      "Name something you find at a dance class.": {
+        "before": 17,
+        "new": 22,
+        "after": 39,
+        "sources": {
+          "Bilingual editorial review": 22
+        }
+      },
+      "Name something you find on an ice rink.": {
+        "before": 16,
+        "new": 21,
+        "after": 37,
+        "sources": {
+          "Bilingual editorial review": 21
+        }
+      },
+      "Name something you find at a skating park.": {
+        "before": 17,
+        "new": 21,
+        "after": 38,
+        "sources": {
+          "Bilingual editorial review": 21
+        }
+      },
+      "Name something you can find in a train carriage.": {
+        "before": 17,
+        "new": 20,
+        "after": 37,
+        "sources": {
+          "Bilingual editorial review": 20
+        }
+      },
+      "Name a piece of playground equipment.": {
+        "before": 21,
+        "new": 19,
+        "after": 40,
+        "sources": {
+          "Bilingual editorial review": 19
+        }
+      },
+      "Name a sport played in water.": {
+        "before": 28,
+        "new": 19,
+        "after": 47,
+        "sources": {
+          "Bilingual editorial review": 19
+        }
+      },
+      "Name something you find at a car wash.": {
+        "before": 17,
+        "new": 19,
+        "after": 36,
+        "sources": {
+          "Bilingual editorial review": 19
+        }
+      },
+      "Name something you find at a bus stop.": {
+        "before": 17,
+        "new": 16,
+        "after": 33,
+        "sources": {
+          "Bilingual editorial review": 16
+        }
+      },
+      "Name a sport played with a racket.": {
+        "before": 15,
+        "new": 9,
+        "after": 24,
+        "sources": {
+          "Bilingual editorial review": 9
+        }
+      }
+    }
+  }
+}

@@ -19,3 +19,22 @@ Voorbeelden van gecontroleerde zeldzame begrippen:
 
 ## Extra vragen en antwoorden
 Nieuwe categorieën gebruiken de betekenisrelaties uit [Princeton WordNet 3.0](https://wordnet.princeton.edu/) gepaard met Nederlandse en Engelse schrijfvarianten uit [Open Dutch WordNet](https://omwn.org/); licenties staan in `krillion-data/`. Voor plaatsnamen wordt dezelfde [GeoNames](https://www.geonames.org/export/) momentopname gebruikt. Alledaagse vragen en veel van de opvallende 100-puntenkeuzes zijn redactioneel toegevoegd. Extra films, liedjes, spellen, spelers en andere grotere categorieën komen uit de vorige bijbehorende Classic-bronlijsten, beschreven in `classic-extra/BRONNEN.txt`. Databanklabels zijn niet allemaal handmatig nagekeken.
+
+## Grote antwoorduitbreiding
+- Nog niet geactiveerde antwoordlijsten zijn opnieuw ingelezen uit de eerdere eigen Classic-updates. Herkomst en licenties staan in `classic-extra/BRONNEN.txt`. Waar een bestaande vraag een letterbeperking heeft, zijn aanvullingen uit haar bestaande brede categorie geselecteerd met diezelfde letterregel. Dezelfde geldige naam kan bij meerdere vragen voorkomen.
+- Rivieren en meren: [Natural Earth 1:10m Physical Vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/), [public-domain gebruiksvoorwaarden](https://www.naturalearthdata.com/about/terms-of-use/). Alleen records die als rivier of meer zijn ingedeeld; Nederlandse naamvarianten waar de bron die geeft.
+- Boektitels: geselecteerde fictie-, kinderboeken- en detectivewerken uit de [Open Library Subjects API](https://openlibrary.org/dev/docs/api/subjects). Alleen records met een titel en minstens één uitgave, aangevuld uit de eerdere bibliotheeklijst.
+- Brawl Stars: huidige en historische namen van maps en spelformaten uit de [BrawlAPI](https://brawlapi.com/)-kaartcatalogus. Dit is een communitybron. Voormalige maps blijven alleen geldig in vragen die ook historische maps toestaan.
+- Alledaagse vragen: redactionele aanvullingen met Engelse en Nederlandse benamingen.
+- Antwoordaantallen in `KRILLION-ANTWOORDEN-RAPPORT.json` worden per vraag geteld, niet wereldwijd uniek. Spellingvarianten in de aliastabellen worden niet meegeteld. De herkomst is per bron of categorie vastgelegd; de databank is niet woord voor woord met de hand nagekeken.
+- Clash Royale: ontbrekende Sparky aangevuld met de geverifieerde basiskaart; Nederlandstalige kaartvarianten gekoppeld aan bestaande correcte antwoorden via [RoyaleAPI-kaartmetadata](https://royaleapi.github.io/cr-api-data/). Vertalingen tellen niet als nieuwe kaarten.
+
+## Vervolgupdate: bestaande vragen
+
+- [GeoNames country extracts](https://download.geonames.org/export/dump/) en [beschrijving van de featurecodes en licentie (CC BY 4.0)](https://download.geonames.org/export/dump/readme.txt). Alleen actuele bevolkte plaatsen met geschikte featurecodes, geen wijken of verdwenen plaatsen. Voor de vraag over rivieren alleen als rivier herkenbare namen, niet alle stromen. Voor thematische vragen zijn afzonderlijk geclassificeerde watervallen, meren, eilanden, woestijnen en vulkanen gebruikt. Er is per land een begrensde, voorrang-gebaseerde selectie gemaakt; dit is geen volledige lijst.
+- Nederlandse en Engelse antwoorden op open vragen over eten, sport, dingen en dieren zijn redactioneel toegevoegd. Alternatieve spellingen of vertalingen tellen niet als nieuwe antwoorden.
+
+- [NOAA/NCEI Volcano Locations](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/volcanoes), gebaseerd op Smithsonian Global Volcanism Program.
+
+
+- [Open Library Subjects](https://openlibrary.org/dev/docs/api/subjects): boektitels met catalogusrecord en ten minste één editie uit tien aanvullende onderwerpselecties.

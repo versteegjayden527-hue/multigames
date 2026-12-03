@@ -30,6 +30,7 @@ const WEAPON_RULES = [
 ];
 
 app.get("/vendor/three.min.js", (_req, res) => res.sendFile(path.join(path.dirname(require.resolve("three")), "three.min.js")));
+require('./krillion-extra.cjs').register(app);
 app.use(express.static(__dirname, { extensions: ["html"] }));
 app.get("/health", (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 
