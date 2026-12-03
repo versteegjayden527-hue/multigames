@@ -38,3 +38,7 @@ Nieuwe categorieën gebruiken de betekenisrelaties uit [Princeton WordNet 3.0](h
 
 
 - [Open Library Subjects](https://openlibrary.org/dev/docs/api/subjects): boektitels met catalogusrecord en ten minste één editie uit tien aanvullende onderwerpselecties.
+
+## Vervolg: categorie- en letteruitbreiding
+- Bestaande bronlijsten uit deze ZIP (o.a. GeoNames, Transfermarkt, MovieTweetings, WordNet) opnieuw gekoppeld aan bestaande bredere en gefilterde vragen. De bronlijsten zijn niet opnieuw volledig extern gecontroleerd. De nieuwe aantallen zijn per vraag, geen nieuwe wereldwijd unieke feiten.
+- Handmatig toegevoegde alledaagse antwoorden en Nederlandse aliassen. Nieuwe antwoorden krijgen 30 punten; oude scores zijn behouden.
