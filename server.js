@@ -15,6 +15,9 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 3000;
 const rooms = new Map();
 const adminSessions = new Set();
+const krillAdminTokens = new Map();
+function revokeKrillAdmin(socket){ if(socket.data.krillAdminToken) krillAdminTokens.delete(socket.data.krillAdminToken); delete socket.data.krillAdminToken; }
+function validKrillAdmin(token){ if(typeof token!=="string"||token.length!==64)return false; const id=krillAdminTokens.get(token); const owner=id&&io.sockets.sockets.get(id); return !!(owner?.connected&&owner.data.isAdmin&&adminSessions.has(id)&&owner.data.krillAdminToken===token); }
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const COLORS = [0x2f7de1, 0xd9402f, 0x2fc4c4, 0xd98a2f];
 // Damage/rate limits are enforced by the server, never accepted from the client.
@@ -102,7 +105,7 @@ function finishRound(room, winner) {
       player.hp = 100;
       player.utilityUsed = false;
       player.shieldUntil = 0;
-      player.pose = null;
+      player.pose = null;player.lastPoseSeq = null;
     }
     startRoundClock(room);
     io.to(room.code).emit("round-start", {round:room.round, score:room.score, roundMs:ROUND_MS});
@@ -175,10 +178,14 @@ io.on("connection", (socket) => {
     const supplied = Buffer.from(String(data.password || ""));
     const expected = Buffer.from(ADMIN_PASSWORD);
     const valid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
-    if (!valid) return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });
+    if (!valid) {revokeKrillAdmin(socket);socket.data.isAdmin=false;socket.data.adminTools={};adminSessions.delete(socket.id);return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });}
     socket.data.isAdmin = true;
+    socket.data.adminTools={};
     adminSessions.add(socket.id);
-    socket.emit("admin-login-result", { ok: true, message: "Je bent ingelogd als eigenaar." });
+    revokeKrillAdmin(socket);
+    socket.data.krillAdminToken=crypto.randomBytes(32).toString("hex");
+    krillAdminTokens.set(socket.data.krillAdminToken,socket.id);
+    socket.emit("admin-login-result", { ok: true, krillAdminToken:socket.data.krillAdminToken, message: "Je bent ingelogd als eigenaar." });
   });
 
   socket.on("admin-list-players", () => {
@@ -209,8 +216,14 @@ io.on("connection", (socket) => {
     }));
   });
 
-  socket.on("admin-tools", (d={})=>{if(socket.data.isAdmin&&adminSessions.has(socket.id))socket.data.adminTools={invincible:d.invincible===true,fly:d.fly===true,aimbot:d.aimbot===true};});
+  socket.on("admin-tools", (d={})=>{
+    const authenticated=socket.data.isAdmin===true&&adminSessions.has(socket.id);
+    if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
+    socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true};
+    socket.emit("admin-tools-result",{ok:true,authenticated:true,flags:socket.data.adminTools,message:"Admin commands bijgewerkt. Vliegen: 1 omhoog, 2 omlaag."});
+  });
   socket.on("admin-logout", () => {
+    revokeKrillAdmin(socket);
     socket.data.isAdmin = false;socket.data.adminTools={};
     adminSessions.delete(socket.id);
     socket.emit("admin-logout-result");
@@ -265,7 +278,7 @@ io.on("connection", (socket) => {
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
     room.score=[0,0];room.round=1;room.roundOver=false;
-    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0x8857d9:0xefbb39;return {id,name:p.name,color:p.color,team:p.team};});
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0x8857d9:0xefbb39;return {id,name:p.name,color:p.color,team:p.team};});
     room.protectUntil=Date.now()+1500;
     startRoundClock(room);
     io.to(room.code).emit("match-start", { roundMs:ROUND_MS, code: room.code, visibility: room.visibility, players: roster, settings: room.settings });
@@ -274,15 +287,20 @@ io.on("connection", (socket) => {
   socket.on("player-state", (state = {}) => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || !room.started || !room.players.has(socket.id)) return;
+    if (!state || ![state.x,state.y,state.z,state.yaw,state.pitch].every(Number.isFinite)) return;
+    if (state.round != null && state.round !== room.round) return;
+    const player=room.players.get(socket.id);
+    if (Number.isSafeInteger(state.seq) && player.lastPoseSeq != null && state.seq <= player.lastPoseSeq) return;
+    if (Number.isSafeInteger(state.seq)) player.lastPoseSeq=state.seq;
     const safe = {
-      id: socket.id,
+      id: socket.id, round: room.round, seq: Number.isSafeInteger(state.seq) ? state.seq : undefined,
       name: room.players.get(socket.id).name,
       x: clampNum(state.x, -60, 60), y: clampNum(state.y, 0, 35), z: clampNum(state.z, -60, 60),
-      yaw: clampNum(state.yaw, -1000, 1000), pitch: clampNum(state.pitch, -2, 2),
+      yaw: Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw)), pitch: clampNum(state.pitch, -2, 2),
       hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: Math.floor(clampNum(state.w, 0, 11)),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
-      scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
+      scoped: !!state.scoped, invincible: socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
     };
     room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
@@ -302,7 +320,7 @@ io.on("connection", (socket) => {
     const attacker=room.players.get(socket.id),target=room.players.get(targetId);
     if(attacker.team===target.team||attacker.hp<=0||target.hp<=0||Date.now()<(target.shieldUntil||0))return;
     const targetSocket=io.sockets.sockets.get(targetId);
-    if(room.visibility==="private"&&targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
+    if(targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
     const now = Date.now();
     const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
     if(![0,1,2,3,4,5,6,7,10].includes(+data.weapon))return;
@@ -352,14 +370,14 @@ io.on("connection", (socket) => {
     leaveRoom(socket);
     socket.emit("room-left");
   });
-  socket.on("disconnect", () => { adminSessions.delete(socket.id); leaveRoom(socket); });
+  socket.on("disconnect", () => { revokeKrillAdmin(socket);adminSessions.delete(socket.id); leaveRoom(socket); });
 });
 function clampNum(v, min, max) {
   const n = Number(v);
   return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : min;
 }
 
-require("./krillion-race")(io);
+require("./krillion-race")(io,{validAdmin:validKrillAdmin});
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Fred's Madness multiplayer server draait op poort ${PORT}`);
 });

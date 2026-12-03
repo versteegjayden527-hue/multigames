@@ -9,9 +9,8 @@ module.exports = function(io, options = {}) {
   const reply = (ack, result) => { if(typeof ack === 'function') ack(result); };
   const current = s => rooms.get(s.data.code);
   const validAdmin = typeof options.validAdmin==='function'?options.validAdmin:()=>false;
-  const allConsent = r => r.players.size>=2&&[...r.players.values()].every(p=>p.adminConsent===true);
   function state(r) {
-    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,phase:r.phase,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent})=>({id,name,depth,done,adminConsent:adminConsent===true}))});
+    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,phase:r.phase,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done})=>({id,name,depth,done}))});
   }
   function leave(s) {
     const r = current(s); if(!r)return;
@@ -36,7 +35,7 @@ module.exports = function(io, options = {}) {
       r.timer=setTimeout(()=>next(r),roundMs);
     },r.i<0?openingMs:transitionMs);
   }
-  function join(s,r,name,adultConsent=false){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name||'Player').slice(0,20),depth:0,done:false,adultConsent:adultConsent===true,adminConsent:false});}
+  function join(s,r,name,adultConsent=false){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name||'Player').slice(0,20),depth:0,done:false,adultConsent:adultConsent===true});}
   n.on('connection',s=>{
     s.on('create',(d,ack)=>{
       if(!validMode(d?.mode))return reply(ack,{error:'Invalid mode'});
@@ -51,7 +50,6 @@ module.exports = function(io, options = {}) {
       if(s.data.code!==r.code){leave(s);join(s,r,d.name,d.adultConsent);}
       reply(ack,{ok:true});state(r);
     });
-    s.on('adminConsent',(d,ack)=>{const r=current(s),p=r?.players.get(s.id);if(!p||r.phase!=='lobby')return reply(ack,{error:'Only in the lobby'});p.adminConsent=d?.allowed===true;reply(ack,{ok:true});state(r);});
     s.on('adultConsent',(d,ack)=>{
       const r=current(s),p=r?.players.get(s.id);
       if(!p||r.phase!=='lobby')return reply(ack,{error:'Only in the lobby'});
@@ -67,7 +65,7 @@ module.exports = function(io, options = {}) {
     });
     s.on('rematch',()=>{
       const r=current(s);if(!r||r.phase!=='finished')return;
-      clearTimeout(r.timer);r.i=-1;r.questions=[];r.deadline=0;r.phase='lobby';r.adminAllowed=false;r.practiceMatch=false;
+      clearTimeout(r.timer);r.i=-1;r.questions=[];r.deadline=0;r.phase='lobby';r.practiceMatch=false;
       for(const p of r.players.values()){p.depth=0;p.done=false;}
       state(r);
     });
@@ -76,7 +74,14 @@ module.exports = function(io, options = {}) {
       if(r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent))return;
       const pool=packs[r.mode].filter(q=>!q.q.includes(';')&&!q.q.includes('starting with'));
       const questions=selectRounds(pool,Math.random,7);if(questions.length!==7)return;
-      clearTimeout(r.timer);r.questions=questions;r.i=-1;r.matchId++;r.adminAllowed=allConsent(r);r.practiceMatch=r.adminAllowed;r.phase='playing';next(r);
+      clearTimeout(r.timer);r.questions=questions;r.i=-1;r.matchId++;r.practiceMatch=false;r.phase='playing';next(r);
+    });
+    s.on('adminHint',(d,ack)=>{
+      const r=current(s),p=r?.players.get(s.id);
+      if(!p||r.phase!=='playing'||p.done||r.i!==d?.i||r.matchId!==d.matchId||Date.now()>=r.deadline||!validAdmin(d.adminToken))return reply(ack,{error:'Unavailable'});
+      const top=Object.keys(r.questions[r.i].a).find(key=>r.questions[r.i].a[key]===100);
+      if(!top)return reply(ack,{error:'Unavailable'});
+      r.practiceMatch=true;reply(ack,{top});state(r);
     });
     s.on('answer',(d,ack)=>{
       if(typeof ack!=='function')return;
@@ -85,8 +90,8 @@ module.exports = function(io, options = {}) {
       const q=r.questions[r.i];
       const typed=typeof d.answer==='string'?d.answer.trim().slice(0,200):'';
       let match=d.skip?null:(findExtra(q,typed)||matchAnswer(q.a,typed,q.cat,q.exactOnly,q.answerAliases));
-      const adminAccepted=!d.skip&&!match?.score&&!!typed&&r.adminAllowed===true&&d.acceptAll===true&&validAdmin(d.adminToken);
-      if(adminAccepted)match={answer:typed,score:10};
+      const adminAccepted=!d.skip&&!match?.score&&!!typed&&d.acceptAll===true&&validAdmin(d.adminToken);
+      if(adminAccepted){match={answer:typed,score:10};r.practiceMatch=true;}
       const score=match?.score||0;
       if(!score&&!d.skip)return ack({error:'Try another answer'});
       p.depth+=score*10;p.done=true;ack({score,depth:p.depth,adminAccepted:!!adminAccepted,answer:match?.answer,corrected:!!match&&match.answer!==d.answer});state(r);
