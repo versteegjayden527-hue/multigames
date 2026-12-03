@@ -23,14 +23,248 @@ const COLORS = [0x2f7de1, 0xd9402f, 0x2fc4c4, 0xd98a2f];
 // Damage/rate limits are enforced by the server, never accepted from the client.
 // Weapon order must match WEAPONS in index.html.
 const WEAPON_RULES = [
-  { damage: 26, head: 2, interval: 240 }, // pistol
-  { damage: 14, head: 1.8, interval: 65 }, // SMG
-  { damage: 22, head: 2, interval: 100 }, // assault rifle
-  { damage: 18, head: 1.4, interval: 900 }, // shotgun (per hit event)
-  { damage: 80, head: 2.6, interval: 1200 }, // sniper
-  { damage: 50, head: 2.2, interval: 500 }, // revolver
- {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null,
- ...[{"damage":20,"head":1.8,"interval":85,"pel":1},{"damage":25,"head":1.9,"interval":130,"pel":1},{"damage":33,"head":2,"interval":230,"pel":1},{"damage":18,"head":1.6,"interval":95,"pel":1},{"damage":16,"head":1.6,"interval":77,"pel":1},{"damage":13,"head":1.7,"interval":57,"pel":1,"fall":[20,50,0.4]},{"damage":17,"head":1.8,"interval":87,"pel":1,"fall":[20,50,0.4]},{"damage":12,"head":1.6,"interval":52,"pel":1,"fall":[20,50,0.4]},{"damage":15,"head":1.35,"interval":720,"pel":8,"fall":[4,12,0.12]},{"damage":24,"head":1.3,"interval":1100,"pel":6,"fall":[4,12,0.12]},{"damage":70,"head":1.7,"interval":950,"pel":1},{"damage":95,"head":1.8,"interval":1600,"pel":1},{"damage":45,"head":1.8,"interval":400,"pel":1},{"damage":28,"head":1.9,"interval":190,"pel":1},{"damage":23,"head":1.8,"interval":180,"pel":1,"fall":[30,60,0.55]},{"damage":19,"head":1.7,"interval":140,"pel":1,"fall":[30,60,0.55]},{"damage":44,"head":2,"interval":400,"pel":1},{"damage":58,"head":1.8,"interval":650,"pel":1,"fall":[30,60,0.55]},{"damage":11,"head":1.6,"interval":85,"pel":1,"fall":[30,60,0.55]},{"damage":38,"head":2,"interval":320,"pel":1}]
+  {
+    "damage": 19,
+    "head": 2,
+    "interval": 240,
+    "pel": 1,
+    "fall": [
+      30,
+      60,
+      0.55
+    ]
+  },
+  {
+    "damage": 10,
+    "head": 1.8,
+    "interval": 65,
+    "pel": 1,
+    "fall": [
+      20,
+      50,
+      0.4
+    ]
+  },
+  {
+    "damage": 16,
+    "head": 2,
+    "interval": 100,
+    "pel": 1
+  },
+  {
+    "damage": 6,
+    "head": 1.4,
+    "interval": 900,
+    "pel": 9,
+    "fall": [
+      4,
+      12,
+      0.12
+    ]
+  },
+  {
+    "damage": 70,
+    "head": 2.6,
+    "interval": 1200,
+    "pel": 1
+  },
+  {
+    "damage": 34,
+    "head": 2.2,
+    "interval": 500,
+    "pel": 1,
+    "fall": [
+      40,
+      80,
+      0.7
+    ]
+  },
+  {
+    "damage": 32,
+    "head": 1,
+    "interval": 450,
+    "pel": 1
+  },
+  {
+    "damage": 45,
+    "head": 1,
+    "interval": 800,
+    "pel": 1
+  },
+  null,
+  null,
+  {
+    "damage": 36,
+    "head": 1,
+    "interval": 700,
+    "pel": 1
+  },
+  null,
+  {
+    "damage": 14,
+    "head": 1.8,
+    "interval": 85,
+    "pel": 1
+  },
+  {
+    "damage": 18,
+    "head": 1.9,
+    "interval": 130,
+    "pel": 1
+  },
+  {
+    "damage": 24,
+    "head": 2,
+    "interval": 230,
+    "pel": 1
+  },
+  {
+    "damage": 13,
+    "head": 1.6,
+    "interval": 95,
+    "pel": 1
+  },
+  {
+    "damage": 11,
+    "head": 1.6,
+    "interval": 77,
+    "pel": 1
+  },
+  {
+    "damage": 9,
+    "head": 1.7,
+    "interval": 57,
+    "pel": 1,
+    "fall": [
+      20,
+      50,
+      0.4
+    ]
+  },
+  {
+    "damage": 12,
+    "head": 1.8,
+    "interval": 87,
+    "pel": 1,
+    "fall": [
+      20,
+      50,
+      0.4
+    ]
+  },
+  {
+    "damage": 8,
+    "head": 1.6,
+    "interval": 52,
+    "pel": 1,
+    "fall": [
+      20,
+      50,
+      0.4
+    ]
+  },
+  {
+    "damage": 7,
+    "head": 1.35,
+    "interval": 720,
+    "pel": 8,
+    "fall": [
+      4,
+      12,
+      0.12
+    ]
+  },
+  {
+    "damage": 10,
+    "head": 1.3,
+    "interval": 1100,
+    "pel": 6,
+    "fall": [
+      4,
+      12,
+      0.12
+    ]
+  },
+  {
+    "damage": 48,
+    "head": 1.7,
+    "interval": 950,
+    "pel": 1
+  },
+  {
+    "damage": 54,
+    "head": 1.65,
+    "interval": 1600,
+    "pel": 1
+  },
+  {
+    "damage": 32,
+    "head": 1.8,
+    "interval": 400,
+    "pel": 1
+  },
+  {
+    "damage": 20,
+    "head": 1.9,
+    "interval": 190,
+    "pel": 1
+  },
+  {
+    "damage": 16,
+    "head": 1.8,
+    "interval": 180,
+    "pel": 1,
+    "fall": [
+      30,
+      60,
+      0.55
+    ]
+  },
+  {
+    "damage": 13,
+    "head": 1.7,
+    "interval": 140,
+    "pel": 1,
+    "fall": [
+      30,
+      60,
+      0.55
+    ]
+  },
+  {
+    "damage": 32,
+    "head": 2,
+    "interval": 400,
+    "pel": 1
+  },
+  {
+    "damage": 40,
+    "head": 1.8,
+    "interval": 650,
+    "pel": 1,
+    "fall": [
+      30,
+      60,
+      0.55
+    ]
+  },
+  {
+    "damage": 8,
+    "head": 1.6,
+    "interval": 85,
+    "pel": 1,
+    "fall": [
+      30,
+      60,
+      0.55
+    ]
+  },
+  {
+    "damage": 27,
+    "head": 2,
+    "interval": 320,
+    "pel": 1
+  }
 ];
 const SHOOTER_KITS=[[1, 2, 3, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], [0, 5, 26, 27, 28, 29, 30, 31], [6, 7, 10], [8, 9, 11]];
 const DEFAULT_KIT=[2,0,6,8];
@@ -211,7 +445,7 @@ io.on("connection", (socket) => {
       started: false,
       settings: {
         teamSize: [1,2,3].includes(+data.settings?.teamSize)?+data.settings.teamSize:1,
-        map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+        map: ["duel","yard","towers","neon","temple","castle"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : "normal",
         limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : 15
       },
@@ -246,7 +480,7 @@ io.on("connection", (socket) => {
     room.matchId = (room.matchId || 0) + 1;
     room.settings = {
       teamSize:room.settings.teamSize,
-      map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+      map: ["duel","yard","towers","neon","temple","castle"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : room.settings.diff,
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
@@ -297,7 +531,7 @@ io.on("connection", (socket) => {
   });
   socket.on("player-hit", (data = {}) => {
     const room = rooms.get(socket.data.roomCode);
-    if (!room || !room.started || !room.players.has(socket.id)) return;
+    if (!room || !room.started || !room.players.has(socket.id)||!data||data.round!==room.round) return;
     const targetId = String(data.targetId || "");
     if (!room.players.has(targetId) || targetId === socket.id || room.roundOver || Date.now()<room.protectUntil) return;
     const attacker=room.players.get(socket.id),target=room.players.get(targetId);
@@ -317,8 +551,7 @@ io.on("connection", (socket) => {
       const dx=b.x-a.x,dz=b.z-a.z,flat=Math.hypot(dx,dz);
       if(flat>.001&&(-Math.sin(a.yaw)*dx-Math.cos(a.yaw)*dz)/flat<.45)return;
     }
-    const rear=(a.x-b.x)*Math.sin(b.yaw)+(a.z-b.z)*Math.cos(b.yaw);
-    const backstab=weapon===6&&rear>Math.hypot(a.x-b.x,a.z-b.z)*.65;
+
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
     if (weapon === 3 || rule.pel>1) {
       const windows=socket.data.pelletWindows||(socket.data.pelletWindows={});
@@ -330,11 +563,11 @@ io.on("connection", (socket) => {
     }
     // The client may report hit location, but cannot choose its own damage value.
     const head = data.head === true;
-    const damage = backstab || (weapon === 4 && head) ? 200 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):weapon===3?Math.max(.12,1-Math.max(0,dist-4)/12):1);
+    const damage = weapon === 4 && head ? 100 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):1);
     target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
-      targetId,
+      targetId, round:room.round,
       damage, hp:target.hp,
       head,
       weapon
