@@ -17,6 +17,12 @@
     #fredTouch .fred-actions { display:grid; grid-template-columns:repeat(3,minmax(45px,auto));gap:4px; max-width:65vw }
     #fredTouch button { color:#fff; background:#102338d9; border:1px solid #fff9; border-radius:9px; font:700 clamp(10px,2.4vmin,13px)/1.1 system-ui; margin:0; padding:4px; min-height:44px; min-width:44px }
     #fredTouch button:active {background:#21638a}
+    #fredTouch[data-shooter="true"]{--shTouchSize:1}
+    #fredTouch[data-shooter="true"] .fred-actions{grid-template-columns:repeat(3,minmax(calc(44px * var(--shTouchSize)),auto))}
+    #fredTouch[data-shooter="true"] button{min-width:calc(44px * var(--shTouchSize));min-height:calc(44px * var(--shTouchSize));font-size:clamp(10px,calc(11px * var(--shTouchSize)),15px)}
+    #fredTouch[data-shooter="true"] .fred-stick{width:clamp(65px,calc(18vmin * var(--shTouchSize)),140px)}
+    #fredTouch[data-shooter="true"][data-left="true"]{flex-direction:row-reverse}
+    @media(max-height:500px){#fredTouch[data-shooter="true"] .fred-actions{grid-template-columns:repeat(4,minmax(calc(44px * var(--shTouchSize)),auto))}}
     #fredTouch button,#fredTouch .fred-stick {pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent}
     #shCanvas,#game,body>canvas {touch-action:none}
     @media(max-height:500px) { #fredTouch .fred-actions{grid-template-columns:repeat(4,minmax(44px,auto));gap:3px} }
@@ -26,7 +32,7 @@
   const knob = stick.firstElementChild;
   const actions = panel.querySelector('.fred-actions');
   const buttons = {
-    shooter: [['Schiet','Fire'],['Spring','Space'],['Sprint','ShiftLeft'],['Glij','Slide'],['Herladen','KeyR'],['Richt','KeyZ'],['Wapen','Cycle'],['Slag','KeyQ'],['Utility','KeyE'],['Dash','KeyF'],['Vlieg ↑','Space','fly'],['Vlieg ↓','ControlLeft','fly']],
+    shooter: [['Schiet','Fire'],['Spring','Space'],['Sprint','ShiftLeft'],['Glij','Slide'],['Herladen','KeyR'],['Richt','KeyZ'],['Wapen','Cycle'],['Slag','KeyQ'],['Utility','KeyE'],['Dash','KeyF'],['Vlieg ↑','FlyUp','fly'],['Vlieg ↓','FlyDown','fly']],
     car: [['Instap','KeyE'],['Boost','ShiftLeft'],['Rem','Space'],['Actie','KeyF'],['Winkel','KeyB'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']],
     gun: [['Schiet','KeyF'],['Spring','Space'],['Sprint','ShiftLeft'],['Richt','KeyZ'],['Wapen','KeyQ'],['Winkel','KeyB'],['Poppetje','KeyC'],['Admin','Admin'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']]
   };
@@ -35,9 +41,15 @@
   }));
   let mode='', movePointer=null, lookPointer=null;
   const mapping = { Slide:['ShiftLeft','KeyC'] };
+  const logical = {KeyW:'f',KeyS:'b',KeyA:'l',KeyD:'r',Space:'j',KeyC:'c',ShiftLeft:'s',KeyR:'reload',KeyZ:'scope',KeyQ:'quickMelee',KeyE:'quickUtility',KeyF:'ability'};
+  const settings=()=>window.FRED_SHOOTER_SETTINGS?.();
+  function mapped(code){return mode==='shooter'?(settings()?.keys?.[logical[code]]||code):code;}
+  // Fly buttons retain the original admin inputs rather than normal jump bindings.
+  function actionKeys(code){if(code==='FlyUp')return ['FredFlyUp'];if(code==='FlyDown')return ['FredFlyDown'];return (mapping[code]||[code]).map(mapped);}
+
   const owners = new Map(), combos = new Map();
   function press(id,code) {
-    const keys = mapping[code] || [code];
+    const keys = actionKeys(code);
     combos.set(id,keys);
     for(const key of keys){
       if(!owners.has(key)) owners.set(key,new Set());
@@ -73,17 +85,21 @@
         parent.document.getElementById('fredAdminOverlay')?.getAttribute('aria-hidden')==='false'))return '';
       return !visible('start')&&!visible('shop')&&!visible('chars')?'gun':'';
     }
-    if(visible('fredAdminOverlay'))return '';
+    if(visible('fredAdminOverlay')||visible('shSettings'))return '';
     const id=document.querySelector('.pane.active')?.id;
     if(id==='gta'&&!visible('start')&&!visible('gameOver')&&!visible('shopOverlay'))return 'car';
     if(id==='shooters'&&!['shMenu','shEnd','shPause','roundKit','shRuntimeError'].some(visible))return 'shooter';
     return '';
   }
+  let appliedLayout='';
   function refresh(){
-    const next=activeMode();
-    if(next!==mode){
-      clear(); mode=next; panel.hidden=!mode;actions.replaceChildren();
-      for(const [label,code,admin] of buttons[mode]||[]){
+    const next=activeMode(),cfg=next==='shooter'?settings():null;
+    const layout=cfg?JSON.stringify([cfg.order,cfg.keys]):'';
+    panel.dataset.shooter=String(next==='shooter');panel.dataset.left=String(!!cfg?.left);panel.style.setProperty('--shTouchSize',String((cfg?.size||100)/100));
+    if(next!==mode||layout!==appliedLayout){
+      clear(); mode=next;appliedLayout=layout;panel.hidden=!mode;actions.replaceChildren();
+      let items=buttons[mode]||[];if(cfg)items=[...items].sort((a,b)=>(a[2]?100:cfg.order.indexOf(a[1]))-(b[2]?100:cfg.order.indexOf(b[1])));
+      for(const [label,code,admin] of items){
         const b=document.createElement('button');
         b.type='button'; b.textContent=label;b.dataset.action=code;if(admin)b.dataset.admin=admin;
         b.onpointerdown=e=>{
@@ -114,10 +130,12 @@
     const dead=bounds.width*.13, next=[];
     if(x>dead)next.push('KeyD');if(x<-dead)next.push('KeyA');
     if(y>dead)next.push('KeyS');if(y<-dead)next.push('KeyW');
-    const old=combos.get('stick')||[];
-    for(const key of old)if(!next.includes(key))releaseKey('stick',key);
-    for(const key of next)if(!old.includes(key))press('stick',key);
-    combos.set('stick',next);
+    const desired=next.map(mapped),old=combos.get('stick')||[];
+    for(const key of old)if(!desired.includes(key))releaseKey('stick',key);
+    for(const key of desired)if(!old.includes(key)){
+      if(!owners.has(key))owners.set(key,new Set());const set=owners.get(key);if(!set.size)emitKey(key,true);set.add('stick');
+    }
+    combos.set('stick',desired);
   }
   stick.onpointerdown=e=>{
     if(movePointer!==null||e.pointerType==='mouse')return;
@@ -144,6 +162,7 @@
     if(document.hidden)clear();refresh();
   });
   window.addEventListener('fred-touch-refresh',refresh);
+  window.addEventListener('fred-shooter-settings',refresh);
   refresh();
   setInterval(refresh,125);
 })();
