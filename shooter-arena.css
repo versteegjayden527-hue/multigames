@@ -1,0 +1,31 @@
+#shBoard:not(:empty){display:flex;align-items:center;justify-content:center;gap:6px;left:50%;top:max(9px,env(safe-area-inset-top));transform:translateX(-50%);padding:0;background:none;color:white;text-shadow:0 1px 3px #0009;pointer-events:none}
+#shBoard>b,#shBoard>div{border:1px solid #fff4;border-radius:4px;text-align:center;box-shadow:0 3px 8px #1114}
+#shBoard>b{min-width:52px;padding:2px 8px;font:900 28px/1.22 system-ui;background:linear-gradient(145deg,#ffe646,#977113)}
+#shBoard>b:last-child{background:linear-gradient(145deg,#9861ff,#49239d)}
+#shBoard>div{min-width:64px;background:#1e1c27d9;padding:2px 8px}
+#shBoard small,#shBoard strong{display:block;line-height:1.12}
+#shBoard small{font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+#shBoard strong{font:800 17px/1.15 system-ui;font-variant-numeric:tabular-nums}
+#shooters .shHpBox{border:3px solid #24232b!important;border-radius:12px!important;height:19px!important;width:clamp(115px,21%,245px);background:#373640}
+#shooters .shHpFill{background:var(--health,#7cf333)!important;transition:width .14s linear}
+#shooters .shHpT{line-height:16px;font:bold 12px/16px system-ui;color:#17220e;text-shadow:0 0 2px white}
+#shooters .shAmmo{right:18px;bottom:65px;padding:0;border:0;background:none;transform:none}
+#shooters .shWn,#shooters .shAm{color:white;line-height:1.05;font-weight:800}
+#shooters .shAm{font-size:19px}
+#shooters .shWeps{gap:4px;bottom:10px;flex-wrap:nowrap}
+#shooters .shWeps span{position:relative;display:grid;place-items:center;box-sizing:border-box;width:clamp(36px,5vw,66px);height:44px;padding:2px;border:1px solid #fff5;border-radius:5px;background:#282535b8;color:white;opacity:.8}
+#shooters .shWeps span.on{border-bottom:3px solid #ffe653;background:#454254eb;opacity:1}
+.shWeps svg{width:93%;height:100%}.shWeps b{position:absolute;top:2px;left:4px;font:700 9px system-ui}
+#shooters .shName,#shooters .shKd{display:none}
+.shBearing{position:absolute;top:50%;left:50%;width:130px;height:130px;opacity:0;pointer-events:none}
+.shBearing i{position:absolute;top:0;left:calc(50% - 13px);width:26px;height:11px;background:#ff3548;clip-path:polygon(0 100%,50% 0,100% 100%,50% 63%)}
+.shRoundResult{position:absolute;top:30%;left:50%;transform:translateX(-50%);padding:9px 28px;background:#211e30dc;border-bottom:3px solid #f4d859;border-radius:4px;font:900 clamp(18px,3vw,34px) system-ui;color:white;white-space:nowrap;letter-spacing:.04em}
+#shooters .shPanel,#roundKit>div{border:1px solid #ffffff47!important;border-radius:12px!important;background:linear-gradient(135deg,#24232f,#15151e)!important}
+#shooters .shOpts label{background:#353440;border-left-color:#aba4bd}
+#shooters .kitRow button,#roundKit .kitRow button{background:#34323f;border:1px solid #5b5769;color:#eee}
+#shooters .kitRow .chosen,#roundKit .kitRow .chosen{background:#514932;border:2px solid #ffdc65}
+#roundKit>div{max-height:90dvh;overflow:auto;box-sizing:border-box;max-width:96vw}
+@media(pointer:coarse){#shooters .shAmmo{top:55px;bottom:auto;right:9px}#shooters .shWeps{right:8px;top:95px;bottom:auto}#shooters .shWeps span{width:30px;height:24px}#shooters .shHpBox{top:59px;bottom:auto;left:8px}#shooters .shChips{display:none}}
+#shDaily{position:absolute;left:8px;top:45%;width:145px;padding:8px 10px;color:#fff;background:linear-gradient(90deg,#272732cf,#27273266);border-radius:4px;pointer-events:none;font:600 11px/1.3 system-ui;text-shadow:0 1px 3px #0008}
+#shDaily strong{font-size:12px}#shDaily div{margin-top:7px}#shDaily b{float:right}#shDaily progress{display:block;width:100%;height:4px;border:0;accent-color:#66d7ff}
+@media(pointer:coarse),(max-width:640px){#shDaily{display:none}}
