@@ -32,7 +32,7 @@
   const knob = stick.firstElementChild;
   const actions = panel.querySelector('.fred-actions');
   const buttons = {
-    shooter: [['Schiet','Fire'],['Spring','Space'],['Sprint','ShiftLeft'],['Glij','Slide'],['Herladen','KeyR'],['Richt','KeyZ'],['Wapen','Cycle'],['Slag','KeyQ'],['Utility','KeyE'],['Dash','KeyF'],['Vlieg ↑','FlyUp','fly'],['Vlieg ↓','FlyDown','fly']],
+    shooter: [['Schiet','Fire'],['Spring','Space'],['Hurk','ShiftLeft'],['Slide','Slide'],['Herladen','KeyR'],['Richt','KeyZ'],['Wapen','Cycle'],['Slag','KeyQ'],['Utility','KeyE'],['Dash','KeyF'],['Vlieg ↑','FlyUp','fly'],['Vlieg ↓','FlyDown','fly']],
     car: [['Instap','KeyE'],['Boost','ShiftLeft'],['Rem','Space'],['Actie','KeyF'],['Winkel','KeyB'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']],
     gun: [['Schiet','KeyF'],['Spring','Space'],['Sprint','ShiftLeft'],['Richt','KeyZ'],['Wapen','KeyQ'],['Winkel','KeyB'],['Poppetje','KeyC'],['Admin','Admin'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']]
   };
@@ -40,12 +40,12 @@
     code,key:code.startsWith('Key')?code.slice(3).toLowerCase():code==='Space'?' ':code.startsWith('Digit')?code.slice(5):code,bubbles:true,cancelable:true
   }));
   let mode='', movePointer=null, lookPointer=null;
-  const mapping = { Slide:['ShiftLeft','KeyC'] };
+  const mapping = { Slide:['ShiftLeft'] };
   const logical = {KeyW:'f',KeyS:'b',KeyA:'l',KeyD:'r',Space:'j',KeyC:'c',ShiftLeft:'s',KeyR:'reload',KeyZ:'scope',KeyQ:'quickMelee',KeyE:'quickUtility',KeyF:'ability'};
   const settings=()=>window.FRED_SHOOTER_SETTINGS?.();
   function mapped(code){return mode==='shooter'?(settings()?.keys?.[logical[code]]||code):code;}
   // Fly buttons retain the original admin inputs rather than normal jump bindings.
-  function actionKeys(code){if(code==='FlyUp')return ['FredFlyUp'];if(code==='FlyDown')return ['FredFlyDown'];return (mapping[code]||[code]).map(mapped);}
+  function actionKeys(code){if(code==='FlyUp')return ['FredFlyUp'];if(code==='FlyDown')return ['FredFlyDown'];if(mode==='shooter'&&code==='ShiftLeft')return [mapped('KeyC')];return (mapping[code]||[code]).map(mapped);}
 
   const owners = new Map(), combos = new Map();
   function press(id,code) {

@@ -343,8 +343,8 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
    </div>
    <div class="shErr"></div>
    <div class="shHelp">
-    <b>Speler 1:</b> WASD lopen · muis richten · linkermuisknop schieten · <b>rechtermuisknop of Z = scope</b> · <b>C = hurken</b> (vasthouden) · Shift sprint · Spatie springen · R herladen · 1–4 / scrollwiel = wapen kiezen · Q = Quick Melee · E = Quick Utility<br>
-    <b>Speler 2 (splitscreen):</b> pijltjes lopen · I J K L richten · Enter schieten · <b>P = scope</b> · <b>rechter Shift = hurken</b> · / springen · . sprint · O herladen · U / Y wapen. Controller: linker stick lopen, rechter stick richten, RT/R2 schieten, LT/L2 scope, A/✕ springen, B/○ hurken, X/□ herladen, LB/L1 wapen, RB/R1 sprint. In splitscreen: één controller voor speler 2, twee voor beide spelers.<br>
+    <b>Speler 1:</b> WASD lopen · muis richten · linkermuisknop schieten · <b>rechtermuisknop of Z = scope</b> · <b>C = hurken</b> (vasthouden) · Shift sliden (vasthouden = herhalen) · Spatie springen · R herladen · 1–4 / scrollwiel = wapen kiezen · Q = Quick Melee · E = Quick Utility<br>
+    <b>Speler 2 (splitscreen):</b> pijltjes lopen · I J K L richten · Enter schieten · <b>P = scope</b> · <b>rechter Shift = hurken</b> · / springen · . sliden · O herladen · U / Y wapen. Controller: linker stick lopen, rechter stick richten, RT/R2 schieten, LT/L2 scope, A/✕ springen, B/○ hurken, X/□ herladen, LB/L1 wapen, RB/R1 sliden. In splitscreen: één controller voor speler 2, twee voor beide spelers.<br>
     <b>Wapens:</b> 26 vuurwapens, 3 melee-items en 3 utility-items. Kies je loadout pas na de start. Je ziet schade bij iedere treffer en hoort krachtigere schietgeluiden. Mobiele aimassist is instelbaar in Settings. Admin-aimbot en vliegen zijn aparte functies voor training en privékamers.
    </div>
    <p style="font-size:12px;color:#8f9bb3">Online spelen: maak een privékamer of openbare kamer aan. Deel de kamercode met vrienden. Maximaal 4 spelers. Splitscreen blijft lokaal beschikbaar. De online versie vereist de meegeleverde server.</p>
@@ -1527,9 +1527,9 @@ NEW_WEAPON_DATA.forEach((item,i)=>{
  GUNS.push({len:shape.len*stretch,p:parts});
 });
 const DIFF={
- easy:{react:.75,turn:2.2,err:.07,dmgMul:.6,sight:60,spreadAdd:.02,speed:.8},
- normal:{react:.45,turn:3.4,err:.04,dmgMul:.85,sight:80,spreadAdd:.012,speed:.95},
- hard:{react:.25,turn:5.5,err:.018,dmgMul:1.1,sight:100,spreadAdd:.006,speed:1.05}
+ easy:{react:1.25,turn:1.55,err:.15,dmgMul:.40,sight:48,spreadAdd:.055,speed:.72,shotDelay:.42,burst:.28,rest:1.15,maxHit:45},
+ normal:{react:.85,turn:2.3,err:.095,dmgMul:.60,sight:65,spreadAdd:.035,speed:.84,shotDelay:.28,burst:.42,rest:.85,maxHit:65},
+ hard:{react:.48,turn:3.8,err:.055,dmgMul:.82,sight:85,spreadAdd:.018,speed:.95,shotDelay:.16,burst:.65,rest:.55,maxHit:90}
 };
 const PREF=[14,10,18,6,40,14];
 const NAMES=['Fred','Kees','Sanne','Daan','Lotte','Bram','Noor','Sem','Fenna','Jip','Mees','Lieke','Tim','Roos'];
@@ -1708,7 +1708,7 @@ function spawn(c){
  if(!best)throw new Error("Geen geldig spawnpunt voor deze arena");
  c.x=best.x;c.z=best.z;c.y=0;c.camY=0;c.vx=c.vz=c.vy=0;c.onGround=true;c.yaw=Math.atan2(c.x,c.z)+(Math.random()-.5)*.6;c.pitch=0;c.hp=100;c.alive=true;c.fall=0;c.cr=0;c.spawnProt=1.5;
  c.ammo=WEAPONS.map(w=>({mag:w.mag,res:w.res}));c.reloadT=0;c.cool=.3;c.scopeTog=c.scopeHold=false;c.scoped=false;c.zoomK=0;c.target=null;c.seen=0;c.vis=false;c.wp=null;c.hitKill=false;c.recoil=0;
- c.shieldT=0;c.hornT=0;c.scytheCD=0;c.dashT=0;c.prevAbility=false;c.slideT=0;c.slideCD=0;c.prevCrouch=false;c.aimTarget=null;c.model.g.rotation.set(0,c.yaw,0);c.model.g.visible=true;c.model.g.position.set(c.x,c.y,c.z);c.model.g.scale.set(1,1,1);c.model.visual=false;c.visualTarget=null;c.netSeq=-1;
+ c.shieldT=0;c.hornT=0;c.scytheCD=0;c.dashT=0;c.prevAbility=false;c.slideT=0;c.slideCD=0;c.prevCrouch=false;c.slideX=0;c.slideZ=0;c.crouching=false;c.sprinting=false;c.react=0;c.restT=0;c.burstT=0;c.errT=0;c.ex=0;c.ey=0;c.scopeT=0;c.lastKnown=null;c.alertT=0;c.aimTarget=null;c.model.g.rotation.set(0,c.yaw,0);c.model.g.visible=true;c.model.g.position.set(c.x,c.y,c.z);c.model.g.scale.set(1,1,1);c.model.visual=false;c.visualTarget=null;c.netSeq=-1;
  setWeapon(c,c.isPlayer?c.w:botWeapon());}
 
 // ===== Botsen / collision / raycast =====
@@ -1857,7 +1857,7 @@ function shootRay(att,o,d,W,mz,drawTr){
  if(hc){
   if(hc.spawnProt>0){burst('spark',px,py,pz,5,3);return;}
   const rear=(att.x-hc.x)*Math.sin(hc.yaw)+(att.z-hc.z)*Math.cos(hc.yaw);let dmg=(att.w===6&&rear>Math.hypot(att.x-hc.x,att.z-hc.z)*.65)||(W.n==='Sniper'&&head)?200:W.dmg*(head?W.head:1);if(W.fall&&!(W.n==='Sniper'&&head))dmg*=Math.max(W.fall[2],1-Math.max(0,bt-W.fall[0])/W.fall[1]);
-  if(!att.isPlayer&&hc.isPlayer)dmg*=DIFF[cfg.diff].dmgMul;
+  if(!att.isPlayer&&hc.isPlayer){const D=DIFF[cfg.diff];dmg=Math.min(D.maxHit,dmg*D.dmgMul);}
   burst('blood',px,py,pz,head?9:5,4);
   if(att.isPlayer)feed('−'+Math.round(dmg)+' DAMAGE'+(head?' · HEADSHOT':''));
   if(hc.remote&&net.online&&net.socket){
@@ -1888,20 +1888,20 @@ function die(v,a,head){
 // ===== Input =====
 function pad(){return window.FredPad.pads()[0]||null;}
 function readInput(c){
- if(shInputBlocked())return {f:0,s:0,ly:0,lp:0,fire:false,crouch:false,sprint:false,jump:false,ability:false,flyUp:false,flyDown:false};
+ if(shInputBlocked())return {f:0,s:0,ly:0,lp:0,fire:false,crouch:false,slide:false,jump:false,ability:false,flyUp:false,flyDown:false};
  const m=c.pi===0?KM1:KM2;
- let f=(K[m.f]?1:0)-(K[m.b]?1:0),s=(K[m.r]?1:0)-(K[m.l]?1:0),ly=0,lp=0,fire=c.pi===0?mouseFire:!!K.Enter,crouch=!!K[m.c]||c.crouchTog||(c.pi===0&&!Object.values(KM1).includes('ControlLeft')&&!!K.ControlLeft),sprint=!!K[m.s]||(c.pi===0&&!!K.ShiftRight),jump=!!K[m.j];
+ let f=(K[m.f]?1:0)-(K[m.b]?1:0),s=(K[m.r]?1:0)-(K[m.l]?1:0),ly=0,lp=0,fire=c.pi===0?mouseFire:!!K.Enter,crouch=!!K[m.c]||c.crouchTog||(c.pi===0&&!Object.values(KM1).includes('ControlLeft')&&!!K.ControlLeft),slide=!!K[m.s],jump=!!K[m.j];
  if(c.pi===1){ly=((K.KeyJ?1:0)-(K.KeyL?1:0))*2.2;lp=((K.KeyI?1:0)-(K.KeyK?1:0))*1.8;}
  const count=window.FredPad.pads().length;
  const index=mode===2&&count===1?(c.pi===1?0:-1):c.pi;
  const g=index<0||window.FredPad.blocked()?window.FredPad.zero:window.FredPad.state(index);
  const pk=shSettings.padKeys,ps=shSettings.pad/100*(c.scoped?shSettings.scope/100:1);
  f-=g.y;s+=g.x;ly-=g.rx*3.2*ps;lp-=g.ry*2.4*ps;
- const b=g.b;fire=fire||b(pk.fire);jump=jump||b(pk.jump);crouch=crouch||b(pk.crouch);sprint=sprint||b(10)||b(pk.sprint);
+ const b=g.b;fire=fire||b(pk.fire);jump=jump||b(pk.jump);crouch=crouch||b(pk.crouch);slide=slide||b(pk.sprint);
  const edge=c.padEdges||(c.padEdges=window.FredPad.edgeTracker()),pressed=edge.sample(g,Object.values(pk));
  if(pressed(pk.scope))c.scopeTog=!c.scopeTog;if(pressed(pk.reload))reload(c);if(pressed(pk.cycle))cycleWeapon(c,1);
  if(pressed(pk.melee))setWeapon(c,c.kit[2]);if(pressed(pk.utility))setWeapon(c,c.kit[3]);
- return {f:clamp(f,-1,1),s:clamp(s,-1,1),ly,lp,fire,crouch,sprint,jump,ability:b(pk.ability),flyUp:b(pk.flyUp),flyDown:b(pk.flyDown)};
+ return {f:clamp(f,-1,1),s:clamp(s,-1,1),ly,lp,fire,crouch,slide,jump,ability:b(pk.ability),flyUp:b(pk.flyUp),flyDown:b(pk.flyDown)};
 }
 function common(c,dt){
  if(c.isPlayer&&(c.aimbot||adminEnabled('aimbot')))updateAimbot(c,dt);
@@ -1912,6 +1912,19 @@ function common(c,dt){
  c.recoil*=Math.exp(-7*dt);c.recoil=clamp(c.recoil,-.28,.28);c.bloom*=Math.exp(-4*dt);c.vmKick*=Math.exp(-10*dt);
  if(c.flashT>0)c.flashT-=dt;if(c.hitT>0)c.hitT-=dt;if(c.msgT>0)c.msgT-=dt;if(c.alertT>0)c.alertT-=dt;
  if(c.dmgFlash>0)c.dmgFlash=Math.max(0,c.dmgFlash-dt*1.4);}
+const SH_SLIDE_DURATION=.72, SH_SLIDE_COOLDOWN=.98;
+function shSlideStep(c,inp,dt,wx,wz,sp,flyEnabled){
+ c.slideT=Math.max(0,(c.slideT||0)-dt);c.slideCD=Math.max(0,(c.slideCD||0)-dt);
+ if(!c.onGround||flyEnabled||c.dashT>0)c.slideT=0;
+ const len=Math.hypot(wx,wz);
+ if(!c.slideT&&!c.slideCD&&inp.slide&&!inp.jump&&len>.1&&c.onGround&&!flyEnabled&&!(c.dashT>0)){
+  c.slideT=SH_SLIDE_DURATION;c.slideCD=SH_SLIDE_COOLDOWN;c.slideX=wx/len;c.slideZ=wz/len;c.scopeTog=false;
+ }
+ const jump=!!(inp.jump&&c.slideT>0&&c.onGround&&!flyEnabled);
+ if(jump)c.slideT=0;
+ if(c.slideT>0){c.crouching=true;c.cr=1;c.scoped=false;c.scopeTog=false;wx=c.slideX;wz=c.slideZ;sp=9+6*c.slideT/SH_SLIDE_DURATION;}
+ return {wx,wz,sp,jump};
+}
 function playerUpdate(c,dt){
  const inp=readInput(c),W=WEAPONS[c.w],sl=c.scoped?.5:1;
  c.shieldT=Math.max(0,(c.shieldT||0)-dt);c.hornT=Math.max(0,(c.hornT||0)-dt);c.scytheCD=Math.max(0,(c.scytheCD||0)-dt);c.dashT=Math.max(0,(c.dashT||0)-dt);
@@ -1921,20 +1934,17 @@ function playerUpdate(c,dt){
  c.yaw+=inp.ly*dt*sl;c.pitch=clamp(c.pitch+inp.lp*dt*sl,-1.45,1.45);
  c.crouching=inp.crouch;
  c.scoped=(c.scopeHold||c.scopeTog)&&c.reloadT<=0;
- c.sprinting=inp.sprint&&inp.f>0&&!c.crouching&&!c.scoped&&c.onGround;
- if(c.sprinting)c.scopeTog=false;
- let sp=6.4*(c.sprinting?1.65:1)*(c.crouching?.5:1)*(c.scoped?(W.scope?.4:.65):1)*(window.FRED_ADMIN?.shooters?.speed?2.2:1);
+ // No sprint: the old saved sprint binding is now the dedicated slide action.
+ c.sprinting=false;
+ let sp=6.4*(c.crouching?.5:1)*(c.scoped?(W.scope?.4:.65):1)*(window.FRED_ADMIN?.shooters?.speed?2.2:1);
  const fx=-Math.sin(c.yaw),fz=-Math.cos(c.yaw),rx=Math.cos(c.yaw),rz=-Math.sin(c.yaw);
  let wx=fx*inp.f+rx*inp.s,wz=fz*inp.f+rz*inp.s;const L=Math.hypot(wx,wz);if(L>1){wx/=L;wz/=L;}
- // Sprint + crouch starts a momentum slide; jump cancels it.
- c.slideT=Math.max(0,(c.slideT||0)-dt);c.slideCD=Math.max(0,(c.slideCD||0)-dt);
- if(inp.crouch&&(!c.prevCrouch||!c.prevSprint)&& (inp.sprint||c.wasSprinting)&&c.onGround&&L>.1&&!c.slideCD){c.slideT=.8;c.slideCD=1.1;c.slideX=wx/Math.max(1,L);c.slideZ=wz/Math.max(1,L);}
- c.prevCrouch=inp.crouch;c.prevSprint=inp.sprint;c.wasSprinting=c.sprinting;
- const slideJump=inp.jump&&c.slideT>0&&c.onGround;
- if(inp.jump)c.slideT=0;
- if(c.slideT>0){c.crouching=true;c.cr=1;c.sprinting=false;c.scoped=false;wx=c.slideX;wz=c.slideZ;sp=8+8*c.slideT/.8;}
+ // Press/hold slide while moving. Holding repeats after a short recovery.
+ const slideResult=shSlideStep(c,inp,dt,wx,wz,sp,c.isPlayer&&adminEnabled('fly'));
+ wx=slideResult.wx;wz=slideResult.wz;sp=slideResult.sp;
+ const slideJump=slideResult.jump;
  if(c.hornT>0)sp*=1.5;if(c.dashT>0){wx=c.dashX;wz=c.dashZ;sp=16;c.vx=wx*sp;c.vz=wz*sp;}
- const flyEnabled=c.isPlayer&&adminEnabled('fly');c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Digit1||K.FredFlyUp||inp.flyUp||inp.jump?1:0)-((K.Digit2||K.FredFlyDown||K.ControlRight||(!Object.values(KM1).includes('ControlLeft')&&K.ControlLeft)||inp.flyDown)?1:0);if(vertical){const ny=clamp(c.y+vertical*12*dt,0,30);if(!blockedAt(c.x,c.z,ny,1.8-.55*c.cr))c.y=ny;} }
+ const flyEnabled=c.isPlayer&&adminEnabled('fly');c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump&&!c.blocked&&!flyEnabled){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(c.blocked||!c.onGround||flyEnabled)c.slideT=0;if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Digit1||K.FredFlyUp||inp.flyUp||inp.jump?1:0)-((K.Digit2||K.FredFlyDown||K.ControlRight||(!Object.values(KM1).includes('ControlLeft')&&K.ControlLeft)||inp.flyDown)?1:0);if(vertical){const ny=clamp(c.y+vertical*12*dt,0,30);if(!blockedAt(c.x,c.z,ny,1.8-.55*c.cr))c.y=ny;} }
  if(W.scope&&c.zoomK>.5){const a=c.cr>.5?.0009:.0024;c.swayX=(Math.sin(timeNow*1.3)+.5*Math.sin(timeNow*2.9))*a;c.swayY=(Math.cos(timeNow*1.1)+.5*Math.sin(timeNow*2.3))*a;}else{c.swayX=c.swayY=0;}
  if(getAimbotTarget(c))updateAimbot(c,dt);
  if(inp.fire){if(W.auto||!c.fireHeld){if(fire(c))c.fireHeld=true;}}else c.fireHeld=false;
@@ -1948,7 +1958,7 @@ function botUpdate(b,dt){
   for(const o of chars){if(o===b||!o.alive||o.spawnProt>0)continue;const dx=o.x-b.x,dz=o.z-b.z,d=Math.hypot(dx,dz);if(d>D.sight||d>=bd)continue;
    if(d>12&&b.alertT<=0){const a=Math.atan2(-dx,-dz);if(Math.abs(angDiff(a,b.yaw))>1.9)continue;}
    if(!los(b,o))continue;bd=d;best=o;}
-  if(best){if(best!==b.target){b.target=best;b.react=D.react;}b.lastKnown={x:best.x,z:best.z};b.seen=3;b.vis=true;}else b.vis=false;}
+  if(best){if(best!==b.target||!b.vis){b.target=best;b.react=D.react*(.9+Math.random()*.35);b.burstT=0;b.restT=0;}b.lastKnown={x:best.x,z:best.z};b.seen=3;b.vis=true;}else b.vis=false;}
  if(!b.vis){b.seen-=dt;if(b.seen<=0){b.target=null;b.lastKnown=null;}}
  const tg=b.vis&&b.target&&b.target.alive?b.target:null;
  let mx=0,mz=0,spd=5.4*D.speed,faceYaw=null;
@@ -1962,17 +1972,20 @@ function botUpdate(b,dt){
   else if(d>20&&Math.random()<.01)b.crouchHold=Math.random()<.5;
   if(b.crouchHold&&d>20)b.crouching=true;
   // richten
-  b.errT-=dt;if(b.errT<=0){b.errT=.35;b.ex=(Math.random()-.5)*2*D.err;b.ey=(Math.random()-.5)*D.err;}
-  const th=1.8-.55*tg.cr,ay=tg.y+th*(W.scope?.85:.65),dy=ay-eyeOf(b);
+  b.errT-=dt;if(b.errT<=0){b.errT=.45+Math.random()*.3;b.ex=(Math.random()-.5)*2*D.err;b.ey=(Math.random()-.5)*1.5*D.err;}
+  const th=1.8-.55*tg.cr,ay=tg.y+th*.58,dy=ay-eyeOf(b);
   const dyaw=Math.atan2(-dx,-dz)+b.ex,dpit=Math.atan2(dy,d)+b.ey;
   b.yaw+=clamp(angDiff(dyaw,b.yaw),-D.turn*dt,D.turn*dt);b.pitch+=clamp(dpit-b.pitch,-D.turn*dt*.8,D.turn*dt*.8);
   const err=Math.abs(angDiff(dyaw,b.yaw))+Math.abs(dpit-b.pitch);
   if(b.scoped)b.scopeT+=dt;else b.scopeT=0;
-  const maxR=b.w===3?22:b.w===0||b.w===5?45:200;
+  const maxR=Math.min(D.sight,b.w===3?18:b.w===0||b.w===5?35:90);
   const ok=b.react<=0&&d<maxR&&err<(W.scope?.012:.06)&&(!W.scope||d<=22||b.scopeT>.6);
-  if(ok){
-   if(b.restT>0)b.restT-=dt;
-   else{fire(b);b.burstT-=dt;if(b.burstT<=0){b.restT=.25+Math.random()*.6;b.burstT=.5+Math.random()*1;}}
+  b.restT=Math.max(0,b.restT-dt);
+  if(ok&&!b.restT){
+   if(b.burstT<=0)b.burstT=D.burst*(.8+Math.random()*.5);
+   b.burstT-=dt;
+   if(fire(b))b.cool=Math.max(b.cool,D.shotDelay);
+   if(b.burstT<=0)b.restT=D.rest*(.8+Math.random()*.5);
   }
   b.wp=null;
  }else{
@@ -2172,7 +2185,7 @@ function applyRemoteState(s){
  c.visualTarget=new T.Vector3(s.x,s.y,s.z);c.vx=Number.isFinite(s.vx)?s.vx:0;c.vz=Number.isFinite(s.vz)?s.vz:0;
  // A first snapshot (or respawn) must place the model immediately, not at a local random spawn.
  if(first){c.model.g.position.set(s.x,s.y,s.z);c.model.g.rotation.y=s.yaw;c.model.visual=true;}c.onGround=s.onGround!==false;c.slideT=s.sliding?1:0;
- c.team=s.team??c.team;c.name=s.name||c.name;c.x=s.x;c.y=s.y;c.z=s.z;c.yaw=s.yaw;c.pitch=s.pitch;c.hp=s.hp;c.alive=!!s.alive;if(c.w!==s.w)setWeapon(c,clamp(s.w|0,0,WEAPONS.length-1));c.kills=s.kills|0;c.deaths=s.deaths|0;c.cr=s.cr||0;c.crouching=!!s.crouching;c.sprinting=!!s.sprinting;c.scoped=!!s.scoped;c.invincible=!!s.invincible;c.spawnProt=s.spawnProt||0;c.flashT=s.flashT||0;
+ c.team=s.team??c.team;c.name=s.name||c.name;c.x=s.x;c.y=s.y;c.z=s.z;c.yaw=s.yaw;c.pitch=s.pitch;c.hp=s.hp;c.alive=!!s.alive;if(c.w!==s.w)setWeapon(c,clamp(s.w|0,0,WEAPONS.length-1));c.kills=s.kills|0;c.deaths=s.deaths|0;c.cr=s.cr||0;c.crouching=!!s.crouching;c.sprinting=false;c.scoped=!!s.scoped;c.invincible=!!s.invincible;c.spawnProt=s.spawnProt||0;c.flashT=s.flashT||0;
  if(c.model&&c.model.g)c.model.g.visible=true;
 }
 function applyRemoteHit(d){
@@ -2264,10 +2277,10 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 
 // ===== Events =====
 let shWasLocked=false;
-const shLabels={f:'Vooruit',b:'Achteruit',l:'Links',r:'Rechts',j:'Springen',c:'Hurken / glijden',s:'Sprint',reload:'Herladen',scope:'Scope',quickMelee:'Melee',quickUtility:'Utility',ability:'Dash'};
-const shPadLabels={fire:'Schieten',jump:'Springen',crouch:'Hurken',sprint:'Sprint',scope:'Scope',reload:'Herladen',cycle:'Volgend wapen',melee:'Melee',utility:'Utility',ability:'Dash',flyUp:'Admin fly ↑',flyDown:'Admin fly ↓'};
+const shLabels={f:'Vooruit',b:'Achteruit',l:'Links',r:'Rechts',j:'Springen',c:'Hurken',s:'Sliden',reload:'Herladen',scope:'Scope',quickMelee:'Melee',quickUtility:'Utility',ability:'Dash'};
+const shPadLabels={fire:'Schieten',jump:'Springen',crouch:'Hurken',sprint:'Sliden',scope:'Scope',reload:'Herladen',cycle:'Volgend wapen',melee:'Melee',utility:'Utility',ability:'Dash',flyUp:'Admin fly ↑',flyDown:'Admin fly ↓'};
 const shPadNames={0:'A / ✕',1:'B / ○',2:'X / □',3:'Y / △',4:'LB / L1',5:'RB / R1',6:'LT / L2',7:'RT / R2',12:'D-pad ↑',13:'D-pad ↓',14:'D-pad ←',15:'D-pad →'};
-const shMobileLabels={Fire:'Schiet',Space:'Spring',ShiftLeft:'Sprint',Slide:'Glij',KeyR:'Herladen',KeyZ:'Richt',Cycle:'Wapen',KeyQ:'Slag',KeyE:'Utility',KeyF:'Dash'};
+const shMobileLabels={Fire:'Schiet',Space:'Spring',ShiftLeft:'Hurken',Slide:'Sliden',KeyR:'Herladen',KeyZ:'Richt',Cycle:'Wapen',KeyQ:'Slag',KeyE:'Utility',KeyF:'Dash'};
 function shClearInputs(){for(const k in K)K[k]=false;mouseFire=false;players.forEach(c=>{c.scopeHold=false;c.fireHeld=false;});}
 window.addEventListener('fred-admin-open',shClearInputs);window.addEventListener('fred-admin-close',shClearInputs);
 function shSelect(parent,label,values,current,onChange){const row=document.createElement('label'),name=document.createElement('span'),sel=document.createElement('select');name.textContent=label;sel.setAttribute('aria-label',label);for(const [v,t] of values){const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o);}sel.value=current;sel.onchange=()=>onChange(sel.value);row.append(name,sel);parent.append(row);}
