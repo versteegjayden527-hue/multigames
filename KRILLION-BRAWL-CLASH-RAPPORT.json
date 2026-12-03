@@ -1,0 +1,22 @@
+{
+  "Brawl Stars": {
+    "old_questions": 81,
+    "new_questions": 136,
+    "old_answers": 6298,
+    "new_answers": 9731,
+    "expanded_old": 18,
+    "corrected_old": 18,
+    "new_min": 13,
+    "new_25plus": 38
+  },
+  "Clash Royale": {
+    "old_questions": 88,
+    "new_questions": 155,
+    "old_answers": 2548,
+    "new_answers": 6174,
+    "expanded_old": 35,
+    "corrected_old": 35,
+    "new_min": 12,
+    "new_25plus": 46
+  }
+}

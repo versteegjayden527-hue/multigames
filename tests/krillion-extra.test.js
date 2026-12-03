@@ -30,7 +30,7 @@ test('supplement IDs, ordering, deduplication and scoring match the shipped quiz
    prev=key;
   }
   for(const name of [supplements[0],supplements[supplements.length>>1],supplements.at(-1)])
-   assert.equal(store.find(q,name)?.score,10,q.q);
+   assert.equal(store.find(q,name)?.score,30,q.q);
   const gold=Object.keys(q.a).find(key=>q.a[key]===100);
   assert.equal(store.find(q,gold),null,q.q);
   assert.equal(store.find(q,'ZZZZZ-1259827643287987312345678987654'),null);
@@ -70,7 +70,7 @@ test('Natural Earth, Open Library and Brawlify imports remain playable',()=>{
 
 test('existing Krillion questions accept the new geographic answers and bilingual food answers',()=>{
  const indexed=new Map(Object.values(packs).flat().map(q=>[q.q,q]));
- assert.equal(indexed.size,928);
+ assert.equal(indexed.size,759+report.game_mode_update['Brawl Stars'].new_questions+report.game_mode_update['Clash Royale'].new_questions);
  assert.equal(packs.Classic.length,759);
  const update=report.latest_update;
  assert.ok(update.new>10000);

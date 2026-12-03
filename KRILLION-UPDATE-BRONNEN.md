@@ -49,3 +49,10 @@ Nieuwe categorieën gebruiken de betekenisrelaties uit [Princeton WordNet 3.0](h
 - TextBlob en-lexicon.txt en en-spelling.txt: gewone alfabetische Engelse woordvormen aanwezig in beide tabellen, geselecteerd op woordsoort; labels zijn corpusgebaseerd en niet individueel gecontroleerd. De lexiconvermelding staat in KRILLION-LEXICON-BRON.txt.
 - Faker lokale naamtabellen (MIT, https://github.com/joke2k/faker), geen synthetische naamcombinaties.
 - Bestaande passende categorieën en lettervoorwaarden opnieuw gekoppeld. De telling betreft antwoordvermeldingen per vraag; geen nieuwe wereldwijde unieke feiten. Alle nieuwe antwoorden krijgen 30 punten, oude punten blijven hetzelfde.
+
+## Brawl Stars / Clash Royale — 3 december 2026
+- Brawl Stars roster: 109 confirmed released brawlers; Rey/Ruby announced but excluded until release is confirmed. Rarity and class reference: https://playtested.guide/brawl-stars/guides/brawler-list/ and https://everygamestat.com/brawlstars/brawlers .
+- Official November map, mode, skin and ability changes: https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/ .
+- Clash Royale catalog snapshot: https://playtested.guide/clash-royale/guides/cards/ and https://royaledex.com/en/cards ; 123 battle-deck cards, tower troops separate. Mirror variable cost; Spirit Empress listed cost 6 (3 in ground form). Evolution lists based on December 1 snapshot.
+- Freeze damage: https://supercell.com/en/games/clashroyale/blog/release-notes/december-balance-changes/ .
+- Existing historical map lists and question sets reused; new ability lists manually curated, not every ability independently verified. Opinion questions intentionally accept the entire relevant roster. Rarity estimated, not measured player answer frequency.
