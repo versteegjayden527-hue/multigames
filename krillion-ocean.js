@@ -2,7 +2,7 @@
 function createDiveScene(canvas, counter, tierName) {
   const ctx = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const SETTLE_MS = 1540;
+  const SETTLE_MS = 1650;
   const bands = [[10,'#e1edf4'],[30,'#80e8c6'],[60,'#83caff'],[85,'#d7adff'],[100,'#ffda79']];
   const sprite = document.createElement('canvas');
   sprite.width = 19; sprite.height = 16;
@@ -26,7 +26,7 @@ function createDiveScene(canvas, counter, tierName) {
   function draw(now){
     frame=0;
     const p=motion.matches?1:Math.min(1,Math.max(0,(now-start)/SETTLE_MS));
-    const eased=p*p*(3-2*p);
+    const eased=p*p*p*(p*(p*6-15)+10);
     shown=from+(target-from)*eased;
     if(Math.round(shown)!==last){ last=Math.round(shown); counter.textContent=last+' m'; }
     const t=motion.matches?0:now/1000;
@@ -82,25 +82,37 @@ function createDiveScene(canvas, counter, tierName) {
       const phase=motion.matches?1:Math.min(1,Math.max(0,(now-turn)/720));
       position=origin+(destination-origin)*phase*phase*(3-2*phase);
       const x=w*position, y=anchor+(score===null?Math.sin(t*1.7)*2:0);
+      // Tier colour, a restrained wake, and a single expanding ring on arrival.
       if(score>0 && !motion.matches && p<1){
-        ctx.strokeStyle='#c2f4ff85';ctx.lineWidth=1;
-        for(let n=0;n<12;n++){
-          const age=(p*2+n/12)%1;
-          ctx.globalAlpha=Math.sin(age*Math.PI)*Math.sin(p*Math.PI);
-          ctx.beginPath();ctx.arc(x+Math.sin(n*2.7+age*3)*age*23,y-10-age*75,1+age*2,0,Math.PI*2);ctx.stroke();
-        }
-        ctx.globalAlpha=1;
-      }
-      if(score>0 && answer && p>.57){
         const color=bands.find(band=>band[0]===score)?.[1] || '#e1edf4';
-        ctx.globalAlpha=motion.matches?1:Math.min(1,(p-.57)*4.5);
-        ctx.font='bold 14px monospace';ctx.textAlign='center';
-        const width=Math.min(w*.66,Math.max(124,ctx.measureText(answer).width+26));
-        const center=Math.min(w-width/2-8,Math.max(width/2+8,x));
-        ctx.fillStyle='#0b1c2be8';ctx.fillRect(center-width/2,y+24,width,46);
-        ctx.fillStyle=color;ctx.fillText(tierName(score),center,y+41,width-12);
-        ctx.fillStyle='#eafaff';ctx.fillText(answer,center,y+59,width-12);
-        ctx.globalAlpha=1;
+        const strength=score/100, travel=Math.sin(Math.PI*p);
+        ctx.save();ctx.globalCompositeOperation='screen';
+        const halo=ctx.createRadialGradient(x,y,0,x,y,45+strength*35);
+        halo.addColorStop(0,color+'40');halo.addColorStop(1,color+'00');
+        ctx.globalAlpha=travel;ctx.fillStyle=halo;ctx.fillRect(x-85,y-85,170,170);
+        const wake=ctx.createLinearGradient(x,y-100,x,y+12);
+        wake.addColorStop(0,color+'00');wake.addColorStop(1,color+'95');
+        ctx.strokeStyle=wake;ctx.lineWidth=1+strength*2;ctx.globalAlpha=travel*.75;
+        for(let lane=-1;lane<=1;lane++){
+          ctx.beginPath();ctx.moveTo(x+lane*11,y-8);ctx.quadraticCurveTo(x+lane*24,y-35,x+lane*32,y-70-strength*30);ctx.stroke();
+        }
+        const count=8+Math.round(strength*20);
+        for(let n=0;n<count;n++){
+          const age=(p*2.1+n/count)%1,dx=Math.sin(n*2.399)*age*(28+strength*38);
+          ctx.globalAlpha=Math.sin(age*Math.PI)*travel*.8;
+          ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+dx,y-12-age*(60+strength*65),1+age*2,0,Math.PI*2);ctx.stroke();
+          if(score>=60 && n%4===0){ctx.fillStyle=color;ctx.fillRect(x-dx,y-8-age*85,2,2);}
+        }
+        if(p>.64){
+          const a=(p-.64)/.36,rad=12+a*(40+strength*65);
+          ctx.globalAlpha=(1-a)*(.35+strength*.5);ctx.strokeStyle=color;ctx.lineWidth=2;
+          ctx.beginPath();ctx.ellipse(x,y,rad,rad*.66,0,0,2*Math.PI);ctx.stroke();
+          if(score>=85){ctx.globalAlpha=(1-a)*.55;for(let n=0;n<12;n++){
+            const theta=n*Math.PI/6,dist=rad*(.8+((n%3)*.1));
+            ctx.fillStyle=color;ctx.fillRect(x+Math.cos(theta)*dist,y+Math.sin(theta)*dist*.7,2.5,2.5);
+          }}
+        }
+        ctx.restore();
       }
       ctx.save();ctx.translate(x,y);ctx.rotate(score && !motion.matches ? .16*Math.sin(Math.PI*p):0);
       ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,-20,-17,40,34);ctx.restore();
@@ -109,7 +121,7 @@ function createDiveScene(canvas, counter, tierName) {
   }
   motion.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
   return {
-    reset(value=0){position=origin=destination=.16;from=target=shown=value;score=null;active=false;schedule();},
+    reset(value=0){position=origin=destination=.16;from=target=shown=value;score=null;start=0;active=false;schedule();},
     question(){origin=position;destination=.16;turn=performance.now();from=shown=target;score=null;active=true;schedule();},
     dive(value,points,label){answer=label;origin=position;destination=.5;turn=performance.now();from=shown;target=value;score=points;start=performance.now();active=true;schedule();},
     end(){from=shown=target;score=null;active=false;schedule();}

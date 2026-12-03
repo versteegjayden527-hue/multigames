@@ -69,7 +69,7 @@ module.exports = function(io, options = {}) {
       if(typeof ack!=='function')return;
       const r=current(s),p=r?.players.get(s.id);
       if(!p||r.phase!=='playing'||p.done||d?.i!==r.i||d.matchId!==r.matchId||Date.now()>=r.deadline)return ack({error:'Round closed'});
-      const q=r.questions[r.i],match=d.skip?null:(findExtra(q,d.answer)||matchAnswer(q.a,d.answer,q.cat,q.exactOnly,q.answerAliases)),score=match?.score||0;
+      const q=r.questions[r.i],match=d.skip?null:((typeof d.answer==='string' && Object.hasOwn(q.a,d.answer.trim()) ? {answer:d.answer.trim(),score:q.a[d.answer.trim()]} : null)||findExtra(q,d.answer)||matchAnswer(q.a,d.answer,q.cat,q.exactOnly,q.answerAliases)),score=match?.score||0;
       if(!score&&!d.skip)return ack({error:'Try another answer'});
       p.depth+=score*10;p.done=true;ack({score,depth:p.depth,answer:match?.answer,corrected:!!match&&match.answer!==d.answer});state(r);
       if([...r.players.values()].every(p=>p.done))next(r);

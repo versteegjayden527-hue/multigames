@@ -30,7 +30,7 @@ test('supplement IDs, ordering, deduplication and scoring match the shipped quiz
    prev=key;
   }
   for(const name of [supplements[0],supplements[supplements.length>>1],supplements.at(-1)])
-   assert.equal(store.find(q,name)?.score,30,q.q);
+   assert.equal(store.find(q,name)?.score,10,q.q);
   const gold=Object.keys(q.a).find(key=>q.a[key]===100);
   assert.equal(store.find(q,gold),null,q.q);
   assert.equal(store.find(q,'ZZZZZ-1259827643287987312345678987654'),null);

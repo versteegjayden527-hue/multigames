@@ -5,7 +5,8 @@
  else root.krillionSupplement=api;
 })(typeof globalThis==='object'?globalThis:this,()=>{
  'use strict';
- const SCORE=30, empty=Object.freeze([]);
+ // Supplemental answers use the ordinary Plankton tier, never a bonus.
+ const SCORE=10, empty=Object.freeze([]);
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
  function exact(rows,input){
   if(typeof input!=='string'||input.length>160)return null;
