@@ -142,8 +142,9 @@ io.on("connection", (socket) => {
     const supplied = Buffer.from(String(data.password || ""));
     const expected = Buffer.from(ADMIN_PASSWORD);
     const valid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
-    if (!valid) return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });
+    if (!valid) {socket.data.isAdmin=false;socket.data.adminTools={};adminSessions.delete(socket.id);return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });}
     socket.data.isAdmin = true;
+    socket.data.adminTools={};
     adminSessions.add(socket.id);
     socket.emit("admin-login-result", { ok: true, message: "Je bent ingelogd als eigenaar." });
   });
@@ -176,7 +177,14 @@ io.on("connection", (socket) => {
     }));
   });
 
-  socket.on("admin-tools", (d={})=>{if(socket.data.isAdmin&&adminSessions.has(socket.id))socket.data.adminTools={invincible:d.invincible===true,fly:d.fly===true,aimbot:d.aimbot===true};});
+  socket.on("admin-tools", (d={})=>{
+    const authenticated=socket.data.isAdmin===true&&adminSessions.has(socket.id);
+    if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
+    const room=rooms.get(socket.data.roomCode);
+    if(room?.started&&room.visibility!=="private")return socket.emit("admin-tools-result",{ok:false,authenticated:true,flags:socket.data.adminTools,message:"Admin commands werken alleen in training en privékamers."});
+    socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true};
+    socket.emit("admin-tools-result",{ok:true,authenticated:true,flags:socket.data.adminTools,message:"Admin commands bijgewerkt. Vliegen: 1 omhoog, 2 omlaag."});
+  });
   socket.on("admin-logout", () => {
     socket.data.isAdmin = false;socket.data.adminTools={};
     adminSessions.delete(socket.id);
