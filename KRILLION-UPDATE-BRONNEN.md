@@ -42,3 +42,10 @@ Nieuwe categorieën gebruiken de betekenisrelaties uit [Princeton WordNet 3.0](h
 ## Vervolg: categorie- en letteruitbreiding
 - Bestaande bronlijsten uit deze ZIP (o.a. GeoNames, Transfermarkt, MovieTweetings, WordNet) opnieuw gekoppeld aan bestaande bredere en gefilterde vragen. De bronlijsten zijn niet opnieuw volledig extern gecontroleerd. De nieuwe aantallen zijn per vraag, geen nieuwe wereldwijd unieke feiten.
 - Handmatig toegevoegde alledaagse antwoorden en Nederlandse aliassen. Nieuwe antwoorden krijgen 30 punten; oude scores zijn behouden.
+
+## Aanvullende antwoordupdate
+- Redactioneel samengestelde Engelse antwoorden en Nederlandse aliassen.
+- Eerdere door gebruiker meegeleverde GeoNames-lijsten in multigames-main.zip (CC BY 4.0, https://www.geonames.org/), uitsluitend naar passende landen en geografische groepen.
+- TextBlob en-lexicon.txt en en-spelling.txt: gewone alfabetische Engelse woordvormen aanwezig in beide tabellen, geselecteerd op woordsoort; labels zijn corpusgebaseerd en niet individueel gecontroleerd. De lexiconvermelding staat in KRILLION-LEXICON-BRON.txt.
+- Faker lokale naamtabellen (MIT, https://github.com/joke2k/faker), geen synthetische naamcombinaties.
+- Bestaande passende categorieën en lettervoorwaarden opnieuw gekoppeld. De telling betreft antwoordvermeldingen per vraag; geen nieuwe wereldwijde unieke feiten. Alle nieuwe antwoorden krijgen 30 punten, oude punten blijven hetzelfde.
