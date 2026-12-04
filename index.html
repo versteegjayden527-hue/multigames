@@ -1794,7 +1794,7 @@ function spawn(c){
  for(let i=0;i<14;i++){const p=validPts[Math.floor(Math.random()*validPts.length)];let md=1e9;for(const o of chars){if(o===c||!o.alive)continue;md=Math.min(md,Math.hypot(o.x-p.x,o.z-p.z));}if(md>bs){bs=md;best=p;}}
  if(training){const i=chars.indexOf(c)-players.length;best=c.isPlayer?{x:-3,z:13}:{x:-13+(i%6)*4.5,z:-8-Math.floor(i/6)*5};}
  if(!best)throw new Error("Geen geldig spawnpunt voor deze arena");
- c.x=best.x;c.z=best.z;c.y=0;c.camY=0;c.vx=c.vz=c.vy=0;c.onGround=true;c.yaw=Math.atan2(c.x,c.z)+(Math.random()-.5)*.6;c.pitch=0;c.hp=100;c.alive=true;c.fall=0;c.cr=0;c.spawnProt=1.5;
+ c.x=best.x;c.z=best.z;c.y=0;c.camY=0;c.vx=c.vz=c.vy=0;c.onGround=true;c.airJumps=new Set();c.jumpHeld=false;c.yaw=Math.atan2(c.x,c.z)+(Math.random()-.5)*.6;c.pitch=0;c.hp=100;c.alive=true;c.fall=0;c.cr=0;c.spawnProt=1.5;
  c.ammo=WEAPONS.map(w=>({mag:w.mag,res:w.res}));c.reloadT=0;c.cool=.3;c.scopeTog=c.scopeHold=false;c.scoped=false;c.zoomK=0;c.target=null;c.seen=0;c.vis=false;c.wp=null;c.hitKill=false;c.recoil=0;
  c.shieldT=0;c.hornT=0;c.scytheCD=0;c.dashT=0;c.prevAbility=false;c.slideT=0;c.slideCD=0;c.prevCrouch=false;c.slideX=0;c.slideZ=0;c.crouching=false;c.sprinting=false;c.react=0;c.restT=0;c.burstT=0;c.errT=0;c.ex=0;c.ey=0;c.scopeT=0;c.lastKnown=null;c.alertT=0;c.aimTarget=null;c.model.g.rotation.set(0,c.yaw,0);c.model.g.visible=true;c.model.g.position.set(c.x,c.y,c.z);c.model.g.scale.set(1,1,1);c.model.visual=false;c.visualTarget=null;c.netSeq=-1;c.remoteReady=!c.remote;if(c.remote){c.alive=false;c.model.g.visible=false;}
  setWeapon(c,c.isPlayer?c.w:botWeapon());if(training){c.yaw=0;c.spawnProt=0;}if(!c.remote)syncModel(c,1);}
@@ -1802,6 +1802,17 @@ function spawn(c){
 // ===== Botsen / collision / raycast =====
 function blockedAt(x,z,feet,h,r){r=r||RAD;for(let i=0;i<boxes.length;i++){const b=boxes[i];if(feet+h<=b.y0+.01||feet>=b.y1-STEP)continue;const px=x<b.x0?b.x0:x>b.x1?b.x1:x,pz=z<b.z0?b.z0:z>b.z1?b.z1:z,dx=x-px,dz=z-pz;if(dx*dx+dz*dz<r*r)return b;}return null;}
 function groundAt(x,z,feet){let g=0;const r=RAD*.7;for(let i=0;i<boxes.length;i++){const b=boxes[i];if(b.y1>feet+STEP+.001||b.y1<=g)continue;const px=x<b.x0?b.x0:x>b.x1?b.x1:x,pz=z<b.z0?b.z0:z>b.z1?b.z1:z,dx=x-px,dz=z-pz;if(dx*dx+dz*dz<r*r)g=b.y1;}return g;}
+function weaponJump(c,pressed){
+ if(c.onGround)c.airJumps=new Set();
+ const edge=pressed&&!c.jumpHeld;c.jumpHeld=!!pressed;
+ if(!edge)return false;
+ if(c.onGround){c.vy=9.4;c.onGround=false;return true;}
+ const name=WEAPONS[c.w]?.n;
+ if(!c.isPlayer||!['Fists','Daggers','Bow'].includes(name))return false;
+ const used=c.airJumps||(c.airJumps=new Set());
+ if(used.has(name))return false;
+ used.add(name);c.vy=9.4;return true;
+}
 function physics(c,dt,wx,wz,sp){
  const h=1.8-.55*c.cr,k=(c.onGround||(c.isPlayer&&adminEnabled('fly')))?Math.min(1,14*dt):Math.min(1,2.5*dt);
  c.vx+=(wx*sp-c.vx)*k;c.vz+=(wz*sp-c.vz)*k;c.blocked=false;
@@ -1812,7 +1823,7 @@ function physics(c,dt,wx,wz,sp){
  // je huidige hoogte en kun je alleen met 1/2 + Spatie verticaal bewegen.
  if(c.isPlayer&&adminEnabled('fly')){c.onGround=false;c.vy=0;return;}
  const g=groundAt(c.x,c.z,c.y);
- if(c.onGround&&c.jumpReq){c.vy=9.4;c.onGround=false;}
+ weaponJump(c,c.jumpReq);
  if(c.onGround){if(g<c.y-STEP)c.onGround=false;else c.y=g;}
  if(!c.onGround){c.vy-=GRAV*dt;const ny=c.y+c.vy*dt;if(c.vy<=0&&ny<=g){c.y=g;c.vy=0;c.onGround=true;}else c.y=ny;}
 }
@@ -2060,7 +2071,7 @@ function shSlideStep(c,inp,dt,wx,wz,sp,flyEnabled){
  if(!c.slideT&&!c.slideCD&&inp.slide&&!inp.jump&&len>.1&&c.onGround&&!flyEnabled&&!(c.dashT>0)){
   c.slideT=SH_SLIDE_DURATION;c.slideCD=SH_SLIDE_COOLDOWN;c.slideX=wx/len;c.slideZ=wz/len;
  }
- const jump=!!(inp.jump&&c.slideT>0&&c.onGround&&!flyEnabled);
+ const jump=!!(inp.jump&&!c.jumpHeld&&c.slideT>0&&c.onGround&&!flyEnabled);
  if(jump)c.slideT=0;
  if(c.slideT>0){c.crouching=true;c.cr=1;wx=c.slideX;wz=c.slideZ;sp=9+6*c.slideT/SH_SLIDE_DURATION;}
  return {wx,wz,sp,jump};
@@ -2084,7 +2095,7 @@ function playerUpdate(c,dt){
  const slideResult=shSlideStep(c,inp,dt,wx,wz,sp,c.isPlayer&&adminEnabled('fly'));
  wx=slideResult.wx;wz=slideResult.wz;sp=slideResult.sp;
  const slideJump=slideResult.jump;
- if(c.hornT>0)sp*=1.5;if(c.dashT>0){wx=c.dashX;wz=c.dashZ;sp=16;c.vx=wx*sp;c.vz=wz*sp;}
+ if(W.n==='Daggers')sp*=1.10;else if(W.n==='Bow'||W.n==='Fists')sp*=1.05;if(c.hornT>0)sp*=1.5;if(c.dashT>0){wx=c.dashX;wz=c.dashZ;sp=16;c.vx=wx*sp;c.vz=wz*sp;}
  const flyEnabled=c.isPlayer&&adminEnabled('fly');c.jumpReq=inp.jump&&!flyEnabled;physics(c,dt,wx,wz,sp);if(slideJump&&!c.blocked&&!flyEnabled){c.vy=11;c.vx=c.slideX*14;c.vz=c.slideZ*14;}if(c.blocked||!c.onGround||flyEnabled)c.slideT=0;if(flyEnabled){c.vy=0;c.onGround=false;const vertical=(K.Digit1||K.FredFlyUp||inp.flyUp||inp.jump?1:0)-((K.Digit2||K.FredFlyDown||K.ControlRight||(!Object.values(KM1).includes('ControlLeft')&&K.ControlLeft)||inp.flyDown)?1:0);if(vertical){const ny=clamp(c.y+vertical*12*dt,0,30);if(!blockedAt(c.x,c.z,ny,1.8-.55*c.cr))c.y=ny;} }
  if(W.scope&&c.zoomK>.5&&!isPrecisionSniper(c)){const a=c.cr>.5?.0009:.0024;c.swayX=(Math.sin(timeNow*1.3)+.5*Math.sin(timeNow*2.9))*a;c.swayY=(Math.cos(timeNow*1.1)+.5*Math.sin(timeNow*2.3))*a;}else{c.swayX=c.swayY=0;}
  if(getAimbotTarget(c))updateAimbot(c,dt);
