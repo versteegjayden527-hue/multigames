@@ -30,6 +30,10 @@ for(const w of EXTRA_WEAPONS){
  SHOOTER_KITS[w.cat].push(w.id);
  if(w.id>=54||w.id===47)WEAPON_RULES[w.id]={damage:w.dmg,head:w.head,interval:Math.round(w.rate*1000),pel:1};
 }
+const combat=require('./shooters-rules.js');
+for(const [id,r] of Object.entries(combat.weapons)){
+ WEAPON_RULES[id]={damage:r.body,interval:r.interval*1000,pel:r.pellets};
+}
 const EXTRA_MELEE=Object.fromEntries(EXTRA_WEAPONS.filter(w=>w.cat===2).map(w=>[w.id,w.reach]));
 const DEFAULT_KIT=[2,0,40,8];
 const LOADOUT_MS=20000;
@@ -248,7 +252,7 @@ io.on("connection", (socket) => {
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
     room.score=[0,0];room.round=1;room.roundOver=true;room.choosingKit=true;
-    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.kit=DEFAULT_KIT.slice();p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.fieldCooldown={};p.smokeRound=0;p.hp=combat.maxHP;p.kit=DEFAULT_KIT.slice();p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
     room.protectUntil=Date.now()+LOADOUT_MS+1500;
     io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings,loadoutMs:LOADOUT_MS });
     const matchId=room.matchId;
@@ -286,10 +290,20 @@ io.on("connection", (socket) => {
     room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;const peers=socket.to(room.code);(state.critical===true?peers:peers.volatile).emit("player-state",safe);
   });
 
+  socket.on('shooter-field',(f={})=>{
+    const room=rooms.get(socket.data.roomCode),p=room?.players.get(socket.id);
+    if(!room?.started||room.roundOver||room.round!==f.round||!p?.pose||p.hp<=0||!p.kit.includes(f.weapon)||![54,55,68,69].includes(f.weapon))return;
+    if(![f.x,f.y,f.z,f.yaw].every(Number.isFinite)||Math.hypot(f.x-p.pose.x,f.y-p.pose.y,f.z-p.pose.z)>36)return;
+    if(f.weapon===68&&(!p.utilityUsed||p.smokeRound===room.round))return;
+    if(f.weapon===68)p.smokeRound=room.round;
+    if(f.weapon===54||f.weapon===69){p.fieldCooldown??={};if(Date.now()<(p.fieldCooldown[f.weapon]||0))return;p.fieldCooldown[f.weapon]=Date.now()+(f.weapon===54?30000:3000);}
+    if(f.weapon===55&&Date.now()-(p.lastPortal||0)<190)return;
+    p.lastPortal=Date.now();socket.to(room.code).emit('shooter-field',{round:room.round,weapon:f.weapon,slot:f.slot===1?1:0,x:f.x,y:f.y,z:f.z,yaw:f.yaw,owner:socket.id});
+  });
   socket.on("use-utility", (d={})=>{
     const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id);
     if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||!SHOOTER_KITS[3].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
-    p.utilityUsed=true;p.utilityWeapon=d.weapon;p.utilityTargets=new Set();if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9||d.weapon===62)p.shieldUntil=Date.now()+3000;else if(d.weapon===11)p.hornUntil=Date.now()+5000;
+    p.utilityUsed=true;p.utilityWeapon=d.weapon;p.utilityTargets=new Set();if(d.weapon===8)p.hp=Math.min(combat.maxHP,p.hp+25);else if(d.weapon===9||d.weapon===62)p.shieldUntil=Date.now()+3000;else if(d.weapon===11)p.hornUntil=Date.now()+5000;
     io.to(r.code).emit('utility-result',{id:socket.id,weapon:d.weapon,hp:p.hp});
   });
   socket.on("player-hit", (data = {}) => {
@@ -303,24 +317,32 @@ io.on("connection", (socket) => {
     if(targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
     const now = Date.now();
     const weapon = data.weapon;
-    if(weapon===9||!Number.isInteger(weapon)||!WEAPON_RULES[weapon]||!attacker.kit?.includes(weapon))return;
+    if(!Number.isInteger(weapon)||!WEAPON_RULES[weapon]||!attacker.kit?.includes(weapon))return;
     const rule = WEAPON_RULES[weapon];
     const utility=SHOOTER_KITS[3].includes(weapon);
-    if(utility&&(!attacker.utilityUsed||attacker.utilityWeapon!==weapon||!rule.damage||attacker.utilityTargets.has(targetId)))return;
+    if(utility&&(!attacker.utilityUsed||attacker.utilityWeapon!==weapon||(!rule.damage&&weapon!==63)||attacker.utilityTargets.has(targetId)))return;
     const a=attacker.pose,b=target.pose;
     if(!a||!b)return;
-    if(b.w===9&&SHOOTER_KITS.slice(0,2).some(g=>g.includes(weapon))){const dx=a.x-b.x,dz=a.z-b.z;if(-Math.sin(b.yaw)*dx-Math.cos(b.yaw)*dz>Math.hypot(dx,dz)*.45)return;}
+    if(weapon!==35&&b.w===9&&SHOOTER_KITS.slice(0,2).some(g=>g.includes(weapon))){const dx=a.x-b.x,dz=a.z-b.z;if(-Math.sin(b.yaw)*dx-Math.cos(b.yaw)*dz>Math.hypot(dx,dz)*.45)return;}
     const dist=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
     if(weapon===32&&dist>10.5)return;
     if(SHOOTER_KITS[2].includes(weapon)){
-      const reach={6:1.8,7:2.1,10:2.2,...EXTRA_MELEE}[weapon];
+      const reach={6:1.8,7:2.1,9:1.9,10:2.2,...EXTRA_MELEE}[weapon];
       if(dist>reach||Math.abs(a.y-b.y)>1.2)return;
       const dx=b.x-a.x,dz=b.z-a.z,flat=Math.hypot(dx,dz);
       if(flat>.001&&(-Math.sin(a.yaw)*dx-Math.cos(a.yaw)*dz)/flat<.45)return;
     }
 
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
-    if(utility){attacker.utilityTargets.add(targetId);}else if (weapon === 3 || rule.pel>1) {
+    if(utility){attacker.utilityTargets.add(targetId);}
+    else if([35,50,51].includes(weapon)&&data.impact){
+      const o=data.impact,radius={35:1.75,50:4.48,51:3.36}[weapon];
+      if(![o.x,o.y,o.z].every(Number.isFinite)||Math.hypot(o.x-b.x,o.y-b.y-.85,o.z-b.z)>radius+.9)return;
+      const batches=attacker.blasts??={};let batch=batches[weapon];
+      if(!batch||now-batch.at>=rule.interval*.9)batch=batches[weapon]={at:now,origin:o,targets:new Set()};
+      if(batch.targets.has(targetId)||Math.hypot(o.x-batch.origin.x,o.y-batch.origin.y,o.z-batch.origin.z)>.2)return;
+      batch.targets.add(targetId);socket.data.lastWeaponShotAt[weapon]=now;
+    }else if (weapon === 3 || rule.pel>1) {
       const windows=socket.data.pelletWindows||(socket.data.pelletWindows={});
       let w=windows[weapon];if(!w||now-w.start>=rule.interval){w=windows[weapon]={start:now,count:0};}
       if(w.count>=(rule.pel||9))return;w.count++;
@@ -329,8 +351,18 @@ io.on("connection", (socket) => {
       socket.data.lastWeaponShotAt[weapon] = now;
     }
     // The client may report hit location, but cannot choose its own damage value.
-    const head = data.head === true;
-    const damage = weapon === 4 && head ? 100 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):1);
+    const head=weapon===6?combat.behind(a,b):data.head===true;
+    const damage=combat.damage(weapon,head,dist,data.charge);
+    applyDamage(damage,head);
+    if([32,56,67].includes(weapon)&&target.hp>0){
+      const epoch=target.burnEpoch=(target.burnEpoch||0)+1, round=room.round,match=room.matchId;
+      for(let tick=1;tick<=5;tick++)setTimeout(()=>{
+        if(target.burnEpoch!==epoch||room.round!==round||room.matchId!==match||room.roundOver||!room.started||target.hp<=0||
+           room.players.get(targetId)!==target||room.players.get(socket.id)!==attacker||Date.now()<(target.shieldUntil||0)||targetSocket?.data.adminTools?.invincible)return;
+        applyDamage(5,false);
+      },400*tick);
+    }
+    function applyDamage(damage,head){
     target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
@@ -342,7 +374,8 @@ io.on("connection", (socket) => {
     if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=5;
       io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
-      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
+      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.fieldCooldown={};p.smokeRound=0;p.hp=combat.maxHP;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
+    }
     }
   });
 
