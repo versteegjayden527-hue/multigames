@@ -1,5 +1,6 @@
 const selectRounds = require('./krillion-select.js');
 const matchAnswer = require('./krillion-autocorrect.js');
+const validation = require('./krillion-validation.js');
 const packs = require('./krillion-load.cjs');
 const {find: findExtra} = require('./krillion-extra.cjs');
 module.exports = function(io, options = {}) {
@@ -11,7 +12,7 @@ module.exports = function(io, options = {}) {
   const validAdmin = typeof options.validAdmin==='function'?options.validAdmin:()=>false;
   const allConsent = r => r.players.size>=2&&[...r.players.values()].every(p=>p.adminConsent===true);
   function state(r) {
-    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,adultPending:r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent),phase:r.phase,format:r.format||"solo",votes:r.votes?.size||0,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.slice(0,r.i>=7?7:r.i).map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),...(r.phase==='transition'&&r.i>=0?{roundResult:{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,players:[...r.players.values()].map(p=>({name:p.name,depth:p.depth,team:p.team,eliminated:p.eliminated,answer:p.answers[r.i]}))}}:{}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent,adultConsent,answers,team,eliminated})=>({id,name,depth,done,team,eliminated,adultConsent:adultConsent===true,adminConsent:adminConsent===true,...(r.phase==='finished'?{answers}:{})}))});
+    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,adultPending:r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent),phase:r.phase,format:r.format||"solo",votes:r.votes?.size||0,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.slice(0,r.i>=7?7:r.i).map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),...(r.phase==='transition'&&r.i>=0?{roundResult:{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,players:[...r.players.values()].map(p=>({id:p.id,name:p.name,depth:p.depth,team:p.team,eliminated:p.eliminated,answer:p.answers[r.i]}))}}:{}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent,adultConsent,answers,team,eliminated})=>({id,name,depth,done,team,eliminated,adultConsent:adultConsent===true,adminConsent:adminConsent===true,...(r.phase==='finished'?{answers}:{})}))});
   }
   function leave(s) {
     const r = current(s); if(!r)return;
@@ -33,7 +34,7 @@ module.exports = function(io, options = {}) {
       if(++r.i===7||(r.format==='elimination'&&[...r.players.values()].filter(p=>!p.eliminated).length<=1)){r.phase='finished';state(r);return;}
       r.phase='playing';for(const p of r.players.values())p.done=!!p.eliminated;
       r.revision=0;r.votes=new Set();r.deadline=Date.now()+roundMs;state(r);
-      n.to(r.code).emit('question',{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,deadline:r.deadline,revision:r.revision,matchId:r.matchId});
+      n.to(r.code).emit('question',{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,deadline:r.deadline,remainingMs:Math.max(0,r.deadline-Date.now()),revision:r.revision,matchId:r.matchId});
       r.timer=setTimeout(()=>next(r),roundMs);
     },r.i<0?openingMs:transitionMs);
   }
@@ -80,7 +81,7 @@ module.exports = function(io, options = {}) {
       state(r);
     });
     s.on('format',(d,ack)=>{const r=current(s);if(!r||r.host!==s.id||r.phase!=='lobby'||!['solo','team','elimination'].includes(d?.format))return reply(ack,{error:'Alleen de host in de lobby'});r.format=d.format;state(r);reply(ack,{ok:true});});
-    s.on('voteReplace',(d,ack)=>{const r=current(s),p=r?.players.get(s.id);if(!p||p.eliminated||r.phase!=='playing'||r.i!==d?.i||r.matchId!==d?.matchId||r.revision!==d?.revision||Date.now()>=r.deadline||[...r.players.values()].some(p=>!p.eliminated&&p.done)||r.revision!==0)return reply(ack,{error:'Stemmen kan alleen voordat iemand antwoordt'});const active=[...r.players.values()].filter(p=>!p.eliminated);r.votes.add(s.id);if(r.votes.size<=active.length/2){state(r);return reply(ack,{ok:true});}const used=new Set(r.questions.map(q=>q.q));const pool=packs[r.mode].filter(q=>!used.has(q.q)&&!q.q.includes(';')&&!q.q.includes('starting with'));const q=pool[Math.floor(Math.random()*pool.length)];if(!q)return reply(ack,{error:'Geen vervangende vraag'});r.questions[r.i]=q;r.revision++;r.votes.clear();clearTimeout(r.timer);r.deadline=Date.now()+roundMs;state(r);n.to(r.code).emit('question',{i:r.i,q:q.q,nl:q.nl,deadline:r.deadline,revision:r.revision,matchId:r.matchId});r.timer=setTimeout(()=>next(r),roundMs);reply(ack,{ok:true});});
+    s.on('voteReplace',(d,ack)=>{const r=current(s),p=r?.players.get(s.id);if(!p||p.eliminated||r.phase!=='playing'||r.i!==d?.i||r.matchId!==d?.matchId||r.revision!==d?.revision||Date.now()>=r.deadline||[...r.players.values()].some(p=>!p.eliminated&&p.done)||r.revision!==0)return reply(ack,{error:'Stemmen kan alleen voordat iemand antwoordt'});const active=[...r.players.values()].filter(p=>!p.eliminated);r.votes.add(s.id);if(r.votes.size<=active.length/2){state(r);return reply(ack,{ok:true});}const used=new Set(r.questions.map(q=>q.q));const pool=packs[r.mode].filter(q=>!used.has(q.q)&&!q.q.includes(';')&&!q.q.includes('starting with'));const q=pool[Math.floor(Math.random()*pool.length)];if(!q)return reply(ack,{error:'Geen vervangende vraag'});r.questions[r.i]=q;r.revision++;r.votes.clear();clearTimeout(r.timer);r.deadline=Date.now()+roundMs;state(r);n.to(r.code).emit('question',{i:r.i,q:q.q,nl:q.nl,deadline:r.deadline,remainingMs:Math.max(0,r.deadline-Date.now()),revision:r.revision,matchId:r.matchId});r.timer=setTimeout(()=>next(r),roundMs);reply(ack,{ok:true});});
     s.on('start',()=>{
       const r=current(s);if(!r||r.host!==s.id||r.phase!=='lobby'||r.players.size<2)return;
       if(r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent))return;
@@ -94,14 +95,16 @@ module.exports = function(io, options = {}) {
     s.on('answer',(d,ack)=>{
       if(typeof ack!=='function')return;
       const r=current(s),p=r?.players.get(s.id);
-      if(!p||r.phase!=='playing'||p.done||d?.i!==r.i||d.matchId!==r.matchId||(d.revision??0)!==r.revision||Date.now()>=r.deadline)return ack({error:'Round closed'});
+      if(!p||r.phase!=='playing'||p.done||Date.now()>=r.deadline)return ack({error:'Round closed'});
+      if(d?.i!==r.i||d.matchId!==r.matchId||(d.revision??0)!==r.revision)return ack({error:'Round mismatch'});
       const q=r.questions[r.i];
       const typed=typeof d.answer==='string'?d.answer.trim().slice(0,200):'';
-      let match=d.skip?null:(findExtra(q,typed)||matchAnswer(q.a,typed,q.cat,q.exactOnly,q.answerAliases));
+      let match=null, extraFailed=false;
+      if(!d.skip){try{const result=validation.checkSync(q,typed,{core:matchAnswer,extra:findExtra});match=result.match;extraFailed=result.extraFailed;}catch(err){console.error('Krillion validation:',err);return ack({error:'Answer validation failed'});}}
       const adminAccepted=!d.skip&&!match?.score&&!!typed&&r.adminAllowed===true&&d.acceptAll===true&&validAdmin(d.adminToken);
       if(adminAccepted)match={answer:typed,score:10};
       const score=match?.score||0;
-      if(!score&&!d.skip)return ack({error:'Try another answer'});
+      if(!score&&!d.skip)return ack({error:extraFailed?'Extra answers unavailable':'Try another answer'});
       p.answers[r.i]={answer:d.skip?"":typed,accepted:match?.answer||"",score};p.depth+=score*10;p.done=true;ack({score,depth:p.depth,adminAccepted:!!adminAccepted,answer:match?.answer,corrected:!!match&&match.answer!==d.answer});state(r);
       if([...r.players.values()].every(p=>p.done))next(r);
     });
