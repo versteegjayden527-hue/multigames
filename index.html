@@ -1541,6 +1541,8 @@ for(const w of ARENA_EXTRA){
  if(w.kind==='jump'){parts=[[.23,.06,.29,0,0,-.18,dark],[.17,.07,.19,0,.045,-.18,color]];len=-.32;}
  GUNS.push({len,p:parts});
 }
+Object.assign(WEAPONS[51],{dmg:40,reload:1.8});
+GUNS[51]={len:-.83,p:[[.22,.22,.38,0,0,-.32,0x444c57],[.11,.11,.4,0,.03,-.62,0x343b45],[.09,.17,.12,0,-.14,-.12,0x222831],[.13,.13,.23,0,0,.04,0x555e68],...Array.from({length:6},(_,i)=>[.085,.085,.29,Math.cos(i*Math.PI/3)*.115,Math.sin(i*Math.PI/3)*.115,-.34,0x87919b])]};
 const isMelee=i=>KIT_GROUPS[2].includes(i),isUtility=i=>KIT_GROUPS[3].includes(i);
 const DIFF={
  easy:{react:1.25,turn:1.55,err:.15,dmgMul:.40,sight:48,spreadAdd:.055,speed:.72,shotDelay:.42,burst:.28,rest:1.15,maxHit:45},
@@ -1929,7 +1931,7 @@ function fire(c,dt=0){
  const rx=Math.cos(yaw),rz=-Math.sin(yaw);
  const mz={x:eye.x+base.x*.6+rx*.2,y:eye.y+base.y*.6-.2,z:eye.z+base.z*.6+rz*.2};
  if(net.online&&c.isPlayer)sendMyState(true);
- if(['charge','bolt','rocket','lob'].includes(W.kind))launchArenaProjectile(c,eye,base,W);
+ if(['charge','bolt','rocket','lob','throw'].includes(W.kind)||c.w===35)launchArenaProjectile(c,eye,base,W);
  else for(let i=0;i<W.pel;i++)shootRay(c,eye,sp===0?base:spreadDir(base,sp),W,mz,i<3);
  if(c.isPlayer){
   // Schieten mag de camera niet horizontaal wegtrekken. Alleen een kleine,
@@ -1953,16 +1955,35 @@ function meleeAttack(att,W){
  const flat=Math.hypot(dx,dz);if(flat>.001&&(-Math.sin(att.yaw)*dx-Math.cos(att.yaw)*dz)/flat<.65)continue;
  if(!los(att,c))continue;target=c;best=dist;}
  tickSnd(220,.08,.15);if(!target||target.spawnProt>0)return true;
- const dmg=shooterDamage(att.w,false,Math.hypot(att.x-target.x,att.y-target.y,att.z-target.z));
+ const back=(-Math.sin(target.yaw)*(att.x-target.x)-Math.cos(target.yaw)*(att.z-target.z))<-.6;const dmg=att.w===6&&back?100:shooterDamage(att.w,false,Math.hypot(att.x-target.x,att.y-target.y,att.z-target.z));
  if(target.remote&&net.online){sendMyState(true);netEmit('player-hit',{targetId:target.netId,weapon:att.w,head:false,round:net.roundNumber});}else takeDamage(target,dmg,att,false);
  return true;
 }
 function launchArenaProjectile(att,o,d,W){
  if(arenaProjectiles.length>=64)return;const speed=W.kind==='rocket'?28:W.kind==='lob'?20:W.kind==='charge'?38:50;const gravity=W.kind==='lob'?15:W.kind==='rocket'?0:5;
- const mesh=new T.Mesh(new T.BoxGeometry(W.kind==='rocket'?.13:.055,W.kind==='rocket'?.13:.055,W.kind==='rocket'?.38:.35),new T.MeshBasicMaterial({color:W.color}));mesh.position.set(o.x+d.x*.35,o.y+d.y*.35,o.z+d.z*.35);scene.add(mesh);arenaProjectiles.push({att,W,weapon:att.w,mesh,x:mesh.position.x,y:mesh.position.y,z:mesh.position.z,vx:d.x*speed,vy:d.y*speed+(W.kind==='lob'?3:0),vz:d.z*speed,gravity,life:5});
+ const mesh=new T.Mesh(W.kind==='lob'?new T.SphereGeometry(.12,10,8):new T.BoxGeometry(W.kind==='rocket'?.13:.055,W.kind==='rocket'?.13:.055,W.kind==='rocket'?.38:.35),new T.MeshBasicMaterial({color:W.color}));mesh.position.set(o.x+d.x*.35,o.y+d.y*.35,o.z+d.z*.35);scene.add(mesh);arenaProjectiles.push({att,W,weapon:att.w,mesh,x:mesh.position.x,y:mesh.position.y,z:mesh.position.z,vx:d.x*speed,vy:d.y*speed+(W.kind==='lob'?3:0),vz:d.z*speed,gravity,life:5,bouncy:W.kind==='lob'&&!!att.bouncyShot,age:0});
 }
 function clearArenaProjectiles(){for(const p of arenaProjectiles){scene?.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();}arenaProjectiles.length=0;}
-function updateArenaProjectiles(dt){for(let i=arenaProjectiles.length-1;i>=0;i--){const p=arenaProjectiles[i];p.life-=dt;p.vy-=p.gravity*dt;const len=Math.hypot(p.vx,p.vy,p.vz),d={x:p.vx/len,y:p.vy/len,z:p.vz/len},travel=len*dt;const hit=shootRay(p.att,p,d,p.W,p,false,travel,p.weapon);if(hit||p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();arenaProjectiles.splice(i,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.mesh.position.set(p.x,p.y,p.z);p.mesh.lookAt(p.x+d.x,p.y+d.y,p.z+d.z);}}
+function explosiveImpact(p,x,y,z,direct){
+ burst('spark',x,y,z,30,7);burst('dust',x,y,z,20,5);boomSnd(.65,180,.3,80);
+ const radius=p.weapon===51?4:5;
+ for(const c of chars){if(!c.alive||c.spawnProt>0||(c!==p.att&&net.online&&c.team===p.att.team))continue;
+ const dx=c.x-x,dy=c.y+.8-y,dz=c.z-z,L=Math.hypot(dx,dy,dz);if(L>radius&&c!==direct)continue;
+ if(c!==direct&&L>.1&&boxes.some(b=>{const t=rayBox(x+dx/L*.08,y+dy/L*.08,z+dz/L*.08,dx/L,dy/L,dz/L,b,L-.12);return t>=0&&t<L-.12;}))continue;
+ if(c===p.att){if(!c.remote){c.vy=Math.max(c.vy,7+5*(1-L/radius));c.vx+=dx/Math.max(.3,L)*9;c.vz+=dz/Math.max(.3,L)*9;c.onGround=false;}continue;}
+ if(c.remote&&net.online){netEmit('player-hit',{targetId:c.netId,weapon:p.weapon,head:false,round:net.roundNumber});}else takeDamage(c,c===direct&&p.weapon===51?80:p.W.dmg,p.att,false);
+ }
+}
+function updateArenaProjectiles(dt){for(let i=arenaProjectiles.length-1;i>=0;i--){const p=arenaProjectiles[i];p.life-=dt;p.age+=dt;p.vy-=p.gravity*dt;const len=Math.max(.001,Math.hypot(p.vx,p.vy,p.vz)),d={x:p.vx/len,y:p.vy/len,z:p.vz/len},travel=len*dt;let hit=false;
+ if(p.W.kind==='lob'||p.W.kind==='rocket'||p.weapon===35){let t=travel,wall=null,target=null,floor=false;
+ for(const b of boxes){const q=rayBox(p.x,p.y,p.z,d.x,d.y,d.z,b,t);if(q>=0&&q<t){t=q;wall=b;}}
+ if(d.y<0&&p.y+d.y*t<.12){t=Math.max(0,(.12-p.y)/d.y);floor=true;wall=null;}
+ for(const c of chars){if(c===p.att||!c.alive||(net.online&&c.team===p.att.team))continue;const r=rayChar(p.x,p.y,p.z,d.x,d.y,d.z,c,t);if(r&&r.t<t){t=r.t;target=c;}}
+ p.x+=d.x*t;p.y+=d.y*t;p.z+=d.z*t;
+ if(p.bouncy&&!target&&(wall||floor)&&p.age<1.6){if(floor){p.y=.14;p.vy=Math.abs(p.vy)*.65;}else{const faces=[[Math.abs(p.x-wall.x0),'x',-1],[Math.abs(p.x-wall.x1),'x',1],[Math.abs(p.y-wall.y0),'y',-1],[Math.abs(p.y-wall.y1),'y',1],[Math.abs(p.z-wall.z0),'z',-1],[Math.abs(p.z-wall.z1),'z',1]].sort((a,b)=>a[0]-b[0]);const [,axis,sign]=faces[0];p['v'+axis]=Math.abs(p['v'+axis])*.7*sign;p[axis]+=sign*.04;}}
+ else if(target||wall||floor||p.life<=0||(p.bouncy&&p.age>=1.6)){explosiveImpact(p,p.x,p.y,p.z,target);hit=true;}
+ }else{hit=shootRay(p.att,p,d,p.W,p,false,travel,p.weapon);p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;}
+ if(hit||p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();arenaProjectiles.splice(i,1);continue;}p.mesh.position.set(p.x,p.y,p.z);p.mesh.lookAt(p.x+d.x,p.y+d.y,p.z+d.z);}}
 function shootRay(att,o,d,W,mz,drawTr,segment=undefined,weapon=att.w){
  if(isMelee(weapon))return false;
  const MAX=segment??(W.kind==='flame'?10:250);let bt=MAX,hc=null,head=false;
@@ -2049,10 +2070,11 @@ function playerUpdate(c,dt){
  c.shieldT=Math.max(0,(c.shieldT||0)-dt);c.hornT=Math.max(0,(c.hornT||0)-dt);c.scytheCD=Math.max(0,(c.scytheCD||0)-dt);c.dashT=Math.max(0,(c.dashT||0)-dt);
  const ability=!shInputBlocked()&&(inp.ability||(c.pi===0?!!K[KM1.ability]:!!K.KeyH));
  if((c.w===10||W.kind==='dash')&&ability&&!c.prevAbility&&!c.scytheCD){c.scytheCD=3;c.dashT=.65;c.dashX=-Math.sin(c.yaw);c.dashZ=-Math.cos(c.yaw);c.vy=17;c.onGround=false;c.vmKick=1;say(c,W.n.toUpperCase()+' DASH',1);}
+ if(c.w===51&&(ability||c.scopeHold)&&!c.prevLobAbility){c.bouncyShot=true;fire(c,dt);c.bouncyShot=false;}c.prevLobAbility=ability||c.scopeHold;
  c.prevAbility=ability;
  c.yaw+=inp.ly*dt*sl;c.pitch=clamp(c.pitch+inp.lp*dt*sl,-1.45,1.45);
  c.crouching=inp.crouch;
- c.scoped=(c.scopeHold||c.scopeTog)&&c.reloadT<=0;
+ c.scoped=c.w!==51&&(c.scopeHold||c.scopeTog)&&c.reloadT<=0;
  // No sprint: the old saved sprint binding is now the dedicated slide action.
  c.sprinting=false;
  let sp=6.4*(c.crouching?.5:1)*(c.scoped?(W.scope?.4:.65):1)*(window.FRED_ADMIN?.shooters?.speed?2.2:1);
@@ -2070,7 +2092,7 @@ function playerUpdate(c,dt){
   if(inp.fire&&c.cool<=0&&c.reloadT<=0)c.chargeT=Math.min(.75,(c.chargeT||0)+dt);
   else if(!inp.fire&&c.chargeT){if(c.chargeT>=.25)fire(c,dt);c.chargeT=0;}
  }else if(W.kind==='spin'){c.spinT=inp.fire?Math.min(.4,(c.spinT||0)+dt):0;if(c.spinT>=.35)fire(c,dt);}
- else if(W.kind==='burst'){if(inp.fire&&!c.fireHeld&&c.cool<=0&&c.reloadT<=0)c.burstLeft=3;if(c.burstLeft>0&&c.cool<=0&&c.reloadT<=0){if(fire(c,dt)){c.burstLeft--;if(!c.burstLeft)c.cool=.38;}else c.burstLeft=0;}c.fireHeld=inp.fire;}
+ else if(W.kind==='burst'){if(inp.fire&&!c.fireHeld&&c.cool<=0&&c.reloadT<=0)c.burstLeft=3;if(c.burstLeft>0&&c.cool<=0&&c.reloadT<=0){if(fire(c,dt)){c.burstLeft--;c.cool=c.burstLeft?.085:.5;}else c.burstLeft=0;}c.fireHeld=inp.fire;}
  else if(inp.fire){if(W.auto||!c.fireHeld){if(fire(c,dt))c.fireHeld=true;}}else c.fireHeld=false;
 }
 function pickWp(b){for(let i=0;i<8;i++){const p=validPts[Math.floor(Math.random()*validPts.length)];if(Math.hypot(p.x-b.x,p.z-b.z)>14){b.wp=p;return;}}b.wp=validPts[0];}
