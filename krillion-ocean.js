@@ -5,10 +5,33 @@ function createDiveScene(canvas, counter, tierName) {
   const SETTLE_MS = 2800;
   const bands = [[10,'#e1edf4'],[30,'#80e8c6'],[60,'#83caff'],[85,'#d7adff'],[100,'#ffda79']];
   const rows = ['..............pp..p','.............p...p','...........pp..pp','......rrrrppppp','....rppphhhpppr','...rpphhhpppwbr','...rpppppppppr','....rrppprrrr','......rpppr','.......rppr','......rpppr','....rrpppr','...rppprr','..prrr'];
-  function makeSprite(colors){const sprite=document.createElement('canvas');sprite.width=19;sprite.height=16;const ink=sprite.getContext('2d');rows.forEach((row,y)=>[...row].forEach((pixel,x)=>{if(colors[pixel]){ink.fillStyle=colors[pixel];ink.fillRect(x,y,1,1);}}));return sprite;}
+  function makeSprite(colors, pixels=rows){const sprite=document.createElement('canvas');sprite.width=19;sprite.height=16;const ink=sprite.getContext('2d');pixels.forEach((row,y)=>[...row].forEach((pixel,x)=>{if(colors[pixel]){ink.fillStyle=colors[pixel];ink.fillRect(x,y,1,1);}}));return sprite;}
   const sprite=makeSprite({p:'#fa5793',r:'#ab315f',h:'#ff99bb',w:'#fff4f7',b:'#17283c'});
   const goldSprite=makeSprite({p:'#ffcc37',r:'#a66a15',h:'#fff1a0',w:'#fffdf0',b:'#39280a'});
-  let golden=false;
+  // A deliberately non-anatomical, novelty silicone-toy silhouette for the adult pack.
+  const toyRows=['.......rrr','......rpppr','.....rphhppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rpppppr','....rpppppppr','...rrrrrrrrrrr'];
+  const toySprite=makeSprite({p:'#ba66de',r:'#69378c',h:'#e6b5fb'},toyRows);
+  const goldToySprite=makeSprite({p:'#ffcc37',r:'#a66a15',h:'#fff1a0'},toyRows);
+  let adult=false, golden=false;
+  function duration(points){return points===100?1550:points===85?1850:SETTLE_MS;}
+  function drawRush(raw,points){
+    const strength=Math.sin(Math.PI*clamp(raw,0,1))*(points===100?.93:.72);
+    if(strength<=0)return;
+    const radius=Math.max(w,h)*.79;
+    const veil=ctx.createRadialGradient(w*.5,h*.49,Math.min(w,h)*.14,w*.5,h*.49,radius);
+    veil.addColorStop(0,'rgba(0,4,18,0)');veil.addColorStop(.45,'rgba(0,4,18,'+(strength*.14)+')');veil.addColorStop(1,'rgba(0,4,18,'+(strength*.91)+')');
+    ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.globalAlpha=strength*.48;ctx.fillStyle=points===100?'#ffda79':'#c6adff';
+    const nMax=points===100?42:27;
+    for(let n=0;n<nMax;n++){
+      const x=wrap(n*173.7,w), edge=Math.abs(x-w*.5)/(w*.5);
+      if(edge<.37)continue;
+      const length=(12+n%7*7)*strength*(.55+edge);
+      const y=wrap(n*83-raw*(points===100?2400:1850),h+length)-length;
+      ctx.fillRect(Math.round(x),Math.round(y),n%6===0?2:1,Math.max(1,length));
+    }
+    ctx.restore();
+  }
   function setGolden(value){golden=value;document.documentElement.classList.toggle('golden-krill',golden);}
   let from=0,target=0,shown=0,start=0,score=null,answer="",active=false,last=-1,ready=false;
   let w=1,h=1,frame=0,position=.045,origin=.045,destination=.045,turn=0;
@@ -35,9 +58,10 @@ function createDiveScene(canvas, counter, tierName) {
   }
   function draw(now){
     frame=0;const still=motion.matches;
-    const raw=score===null?1:still?1:clamp((now-start)/SETTLE_MS,0,1);
+    const raw=score===null?1:still?1:clamp((now-start)/duration(score),0,1);
     // Answer card leaves first; the camera then accelerates and gently brakes.
-    const progress=ease(clamp((raw-.075)/.87,0,1));
+    const u=clamp((raw-.075)/.87,0,1);
+    const progress=score>=85 ? (u<.36? .36*Math.pow(u/.36,1.8):.36+.64*(1-Math.pow(1-(u-.36)/.64,2))) : ease(u);
     shown=from+(target-from)*progress;
     if(Math.round(shown)!==last){last=Math.round(shown);counter.textContent=last+' m';}
     const t=still?0:now/1000, anchor=h*.49;
@@ -61,7 +85,9 @@ function createDiveScene(canvas, counter, tierName) {
       ctx.fillStyle='#192d40';ctx.fillRect(-33,-9,65,5);ctx.fillRect(-26,-4,52,5);ctx.fillRect(-17,1,34,4);
       ctx.fillRect(-14,-18,23,9);ctx.fillRect(2,-40,2,23);
       ctx.fillStyle='#dd4c83';ctx.fillRect(-12,-39,14,7);
-      ctx.fillStyle='#86a8b7';ctx.fillRect(-11,-15,6,4);ctx.fillRect(-1,-15,6,4);ctx.restore();
+      ctx.fillStyle='#86a8b7';ctx.fillRect(-11,-15,6,4);ctx.fillRect(-1,-15,6,4);
+      if(adult){ctx.strokeStyle='#c2a581';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-21,-10);ctx.lineTo(0,-23);ctx.stroke();}
+      ctx.restore();
     }
     for(let n=0;n<22;n++){
       const dir=n%2?1:-1,s=n%5===0?1.8:1;
@@ -78,6 +104,7 @@ function createDiveScene(canvas, counter, tierName) {
       if(n%9===0)bubble(x,y,1.5,.16);
     }
     if(active){
+      if(score>=85&&!ready&&!still)drawRush(raw,score);
       const phase=still?1:ease(clamp((now-turn)/680,0,1));
       position=origin+(destination-origin)*phase;
       let x=w*position,y=anchor+(score===null?Math.sin(t*1.7)*3:0);
@@ -119,16 +146,25 @@ function createDiveScene(canvas, counter, tierName) {
       }
       if(ready){x=w*.28;y=h*.31+Math.sin(t*1.7)*3;}
       const size=clamp(w/45,19,30);
-      ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(still?0:score!==null&&!ready?.18*Math.sin(raw*Math.PI*4):.08*Math.sin(t*2));
+      const angle=still?0:score!==null&&!ready?.18*Math.sin(raw*Math.PI*4):.08*Math.sin(t*2);
+      if(adult){
+        // The fishing line enters from above the viewport as the boat moves out of view.
+        const attachX=x-size*.04+Math.sin(angle)*size*.38,attachY=y-size*.38;
+        ctx.save();ctx.strokeStyle=golden?'#ffda7990':'#b3c9d5a0';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(surface>-5?w*.29:Math.max(10,w*.18),Math.max(-8,surface-23));
+        ctx.quadraticCurveTo(attachX-18,(Math.max(-8,surface-23)+attachY)/2,attachX,attachY);ctx.stroke();
+        ctx.restore();
+      }
+      ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(angle);
       ctx.imageSmoothingEnabled=false;
       if(golden){
         // A small permanent golden shimmer, plus a one-time transformation burst.
         ctx.shadowColor='#ffd15a';ctx.shadowBlur=still?0:10;
-        ctx.drawImage(goldSprite,-size/2,-size*.42,size,size*.84);ctx.shadowBlur=0;
+        ctx.drawImage(adult?goldToySprite:goldSprite,-size/2,-size*.42,size,size*.84);ctx.shadowBlur=0;
         for(let n=0;n<7;n++){const a=n*2.4+t*.6,r=size*(.55+.12*Math.sin(t*2+n));ctx.globalAlpha=.35+.55*(.5+.5*Math.sin(t*3+n));ctx.fillStyle=n%2?'#fff5b2':'#ffce3b';ctx.fillRect(Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r*.75),2,2);}
         ctx.globalAlpha=1;
         if(score===100&&!ready&&!still){const burst=clamp((raw-.35)/.50,0,1);if(raw>.35&&burst<1){for(let n=0;n<48;n++){const a=n*2.39996,r=burst*(45+n%9*7);ctx.globalAlpha=(1-burst)*.9;ctx.fillStyle=n%3?'#ffd24a':'#fff6bd';ctx.fillRect(Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r),n%4===0?4:2,n%4===0?4:2);}ctx.globalAlpha=1;}}
-      }else ctx.drawImage(sprite,-size/2,-size*.42,size,size*.84);
+      }else ctx.drawImage(adult?toySprite:sprite,-size/2,-size*.42,size,size*.84);
       ctx.restore();
       if(score!==null&&raw>=1&&!ready){ready=true;const cb=onLanded;onLanded=null;if(cb)cb();}
     }
@@ -136,7 +172,8 @@ function createDiveScene(canvas, counter, tierName) {
   }
   motion.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
   return {
-    reset(value=0){setGolden(false);position=origin=destination=.045;from=target=shown=value;score=null;active=false;ready=false;onLanded=null;schedule();},
+    setMode(mode){adult=mode==='18+';schedule();},
+    reset(value=0){adult=false;setGolden(false);position=origin=destination=.045;from=target=shown=value;score=null;active=false;ready=false;onLanded=null;schedule();},
     question(){origin=position;destination=.045;turn=performance.now();from=shown=target;score=null;active=true;ready=false;onLanded=null;schedule();},
     dive(value,points,label,landed){if(points===100)setGolden(true);answer=label;origin=position;destination=.5;turn=performance.now();from=shown;target=value;score=points;start=performance.now();active=true;ready=false;onLanded=landed;schedule();},
     end(){from=shown=target;score=null;active=false;ready=false;onLanded=null;schedule();}

@@ -69,8 +69,8 @@ test('Natural Earth, Open Library and Brawlify imports remain playable',()=>{
 });
 
 test('existing Krillion questions accept the new geographic answers and bilingual food answers',()=>{
- const indexed=new Map(Object.values(packs).flat().map(q=>[q.q,q]));
- assert.equal(indexed.size,759+report.game_mode_update['Brawl Stars'].new_questions+report.game_mode_update['Clash Royale'].new_questions);
+ const indexed=new Map(['Classic','Brawl Stars','Clash Royale'].flatMap(mode=>packs[mode]).map(q=>[q.q,q]));
+ assert.equal(indexed.size,928);
  assert.equal(packs.Classic.length,759);
  const update=report.latest_update;
  assert.ok(update.new>10000);

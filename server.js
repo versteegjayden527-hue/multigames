@@ -15,19 +15,24 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 3000;
 const rooms = new Map();
 const adminSessions = new Set();
+const krillAdminTokens = new Map();
+function revokeKrillAdmin(socket){ if(socket.data.krillAdminToken) krillAdminTokens.delete(socket.data.krillAdminToken); delete socket.data.krillAdminToken; }
+function validKrillAdmin(token){ if(typeof token!=="string"||token.length!==64)return false; const id=krillAdminTokens.get(token); const owner=id&&io.sockets.sockets.get(id); return !!(owner?.connected&&owner.data.isAdmin&&adminSessions.has(id)&&owner.data.krillAdminToken===token); }
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const COLORS = [0x2f7de1, 0xd9402f, 0x2fc4c4, 0xd98a2f];
 // Damage/rate limits are enforced by the server, never accepted from the client.
 // Weapon order must match WEAPONS in index.html.
-const WEAPON_RULES = [
-  { damage: 26, head: 2, interval: 240 }, // pistol
-  { damage: 14, head: 1.8, interval: 65 }, // SMG
-  { damage: 22, head: 2, interval: 100 }, // assault rifle
-  { damage: 18, head: 1.4, interval: 900 }, // shotgun (per hit event)
-  { damage: 80, head: 2.6, interval: 1200 }, // sniper
-  { damage: 50, head: 2.2, interval: 500 }, // revolver
- {damage:45,head:1,interval:450},{damage:65,head:1,interval:800},null,null,{damage:50,head:1,interval:700},null
-];
+const WEAPON_RULES = [{"damage": 19, "head": 2, "interval": 240, "pel": 1, "fall": [30, 60, 0.55]}, {"damage": 9, "head": 1.8, "interval": 60, "pel": 1, "fall": [20, 50, 0.4]}, {"damage": 12, "head": 2, "interval": 100, "pel": 1}, {"damage": 6, "head": 1.4, "interval": 900, "pel": 9, "fall": [4, 12, 0.12]}, {"damage": 50, "head": 2.6, "interval": 1500, "pel": 1}, {"damage": 34, "head": 2.2, "interval": 500, "pel": 1, "fall": [40, 80, 0.7]}, {"damage": 32, "head": 1, "interval": 450, "pel": 1}, null, null, null, {"damage": 36, "head": 1, "interval": 700, "pel": 1}, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
+WEAPON_RULES.push(...[{"damage": 5, "head": 1.5, "interval": 75, "pel": 1, "fall": [3, 7, 0]}, {"damage": 22, "head": 1.5, "interval": 150, "pel": 1}, {"damage": 21, "head": 1.5, "interval": 190, "pel": 1}, {"damage": 28, "head": 1.5, "interval": 380, "pel": 1}, {"damage": 7, "head": 1.5, "interval": 750, "pel": 7, "fall": [3, 10, 0.12]}, {"damage": 9, "head": 1.5, "interval": 65, "pel": 1}, {"damage": 18, "head": 1.5, "interval": 300, "pel": 1}, {"damage": 13, "head": 1.5, "interval": 110, "pel": 1}, {"damage": 23, "head": 1, "interval": 330, "pel": 1}, {"damage": 35, "head": 1, "interval": 550, "pel": 1}, {"damage": 18, "head": 1, "interval": 180, "pel": 1}, {"damage": 43, "head": 1, "interval": 850, "pel": 1}, {"damage": 32, "head": 1, "interval": 650, "pel": 1}, {"damage": 25, "head": 1, "interval": 500, "pel": 1}, null, null, {"damage": 30, "head": 1.8, "interval": 250, "pel": 1}, {"damage": 37.5, "head": 1.7, "interval": 1000, "pel": 1}, {"damage": 50, "head": 1, "interval": 250, "pel": 1}, {"damage": 45, "head": 1, "interval": 600, "pel": 1}, {"damage": 8, "head": 1.5, "interval": 50, "pel": 1}, {"damage": 20, "head": 1.5, "interval": 600, "pel": 1}]);
+const SHOOTER_KITS=[[1,2,3,4],[0,5],[6,9,10],[8,11]];
+const EXTRA_WEAPONS=[{"id": 32, "n": "Flamethrower", "cat": 0, "base": 1, "color": 15164720, "dmg": 5, "rate": 0.075, "mag": 100, "res": 300, "reload": 2.5, "pel": 1, "kind": "flame", "auto": true, "head": 1.5, "reach": 0}, {"id": 33, "n": "Paintball Gun", "cat": 0, "base": 2, "color": 15224235, "dmg": 22, "rate": 0.15, "mag": 16, "res": 48, "reload": 2.4, "pel": 1, "kind": "paint", "auto": true, "head": 1.5, "reach": 0}, {"id": 34, "n": "Energy Rifle", "cat": 0, "base": 2, "color": 3595241, "dmg": 21, "rate": 0.19, "mag": 30, "res": 120, "reload": 1.8, "pel": 1, "kind": "energy", "auto": false, "head": 1.5, "reach": 0}, {"id": 35, "n": "Exogun", "cat": 1, "base": 5, "color": 10778869, "dmg": 28, "rate": 0.38, "mag": 6, "res": 30, "reload": 1.5, "pel": 1, "kind": "energy", "auto": false, "head": 1.5, "reach": 0}, {"id": 36, "n": "Shorty", "cat": 1, "base": 3, "color": 12174025, "dmg": 7, "rate": 0.75, "mag": 2, "res": 24, "reload": 1.5, "pel": 7, "kind": "shotgun", "auto": false, "head": 1.5, "reach": 0}, {"id": 37, "n": "Uzi", "cat": 1, "base": 1, "color": 5660272, "dmg": 9, "rate": 0.065, "mag": 24, "res": 120, "reload": 1.3, "pel": 1, "kind": "auto", "auto": true, "head": 1.5, "reach": 0}, {"id": 38, "n": "Daggers", "cat": 1, "base": 0, "color": 9560808, "dmg": 18, "rate": 0.3, "mag": 8, "res": 40, "reload": 1.1, "pel": 1, "kind": "throw", "auto": false, "head": 1.5, "reach": 0}, {"id": 39, "n": "Energy Pistols", "cat": 1, "base": 0, "color": 4453037, "dmg": 13, "rate": 0.11, "mag": 24, "res": 120, "reload": 1.6, "pel": 1, "kind": "energy", "auto": true, "head": 1.5, "reach": 0}, {"id": 40, "n": "Fists", "cat": 2, "base": 6, "color": 2450633, "dmg": 23, "rate": 0.33, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": false, "head": 1, "reach": 2.15}, {"id": 41, "n": "Katana", "cat": 2, "base": 6, "color": 12109544, "dmg": 35, "rate": 0.55, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "dash", "auto": false, "head": 1, "reach": 2.15}, {"id": 42, "n": "Chainsaw", "cat": 2, "base": 7, "color": 16228923, "dmg": 18, "rate": 0.18, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": true, "head": 1, "reach": 2.15}, {"id": 43, "n": "Battle Axe", "cat": 2, "base": 7, "color": 3705323, "dmg": 43, "rate": 0.85, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": false, "head": 1, "reach": 2.15}, {"id": 44, "n": "Spear", "cat": 2, "base": 10, "color": 15591621, "dmg": 32, "rate": 0.65, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "dash", "auto": false, "head": 1, "reach": 2.6}, {"id": 45, "n": "Trowel", "cat": 2, "base": 7, "color": 9480122, "dmg": 25, "rate": 0.5, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": false, "head": 1, "reach": 2.15}, {"id": 46, "n": "Jump Pad", "cat": 3, "base": 8, "color": 4241660, "dmg": 0, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "jump", "auto": false, "head": 1, "reach": 0}, {"id": 47, "n": "Satchel", "cat": 3, "base": 8, "color": 5602392, "dmg": 42, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "satchel", "auto": false, "head": 1, "reach": 0}, {"id": 48, "n": "Bow", "cat": 0, "base": 4, "color": 12090438, "dmg": 30, "rate": 0.25, "mag": 1, "res": 30, "reload": 0.19, "pel": 1, "kind": "charge", "auto": false, "head": 1.8, "reach": 0}, {"id": 49, "n": "Crossbow", "cat": 0, "base": 4, "color": 6863832, "dmg": 37.5, "rate": 1, "mag": 1, "res": 20, "reload": 1.15, "pel": 1, "kind": "bolt", "auto": false, "head": 1.7, "reach": 0}, {"id": 50, "n": "RPG", "cat": 0, "base": 3, "color": 6584888, "dmg": 50, "rate": 0.25, "mag": 1, "res": 17, "reload": 1.04, "pel": 1, "kind": "rocket", "auto": false, "head": 1, "reach": 0}, {"id": 51, "n": "Grenade Launcher", "cat": 0, "base": 3, "color": 14126643, "dmg": 45, "rate": 0.6, "mag": 6, "res": 24, "reload": 2.5, "pel": 1, "kind": "lob", "auto": false, "head": 1, "reach": 0}, {"id": 52, "n": "Minigun", "cat": 0, "base": 2, "color": 6056057, "dmg": 8, "rate": 0.05, "mag": 300, "res": 0, "reload": 99, "pel": 1, "kind": "spin", "auto": true, "head": 1.5, "reach": 0}, {"id": 53, "n": "Burst Rifle", "cat": 0, "base": 2, "color": 10211439, "dmg": 20, "rate": 0.6, "mag": 12, "res": 60, "reload": 1.6, "pel": 1, "kind": "burst", "auto": false, "head": 1.5, "reach": 0}, {"id": 54, "n": "Disruption", "cat": 0, "base": 2, "kind": "pulse", "color": 10577407, "dmg": 19, "rate": 0.17, "mag": 35, "res": 140, "reload": 1.5, "pel": 1, "auto": true, "head": 1.5, "reach": 0}, {"id": 55, "n": "Disruptor", "cat": 1, "base": 5, "kind": "pulse", "color": 14370559, "dmg": 24, "rate": 0.29, "mag": 16, "res": 64, "reload": 1.5, "pel": 1, "auto": true, "head": 1.5, "reach": 0}, {"id": 56, "n": "Flare Gun", "cat": 1, "base": 5, "kind": "flare", "color": 16737328, "dmg": 38, "rate": 0.85, "mag": 1, "res": 4, "reload": 1.5, "pel": 1, "auto": false, "head": 1.5, "reach": 0}, {"id": 57, "n": "Spray", "cat": 1, "base": 1, "kind": "paint", "color": 6941320, "dmg": 7, "rate": 0.065, "mag": 36, "res": 144, "reload": 1.5, "pel": 1, "auto": true, "head": 1.5, "reach": 0}, {"id": 58, "n": "Battle Rifle", "cat": 0, "base": 2, "kind": "rifle", "color": 15247421, "dmg": 25, "rate": 0.22, "mag": 20, "res": 80, "reload": 1.5, "pel": 1, "auto": false, "head": 1.5, "reach": 0}, {"id": 59, "n": "Bat", "cat": 2, "base": 7, "kind": "club", "color": 15318608, "dmg": 42, "rate": 0.7, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 2.2}, {"id": 60, "n": "Warpstone", "cat": 3, "base": 8, "kind": "warp", "color": 12473343, "dmg": 0, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 61, "n": "Grappling Hook", "cat": 3, "base": 8, "kind": "grapple", "color": 9791466, "dmg": 0, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 62, "n": "Holodome", "cat": 3, "base": 8, "kind": "dome", "color": 4771583, "dmg": 0, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 63, "n": "Freeze Ray", "cat": 3, "base": 8, "kind": "freeze", "color": 10480383, "dmg": 12, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 64, "n": "Grenade", "cat": 3, "base": 8, "kind": "grenade", "color": 6323535, "dmg": 46, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 65, "n": "Lightning Bolt", "cat": 3, "base": 8, "kind": "lightning", "color": 14478420, "dmg": 36, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 66, "n": "Subspace Tripmine", "cat": 3, "base": 8, "kind": "mine", "color": 16026361, "dmg": 40, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 67, "n": "Molotov", "cat": 3, "base": 8, "kind": "molotov", "color": 16746810, "dmg": 36, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 68, "n": "Energy Grenade", "cat": 3, "base": 8, "kind": "storm", "color": 6934527, "dmg": 32, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "auto": false, "head": 1, "reach": 0}, {"id": 69, "n": "Permafrost", "cat": 0, "base": 2, "kind": "ice", "color": 8775423, "dmg": 24, "rate": 0.24, "mag": 24, "res": 96, "reload": 1.5, "pel": 1, "auto": true, "head": 1.5, "reach": 0}, {"id": 70, "n": "Slingshot", "cat": 1, "base": 0, "kind": "sling", "color": 16436040, "dmg": 29, "rate": 0.48, "mag": 10, "res": 40, "reload": 1.5, "pel": 1, "auto": false, "head": 1.5, "reach": 0}];
+for(const w of EXTRA_WEAPONS){
+ SHOOTER_KITS[w.cat].push(w.id);
+ if(w.id>=54||w.id===47)WEAPON_RULES[w.id]={damage:w.dmg,head:w.head,interval:Math.round(w.rate*1000),pel:1};
+}
+const EXTRA_MELEE=Object.fromEntries(EXTRA_WEAPONS.filter(w=>w.cat===2).map(w=>[w.id,w.reach]));
+const DEFAULT_KIT=[2,0,40,8];
+const LOADOUT_MS=20000;
 
 app.get("/vendor/three.min.js", (_req, res) => res.sendFile(path.join(path.dirname(require.resolve("three")), "three.min.js")));
 require('./krillion-extra.cjs').register(app);
@@ -142,10 +147,14 @@ io.on("connection", (socket) => {
     const supplied = Buffer.from(String(data.password || ""));
     const expected = Buffer.from(ADMIN_PASSWORD);
     const valid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
-    if (!valid) return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });
+    if (!valid) {revokeKrillAdmin(socket);socket.data.isAdmin=false;socket.data.adminTools={};adminSessions.delete(socket.id);return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });}
     socket.data.isAdmin = true;
+    socket.data.adminTools={};
     adminSessions.add(socket.id);
-    socket.emit("admin-login-result", { ok: true, message: "Je bent ingelogd als eigenaar." });
+    revokeKrillAdmin(socket);
+    socket.data.krillAdminToken=crypto.randomBytes(32).toString("hex");
+    krillAdminTokens.set(socket.data.krillAdminToken,socket.id);
+    socket.emit("admin-login-result", { ok: true, krillAdminToken:socket.data.krillAdminToken, message: "Je bent ingelogd als eigenaar." });
   });
 
   socket.on("admin-list-players", () => {
@@ -176,8 +185,15 @@ io.on("connection", (socket) => {
     }));
   });
 
-  socket.on("admin-tools", (d={})=>{if(socket.data.isAdmin&&adminSessions.has(socket.id))socket.data.adminTools={invincible:d.invincible===true,fly:d.fly===true,aimbot:d.aimbot===true};});
+  socket.on("admin-tools", (d={})=>{
+    const authenticated=socket.data.isAdmin===true&&adminSessions.has(socket.id);
+    if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
+    const room=rooms.get(socket.data.roomCode);
+    socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true};
+    socket.emit("admin-tools-result",{ok:true,authenticated:true,flags:socket.data.adminTools,message:"Admin commands bijgewerkt. Vliegen: 1 omhoog, 2 omlaag."});
+  });
   socket.on("admin-logout", () => {
+    revokeKrillAdmin(socket);
     socket.data.isAdmin = false;socket.data.adminTools={};
     adminSessions.delete(socket.id);
     socket.emit("admin-logout-result");
@@ -192,7 +208,7 @@ io.on("connection", (socket) => {
       started: false,
       settings: {
         teamSize: [1,2,3].includes(+data.settings?.teamSize)?+data.settings.teamSize:1,
-        map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+        map: ["duel","yard","towers","neon","temple","castle"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : "normal",
         limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : 15
       },
@@ -227,19 +243,30 @@ io.on("connection", (socket) => {
     room.matchId = (room.matchId || 0) + 1;
     room.settings = {
       teamSize:room.settings.teamSize,
-      map: ["duel","yard","towers"].includes(data.settings?.map) ? data.settings.map : "duel",
+      map: ["duel","yard","towers","neon","temple","castle"].includes(data.settings?.map) ? data.settings.map : "duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : room.settings.diff,
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
-    room.score=[0,0];room.round=1;room.roundOver=false;
-    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
-    room.protectUntil=Date.now()+1500;
-    io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings });
+    room.score=[0,0];room.round=1;room.roundOver=true;room.choosingKit=true;
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.hp=100;p.kit=DEFAULT_KIT.slice();p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
+    room.protectUntil=Date.now()+LOADOUT_MS+1500;
+    io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings,loadoutMs:LOADOUT_MS });
+    const matchId=room.matchId;
+    setTimeout(()=>{if(!room.started||room.matchId!==matchId||rooms.get(room.code)!==room)return;
+      room.choosingKit=false;room.roundOver=false;room.protectUntil=Date.now()+1500;
+      for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;}
+      io.to(room.code).emit('round-start',{round:1,score:room.score,kits:Object.fromEntries([...room.players].map(([id,p])=>[id,p.kit]))});
+    },LOADOUT_MS);
   });
 
+  socket.on('shooter-kit',(d={})=>{
+    const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id),kit=d?.kit;
+    if(!r?.started||!r.choosingKit||!p||!Array.isArray(kit)||kit.length!==4||!kit.every((w,i)=>Number.isInteger(w)&&SHOOTER_KITS[i].includes(w)))return;
+    p.kit=kit.slice();
+  });
   socket.on("player-state", (state = {}) => {
     const room = rooms.get(socket.data.roomCode);
-    if (!room || !room.started || !room.players.has(socket.id)) return;
+    if (!room || !room.started || room.choosingKit || !room.players.has(socket.id)) return;
     if (!state || ![state.x,state.y,state.z,state.yaw,state.pitch].every(Number.isFinite)) return;
     if (state.round != null && state.round !== room.round) return;
     const player=room.players.get(socket.id);
@@ -250,66 +277,64 @@ io.on("connection", (socket) => {
       name: room.players.get(socket.id).name,
       x: clampNum(state.x, -60, 60), y: clampNum(state.y, 0, 35), z: clampNum(state.z, -60, 60),
       yaw: Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw)), pitch: clampNum(state.pitch, -2, 2),
-      hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: Math.floor(clampNum(state.w, 0, 11)),
+      hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: player.kit?.includes(state.w)?state.w:(player.kit?.[0]??2),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
-      cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: !!state.sprinting,
-      scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
-      flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
+      cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: false,
+      scoped: !!state.scoped, invincible: socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
+      flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding,reloadT:clampNum(state.reloadT,0,5),vmKick:clampNum(state.vmKick,0,1)
     };
-    room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
+    room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;const peers=socket.to(room.code);(state.critical===true?peers:peers.volatile).emit("player-state",safe);
   });
 
   socket.on("use-utility", (d={})=>{
     const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id);
-    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||![8,9,11].includes(d.weapon))return;
-    p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else p.hornUntil=Date.now()+5000;
+    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||!SHOOTER_KITS[3].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
+    p.utilityUsed=true;p.utilityWeapon=d.weapon;p.utilityTargets=new Set();if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9||d.weapon===62)p.shieldUntil=Date.now()+3000;else if(d.weapon===11)p.hornUntil=Date.now()+5000;
     io.to(r.code).emit('utility-result',{id:socket.id,weapon:d.weapon,hp:p.hp});
   });
   socket.on("player-hit", (data = {}) => {
     const room = rooms.get(socket.data.roomCode);
-    if (!room || !room.started || !room.players.has(socket.id)) return;
+    if (!room || !room.started || !room.players.has(socket.id)||!data||data.round!==room.round) return;
     const targetId = String(data.targetId || "");
     if (!room.players.has(targetId) || targetId === socket.id || room.roundOver || Date.now()<room.protectUntil) return;
     const attacker=room.players.get(socket.id),target=room.players.get(targetId);
     if(attacker.team===target.team||attacker.hp<=0||target.hp<=0||Date.now()<(target.shieldUntil||0))return;
     const targetSocket=io.sockets.sockets.get(targetId);
-    if(room.visibility==="private"&&targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
+    if(targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
     const now = Date.now();
-    const weapon = Math.floor(clampNum(data.weapon, 0, WEAPON_RULES.length - 1));
-    if(![0,1,2,3,4,5,6,7,10].includes(+data.weapon))return;
+    const weapon = data.weapon;
+    if(weapon===9||!Number.isInteger(weapon)||!WEAPON_RULES[weapon]||!attacker.kit?.includes(weapon))return;
     const rule = WEAPON_RULES[weapon];
+    const utility=SHOOTER_KITS[3].includes(weapon);
+    if(utility&&(!attacker.utilityUsed||attacker.utilityWeapon!==weapon||!rule.damage||attacker.utilityTargets.has(targetId)))return;
     const a=attacker.pose,b=target.pose;
     if(!a||!b)return;
+    if(b.w===9&&SHOOTER_KITS.slice(0,2).some(g=>g.includes(weapon))){const dx=a.x-b.x,dz=a.z-b.z;if(-Math.sin(b.yaw)*dx-Math.cos(b.yaw)*dz>Math.hypot(dx,dz)*.45)return;}
     const dist=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-    if([6,7,10].includes(weapon)){
-      const reach={6:1.8,7:2.1,10:2.2}[weapon];
+    if(weapon===32&&dist>10.5)return;
+    if(SHOOTER_KITS[2].includes(weapon)){
+      const reach={6:1.8,7:2.1,10:2.2,...EXTRA_MELEE}[weapon];
       if(dist>reach||Math.abs(a.y-b.y)>1.2)return;
       const dx=b.x-a.x,dz=b.z-a.z,flat=Math.hypot(dx,dz);
       if(flat>.001&&(-Math.sin(a.yaw)*dx-Math.cos(a.yaw)*dz)/flat<.45)return;
     }
-    const rear=(a.x-b.x)*Math.sin(b.yaw)+(a.z-b.z)*Math.cos(b.yaw);
-    const backstab=weapon===6&&rear>Math.hypot(a.x-b.x,a.z-b.z)*.65;
+
     // Per-weapon cooldown prevents clients from inventing arbitrary fire rates.
-    if (weapon === 3) {
-      // A shotgun blast reports separate pellets; allow at most nine pellet hits
-      // inside one 900 ms firing window.
-      if (now - socket.data.shotgunWindowStart >= rule.interval) {
-        socket.data.shotgunWindowStart = now;
-        socket.data.shotgunHitsInWindow = 0;
-      }
-      if (socket.data.shotgunHitsInWindow >= 9) return;
-      socket.data.shotgunHitsInWindow++;
+    if(utility){attacker.utilityTargets.add(targetId);}else if (weapon === 3 || rule.pel>1) {
+      const windows=socket.data.pelletWindows||(socket.data.pelletWindows={});
+      let w=windows[weapon];if(!w||now-w.start>=rule.interval){w=windows[weapon]={start:now,count:0};}
+      if(w.count>=(rule.pel||9))return;w.count++;
     } else {
       if (now - socket.data.lastWeaponShotAt[weapon] < rule.interval * 0.9) return;
       socket.data.lastWeaponShotAt[weapon] = now;
     }
     // The client may report hit location, but cannot choose its own damage value.
     const head = data.head === true;
-    const damage = backstab || (weapon === 4 && head) ? 200 : rule.damage * (head ? rule.head : 1) * (weapon===3?Math.max(.12,1-Math.max(0,dist-4)/12):1);
+    const damage = weapon === 4 && head ? 100 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):1);
     target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
-      targetId,
+      targetId, round:room.round,
       damage, hp:target.hp,
       head,
       weapon
@@ -325,14 +350,14 @@ io.on("connection", (socket) => {
     leaveRoom(socket);
     socket.emit("room-left");
   });
-  socket.on("disconnect", () => { adminSessions.delete(socket.id); leaveRoom(socket); });
+  socket.on("disconnect", () => { revokeKrillAdmin(socket);adminSessions.delete(socket.id); leaveRoom(socket); });
 });
 function clampNum(v, min, max) {
   const n = Number(v);
   return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : min;
 }
 
-require("./krillion-race")(io);
+require("./krillion-race")(io,{validAdmin:validKrillAdmin});
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Fred's Madness multiplayer server draait op poort ${PORT}`);
 });
