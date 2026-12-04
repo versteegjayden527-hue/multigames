@@ -266,7 +266,11 @@ const WEAPON_RULES = [
     "pel": 1
   }
 ];
+WEAPON_RULES.push(...[{"damage": 5, "head": 1.5, "interval": 75, "pel": 1, "fall": [3, 7, 0]}, {"damage": 12, "head": 1.5, "interval": 140, "pel": 1}, {"damage": 21, "head": 1.5, "interval": 190, "pel": 1}, {"damage": 28, "head": 1.5, "interval": 380, "pel": 1}, {"damage": 7, "head": 1.5, "interval": 750, "pel": 7, "fall": [3, 10, 0.12]}, {"damage": 9, "head": 1.5, "interval": 65, "pel": 1}, {"damage": 18, "head": 1.5, "interval": 300, "pel": 1}, {"damage": 13, "head": 1.5, "interval": 110, "pel": 1}, {"damage": 23, "head": 1, "interval": 330, "pel": 1}, {"damage": 35, "head": 1, "interval": 550, "pel": 1}, {"damage": 18, "head": 1, "interval": 180, "pel": 1}, {"damage": 43, "head": 1, "interval": 850, "pel": 1}, {"damage": 32, "head": 1, "interval": 650, "pel": 1}, {"damage": 25, "head": 1, "interval": 500, "pel": 1}, null, null, {"damage": 37, "head": 1.8, "interval": 620, "pel": 1}, {"damage": 45, "head": 1.7, "interval": 850, "pel": 1}, {"damage": 48, "head": 1, "interval": 1300, "pel": 1}, {"damage": 33, "head": 1, "interval": 650, "pel": 1}, {"damage": 8, "head": 1.5, "interval": 55, "pel": 1}, {"damage": 18, "head": 1.5, "interval": 140, "pel": 1}]);
 const SHOOTER_KITS=[[1, 2, 3, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], [0, 5, 26, 27, 28, 29, 30, 31], [6, 7, 10], [8, 9, 11]];
+const EXTRA_WEAPONS=[{"id": 32, "n": "Flamethrower", "cat": 0, "base": 1, "color": 15164720, "dmg": 5, "rate": 0.075, "mag": 100, "res": 300, "reload": 2.5, "pel": 1, "kind": "flame", "auto": true, "head": 1.5, "reach": 0}, {"id": 33, "n": "Paintball Gun", "cat": 0, "base": 2, "color": 15224235, "dmg": 12, "rate": 0.14, "mag": 30, "res": 150, "reload": 1.7, "pel": 1, "kind": "paint", "auto": true, "head": 1.5, "reach": 0}, {"id": 34, "n": "Energy Rifle", "cat": 0, "base": 2, "color": 3595241, "dmg": 21, "rate": 0.19, "mag": 30, "res": 120, "reload": 1.8, "pel": 1, "kind": "energy", "auto": false, "head": 1.5, "reach": 0}, {"id": 35, "n": "Exogun", "cat": 1, "base": 5, "color": 10778869, "dmg": 28, "rate": 0.38, "mag": 6, "res": 30, "reload": 1.5, "pel": 1, "kind": "energy", "auto": false, "head": 1.5, "reach": 0}, {"id": 36, "n": "Shorty", "cat": 1, "base": 3, "color": 12174025, "dmg": 7, "rate": 0.75, "mag": 2, "res": 24, "reload": 1.5, "pel": 7, "kind": "shotgun", "auto": false, "head": 1.5, "reach": 0}, {"id": 37, "n": "Uzi", "cat": 1, "base": 1, "color": 5660272, "dmg": 9, "rate": 0.065, "mag": 24, "res": 120, "reload": 1.3, "pel": 1, "kind": "auto", "auto": true, "head": 1.5, "reach": 0}, {"id": 38, "n": "Dagger Pair", "cat": 1, "base": 0, "color": 9560808, "dmg": 18, "rate": 0.3, "mag": 8, "res": 40, "reload": 1.1, "pel": 1, "kind": "throw", "auto": false, "head": 1.5, "reach": 0}, {"id": 39, "n": "Energy Pistols", "cat": 1, "base": 0, "color": 4453037, "dmg": 13, "rate": 0.11, "mag": 24, "res": 120, "reload": 1.6, "pel": 1, "kind": "energy", "auto": true, "head": 1.5, "reach": 0}, {"id": 40, "n": "Fists", "cat": 2, "base": 6, "color": 2450633, "dmg": 23, "rate": 0.33, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": false, "head": 1, "reach": 2.15}, {"id": 41, "n": "Katana", "cat": 2, "base": 6, "color": 12109544, "dmg": 35, "rate": 0.55, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "dash", "auto": false, "head": 1, "reach": 2.15}, {"id": 42, "n": "Chainsaw", "cat": 2, "base": 7, "color": 16228923, "dmg": 18, "rate": 0.18, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": true, "head": 1, "reach": 2.15}, {"id": 43, "n": "Battle Axe", "cat": 2, "base": 7, "color": 3705323, "dmg": 43, "rate": 0.85, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": false, "head": 1, "reach": 2.15}, {"id": 44, "n": "Spear", "cat": 2, "base": 10, "color": 15591621, "dmg": 32, "rate": 0.65, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "dash", "auto": false, "head": 1, "reach": 2.6}, {"id": 45, "n": "Trowel", "cat": 2, "base": 7, "color": 9480122, "dmg": 25, "rate": 0.5, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "melee", "auto": false, "head": 1, "reach": 2.15}, {"id": 46, "n": "Jump Pad", "cat": 3, "base": 8, "color": 4241660, "dmg": 0, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "jump", "auto": false, "head": 1, "reach": 0}, {"id": 47, "n": "Satchel", "cat": 3, "base": 8, "color": 5602392, "dmg": 0, "rate": 1, "mag": 1, "res": 0, "reload": 99, "pel": 1, "kind": "jump", "auto": false, "head": 1, "reach": 0}, {"id": 48, "n": "Bow", "cat": 0, "base": 4, "color": 12090438, "dmg": 37, "rate": 0.62, "mag": 1, "res": 25, "reload": 0.75, "pel": 1, "kind": "charge", "auto": false, "head": 1.8, "reach": 0}, {"id": 49, "n": "Crossbow", "cat": 0, "base": 4, "color": 6863832, "dmg": 45, "rate": 0.85, "mag": 1, "res": 18, "reload": 1.05, "pel": 1, "kind": "bolt", "auto": false, "head": 1.7, "reach": 0}, {"id": 50, "n": "RPG", "cat": 0, "base": 3, "color": 6584888, "dmg": 48, "rate": 1.3, "mag": 1, "res": 12, "reload": 1.8, "pel": 1, "kind": "rocket", "auto": false, "head": 1, "reach": 0}, {"id": 51, "n": "Grenade Launcher", "cat": 0, "base": 3, "color": 14126643, "dmg": 33, "rate": 0.65, "mag": 6, "res": 24, "reload": 2.1, "pel": 1, "kind": "lob", "auto": false, "head": 1, "reach": 0}, {"id": 52, "n": "Minigun", "cat": 0, "base": 2, "color": 6056057, "dmg": 8, "rate": 0.055, "mag": 150, "res": 300, "reload": 3.8, "pel": 1, "kind": "spin", "auto": true, "head": 1.5, "reach": 0}, {"id": 53, "n": "Burst Rifle", "cat": 0, "base": 2, "color": 10211439, "dmg": 18, "rate": 0.14, "mag": 24, "res": 120, "reload": 1.8, "pel": 1, "kind": "burst", "auto": false, "head": 1.5, "reach": 0}];
+for(const w of EXTRA_WEAPONS)SHOOTER_KITS[w.cat].push(w.id);
+const EXTRA_MELEE=Object.fromEntries(EXTRA_WEAPONS.filter(w=>w.cat===2).map(w=>[w.id,w.reach]));
 const DEFAULT_KIT=[2,0,6,8];
 const LOADOUT_MS=20000;
 
@@ -518,15 +522,15 @@ io.on("connection", (socket) => {
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: false,
       scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
-      flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding
+      flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding,reloadT:clampNum(state.reloadT,0,5),vmKick:clampNum(state.vmKick,0,1)
     };
     room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
   });
 
   socket.on("use-utility", (d={})=>{
     const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id);
-    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||![8,9,11].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
-    p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else p.hornUntil=Date.now()+5000;
+    if(!r?.started||r.roundOver||!p||p.hp<=0||p.utilityUsed||!SHOOTER_KITS[3].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
+    p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else if(d.weapon===11)p.hornUntil=Date.now()+5000;
     io.to(r.code).emit('utility-result',{id:socket.id,weapon:d.weapon,hp:p.hp});
   });
   socket.on("player-hit", (data = {}) => {
@@ -545,8 +549,9 @@ io.on("connection", (socket) => {
     const a=attacker.pose,b=target.pose;
     if(!a||!b)return;
     const dist=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-    if([6,7,10].includes(weapon)){
-      const reach={6:1.8,7:2.1,10:2.2}[weapon];
+    if(weapon===32&&dist>10.5)return;
+    if(SHOOTER_KITS[2].includes(weapon)){
+      const reach={6:1.8,7:2.1,10:2.2,...EXTRA_MELEE}[weapon];
       if(dist>reach||Math.abs(a.y-b.y)>1.2)return;
       const dx=b.x-a.x,dz=b.z-a.z,flat=Math.hypot(dx,dz);
       if(flat>.001&&(-Math.sin(a.yaw)*dx-Math.cos(a.yaw)*dz)/flat<.45)return;
