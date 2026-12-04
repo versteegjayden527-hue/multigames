@@ -4,6 +4,9 @@ const path = require("path");
 const crypto = require("crypto");
 const { Server } = require("socket.io");
 
+if(process.env.FRED_STATE_FILE){const rel=path.relative(__dirname,path.resolve(process.env.FRED_STATE_FILE));if(!rel.startsWith(".."+path.sep)&&rel!=="..")throw Error("FRED_STATE_FILE must be outside public site directory");}
+const store=require("./fred-store.cjs")();
+const rankings=new Map(Object.entries(store.get("rankings",{})));
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -36,6 +39,9 @@ const MAP_IDS=['duel','yard','towers','neon','temple','castle'];
 const mapVotes=r=>Object.fromEntries(MAP_IDS.map(m=>[m,[...(r.mapVotes||new Map()).entries()].filter(([id,v])=>v===m&&r.players.has(id)).length]));
 function winningMap(r,fallback){const votes=mapVotes(r),max=Math.max(...Object.values(votes));return max===0?fallback: votes[fallback]===max?fallback:MAP_IDS.find(m=>votes[m]===max);}
 const ratingOf=s=>s?.data.rating??1000;
+const saveRankings=()=>store.set("rankings",Object.fromEntries(rankings));
+function rankBoard(){return [...rankings.values()].filter(x=>x.games>0).sort((a,b)=>b.rating-a.rating).slice(0,50).map(({name,rating,games})=>({name,rating,games}));}
+app.get("/api/fred-ranked",(_req,res)=>res.json(rankBoard()));
 
 
 app.get("/vendor/three.min.js", (_req, res) => res.sendFile(path.join(path.dirname(require.resolve("three")), "three.min.js")));
@@ -130,6 +136,7 @@ const CAR_ROUTE=[[0,0],[40,0],[40,40],[0,40],[0,0]];
 function raceView(r){return {startAt:r.race.startAt,route:CAR_ROUTE,players:[...r.members].map(([id,name])=>({id,name,checkpoint:r.race.progress.get(id)?.checkpoint||0,ms:r.race.progress.get(id)?.ms??null}))};}
 
 io.on("connection", (socket) => {
+ require("./fred-car-event.cjs")(io,sideRooms,socket);
  const info=r=>({code:r.code,host:r.host,started:r.started,visibility:r.visibility,members:[...r.members].map(([id,name])=>({id,name}))});
  const update=r=>io.to('side:'+r.code).emit('side-update',info(r));
  const sideLeave=()=>{const r=sideRooms.get(socket.data.sideCode);if(!r)return;socket.leave('side:'+r.code);r.members.delete(socket.id);socket.data.sideCode=null;io.to('side:'+r.code).emit('side-left',socket.id);if(!r.members.size)sideRooms.delete(r.code);else{if(r.host===socket.id)r.host=r.members.keys().next().value;update(r);}};
@@ -137,14 +144,18 @@ io.on("connection", (socket) => {
  socket.on('side-join',(d={})=>{if(typeof d.name!=='string'||!d.name.replace(/[<>]/g,'').trim())return socket.emit('side-error','Vul eerst je naam in.');if(!['car','gun'].includes(d.mode))return;let r;if(d.code){r=sideRooms.get(String(d.code).trim().toUpperCase());if(!r||r.mode!==d.mode||r.members.size>=6)return socket.emit('side-error','Kamer niet gevonden of vol');}else{let c;do{c=crypto.randomBytes(3).toString('hex').toUpperCase();}while(sideRooms.has(c));r={code:c,mode:d.mode,host:socket.id,started:false,visibility:d.visibility==='public'?'public':'private',members:new Map()};sideRooms.set(c,r);}if(socket.data.sideCode===r.code)return;sideLeave();r.members.set(socket.id,cleanName(d.name));socket.data.sideCode=r.code;socket.join('side:'+r.code);socket.emit('side-joined',info(r));if(r.race)socket.emit('car-race',raceView(r));update(r);});
  socket.on('car-race-start',()=>{const r=sideRooms.get(socket.data.sideCode);if(r?.mode!=='car'||!r.started||r.host!==socket.id||r.members.size<2)return;const now=Date.now();if(r.race&&now-r.race.startAt<180000&&[...r.members.keys()].some(id=>r.race.progress.get(id)?.ms==null))return;r.race={startAt:now+5000,progress:new Map()};io.to('side:'+r.code).emit('car-race',raceView(r));});
  socket.on('side-start',()=>{const r=sideRooms.get(socket.data.sideCode);if(!r||r.host!==socket.id||r.started)return;r.started=true;update(r);io.to('side:'+r.code).emit('side-start');});
+ const driftView=r=>({endAt:r.drift.endAt,players:[...r.members].map(([id,name])=>({id,name,score:Math.round(r.drift.scores.get(id)||0)})).sort((a,b)=>b.score-a.score)});
+ socket.on('car-drift-start',()=>{const r=sideRooms.get(socket.data.sideCode);if(r?.mode!=='car'||!r.started||r.host!==socket.id||r.members.size<2||r.drift?.endAt>Date.now())return;r.drift={endAt:Date.now()+60000,scores:new Map(),last:new Map()};io.to('side:'+r.code).emit('car-drift',driftView(r));setTimeout(()=>{if(sideRooms.get(r.code)===r&&r.drift.endAt<=Date.now())io.to('side:'+r.code).emit('car-drift',driftView(r));},60000);});
  const gunRoom=()=>{const r=sideRooms.get(socket.data.sideCode);return r?.mode==='gun'&&r.started&&r.members.has(socket.id)?r:null;};
  const gunWorld=r=>{if(!r.world)r.world=Array.from({length:15},(_,id)=>({id,gen:0,x:-40+(id%5)*20,z:-35+Math.floor(id/5)*30,deadUntil:0}));return r.world;};
+ socket.on('gun-boss-start',()=>{const r=gunRoom();if(!r||r.host!==socket.id)return;const world=gunWorld(r);if(world[15])return;const gen=r.bossGen=(r.bossGen||0)+1;world[15]={id:15,gen,x:-20,z:-20,deadUntil:0,boss:true,hp:20};r.bossHits=new Map();io.to('side:'+r.code).emit('gun-world',world);});
  socket.on('gun-sync',()=>{const r=gunRoom();if(r)socket.emit('gun-world',gunWorld(r));});
- socket.on('gun-kill',(d={})=>{const r=gunRoom();if(!r||!d)return;const n=gunWorld(r)[d.id];const pay={pistol:5,revolver:9,smg:4,ak:6,shotgun:6,sniper:25,granaat:12,rpg:18,minigun:3};if(!n||n.gen!==d.gen||n.deadUntil||!Object.hasOwn(pay,d.weapon))return;n.deadUntil=Date.now()+10000;io.to('side:'+r.code).emit('gun-killed',{killerId:socket.id,id:n.id,gen:n.gen,pay:pay[d.weapon]*(d.head===true?2:1),head:d.head===true});setTimeout(()=>{if(sideRooms.get(r.code)!==r)return;n.gen++;n.deadUntil=0;io.to('side:'+r.code).emit('gun-world',r.world);},10000);});
+ socket.on('gun-kill',(d={})=>{const r=gunRoom();if(!r||!d)return;const n=gunWorld(r)[d.id];const pay={pistol:5,revolver:9,smg:4,ak:6,shotgun:6,sniper:25,granaat:12,rpg:18,minigun:3};if(!n||n.gen!==d.gen||n.deadUntil||!Object.hasOwn(pay,d.weapon))return;if(n.boss){const now=Date.now();if(now-(socket.data.lastBossHit||0)<100)return;socket.data.lastBossHit=now;const damage=d.head===true?2:1;n.hp=Math.max(0,n.hp-damage);r.bossHits.set(socket.id,(r.bossHits.get(socket.id)||0)+damage);io.to('side:'+r.code).emit('gun-boss-hp',{hp:n.hp});if(n.hp>0)return;n.deadUntil=now+10000;for(const [id] of r.bossHits){if(r.members.has(id))io.sockets.sockets.get(id)?.emit('gun-boss-reward',{pay:200});}io.to('side:'+r.code).emit('gun-killed',{killerId:socket.id,id:n.id,gen:n.gen,pay:0,head:d.head===true});setTimeout(()=>{if(sideRooms.get(r.code)!==r||r.world[15]!==n)return;r.world.pop();io.to('side:'+r.code).emit('gun-world',r.world);},10000);return;}n.deadUntil=Date.now()+10000;io.to('side:'+r.code).emit('gun-killed',{killerId:socket.id,id:n.id,gen:n.gen,pay:pay[d.weapon]*(d.head===true?2:1),head:d.head===true});setTimeout(()=>{if(sideRooms.get(r.code)!==r)return;n.gen++;n.deadUntil=0;io.to('side:'+r.code).emit('gun-world',r.world);},10000);});
  socket.on('side-leave',sideLeave);socket.on('disconnect',sideLeave);
- socket.on('side-state',(d={})=>{const r=sideRooms.get(socket.data.sideCode);if(!r||!r.started||!r.members.has(socket.id)||Date.now()-(socket.data.sideLast||0)<70)return;socket.data.sideLast=Date.now();if(r.mode==='car'&&r.race&&Date.now()>=r.race.startAt&&Date.now()-r.race.startAt<=180000&&d.driving===true&&Number.isFinite(d.x)&&Number.isFinite(d.z)){let p=r.race.progress.get(socket.id);if(!p)r.race.progress.set(socket.id,p={checkpoint:0,ms:null});const cp=CAR_ROUTE[p.checkpoint];if(cp&&Math.hypot(d.x-cp[0],d.z-cp[1])<7&&Math.abs(Number(d.y)||0)<4){p.checkpoint++;if(p.checkpoint===CAR_ROUTE.length)p.ms=Date.now()-r.race.startAt;io.to('side:'+r.code).emit('car-race',raceView(r));}}socket.to('side:'+r.code).emit('side-state',{id:socket.id,name:r.members.get(socket.id),x:clampNum(d.x,-10000,10000),y:clampNum(d.y,-100,1000),z:clampNum(d.z,-10000,10000),yaw:clampNum(d.yaw,-100000,100000),score:clampNum(d.score,0,1e9),skin:Math.floor(clampNum(d.skin,0,9)),driving:d.driving===true});});
+ socket.on('side-state',(d={})=>{const r=sideRooms.get(socket.data.sideCode);if(!r||!r.started||!r.members.has(socket.id)||Date.now()-(socket.data.sideLast||0)<70)return;socket.data.sideLast=Date.now();if(r.mode==='car'&&r.drift?.endAt>Date.now()&&Number.isFinite(d.x)&&Number.isFinite(d.z)){const now=Date.now(),prev=r.drift.last.get(socket.id);r.drift.last.set(socket.id,{x:d.x,z:d.z,t:now,drifting:d.drifting===true});if(prev&&d.driving===true&&d.drifting===true&&prev.drifting){const dt=(now-prev.t)/1000,dist=Math.hypot(d.x-prev.x,d.z-prev.z);if(dt>0&&dt<1&&dist>=dt*3&&dist<=dt*120){r.drift.scores.set(socket.id,(r.drift.scores.get(socket.id)||0)+dist);io.to('side:'+r.code).emit('car-drift',driftView(r));}}}if(r.mode==='car'&&r.race&&Date.now()>=r.race.startAt&&Date.now()-r.race.startAt<=180000&&d.driving===true&&Number.isFinite(d.x)&&Number.isFinite(d.z)){let p=r.race.progress.get(socket.id);if(!p)r.race.progress.set(socket.id,p={checkpoint:0,ms:null});const cp=CAR_ROUTE[p.checkpoint];if(cp&&Math.hypot(d.x-cp[0],d.z-cp[1])<7&&Math.abs(Number(d.y)||0)<4){p.checkpoint++;if(p.checkpoint===CAR_ROUTE.length)p.ms=Date.now()-r.race.startAt;io.to('side:'+r.code).emit('car-race',raceView(r));}}socket.to('side:'+r.code).emit('side-state',{id:socket.id,name:r.members.get(socket.id),x:clampNum(d.x,-10000,10000),y:clampNum(d.y,-100,1000),z:clampNum(d.z,-10000,10000),yaw:clampNum(d.yaw,-100000,100000),score:clampNum(d.score,0,1e9),skin:Math.floor(clampNum(d.skin,0,9)),driving:d.driving===true});});
 
   socket.data.roomCode = null;
+  socket.on("rank-identify",(d={},cb)=>{if(typeof cb!=="function")return;if(socket.data.rankToken)return cb({token:socket.data.rankToken,rating:ratingOf(socket)});if(socket.data.roomCode||typeof d?.name!=="string"||!d.name.trim())return cb({error:"Vul eerst je naam in buiten een kamer"});let token=typeof d?.token==="string"?d.token:"",entry=rankings.get(token);if(!entry){if(rankings.size>=10000)return cb({error:"Ranked-profielen vol"});token=crypto.randomBytes(24).toString("hex");entry={name:cleanName(d?.name),rating:1000,games:0};rankings.set(token,entry);saveRankings();}if([...io.sockets.sockets.values()].some(s=>s!==socket&&s.data.rankToken===token))return cb({error:"Ranked-profiel is al verbonden"});socket.data.rankToken=token;socket.data.rating=entry.rating;cb({token,rating:entry.rating});});
   socket.data.lastHitAt = 0;
   socket.data.lastWeaponShotAt = Array(WEAPON_RULES.length).fill(0);
   socket.data.shotgunWindowStart = 0;
@@ -195,6 +206,7 @@ io.on("connection", (socket) => {
     }));
   });
 
+  socket.on("admin-teleport",(d={})=>{if(!socket.data.isAdmin||!adminSessions.has(socket.id))return;const r=rooms.get(socket.data.roomCode),me=r?.players.get(socket.id),target=r?.players.get(d.id);if(!r?.started||r.visibility!=="private"||!me||me.hp<=0||!target?.pose||target.hp<=0||d.id===socket.id)return socket.emit("admin-action-result",{message:"Teleport alleen naar een levende speler in dezelfde privématch."});const pos={x:clampNum(target.pose.x,-58,58),y:clampNum(target.pose.y+2,0,35),z:clampNum(target.pose.z,-58,58)};socket.emit("admin-teleport-result",pos);socket.emit("admin-action-result",{message:"Teleport uitgevoerd."});});
   socket.on("admin-tools", (d={})=>{
     const authenticated=socket.data.isAdmin===true&&adminSessions.has(socket.id);
     if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
@@ -359,7 +371,8 @@ io.on("connection", (socket) => {
     });
     if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=(room.settings.rounds||5);
-      if(finished&&room.ranked){const teams=[0,1].map(t=>[...room.players].filter(([,p])=>p.team===t));const avg=teams.map(t=>t.reduce((n,[id])=>n+ratingOf(io.sockets.sockets.get(id)),0)/Math.max(1,t.length));for(const [id,p] of room.players){const s=io.sockets.sockets.get(id);if(!s)continue;const before=ratingOf(s),expected=1/(1+10**((avg[1-p.team]-avg[p.team])/400));s.data.rating=Math.max(0,Math.round(before+32*((p.team===winner?1:0)-expected)));s.emit('rank-result',{rating:s.data.rating,delta:s.data.rating-before});}}
+      if(finished&&room.ranked){const teams=[0,1].map(t=>[...room.players].filter(([,p])=>p.team===t));const avg=teams.map(t=>t.reduce((n,[id])=>n+ratingOf(io.sockets.sockets.get(id)),0)/Math.max(1,t.length));for(const [id,p] of room.players){const s=io.sockets.sockets.get(id);if(!s)continue;const before=ratingOf(s),expected=1/(1+10**((avg[1-p.team]-avg[p.team])/400));s.data.rating=Math.max(0,Math.round(before+32*((p.team===winner?1:0)-expected)));if(s.data.rankToken){const entry=rankings.get(s.data.rankToken);if(entry){entry.name=p.name;entry.rating=s.data.rating;entry.games++;}}s.emit('rank-result',{rating:s.data.rating,delta:s.data.rating-before});}}
+      if(finished&&room.ranked)saveRankings();
       io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
       const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
@@ -377,7 +390,7 @@ function clampNum(v, min, max) {
 }
 
 const krillRooms=require("./krillion-race")(io,{validAdmin:validKrillAdmin});
-require("./fred-social.cjs")(io,{validAdmin:validKrillAdmin,roomList:()=>[...[...rooms.values()].map(r=>({code:r.code,game:"shooters",players:r.players.size,started:r.started})),...[...sideRooms.values()].map(r=>({code:r.code,game:r.mode,players:r.members.size,started:r.started})),...krillRooms()]});
+require("./fred-social.cjs")(io,{store,validAdmin:validKrillAdmin,roomList:()=>[...[...rooms.values()].map(r=>({code:r.code,game:"shooters",players:r.players.size,started:r.started})),...[...sideRooms.values()].map(r=>({code:r.code,game:r.mode,players:r.members.size,started:r.started})),...krillRooms()]});
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Fred's Madness multiplayer server draait op poort ${PORT}`);
 });
