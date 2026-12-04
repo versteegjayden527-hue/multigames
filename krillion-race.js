@@ -11,11 +11,11 @@ module.exports = function(io, options = {}) {
   const validAdmin = typeof options.validAdmin==='function'?options.validAdmin:()=>false;
   const allConsent = r => r.players.size>=2&&[...r.players.values()].every(p=>p.adminConsent===true);
   function state(r) {
-    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,adultPending:r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent),phase:r.phase,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),...(r.phase==='transition'&&r.i>=0?{roundResult:{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,players:[...r.players.values()].map(p=>({name:p.name,depth:p.depth,answer:p.answers[r.i]}))}}:{}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent,adultConsent,answers})=>({id,name,depth,done,adultConsent:adultConsent===true,adminConsent:adminConsent===true,...(r.phase==='finished'?{answers}:{})}))});
+    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,adultPending:r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent),phase:r.phase,format:r.format||"solo",votes:r.votes?.size||0,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.slice(0,r.i>=7?7:r.i).map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),...(r.phase==='transition'&&r.i>=0?{roundResult:{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,players:[...r.players.values()].map(p=>({name:p.name,depth:p.depth,team:p.team,eliminated:p.eliminated,answer:p.answers[r.i]}))}}:{}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent,adultConsent,answers,team,eliminated})=>({id,name,depth,done,team,eliminated,adultConsent:adultConsent===true,adminConsent:adminConsent===true,...(r.phase==='finished'?{answers}:{})}))});
   }
   function leave(s) {
     const r = current(s); if(!r)return;
-    s.leave(r.code); delete s.data.code; r.players.delete(s.id);
+    s.leave(r.code); delete s.data.code; r.players.delete(s.id);r.votes?.delete(s.id);
     if(!r.players.size){clearTimeout(r.timer);rooms.delete(r.code);return;}
     if(r.host===s.id)r.host=r.players.keys().next().value;
     state(r);
@@ -26,13 +26,14 @@ module.exports = function(io, options = {}) {
     clearTimeout(r.timer);
     const matchId=r.matchId;
     for(const p of r.players.values()){if(r.i>=0&&!p.answers[r.i])p.answers[r.i]={answer:"",accepted:"",score:0};p.done=true;}
-    r.phase='transition';state(r);
+    if(r.format==='elimination'&&r.i>=0&&r.i<6){const active=[...r.players.values()].filter(p=>!p.eliminated);if(active.length>1){const min=Math.min(...active.map(p=>p.depth));const low=active.filter(p=>p.depth===min);if(low.length<active.length)for(const p of low)p.eliminated=true;}}
+    r.votes=new Set();r.phase='transition';state(r);
     r.timer=setTimeout(()=>{
       if(rooms.get(r.code)!==r||r.matchId!==matchId||r.phase!=='transition')return;
-      if(++r.i===7){r.phase='finished';state(r);return;}
-      r.phase='playing';for(const p of r.players.values())p.done=false;
-      r.deadline=Date.now()+roundMs;state(r);
-      n.to(r.code).emit('question',{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,deadline:r.deadline,matchId:r.matchId});
+      if(++r.i===7||(r.format==='elimination'&&[...r.players.values()].filter(p=>!p.eliminated).length<=1)){r.phase='finished';state(r);return;}
+      r.phase='playing';for(const p of r.players.values())p.done=!!p.eliminated;
+      r.revision=0;r.votes=new Set();r.deadline=Date.now()+roundMs;state(r);
+      n.to(r.code).emit('question',{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,deadline:r.deadline,revision:r.revision,matchId:r.matchId});
       r.timer=setTimeout(()=>next(r),roundMs);
     },r.i<0?openingMs:transitionMs);
   }
@@ -75,12 +76,17 @@ module.exports = function(io, options = {}) {
     s.on('rematch',()=>{
       const r=current(s);if(!r||r.phase!=='finished')return;
       clearTimeout(r.timer);r.i=-1;r.questions=[];r.deadline=0;r.phase='lobby';r.adminAllowed=false;r.practiceMatch=false;
-      for(const p of r.players.values()){p.depth=0;p.done=false;p.answers=[];}
+      for(const p of r.players.values()){p.depth=0;p.done=false;p.answers=[];p.eliminated=false;}
       state(r);
     });
+    s.on('format',(d,ack)=>{const r=current(s);if(!r||r.host!==s.id||r.phase!=='lobby'||!['solo','team','elimination'].includes(d?.format))return reply(ack,{error:'Alleen de host in de lobby'});r.format=d.format;state(r);reply(ack,{ok:true});});
+    s.on('voteReplace',(d,ack)=>{const r=current(s),p=r?.players.get(s.id);if(!p||p.eliminated||r.phase!=='playing'||r.i!==d?.i||r.matchId!==d?.matchId||r.revision!==d?.revision||Date.now()>=r.deadline||[...r.players.values()].some(p=>!p.eliminated&&p.done)||r.revision!==0)return reply(ack,{error:'Stemmen kan alleen voordat iemand antwoordt'});const active=[...r.players.values()].filter(p=>!p.eliminated);r.votes.add(s.id);if(r.votes.size<=active.length/2){state(r);return reply(ack,{ok:true});}const used=new Set(r.questions.map(q=>q.q));const pool=packs[r.mode].filter(q=>!used.has(q.q)&&!q.q.includes(';')&&!q.q.includes('starting with'));const q=pool[Math.floor(Math.random()*pool.length)];if(!q)return reply(ack,{error:'Geen vervangende vraag'});r.questions[r.i]=q;r.revision++;r.votes.clear();clearTimeout(r.timer);r.deadline=Date.now()+roundMs;state(r);n.to(r.code).emit('question',{i:r.i,q:q.q,nl:q.nl,deadline:r.deadline,revision:r.revision,matchId:r.matchId});r.timer=setTimeout(()=>next(r),roundMs);reply(ack,{ok:true});});
     s.on('start',()=>{
       const r=current(s);if(!r||r.host!==s.id||r.phase!=='lobby'||r.players.size<2)return;
       if(r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent))return;
+      if(r.format==='team'&&r.players.size%2)return;
+      if(r.format==='elimination'&&r.players.size<3)return;
+      let ix=0;for(const p of r.players.values()){p.team=ix++%2;p.eliminated=false;p.depth=0;p.answers=[];p.done=false;}
       const pool=packs[r.mode].filter(q=>!q.q.includes(';')&&!q.q.includes('starting with'));
       const questions=selectRounds(pool,Math.random,7);if(questions.length!==7)return;
       clearTimeout(r.timer);r.questions=questions;r.i=-1;r.matchId++;r.adminAllowed=allConsent(r);r.practiceMatch=r.adminAllowed;r.phase='playing';next(r);
@@ -88,7 +94,7 @@ module.exports = function(io, options = {}) {
     s.on('answer',(d,ack)=>{
       if(typeof ack!=='function')return;
       const r=current(s),p=r?.players.get(s.id);
-      if(!p||r.phase!=='playing'||p.done||d?.i!==r.i||d.matchId!==r.matchId||Date.now()>=r.deadline)return ack({error:'Round closed'});
+      if(!p||r.phase!=='playing'||p.done||d?.i!==r.i||d.matchId!==r.matchId||(d.revision??0)!==r.revision||Date.now()>=r.deadline)return ack({error:'Round closed'});
       const q=r.questions[r.i];
       const typed=typeof d.answer==='string'?d.answer.trim().slice(0,200):'';
       let match=d.skip?null:(findExtra(q,typed)||matchAnswer(q.a,typed,q.cat,q.exactOnly,q.answerAliases));
@@ -101,4 +107,5 @@ module.exports = function(io, options = {}) {
     });
     s.on('leave',()=>leave(s));s.on('disconnect',()=>leave(s));
   });
+  return ()=>[...rooms.values()].map(r=>({code:r.code,game:'krillion',players:r.players.size,started:r.phase!=='lobby'}));
 };

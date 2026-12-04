@@ -77,7 +77,7 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
  <div id="msg">Klik of druk F om te schieten!</div>
  <div id="bar"></div>
  <div id="help"><b>WASD</b> lopen · <b>SHIFT</b> rennen · <b>SPATIE</b> springen · <b>1</b> omhoog / <b>2</b> omlaag (admin fly) · <b>F</b>/<b>klik</b> = schieten (automatische wapens: ingedrukt houden) · <b>1-9</b>/<b>Q</b>/scrollen = wapen · <b>rechtermuis</b>/<b>Z</b> = scope (sniper) · <b>B</b> = winkel · <b>C</b> = poppetje<br>Kijken: muis (of sleep) of de <b>pijltjestoetsen</b> · ESC = muis loslaten</div>
- <div id="btns"><button id="bThrow">🔫 Schieten (F)</button><button id="bChar">🧍 Poppetje (C)</button><button id="bShop">🛒 Winkel (B)</button><button id="bAdmin">🔐 Admin Commands (F8)</button></div>
+ <div id="btns"><button id="bThrow">🔫 Schieten (F)</button><button id="bChar">🧍 Poppetje (C)</button><button id="bShop">🛒 Winkel (B)</button><button id="gunMissions">Missies / Werelden / Boss</button><button id="bAdmin">🔐 Admin Commands (F8)</button></div>
 </div>
 <div id="start" class="overlay"><div class="box">
  <h1>🔫 GUN SIMULATOR</h1>
@@ -88,7 +88,7 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
 </div></div>
 <div id="shop" class="overlay" style="display:none"><div class="box wide">
  <h1>🛒 Wapenwinkel</h1><div id="coinsShop"></div><div id="shopMsg"></div><div id="shopList"></div>
- <button id="shopClose">Sluiten (B)</button>
+ <button id="fredRebirth">Rebirth (50 kills)</button><button id="shopClose">Sluiten (B)</button>
 </div></div>
 <div id="chars" class="overlay" style="display:none"><div class="box wide">
  <h1>🧍 Kies je poppetje</h1><div id="lvlInfo"></div><div id="charList"></div>
@@ -270,8 +270,8 @@ const UPS=[
  {id:'ammo',name:'Grotere munitiepakketten',icon:'📦',max:5,base:45,f:1.6,txt:l=>'Pakketten bevatten '+(l*25)+'% extra kogels'},
  {id:'coins',name:'Munten-multiplier',icon:'🪙',max:8,base:60,f:1.5,txt:l=>'Munten ×'+(1+.25*l)}];
 const stock=Object.fromEntries(GUNS.map(p=>[p.id,0])),up={rate:0,coins:0,ammo:0};
-let sel=0,hits=0,coins=0,started=false,paused=false,shopOpen=false,msgT=0,flash=0,cd=0,scopeOn=false,shake=0,curMenu=null;
-const cdMul=()=>1-.13*up.rate,cMul=()=>1+.25*up.coins,levelOf=h=>Math.min(10,1+Math.floor(h/6));
+let rebirths=0;try{rebirths=Math.max(0,Number(localStorage.getItem("fredGunRebirth"))||0)}catch{}let sel=0,hits=0,coins=0,started=false,paused=false,shopOpen=false,msgT=0,flash=0,cd=0,scopeOn=false,shake=0,curMenu=null;
+const cdMul=()=>1-.13*up.rate,cMul=()=> (1+.25*up.coins)*(1+.15*rebirths),levelOf=h=>Math.min(10,1+Math.floor(h/6));
 const unlocked=p=>hits>=p.need||ADMIN.unlock;
 function say(t){$('msg').textContent=t;msgT=3.2;}
 function hudBelly(){const p=GUNS[sel];$('btxt').textContent=p.icon+' '+p.name+' · '+(p.inf?'∞':stock[p.id])+' kogels';}
@@ -299,6 +299,7 @@ function openMenu(n){if(!started)return;if(shopOpen&&curMenu===n){closeShop();re
  shopOpen=paused=true;curMenu=n;down=null;scopeOn=false;if(document.exitPointerLock)document.exitPointerLock();
  $('shop').style.display=n==='shop'?'flex':'none';$('chars').style.display=n==='chars'?'flex':'none';
  if(n==='shop'){$('shopMsg').textContent='';renderShop();}else renderChars();}
+$('fredRebirth').onclick=()=>{if(gunOnline){say('Rebirth alleen offline.');return}if(hits<50){say('Je hebt 50 kills nodig.');return}if(!confirm('Reset kills, geld, upgrades en munitie voor +15% permanente munten?'))return;rebirths++;try{localStorage.setItem('fredGunRebirth',String(rebirths))}catch{}hits=coins=0;lvl=1;sel=0;for(const k in up)up[k]=0;for(const k in stock)stock[k]=0;setSkin(0);hud();renderShop();window.FredProgress?.record('rebirth',{xp:50});say('Rebirth '+rebirths+'!')};
 function closeShop(){if(!shopOpen)return;shopOpen=paused=false;curMenu=null;for(const k in keys)keys[k]=false;$('shop').style.display='none';$('chars').style.display='none';}
 function checkLevel(){const L=levelOf(hits);if(L>lvl){lvl=L;const s=SKINS[L-1];say('⭐ LEVEL '+L+'! Nieuw poppetje: '+s.i+' '+s.n+' (druk op C)');}}
 const ray=new THREE.Raycaster();
@@ -326,6 +327,11 @@ function spawnWhite(){let x,z,t=0;do{x=rnd(-48,48);z=rnd(-48,48);t++;}while(t<30
 function removeNPC(n){puff(n.x,1.2,n.z,16,0xffffff,5);scene.remove(n.g);scene.remove(n.pool);
  let i=npcs.indexOf(n);if(i>=0)npcs.splice(i,1);i=downList.indexOf(n);if(i>=0)downList.splice(i,1);
  for(let k=npcMeshes.length-1;k>=0;k--)if(npcMeshes[k].userData.npc===n)npcMeshes.splice(k,1);}
+let gunWorldLevel=0,missionKills=0,missionGoal=10,bossWins=0,gunBoss=null;
+const worldThemes=[['Stad',0x9bd8ff,0x9bd8ff],['Nacht',0x192844,0x25344c],['Woestijn',0xd9ac73,0xd9ac73]];
+function missionProgress(k){missionKills+=k;if(missionKills>=missionGoal){const reward=missionGoal*10;coins+=reward;missionKills-=missionGoal;missionGoal+=5;say('Missie voltooid! +'+reward+' munten');window.FredProgress?.record('gunMission',{xp:20});}}
+function showGunMissions(){if(!started)return;if(gunOnline){say('Deze missies, werelden en boss zijn voorlopig offline.');return;}const dialog=document.createElement('dialog');dialog.style.cssText='background:#18273a;color:white;padding:20px;max-width:90vw';const title=document.createElement('h2');title.textContent='Missies en werelden';dialog.append(title);const line=document.createElement('p');line.textContent='Kills missie: '+missionKills+'/'+missionGoal+' · Boss wins: '+bossWins;dialog.append(line);for(let i=0;i<worldThemes.length;i++){const b=document.createElement('button');b.textContent=worldThemes[i][0]+(hits<i*15?' ( '+i*15+' kills nodig)':'');b.disabled=hits<i*15;b.onclick=()=>{gunWorldLevel=i;scene.background.setHex(worldThemes[i][1]);scene.fog.color.setHex(worldThemes[i][2]);dialog.close()};dialog.append(b);}const boss=document.createElement('button');boss.textContent=gunBoss&&!gunBoss.shot?'Boss actief':'Start boss (10 kills nodig)';boss.disabled=hits<10||!!(gunBoss&&!gunBoss.shot);boss.onclick=()=>{const n=makeNPC(-20,-20);n.bossHP=12;n.g.scale.setScalar(1.7);gunBoss=n;say('BOSS · 12 treffers nodig');dialog.close()};dialog.append(boss);const close=document.createElement('button');close.textContent='Sluiten';close.onclick=()=>dialog.close();dialog.append(close);dialog.addEventListener('close',()=>{dialog.remove();paused=shopOpen});document.body.append(dialog);if(document.pointerLockElement)document.exitPointerLock();paused=true;dialog.showModal();}
+$('gunMissions').onclick=showGunMissions;
 function shootNPC(n,head){
  n.shot=true;n.t=0;n.life=10;downList.push(n);n.wound.visible=true;n.g.rotation.y=Math.atan2(player.x-n.x,player.z-n.z);
  for(let k=npcMeshes.length-1;k>=0;k--)if(npcMeshes[k].userData.npc===n)npcMeshes.splice(k,1);
@@ -336,8 +342,8 @@ function strike(x,y,z,p,target,head){
  if(target&&!victims.includes(target))victims.push(target);
  if(gunOnline){if(gunReady)for(const n of victims)if(!n.shot)gunSocket.emit("gun-kill",{id:n.netId,gen:n.gen,weapon:p.id,head:!!head&&n===target});boomFx(x,y,z,p);return;}
  let gain=0,k=0;
- for(const n of victims){if(n.shot)continue;const hs=!!head&&n===target;hits++;k++;shootNPC(n,hs);gain+=p.pay*(hs?2:1);}
- gain=Math.round(gain*cMul());coins+=gain;boomFx(x,y,z,p);
+ for(const n of victims){if(n.shot)continue;const hs=!!head&&n===target;if(n.bossHP>0){n.bossHP-=hs?2:1;if(n.bossHP>0){say('BOSS · '+n.bossHP+' HP');continue;}bossWins++;gain+=200;window.FredProgress?.record('gunBoss',{xp:50});}hits++;k++;shootNPC(n,hs);gain+=p.pay*(hs?2:1);}if(k)missionProgress(k);
+ gain=Math.round(gain*cMul());coins+=gain;if(k)window.FredProgress?.record("gunKill",{count:k,xp:k*5});boomFx(x,y,z,p);
  if(k)say((head&&!p.rad?'💀 HEADSHOT! ':'💥 RAAK! ')+(k>1?k+' neergeschoten ':'')+' +'+gain+' 🪙');
  checkLevel();hud();}
 function boomFx(x,y,z,p){
@@ -385,7 +391,7 @@ addEventListener('fred-touch-look',e=>{if(started&&!paused&&e.detail.mode==='gun
 addEventListener('mouseup',e=>{if(e.button===2)scopeOn=false;if(down&&!down.moved&&down.btn===0&&!GUNS[sel].auto)fireGun();down=null;});
 dom.addEventListener('contextmenu',e=>e.preventDefault());
 $('bThrow').onclick=()=>fireGun();
-$('play').onclick=()=>{try{renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));camera.aspect=Math.max(1,innerWidth)/Math.max(1,innerHeight);camera.updateProjectionMatrix();renderer.render(scene,camera);}catch(e){fredError(e,'Gun Simulator start');return;}started=true;$('start').style.display='none';say('Schiet met klik/F/RT · LB = wapen · View = winkel');if(window.FredPad.pads().length)return;try{const p=dom.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}};
+$('play').onclick=()=>{if(parent!==window&&!parent.fredPlayerName)return;try{renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));camera.aspect=Math.max(1,innerWidth)/Math.max(1,innerHeight);camera.updateProjectionMatrix();renderer.render(scene,camera);}catch(e){fredError(e,'Gun Simulator start');return;}started=true;$('start').style.display='none';say('Schiet met klik/F/RT · LB = wapen · View = winkel');if(window.FredPad.pads().length)return;try{const p=dom.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(err){}};
 $('bShop').onclick=()=>openMenu('shop');$('bChar').onclick=()=>openMenu('chars');$('shopClose').onclick=closeShop;$('charClose').onclick=closeShop;
 $('shopList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.up)buyUp(b.dataset.up);else if(b.dataset.buy)buy(b.dataset.buy,+b.dataset.n);});
 $('charList').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b){setSkin(+b.dataset.skin);renderChars();}});
@@ -406,7 +412,7 @@ function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
  const clear=()=>{if(gunOnline){gunOnline=false;gunReady=false;for(const n of [...npcs])removeNPC(n);for(let i=0;i<NPC_COUNT;i++)spawnWhite();}room=null;activeCode=null;peers.clear();draw(peers);start.disabled=true;status.textContent='Niet verbonden met kamer';};
  make.onclick=()=>sock.emit('side-join',{mode,name:name.value,visibility:panel.querySelector('select').value});enter.onclick=()=>{if(join.value.trim())sock.emit('side-join',{mode,name:name.value,code:join.value});};leave.onclick=()=>{sock.emit('side-leave');clear();refresh();};search.onclick=refresh;start.onclick=()=>sock.emit('side-start');
  sock.on('gun-world',rows=>{if(!gunOnline)return;for(const n of [...npcs])if(!rows.some(r=>r.id===n.netId&&r.gen===n.gen))removeNPC(n);for(const r of rows){let n=npcs.find(n=>n.netId===r.id&&n.gen===r.gen);if(!n){n=makeNPC(r.x,r.z);n.netId=r.id;n.gen=r.gen;}if(r.deadUntil&&!n.shot)shootNPC(n,false);}gunReady=true;});
- sock.on('gun-killed',d=>{if(!gunOnline||!gunReady)return;const n=npcs.find(n=>n.netId===d.id&&n.gen===d.gen);if(!n||n.shot)return;shootNPC(n,d.head);hits++;const gain=Math.round(d.pay*cMul());coins+=gain;checkLevel();hud();say('Team kill! +'+gain+' 🪙');});
+ sock.on('gun-killed',d=>{if(!gunOnline||!gunReady)return;const n=npcs.find(n=>n.netId===d.id&&n.gen===d.gen);if(!n||n.shot)return;shootNPC(n,d.head);if(d.killerId!==sock.id)return;hits++;window.FredProgress?.record("gunKill",{xp:5});const gain=Math.round(d.pay*cMul());coins+=gain;checkLevel();hud();say('Kill! +'+gain+' 🪙');});
  sock.on('connect',()=>{status.textContent='Online verbonden';refresh();});sock.on('connect_error',()=>status.textContent='Server niet bereikbaar');
  sock.on('side-list',rows=>{results.replaceChildren();for(const r of rows){const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin-top:5px';b.textContent=r.code+' · '+r.members[0]?.name+' · '+r.members.length+'/6 · '+(r.started?'Speelt':'Lobby')+' · JOIN';b.disabled=room?.code===r.code;b.onclick=()=>sock.emit('side-join',{mode,name:name.value,code:r.code});results.append(b);}if(!rows.length)results.textContent='Geen openbare kamers';});
  sock.on('side-joined',d=>{peers.clear();draw(peers);activeCode=null;render(d);refresh();});sock.on('side-update',d=>{if(room?.code===d.code)render(d);});sock.on('side-error',d=>status.textContent=d);sock.on('side-state',d=>{if(room?.started&&room.members.some(p=>p.id===d.id))peers.set(d.id,d);});sock.on('side-left',id=>{peers.delete(id);draw(peers);});sock.on('disconnect',clear);
@@ -444,7 +450,7 @@ function animate(){
  scoped=started&&!paused&&scopeOn&&!!GUNS[sel].scope;
  model.visible=!scoped;$('scope').style.display=scoped?'block':'none';$('cross').style.display=scoped?'none':'';
  if(!paused){[...npcs].forEach(n=>{if(!gunOnline||n.shot)updateNPC(n,dt);});
-  const dead=npcs.filter(n=>n.dead);if(!gunOnline)dead.forEach(n=>{removeNPC(n);spawnWhite();});if(dead.length)say('🔄 Een slachtoffer is na 10 seconden vervangen door een nieuwe witte');
+  const dead=npcs.filter(n=>n.dead);if(!gunOnline)dead.forEach(n=>{removeNPC(n);if(n===gunBoss)gunBoss=null;else spawnWhite();});if(dead.length)say('🔄 Een slachtoffer is na 10 seconden vervangen door een nieuwe witte');
   updateShots(dt);}
  flash=Math.max(0,flash-dt*1.2);$('flash').style.opacity=Math.min(1,flash);
  // camera (over de schouder, of scope) + crosshair
@@ -462,5 +468,6 @@ try{const sv=JSON.parse(localStorage.getItem('gunsim_v1')||'null');if(sv){hits=s
 setInterval(()=>{try{localStorage.setItem('gunsim_v1',JSON.stringify({hits,coins,stock,up,skin}));}catch(e){}},3000);
 setSkin(skin);hud();animate();
 </script>
-<script>function openGunAdmin(){if(document.pointerLockElement)document.exitPointerLock();parent.postMessage({type:'openFredAdmin'},location.origin);}document.getElementById('bAdmin').onclick=openGunAdmin;document.getElementById('startAdmin').onclick=openGunAdmin;document.addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();openGunAdmin();}});</script><script src="mobile-controls.js"></script></body>
+<script>function openGunAdmin(){if(document.pointerLockElement)document.exitPointerLock();parent.postMessage({type:'openFredAdmin'},location.origin);}document.getElementById('bAdmin').onclick=openGunAdmin;document.getElementById('startAdmin').onclick=openGunAdmin;document.addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();openGunAdmin();}});</script><script src="mobile-controls.js"></script><script src="fred-progress.js"></script>
+</body>
 </html>
