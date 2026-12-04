@@ -36,15 +36,17 @@ module.exports = function(io, options = {}) {
       r.timer=setTimeout(()=>next(r),roundMs);
     },r.i<0?openingMs:transitionMs);
   }
-  function join(s,r,name,adultConsent=false){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name||'Player').slice(0,20),depth:0,done:false,adultConsent:adultConsent===true,adminConsent:false,answers:[]});}
+  function join(s,r,name,adultConsent=false){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name).trim().slice(0,20),depth:0,done:false,adultConsent:adultConsent===true,adminConsent:false,answers:[]});}
   n.on('connection',s=>{
     s.on('create',(d,ack)=>{
+      if(typeof d?.name!=='string'||!d.name.trim())return reply(ack,{error:'Vul eerst je naam in'});
       if(!validMode(d?.mode))return reply(ack,{error:'Invalid mode'});
       if(d.mode==='18+')return reply(ack,{error:'18+ confirmation required'});
       leave(s);let code;do{code=require('crypto').randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));
       const r={code,mode:d.mode,host:s.id,phase:'lobby',players:new Map(),i:-1,matchId:0};rooms.set(code,r);join(s,r,d.name,false);reply(ack,{ok:true});state(r);
     });
     s.on('join',(d,ack)=>{
+      if(typeof d?.name!=='string'||!d.name.trim())return reply(ack,{error:'Vul eerst je naam in'});
       const r=rooms.get(String(d?.code||'').toUpperCase().trim());
       if(!r||r.phase!=='lobby'||(r.players.size>=8&&s.data.code!==r.code))return reply(ack,{error:'Room unavailable'});
       if(s.data.code!==r.code){leave(s);join(s,r,d.name,false);}

@@ -331,7 +331,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
    <div class="shHubNav"><button id="shArmory">Wapens & skins</button><button id="shShop">Winkel</button><button id="shTasks">Taken</button><button id="shEmotes">Emotes</button></div><div id="shHubContent" hidden></div><div class="shBtns"><button id="shTraining" type="button">TRAINING · alle wapens gratis testen</button><button id="shStart1">🎯 SINGLEPLAYER (tegen bots)</button><button id="shStart2">👥 SPLITSCREEN (2 spelers)</button></div>
    <div class="shNet">
     <b>🌐 ONLINE MULTIPLAYER · MAX. 6 SPELERS</b>
-    <div class="shNetRow"><input id="shPlayerName" maxlength="18" placeholder="Jouw spelersnaam" value="Fred"><button id="shCreatePrivate">🔒 Privékamer maken</button></div>
+    <div class="shNetRow"><input id="shPlayerName" maxlength="18" placeholder="Jouw spelersnaam" required><button id="shCreatePrivate">🔒 Privékamer maken</button></div>
     <div class="shNetRow"><button id="shCreatePublic">🌍 Openbare kamer maken</button><button id="shQuickJoin">⚡ Zoek openbare kamer</button></div>
     <div class="shNetRow"><input id="shRoomCode" maxlength="6" placeholder="Kamercode"><button id="shJoinCode">Meedoen met code</button></div>
     <div class="shNetStatus" id="shNetStatus">Verbinden met multiplayer-server…</div>
@@ -1207,7 +1207,7 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta
  const fl=(performance.now()/160|0)%2;police.concat(blocks).forEach(c=>{if(c.bar){c.bar.material.emissive.setHex(fl?0xff0010:0x0030ff);c.bar.material.color.setHex(fl?0xff2030:0x2a50ff);}});
  if(gtaOn){try{renderAll();}catch(e){window.fredError(e,"Autospel 3D");}}}
 let started=false;
-function startGame(two, capture=true){split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;document.getElementById('start').style.display='none';
+function startGame(two, capture=true){if(!window.fredPlayerName)return;split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;document.getElementById('start').style.display='none';
  document.getElementById('help').innerHTML=two?'SPELER 1: WASD, Shift = boost, spatie + sturen = DRIFT/SLIDE, M = achterom, B = shop, F = slaan, 1/2/3 = auto &nbsp;|&nbsp; SPELER 2: pijltjes, rechter Shift = boost, Enter + sturen = driften, M = achterom, 7/8/9 = auto':'WASD / pijltjes = rijden &nbsp;|&nbsp; SHIFT = boost &nbsp;|&nbsp; SPATIE = DRIFT / SLIDE (met sturen) &nbsp;|&nbsp; M = achterom &nbsp;|&nbsp; B = shop &nbsp;|&nbsp; F = slaan &nbsp;|&nbsp; 1/2/3 = auto kopen (Sport $500, Truck $1000)';
  if(!two&&capture)captureCarPointer();}
 document.getElementById('play').addEventListener('click',()=>startGame(false));
@@ -1573,9 +1573,9 @@ const boxes=[],chars=[],validPts=[];
 let players=[],views=[];
 let active=false,running=false,paused=false,ended=false,mode=1,locked=false,lockFailed=false,everLocked=false;
 let raf=0,last=0,timeNow=0,menuT=0,SW=0,SHh=0,boardT=0,mouseFire=false;
-const net={socket:null,room:null,host:false,online:false,id:null,name:'Fred',remotes:new Map(),sendT:0,roster:[]};
+const net={socket:null,room:null,host:false,online:false,id:null,name:'',remotes:new Map(),sendT:0,roster:[]};
 function netStatus(s){const e=$('shNetStatus');if(e)e.textContent=s;}
-function netEmit(event,data){if(net.socket&&net.socket.connected)net.socket.emit(event,data);}
+function netEmit(event,data){if(['create-room','join-room','quick-join','start-match'].includes(event)&&!localPlayerName())return;if(net.socket&&net.socket.connected)net.socket.emit(event,data);}
 function netFindChar(id){if(net.id===id)return players[0]||null;return net.remotes.get(id)||null;}
 
 const cfg={bots:5,diff:'normal',limit:15};
@@ -2326,7 +2326,7 @@ function showRoundKit(ms,choose=true,local=false){
  panel.appendChild(inner);pane.appendChild(panel);const deadline=performance.now()+ms;
  const tick=()=>{const el=$('kitSeconds');if(!el){clearInterval(kitTimer);return;}const left=Math.max(0,Math.ceil((deadline-performance.now())/1000));el.textContent=left;if(left===0&&local)done();};kitTimer=setInterval(tick,100);tick();
 }
-function localPlayerName(){return ($('shPlayerName').value||'Fred').trim().slice(0,18)||'Fred';}
+function localPlayerName(){return (window.fredPlayerName||$('shPlayerName').value).trim().slice(0,18);}
 function applyRemoteState(s){
  if(!net.online||!s||s.id===net.id||typeof s.id!=='string')return;
  if(s.round!=null&&s.round!==net.roundNumber)return;
@@ -2386,7 +2386,7 @@ function leaveOnlineRoom(){
 // ===== Match-beheer =====
 function lockPointer(){if(pad()||matchMedia("(pointer:coarse)").matches){lockFailed=true;setPause(false);return;}try{const r=cvs.requestPointerLock&&cvs.requestPointerLock();if(r&&r.catch)r.catch(()=>{if(!everLocked){lockFailed=true;setPause(false);}});}catch(e){if(!everLocked){lockFailed=true;setPause(false);}}}
 function setPause(p){paused=p&&running&&!ended;$('shPause').style.display=paused?'flex':'none';if(paused){mouseFire=false;players.forEach(c=>{c.scopeHold=false;});}}
-function startMatch(m){
+function startMatch(m){if(!localPlayerName())return;
  try{startMatchImpl(m);}catch(e){showMenu();reportShooterError(e,"Startfout");}
 }
 function startMatchImpl(m){
@@ -2399,7 +2399,7 @@ function startMatchImpl(m){
  fxList.forEach(f=>scene.remove(f.o));fxList.length=0;tracers.forEach(t=>scene.remove(t.m));tracers.length=0;
  $('shFeed').innerHTML='';
  const np=m===2?2:1;
- for(let i=0;i<np;i++){const c=newChar(i?'Speler 2':'Speler 1',true,i,i?0x2fb85a:0x2f7de1);c.kit=selectedKit();c.w=c.kit[0];players.push(c);chars.push(c);}
+ for(let i=0;i<np;i++){const c=newChar(i?'Speler 2':localPlayerName(),true,i,i?0x2fb85a:0x2f7de1);c.kit=selectedKit();c.w=c.kit[0];players.push(c);chars.push(c);}
  for(let i=0;i<cfg.bots;i++)chars.push(newChar(NAMES[i%NAMES.length]+(i>=NAMES.length?' '+(i+1):''),false,-1,BOTCOLS[i%BOTCOLS.length]));
  chars.forEach(c=>{c.alive=false;spawn(c);});
  buildViews();
@@ -2684,5 +2684,20 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 })();
 </script>
 <script>document.querySelector('[data-tab="krillion"]').addEventListener("click",()=>{const f=document.getElementById("krillFrame");if(!f.getAttribute("src"))f.src="/krillion.html";});</script>
-<script src="mobile-controls.js"></script><script src="launcher.js"></script></body>
+<script>
+(()=>{
+ window.fredPlayerName='';
+ const d=document.createElement('dialog');d.style.cssText='max-width:90vw;width:340px;padding:24px;border:1px solid #42c8ff;border-radius:16px;background:#101d33;color:white';
+ d.innerHTML='<form><h2>Jouw spelersnaam</h2><p>Vul je naam in om te spelen.</p><input required maxlength="18" placeholder="Jouw naam" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px"><p><button type="submit">Verder</button> <button type="button" data-cancel>Annuleren</button></p></form>';
+ document.body.append(d);const field=d.querySelector('input');let pending=null;
+ function sync(doc){for(const el of doc.querySelectorAll('#shPlayerName,#nick,.fredSideRoom input[placeholder="Naam"]')){el.value=window.fredPlayerName;el.readOnly=true;}}
+ function syncAll(){sync(document);for(const f of document.querySelectorAll('#gunsimFrame,#krillFrame')){try{if(f.contentDocument)sync(f.contentDocument);}catch{}}}
+ function ask(b){pending=b;if(!d.open)d.showModal();field.focus();}
+ document.addEventListener('click',e=>{const b=e.target.closest?.('.tabbtn[data-tab]');if(!b||b.dataset.tab==='launcher')return;if(!window.fredPlayerName){e.preventDefault();e.stopImmediatePropagation();ask(b);}else syncAll();},true);
+ d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const n=field.value.trim();if(!n){field.setCustomValidity('Vul een naam in.');field.reportValidity();return;}window.fredPlayerName=n;syncAll();d.close();const b=pending;pending=null;b?.click();});
+ field.addEventListener('input',()=>field.setCustomValidity(''));d.querySelector('[data-cancel]').onclick=()=>{pending=null;d.close();};
+ for(const f of document.querySelectorAll('#gunsimFrame,#krillFrame'))f.addEventListener('load',syncAll);
+ new MutationObserver(()=>{if(window.fredPlayerName)syncAll();}).observe(document.body,{childList:true,subtree:true});
+})();
+</script><script src="mobile-controls.js"></script><script src="launcher.js"></script></body>
 </html>
