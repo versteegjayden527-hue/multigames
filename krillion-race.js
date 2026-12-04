@@ -6,6 +6,8 @@ const {find: findExtra} = require('./krillion-extra.cjs');
 module.exports = function(io, options = {}) {
   const n = io.of('/krillion'), rooms = new Map();
   const roundMs = options.roundMs ?? 25000, transitionMs = options.transitionMs ?? 8000, openingMs = options.openingMs ?? 100;
+  // Reserve time for the longest dive, landing reveal and the full scoreboard window.
+  const animationBudgetMs = options.animationBudgetMs ?? 5000;
   const validMode = mode => typeof mode === 'string' && Object.hasOwn(packs, mode) && Array.isArray(packs[mode]);
   const reply = (ack, result) => { if(typeof ack === 'function') ack(result); };
   const current = s => rooms.get(s.data.code);
@@ -36,7 +38,7 @@ module.exports = function(io, options = {}) {
       r.revision=0;r.votes=new Set();r.deadline=Date.now()+roundMs;state(r);
       n.to(r.code).emit('question',{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,deadline:r.deadline,remainingMs:Math.max(0,r.deadline-Date.now()),revision:r.revision,matchId:r.matchId});
       r.timer=setTimeout(()=>next(r),roundMs);
-    },r.i<0?openingMs:transitionMs);
+    },r.i<0?openingMs:animationBudgetMs+transitionMs);
   }
   function join(s,r,name,adultConsent=false){s.data.code=r.code;s.join(r.code);r.players.set(s.id,{id:s.id,name:String(name).trim().slice(0,20),depth:0,done:false,adultConsent:adultConsent===true,adminConsent:false,answers:[]});}
   n.on('connection',s=>{

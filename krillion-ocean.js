@@ -2,7 +2,6 @@
 function createDiveScene(canvas, counter, tierName) {
   const ctx = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const SETTLE_MS = 2800;
   const bands = [[10,'#e1edf4'],[30,'#80e8c6'],[60,'#83caff'],[85,'#d7adff'],[100,'#ffda79']];
   const rows = ['..............pp..p','.............p...p','...........pp..pp','......rrrrppppp','....rppphhhpppr','...rpphhhpppwbr','...rpppppppppr','....rrppprrrr','......rpppr','.......rppr','......rpppr','....rrpppr','...rppprr','..prrr'];
   function makeSprite(colors, pixels=rows){const sprite=document.createElement('canvas');sprite.width=19;sprite.height=16;const ink=sprite.getContext('2d');pixels.forEach((row,y)=>[...row].forEach((pixel,x)=>{if(colors[pixel]){ink.fillStyle=colors[pixel];ink.fillRect(x,y,1,1);}}));return sprite;}
@@ -13,7 +12,7 @@ function createDiveScene(canvas, counter, tierName) {
   const toySprite=makeSprite({p:'#ba66de',r:'#69378c',h:'#e6b5fb'},toyRows);
   const goldToySprite=makeSprite({p:'#ffcc37',r:'#a66a15',h:'#fff1a0'},toyRows);
   let adult=false, golden=false;
-  function duration(points){return points===100?1550:points===85?1850:SETTLE_MS;}
+  function duration(points){return ({0:600,10:3000,30:3150,60:3300,85:3500,100:3750}[points]??3000);}
   function drawRush(raw,points){
     const strength=Math.sin(Math.PI*clamp(raw,0,1))*(points===100?.93:.72);
     if(strength<=0)return;
