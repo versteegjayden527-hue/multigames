@@ -221,7 +221,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
   #start>.fredSideRoom {position:static!important;box-sizing:border-box;width:100%!important;max-width:540px;max-height:none!important;margin:10px auto 0}
   .fredSideRoom input,.fredSideRoom select{box-sizing:border-box;width:min(100%,126px);margin:3px;font-size:16px}
   .fredSideRoom button{font-size:13px;min-height:44px;padding:5px 9px;margin:2px}
-  }</style></head>
+  }</style><style>.shHubNav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.shHubNav button,#shHubContent button{background:#263c59;color:white;border:1px solid #7994b8;padding:8px;margin:3px}#shHubContent{background:#101b2b;padding:10px;border-radius:8px}#shHubContent[hidden]{display:none}.hubArt{max-width:180px;margin:auto}.hubArt svg{width:100%}</style></head>
 <body>
 <header id="nav">
   <div class="brand"><span class="dice-logo" aria-hidden="true"></span><span class="brand-name">FRED'S MADNESS</span></div>
@@ -328,7 +328,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
     <label>Moeilijkheid <select id="shDiff"><option value="easy">Makkelijk</option><option value="normal" selected>Normaal</option><option value="hard">Moeilijk</option></select></label>
     <label>Arena <select id="shMap"><option value="duel">Duel Core</option><option value="yard">Container Yard</option><option value="towers">Twin Towers</option><option value="neon">Neon Pit</option><option value="temple">Temple Ruins</option><option value="castle">Castle Court</option></select></label><label>1 · Primary<select id="shLoadout"><option value="2">Rifle</option><option value="1">SMG</option><option value="3">Shotgun</option><option value="4">Sniper</option></select></label><label>2 · Secondary<select id="shSecondary"><option value="0">Pistol</option><option value="5">Revolver</option></select></label><label>3 · Melee<select id="shMelee"><option value="6">Knife</option><option value="7">Bat</option><option value="10">Scythe</option></select></label><label>4 · Utility<select id="shUtility"><option value="8">Medkit</option><option value="9">Shield</option><option value="11">War Horn</option></select></label><label>Online teams<select id="shTeam"><option value="1">1v1</option><option value="2">2v2</option><option value="3">3v3</option></select></label><input id="shLimit" type="hidden" value="5">
    </div>
-   <div class="shBtns"><button id="shTraining" type="button">TRAINING · alle wapens gratis testen</button><button id="shStart1">🎯 SINGLEPLAYER (tegen bots)</button><button id="shStart2">👥 SPLITSCREEN (2 spelers)</button></div>
+   <div class="shHubNav"><button id="shArmory">Wapens & skins</button><button id="shShop">Winkel</button><button id="shTasks">Taken</button><button id="shEmotes">Emotes</button></div><div id="shHubContent" hidden></div><div class="shBtns"><button id="shTraining" type="button">TRAINING · alle wapens gratis testen</button><button id="shStart1">🎯 SINGLEPLAYER (tegen bots)</button><button id="shStart2">👥 SPLITSCREEN (2 spelers)</button></div>
    <div class="shNet">
     <b>🌐 ONLINE MULTIPLAYER · MAX. 6 SPELERS</b>
     <div class="shNetRow"><input id="shPlayerName" maxlength="18" placeholder="Jouw spelersnaam" value="Fred"><button id="shCreatePrivate">🔒 Privékamer maken</button></div>
@@ -1560,8 +1560,8 @@ const PREF=[14,10,18,6,40,14];
 const NAMES=['Fred','Kees','Sanne','Daan','Lotte','Bram','Noor','Sem','Fenna','Jip','Mees','Lieke','Tim','Roos'];
 const BOTCOLS=[0xd9402f,0xd98a2f,0xb04bd0,0xd0c02f,0x2fc4c4,0xd02f8a];
 const KM1={f:'KeyW',b:'KeyS',l:'KeyA',r:'KeyD',j:'Space',c:'KeyC',s:'ShiftLeft',reload:'KeyR',scope:'KeyZ',quickMelee:'KeyQ',quickUtility:'KeyE',ability:'KeyF'};
-const shDefaults={staticCross:0,crossColor:0,hideHud:0,damageNums:100,invertX:0,invertY:0,horizontal:100,vertical:100,cameraShake:100,crossGap:5,crossLength:9,crossWidth:2,crossOpacity:100,crossDot:100,volume:35,fov:72,mouse:100,touch:100,pad:100,scope:100,assist:35,size:100,left:false,keys:{...KM1},padKeys:{fire:7,jump:0,crouch:1,sprint:5,scope:6,reload:2,cycle:4,melee:14,utility:15,ability:3,flyUp:12,flyDown:13},order:['Fire','Space','ShiftLeft','Slide','KeyR','KeyZ','Cycle','KeyQ','KeyE','KeyF']};
-const shLimits={staticCross:[0,100],crossColor:[0,4],hideHud:[0,100],damageNums:[0,100],invertX:[0,100],invertY:[0,100],horizontal:[25,250],vertical:[25,250],cameraShake:[0,100],crossGap:[0,20],crossLength:[2,25],crossWidth:[1,6],crossOpacity:[10,100],crossDot:[0,100],volume:[0,100],fov:[55,100],mouse:[25,250],touch:[25,250],pad:[25,250],scope:[25,150],assist:[0,60],size:[75,125]};
+const shDefaults={crossTop:100,crossBottom:100,crossLeft:100,crossRight:100,quality:100,staticCross:0,crossColor:0,hideHud:0,damageNums:100,invertX:0,invertY:0,horizontal:100,vertical:100,cameraShake:100,crossGap:5,crossLength:9,crossWidth:2,crossOpacity:100,crossDot:100,volume:35,fov:72,mouse:100,touch:100,pad:100,scope:100,assist:35,size:100,left:false,keys:{...KM1},padKeys:{fire:7,jump:0,crouch:1,sprint:5,scope:6,reload:2,cycle:4,melee:14,utility:15,ability:3,flyUp:12,flyDown:13},order:['Fire','Space','ShiftLeft','Slide','KeyR','KeyZ','Cycle','KeyQ','KeyE','KeyF']};
+const shLimits={crossTop:[0,100],crossBottom:[0,100],crossLeft:[0,100],crossRight:[0,100],quality:[50,150],staticCross:[0,100],crossColor:[0,4],hideHud:[0,100],damageNums:[0,100],invertX:[0,100],invertY:[0,100],horizontal:[25,250],vertical:[25,250],cameraShake:[0,100],crossGap:[0,20],crossLength:[2,25],crossWidth:[1,6],crossOpacity:[10,100],crossDot:[0,100],volume:[0,100],fov:[55,100],mouse:[25,250],touch:[25,250],pad:[25,250],scope:[25,150],assist:[0,60],size:[75,125]};
 const shKeyOptions=[...'ABCDEFGHIJKLMNOPQRSTUWXYZ'].map(x=>'Key'+x).concat(['Space','ShiftLeft','ControlLeft','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
 const cloneSettings=()=>JSON.parse(JSON.stringify(shDefaults));
 function loadShSettings(){const d=cloneSettings();try{const x=JSON.parse(localStorage.getItem('fredShooterSettingsV1')||'null');if(!x)return d;for(const [k,[a,b]] of Object.entries(shLimits)){if(typeof x[k]==='number'&&Number.isFinite(x[k]))d[k]=clamp(x[k],a,b);}d.left=x.left===true;for(const [k,allowed] of [['keys',shKeyOptions],['padKeys',Object.values(shDefaults.padKeys)]]){const v=x[k],names=Object.keys(d[k]);if(v&&names.every(n=>allowed.includes(v[n]))&&new Set(names.map(n=>v[n])).size===names.length)for(const n of names)d[k][n]=v[n];}if(Array.isArray(x.order)&&x.order.length===d.order.length&&new Set(x.order).size===d.order.length&&x.order.every(k=>d.order.includes(k)))d.order=x.order.slice();}catch{}return d;}
@@ -1569,7 +1569,7 @@ let shSettings=loadShSettings();Object.assign(KM1,shSettings.keys);
 window.FRED_SHOOTER_SETTINGS=()=>shSettings;
 function shSettingsOpen(){return !$('shSettings').hidden;}
 const shInputBlocked=()=>!!$('roundKit')||shSettingsOpen()||$('fredAdminOverlay')?.getAttribute('aria-hidden')==='false';
-function shSaveSettings(){Object.assign(KM1,shSettings.keys);if(master)master.gain.value=shSettings.volume/100;try{localStorage.setItem('fredShooterSettingsV1',JSON.stringify(shSettings));}catch{}window.dispatchEvent(new Event('fred-shooter-settings'));}
+function shSaveSettings(){if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,shSettings.quality/100));SW=SHh=0;}Object.assign(KM1,shSettings.keys);if(master)master.gain.value=shSettings.volume/100;try{localStorage.setItem('fredShooterSettingsV1',JSON.stringify(shSettings));}catch{}window.dispatchEvent(new Event('fred-shooter-settings'));}
 
 const KM2={f:'ArrowUp',b:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',j:'Slash',c:'ShiftRight',s:'Period',reload:'KeyO',scope:'KeyP',next:'KeyU',prev:'KeyY'};
 
@@ -1698,7 +1698,7 @@ function build(){
  renderer=new T.WebGLRenderer({canvas:cvs,antialias:true,preserveDrawingBuffer:false,powerPreference:"default"});
  cvs.addEventListener("webglcontextlost",e=>{e.preventDefault();reportShooterError(new Error("WebGL-context verloren"),"3D");});
  cvs.addEventListener("webglcontextrestored",()=>{SW=SHh=0;$("shRuntimeError")?.remove();});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,shSettings.quality/100));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=true;
  scene=new T.Scene();scene.background=new T.Color(0x77bceb);scene.fog=new T.Fog(0x77bceb,80,210);
  scene.add(new T.HemisphereLight(0xdcefff,0x6a6f58,1.05));
@@ -1736,7 +1736,7 @@ function build(){
 
 // ===== Modellen =====
 function buildGun(grp,i){for(let k=grp.children.length-1;k>=0;k--){const ch=grp.children[k];grp.remove(ch);if(ch.geometry)ch.geometry.dispose();}
- for(const p of GUNS[i].p){const m=new T.Mesh(new T.BoxGeometry(p[0],p[1],p[2]),matc(p[6]));m.position.set(p[3],p[4],p[5]);m.castShadow=true;grp.add(m);}if(i===10){const shape=new T.Shape();shape.moveTo(0,0);shape.quadraticCurveTo(.48,.25,.65,-.18);shape.quadraticCurveTo(.36,.03,.08,-.13);shape.closePath();const blade=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.045,bevelEnabled:false}),matc(0xb9e8ff));blade.position.set(0,0,-.78);grp.add(blade);}if(i===11){const bell=new T.Mesh(new T.CylinderGeometry(.19,.055,.42,24,1,true),matc(0xe5b34c));bell.rotation.x=-Math.PI/2;bell.position.z=-.34;grp.add(bell);}return GUNS[i].len;}
+ for(const p of GUNS[i].p){const m=new T.Mesh(new T.BoxGeometry(p[0],p[1],p[2]),matc(grp.userData.localSkin?skinColor(i,p[6]):p[6]));m.position.set(p[3],p[4],p[5]);m.castShadow=true;grp.add(m);}if(i===10){const shape=new T.Shape();shape.moveTo(0,0);shape.quadraticCurveTo(.48,.25,.65,-.18);shape.quadraticCurveTo(.36,.03,.08,-.13);shape.closePath();const blade=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.045,bevelEnabled:false}),matc(0xb9e8ff));blade.position.set(0,0,-.78);grp.add(blade);}if(i===11){const bell=new T.Mesh(new T.CylinderGeometry(.19,.055,.42,24,1,true),matc(0xe5b34c));bell.rotation.x=-Math.PI/2;bell.position.z=-.34;grp.add(bell);}return GUNS[i].len;}
 function flashMesh(){const f=new T.Mesh(new T.BoxGeometry(.16,.16,.12),new T.MeshBasicMaterial({color:0xffd36b}));f.visible=false;return f;}
 function makeVM(pi){const g=new T.Group(),gun=new T.Group(),arm=new T.Mesh(new T.BoxGeometry(.09,.09,.42),matc(pi?0x2fb85a:0x2f7de1)),flash=flashMesh();
  const support=new T.Mesh(new T.BoxGeometry(.105,.11,.44),matc(0xd9b49b));arm.material=matc(0xe4c3a6);g.add(gun);g.add(arm);g.add(support);g.add(flash);cam[pi].add(g);return {g,gun,arm,support,flash,len:-.5};}
@@ -1762,7 +1762,7 @@ function newChar(name,isPlayer,pi,color){
 function botWeapon(){const r=Math.random()*13;return r<1?0:r<4?1:r<8?2:r<10?3:r<12?4:5;}
 function setWeapon(c,i){if(c.isPlayer&&window.FRED_ADMIN?.shooters?.unlock)i=clamp(i,0,WEAPONS.length-1);c.w=i;c.chargeT=0;c.spinT=0;c.burstLeft=0;c.reloadT=0;c.cool=Math.max(c.cool,.35);c.scopeTog=false;
  const L=buildGun(c.model.gun,i),mg=c.model.gun.position;c.model.flash.position.set(mg.x,mg.y,mg.z+L);
- if(c.isPlayer){const vm=c.vm;vm.len=buildGun(vm.gun,i);setLayers(vm,c.pi);}}
+ if(c.isPlayer){const vm=c.vm;vm.gun.userData.localSkin=true;vm.len=buildGun(vm.gun,i);setLayers(vm,c.pi);}}
 const kitIds=['shLoadout','shSecondary','shMelee','shUtility'];
 function kitArt(i){
  const parts=GUNS[i].p, min=Math.min(...parts.map(p=>p[5]-p[2]/2)), max=Math.max(...parts.map(p=>p[5]+p[2]/2)), low=Math.min(...parts.map(p=>p[4]-p[1]/2)), high=Math.max(...parts.map(p=>p[4]+p[1]/2));
@@ -1772,6 +1772,19 @@ function kitArt(i){
  const icon={6:'M25 51l17-9 5 7-17 10z M45 40l55-22-12 17-39 14z',7:'M24 64l-7-7 76-43 7 11z',10:'M25 69l-6-5 61-52 4 5z M75 14Q96 2 114 23Q92 14 84 39z',11:'M20 42L96 16v48L20 50z'};
  return '<svg viewBox="0 0 120 78" aria-hidden="true">'+(icon[i]?`<path d="${icon[i]}" fill="${col(WEAPON_COLORS[i])}" stroke="#182338" stroke-width="2"/>`:rects)+(i===8?'<path d="M60 26v25M47 38h26" stroke="#f05b61" stroke-width="7"/>':'')+'</svg>';
 }
+const hubSkins=[['Standaard',null,0],['Goud',0xe8b638,30],['IJs',0x66dfff,20],['Neon',0xc44dff,25],['Robijn',0xe74455,25]];
+let hub={keys:25,owned:[0],skins:{},day:'',kills:0,matches:0,claimed:[]};try{const saved=JSON.parse(localStorage.getItem('fredShooterHubV1'));if(saved&&Array.isArray(saved.owned)&&saved.skins)hub={...hub,...saved};}catch{}
+function hubSave(){try{localStorage.setItem('fredShooterHubV1',JSON.stringify(hub));}catch{}}
+function hubDay(){const d=new Date().toLocaleDateString('en-CA');if(hub.day!==d){hub.day=d;hub.kills=0;hub.matches=0;hub.claimed=[];hubSave();}}
+function skinColor(i,base){return hubSkins[hub.skins[i]||0]?.[1]??base;}
+let hubWeapon=2,hubTab='';
+function hubDraw(tab){hubDay();const host=$('shHubContent');if(hubTab===tab&&!host.hidden){host.hidden=true;hubTab='';return;}hubTab=tab;host.hidden=false;host.replaceChildren();const title=document.createElement('h3');title.textContent=tab+' · '+hub.keys+' sleutels';host.append(title);const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;host.append(b);};const refresh=()=>{hubTab='';hubDraw(tab);};
+if(tab==='Wapens'){const sel=document.createElement('select');WEAPONS.forEach((w,i)=>sel.add(new Option(w.n,i)));sel.value=hubWeapon;sel.onchange=()=>{hubWeapon=+sel.value;refresh();};host.append(sel);const art=document.createElement('div');art.className='hubArt';art.innerHTML=kitArt(hubWeapon);host.append(art);for(const [i,[name,color,cost]] of hubSkins.entries())if(hub.owned.includes(i))button(name+(hub.skins[hubWeapon]===i?' ✓':''),()=>{hub.skins[hubWeapon]=i;hubSave();refresh();});}
+if(tab==='Winkel')for(const [i,[name,color,cost]] of hubSkins.entries())button(name+' · '+(hub.owned.includes(i)?'In bezit':cost+' sleutels'),()=>{if(!hub.owned.includes(i)&&hub.keys>=cost){hub.keys-=cost;hub.owned.push(i);hubSave();refresh();}});
+if(tab==='Taken')for(const [id,label,done,reward] of [['kills','5 eliminaties',hub.kills>=5,10],['matches','1 offline wedstrijd',hub.matches>=1,5],['login','Dagelijkse login',true,3]])button(label+' · '+(hub.claimed.includes(id)?'Geclaimd':done?'Claim '+reward:'Nog niet klaar'),()=>{if(done&&!hub.claimed.includes(id)){hub.claimed.push(id);hub.keys+=reward;hubSave();refresh();}});
+if(tab==='Emotes')for(const [name,id] of [['Zwaaien',1],['Dans',2],['Draaien',3]])button(name,()=>{hubEmote=id;hubEmoteUntil=performance.now()+3000;});
+}
+let hubEmote=0,hubEmoteUntil=0;for(const [id,tab] of [['shArmory','Wapens'],['shShop','Winkel'],['shTasks','Taken'],['shEmotes','Emotes']])$(id).onclick=()=>hubDraw(tab);
 const KIT_DEFAULT=[2,0,6,8];
 kitIds.forEach((id,i)=>{const el=$(id);el.replaceChildren(...KIT_GROUPS[i].map(w=>new Option(WEAPONS[w].n,String(w))));el.value=String(KIT_DEFAULT[i]);el.closest('label').hidden=true;});
 function selectedKit(){return kitIds.map((id,i)=>{const v=Number($(id).value);return KIT_GROUPS[i].includes(v)?v:KIT_DEFAULT[i];});}
@@ -1993,7 +2006,7 @@ function nm(c){return '<b style="color:'+(c.isPlayer?(c.pi?'#6dff9a':'#7fb6ff'):
 function die(v,a,head){
  v.alive=false;v.deaths++;v.respawn=3;v.fall=0;v.scoped=false;v.scopeTog=v.scopeHold=false;v.target=null;
  const w=a?WEAPONS[a.w].n:'';
- if(a&&a!==v){a.kills++;if(a.isPlayer){a.hitT=.4;a.hitKill=true;say(a,(head?'HEADSHOT! ':'')+v.name+' uitgeschakeld',2);tickSnd(700,.2,.25);}
+ if(a&&a!==v){a.kills++;if(a.isPlayer&&!training&&!net.online){hubDay();hub.kills++;hubSave();}if(a.isPlayer){a.hitT=.4;a.hitKill=true;say(a,(head?'HEADSHOT! ':'')+v.name+' uitgeschakeld',2);tickSnd(700,.2,.25);}
   feed(nm(a)+' ['+w+(head?' · HEADSHOT':'')+'] '+nm(v));}
  else feed(nm(v)+' is dood');
  if(v.isPlayer)say(v,a&&a!==v?'Uitgeschakeld door '+a.name:'Je bent dood',3);
@@ -2185,7 +2198,7 @@ function hudUpdate(c,dt){
  const sc=!!W.scope&&c.zoomK>.85&&c.alive;
  v.scope.style.display=sc?'block':'none';
  if(sc){const d=Math.min(v.d.clientWidth,v.d.clientHeight)*.9;if(Math.abs(d-v.d0)>1){v.d0=d;v.scope.style.setProperty('--d',d+'px');}}
- v.cross.style.display=(sc||!c.alive)?'none':'block';v.cross.style.setProperty('--cl',shSettings.crossLength+'px');v.cross.style.setProperty('--cw',shSettings.crossWidth+'px');v.cross.style.setProperty('--co',shSettings.crossOpacity/100);v.cross.style.setProperty('--cd',shSettings.crossDot/100);v.cross.style.setProperty('--cc',['#fff','#ff4b45','#7dff5e','#5ddfff','#ffd44c'][shSettings.crossColor]||'#fff');v.d.classList.toggle('sh-hide-hud',!!shSettings.hideHud);
+ for(const [cls,key] of [['t','crossTop'],['b','crossBottom'],['l','crossLeft'],['r','crossRight']])v.cross.querySelector('.'+cls).style.display=shSettings[key]?'block':'none';v.cross.style.display=(sc||!c.alive)?'none':'block';v.cross.style.setProperty('--cl',shSettings.crossLength+'px');v.cross.style.setProperty('--cw',shSettings.crossWidth+'px');v.cross.style.setProperty('--co',shSettings.crossOpacity/100);v.cross.style.setProperty('--cd',shSettings.crossDot/100);v.cross.style.setProperty('--cc',['#fff','#ff4b45','#7dff5e','#5ddfff','#ffd44c'][shSettings.crossColor]||'#fff');v.d.classList.toggle('sh-hide-hud',!!shSettings.hideHud);
  if(!sc&&c.alive){const fr=cam[c.pi].fov*Math.PI/180,tg=shSettings.crossGap+(shSettings.staticCross?0:spreadOf(c)*v.d.clientHeight/fr);v.gap+=(tg-v.gap)*Math.min(1,20*dt);v.cross.style.setProperty('--g',v.gap.toFixed(1)+'px');}
  v.hit.style.opacity=c.hitT>0?Math.min(1,c.hitT/.15):0;v.hit.className='shHit'+((c.hitHead||c.hitKill)?' red':'');
  v.vig.style.opacity=c.alive?c.dmgFlash:.6;
@@ -2218,7 +2231,7 @@ function render(dt){
  if(W<2||H<2)return;
  if(W!==SW||H!==SHh){SW=W;SHh=H;renderer.setSize(W,H,false);}
  renderer.shadowMap.needsUpdate=true;
- if(!running||!players.length){menuT+=dt;const a=menuT*.15;orbitCam.aspect=W/H;orbitCam.updateProjectionMatrix();orbitCam.position.set(Math.cos(a)*15,7,Math.sin(a)*15);orbitCam.lookAt(0,2,0);if(lobbyAvatar)lobbyAvatar.rotation.y=menuT*.25;
+ if(!running||!players.length){menuT+=dt;const a=menuT*.15;orbitCam.aspect=W/H;orbitCam.updateProjectionMatrix();orbitCam.position.set(Math.cos(a)*15,7,Math.sin(a)*15);orbitCam.lookAt(0,2,0);if(lobbyAvatar){const em=performance.now()<hubEmoteUntil?hubEmote:0;lobbyAvatar.rotation.y=menuT*(em===3?4:.25);lobbyAvatar.position.y=.43+(em===2?Math.abs(Math.sin(menuT*8))*.3:0);if(lobbyAvatar.children[5])lobbyAvatar.children[5].rotation.z=em===1?2+Math.sin(menuT*10)*.4:em===2?Math.sin(menuT*8):0;}
   renderer.setScissorTest(false);renderer.setViewport(0,0,W,H);renderer.render(lobbyScene||scene,orbitCam);return;}
  if(players.length===1)renderView(0,0,0,W,H,dt);
  else{const hw=Math.floor(W/2);renderView(0,0,0,hw,H,dt);renderView(1,hw,0,W-hw,H,dt);}
@@ -2373,7 +2386,7 @@ function startMatchImpl(m){
  showRoundKit(20000,true,true);
 }
 function showMenu(){clearArenaProjectiles();training=false;closeRoundKit();$('shRuntimeError')?.remove();if(net.room)leaveOnlineRoom();running=false;ended=false;players=[];setPause(false);$('shEnd').style.display='none';$('shMenu').style.display='flex';$('shViews').innerHTML='';$('shDivider').style.display='none';$('shBoard').innerHTML='';try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}}
-function endMatch(w){if(training)return;closeRoundKit();ended=true;mouseFire=false;
+function endMatch(w){if(training)return;if(!net.online&&!ended){hubDay();hub.matches++;hubSave();}closeRoundKit();ended=true;mouseFire=false;
  const arr=[...chars].sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths);
  $('shEndTitle').textContent=(w.isPlayer?'🏆 ':'💀 ')+w.name+' wint!';
  $('shEndTable').innerHTML='<tr><th>#</th><th>Naam</th><th>Kills</th><th>Dood</th></tr>'+arr.map((c,i)=>'<tr'+(c.isPlayer?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+c.name+'</td><td>'+c.kills+'</td><td>'+c.deaths+'</td></tr>').join('');
@@ -2406,8 +2419,8 @@ window.addEventListener('fred-admin-open',shClearInputs);window.addEventListener
 function shSelect(parent,label,values,current,onChange){const row=document.createElement('label'),name=document.createElement('span'),sel=document.createElement('select');name.textContent=label;sel.setAttribute('aria-label',label);for(const [v,t] of values){const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o);}sel.value=current;sel.onchange=()=>onChange(sel.value);row.append(name,sel);parent.append(row);}
 function shSwap(obj,key,value){const other=Object.keys(obj).find(k=>obj[k]===value);if(other&&other!==key)obj[other]=obj[key];obj[key]=value;shClearInputs();shSaveSettings();shRenderSettings();}
 function shRenderSettings(){
- const sl=$('shSettingsSliders');sl.replaceChildren();for(const [k,label] of Object.entries({volume:'Hoofdvolume',horizontal:'Horizontale gevoeligheid',vertical:'Verticale gevoeligheid',cameraShake:'Camera recoil',fov:'Gezichtsveld (FOV)',crossGap:'Vizier afstand',crossLength:'Vizier lengte',crossWidth:'Vizier dikte',crossOpacity:'Vizier transparantie (dekking)',crossDot:'Vizier middenpunt',mouse:'Muis',touch:'Telefoon',pad:'Controller',scope:'Scope-gevoeligheid',assist:'Mobiele aimassist',size:'Grootte mobiele knoppen'})){const r=document.createElement('label');r.className='settingsRow';const n=document.createElement('span'),i=document.createElement('input'),o=document.createElement('output');n.textContent=label;i.type='range';i.min=shLimits[k][0];i.max=shLimits[k][1];i.step=['crossGap','crossLength','crossWidth','fov'].includes(k)?1:5;i.value=shSettings[k];i.setAttribute('aria-label',label);const unit=k==='fov'?'°':k==='crossGap'||k==='crossLength'||k==='crossWidth'?' px':'%';o.textContent=i.value+unit;i.oninput=()=>{shSettings[k]=+i.value;o.textContent=i.value+unit;shSaveSettings();};r.append(n,i,o);sl.append(r);}
- for(const [k,label] of Object.entries({staticCross:'Statisch vizier',hideHud:'Verberg HUD',damageNums:'Schadecijfers',invertX:'Omgekeerde X',invertY:'Omgekeerde Y'})){const r=document.createElement('label');r.className='settingsRow';const n=document.createElement('span'),i=document.createElement('input');n.textContent=label;i.type='checkbox';i.checked=!!shSettings[k];i.onchange=()=>{shSettings[k]=i.checked?100:0;shSaveSettings();};r.append(n,i);sl.append(r);}shSelect(sl,'Vizierkleur',[[0,'Wit'],[1,'Rood'],[2,'Groen'],[3,'Cyaan'],[4,'Geel']],shSettings.crossColor,v=>{shSettings.crossColor=+v;shSaveSettings();});
+ const sl=$('shSettingsSliders');sl.replaceChildren();for(const [k,label] of Object.entries({quality:'Renderkwaliteit',volume:'Hoofdvolume',horizontal:'Horizontale gevoeligheid',vertical:'Verticale gevoeligheid',cameraShake:'Camera recoil',fov:'Gezichtsveld (FOV)',crossGap:'Vizier afstand',crossLength:'Vizier lengte',crossWidth:'Vizier dikte',crossOpacity:'Vizier transparantie (dekking)',crossDot:'Vizier middenpunt',mouse:'Muis',touch:'Telefoon',pad:'Controller',scope:'Scope-gevoeligheid',assist:'Mobiele aimassist',size:'Grootte mobiele knoppen'})){const r=document.createElement('label');r.className='settingsRow';const n=document.createElement('span'),i=document.createElement('input'),o=document.createElement('output');n.textContent=label;i.type='range';i.min=shLimits[k][0];i.max=shLimits[k][1];i.step=['crossGap','crossLength','crossWidth','fov'].includes(k)?1:5;i.value=shSettings[k];i.setAttribute('aria-label',label);const unit=k==='fov'?'°':k==='crossGap'||k==='crossLength'||k==='crossWidth'?' px':'%';o.textContent=i.value+unit;i.oninput=()=>{shSettings[k]=+i.value;o.textContent=i.value+unit;shSaveSettings();};r.append(n,i,o);sl.append(r);}
+ for(const [k,label] of Object.entries({crossTop:'Vizier boven',crossBottom:'Vizier onder',crossLeft:'Vizier links',crossRight:'Vizier rechts',staticCross:'Statisch vizier',hideHud:'Verberg HUD',damageNums:'Schadecijfers',invertX:'Omgekeerde X',invertY:'Omgekeerde Y'})){const r=document.createElement('label');r.className='settingsRow';const n=document.createElement('span'),i=document.createElement('input');n.textContent=label;i.type='checkbox';i.checked=!!shSettings[k];i.onchange=()=>{shSettings[k]=i.checked?100:0;shSaveSettings();};r.append(n,i);sl.append(r);}shSelect(sl,'Vizierkleur',[[0,'Wit'],[1,'Rood'],[2,'Groen'],[3,'Cyaan'],[4,'Geel']],shSettings.crossColor,v=>{shSettings.crossColor=+v;shSaveSettings();});
  const lay=$('shSettingsLayout');lay.replaceChildren();for(const code of shDefaults.order)shSelect(lay,shMobileLabels[code],shDefaults.order.map((_,i)=>[i,'Vak '+(i+1)]),shSettings.order.indexOf(code),v=>{const a=shSettings.order.indexOf(code),b=+v;[shSettings.order[a],shSettings.order[b]]=[shSettings.order[b],shSettings.order[a]];shSaveSettings();shRenderSettings();});
  const keys=$('shSettingsKeys');keys.replaceChildren();for(const k in shLabels)shSelect(keys,shLabels[k],shKeyOptions.map(x=>[x,x.replace(/^Key/,'').replace('Left',' links')]),shSettings.keys[k],v=>shSwap(shSettings.keys,k,v));
  const pads=$('shSettingsPad');pads.replaceChildren();for(const k in shPadLabels)shSelect(pads,shPadLabels[k],Object.entries(shPadNames),shSettings.padKeys[k],v=>shSwap(shSettings.padKeys,k,+v));$('shSettingsLeft').checked=shSettings.left;
