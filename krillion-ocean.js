@@ -38,6 +38,8 @@ function createDiveScene(canvas, counter, tierName) {
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const ease=n=>n*n*(3-2*n);
   const wrap=(v,m)=>((v%m)+m)%m;
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const mixColor=(from,to,t)=>'rgb('+from.map((v,i)=>Math.round(mix(v,to[i],t))).join(',')+')';
   function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(draw);}
   function resize(){
     w=Math.max(1,canvas.clientWidth);h=Math.max(1,canvas.clientHeight);
@@ -66,16 +68,30 @@ function createDiveScene(canvas, counter, tierName) {
     const t=still?0:now/1000, anchor=h*.49;
     const scale=clamp(h/260,1.15,3.8);
     const surface=h*.17-shown*scale;
-    const shade=Math.min(.73,shown/5200);
-    const tint=arr=>'rgb('+arr.map(v=>Math.round(v*(1-shade))).join(',')+')';
+    const depthShade=clamp(shown/2600,0,1);
+    const abyssShade=Math.pow(depthShade,1.45);
     const bg=ctx.createLinearGradient(0,0,0,h);
-    bg.addColorStop(0,tint([25,65,91]));bg.addColorStop(.65,tint([29,77,105]));bg.addColorStop(1,tint([23,62,86]));
+    bg.addColorStop(0,mixColor([92,166,196],[4,10,18],abyssShade*.92));
+    bg.addColorStop(.28,mixColor([54,122,161],[3,11,22],abyssShade*.96));
+    bg.addColorStop(.7,mixColor([25,78,112],[2,9,20],abyssShade));
+    bg.addColorStop(1,mixColor([14,48,73],[1,6,14],Math.min(1,abyssShade*1.1)));
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-    // Two subdued horizontal bands, like the footage, not a neon gradient.
-    for(let n=0;n<3;n++){ctx.fillStyle=n%2?'#071e3420':'#b4e8f20a';ctx.fillRect(0,wrap(n*h*.32-shown*scale*.3,h),w,h*.13);}
+    const waterShadow=ctx.createLinearGradient(0,0,0,h);
+    waterShadow.addColorStop(0,'rgba(0,10,24,'+(0.06+abyssShade*0.24)+')');
+    waterShadow.addColorStop(.55,'rgba(0,8,22,'+(0.14+abyssShade*0.34)+')');
+    waterShadow.addColorStop(1,'rgba(0,4,16,'+(0.26+abyssShade*0.50)+')');
+    ctx.fillStyle=waterShadow;ctx.fillRect(0,0,w,h);
+    // Two subdued horizontal bands, like the footage, with stronger darkness at depth.
+    for(let n=0;n<3;n++){
+      ctx.fillStyle=n%2
+        ? 'rgba(4,18,34,'+(0.12+abyssShade*0.14)+')'
+        : 'rgba(146,210,222,'+(0.05*(1-depthShade))+')';
+      ctx.fillRect(0,wrap(n*h*.32-shown*scale*.3,h),w,h*.13);
+    }
     if(surface>-5){
       const sky=ctx.createLinearGradient(0,0,0,Math.max(1,surface));
-      sky.addColorStop(0,'#e1eff1');sky.addColorStop(1,'#b8d5df');
+      sky.addColorStop(0,mixColor([225,239,241],[35,55,70],abyssShade*.78));
+      sky.addColorStop(1,mixColor([184,213,223],[16,31,44],abyssShade*.88));
       ctx.fillStyle=sky;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);
       for(let x=w;x>=-8;x-=8)ctx.lineTo(x,surface+2.3*Math.sin(x/90+t*.65));
       ctx.closePath();ctx.fill();
@@ -93,15 +109,23 @@ function createDiveScene(canvas, counter, tierName) {
       const x=wrap(n*173+dir*t*(5+n%4),w+40)-20;
       const y=wrap(n*127-shown*scale*.27,h+60)-30;
       if(y<surface+14)continue;
-      ctx.fillStyle=n%3?'#071f3460':'#102b4390';fish(x,y,s,dir);
+      ctx.fillStyle=n%3
+        ? 'rgba(7,31,52,'+(0.20+abyssShade*0.36)+')'
+        : 'rgba(16,43,67,'+(0.32+abyssShade*0.38)+')';
+      fish(x,y,s,dir);
     }
     for(let n=0;n<55;n++){
       const x=wrap(n*181+Math.sin(t*.4+n)*6,w+12);
       const y=wrap(n*97-t*(3+n%4)-shown*scale*.5,h+20)-10;
       if(y<surface+8)continue;
-      ctx.fillStyle='#b9e8ef25';ctx.fillRect(Math.round(x),Math.round(y),1.5,1.5);
-      if(n%9===0)bubble(x,y,1.5,.16);
+      ctx.fillStyle='rgba(185,232,239,'+(0.14*(1-depthShade)+0.04)+')';ctx.fillRect(Math.round(x),Math.round(y),1.5,1.5);
+      if(n%9===0)bubble(x,y,1.5,0.10*(1-depthShade)+0.04);
     }
+    const abyssVignette=ctx.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.16,w*.5,h*.55,Math.max(w,h)*.82);
+    abyssVignette.addColorStop(0,'rgba(0,0,0,0)');
+    abyssVignette.addColorStop(.66,'rgba(0,0,0,'+(abyssShade*0.16)+')');
+    abyssVignette.addColorStop(1,'rgba(0,0,0,'+(0.12+abyssShade*0.46)+')');
+    ctx.fillStyle=abyssVignette;ctx.fillRect(0,0,w,h);
     if(active){
       if(score>=85&&!ready&&!still)drawRush(raw,score);
       const phase=still?1:ease(clamp((now-turn)/680,0,1));
