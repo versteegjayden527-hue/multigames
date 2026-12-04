@@ -11,7 +11,7 @@ module.exports = function(io, options = {}) {
   const validAdmin = typeof options.validAdmin==='function'?options.validAdmin:()=>false;
   const allConsent = r => r.players.size>=2&&[...r.players.values()].every(p=>p.adminConsent===true);
   function state(r) {
-    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,phase:r.phase,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),...(r.phase==='transition'&&r.i>=0?{roundResult:{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,players:[...r.players.values()].map(p=>({name:p.name,depth:p.depth,answer:p.answers[r.i]}))}}:{}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent,answers})=>({id,name,depth,done,adminConsent:adminConsent===true,...(r.phase==='finished'?{answers}:{})}))});
+    n.to(r.code).emit('state', {code:r.code,host:r.host,mode:r.mode,adultPending:r.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent),phase:r.phase,adminAllowed:r.phase==='lobby'?allConsent(r):r.adminAllowed===true,practiceMatch:r.practiceMatch===true, ...(r.phase==='finished' ? {review:r.questions.map(q=>({q:q.q,nl:q.nl,top:Object.keys(q.a).find(key=>q.a[key]===100)}))} : {}),...(r.phase==='transition'&&r.i>=0?{roundResult:{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,players:[...r.players.values()].map(p=>({name:p.name,depth:p.depth,answer:p.answers[r.i]}))}}:{}),matchId:r.matchId,players:[...r.players.values()].map(({id,name,depth,done,adminConsent,adultConsent,answers})=>({id,name,depth,done,adultConsent:adultConsent===true,adminConsent:adminConsent===true,...(r.phase==='finished'?{answers}:{})}))});
   }
   function leave(s) {
     const r = current(s); if(!r)return;
@@ -40,15 +40,14 @@ module.exports = function(io, options = {}) {
   n.on('connection',s=>{
     s.on('create',(d,ack)=>{
       if(!validMode(d?.mode))return reply(ack,{error:'Invalid mode'});
-      if(d.mode==='18+'&&d.adultConsent!==true)return reply(ack,{error:'18+ confirmation required'});
+      if(d.mode==='18+')return reply(ack,{error:'18+ confirmation required'});
       leave(s);let code;do{code=require('crypto').randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));
-      const r={code,mode:d.mode,host:s.id,phase:'lobby',players:new Map(),i:-1,matchId:0};rooms.set(code,r);join(s,r,d.name,d.adultConsent);reply(ack,{ok:true});state(r);
+      const r={code,mode:d.mode,host:s.id,phase:'lobby',players:new Map(),i:-1,matchId:0};rooms.set(code,r);join(s,r,d.name,false);reply(ack,{ok:true});state(r);
     });
     s.on('join',(d,ack)=>{
       const r=rooms.get(String(d?.code||'').toUpperCase().trim());
       if(!r||r.phase!=='lobby'||(r.players.size>=8&&s.data.code!==r.code))return reply(ack,{error:'Room unavailable'});
-      if(r.mode==='18+'&&d?.adultConsent!==true)return reply(ack,{error:'18+ confirmation required'});
-      if(s.data.code!==r.code){leave(s);join(s,r,d.name,d.adultConsent);}
+      if(s.data.code!==r.code){leave(s);join(s,r,d.name,false);}
       reply(ack,{ok:true});state(r);
     });
     s.on('adminConsent',(d,ack)=>{const r=current(s),p=r?.players.get(s.id);if(!p||r.phase!=='lobby')return reply(ack,{error:'Only in the lobby'});p.adminConsent=d?.allowed===true;reply(ack,{ok:true});state(r);});
@@ -56,14 +55,20 @@ module.exports = function(io, options = {}) {
       const r=current(s),p=r?.players.get(s.id);
       if(!p||r.phase!=='lobby')return reply(ack,{error:'Only in the lobby'});
       if(r.mode==='18+'&&d?.allowed!==true)return reply(ack,{error:'Leave the 18+ room first'});
-      p.adultConsent=d?.allowed===true;reply(ack,{ok:true});
+      p.adultConsent=d?.allowed===true;reply(ack,{ok:true});state(r);
     });
     s.on('setMode',(d,ack)=>{
       const r=current(s);
       if(!r||r.phase!=='lobby'||r.host!==s.id)return reply(ack,{error:'Only the host can change mode in the lobby'});
       if(!validMode(d?.mode))return reply(ack,{error:'Invalid mode'});
-      if(d.mode==='18+'&&![...r.players.values()].every(p=>p.adultConsent))return reply(ack,{error:'All players must confirm 18+'});
+      if(d.mode==='18+')return reply(ack,{error:'All players must confirm 18+'});
       r.mode=d.mode;state(r);reply(ack,{ok:true,mode:r.mode});
+    });
+    s.on('adminAdult',(d,ack)=>{
+      const r=current(s);if(!r||r.phase!=='lobby'||!validAdmin(d?.token))return reply(ack,{error:'Admin only, in lobby'});
+      if(d.enabled===true){if(!validMode('18+'))return reply(ack,{error:'18+ unavailable'});if(r.mode!=='18+'){r.previousMode=r.mode;r.mode='18+';for(const p of r.players.values())p.adultConsent=false;}}
+      else if(r.mode==='18+'){r.mode=r.previousMode||'Classic';for(const p of r.players.values())p.adultConsent=false;}
+      state(r);reply(ack,{ok:true});
     });
     s.on('rematch',()=>{
       const r=current(s);if(!r||r.phase!=='finished')return;
