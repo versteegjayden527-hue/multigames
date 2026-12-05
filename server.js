@@ -22,7 +22,19 @@ const adminSessions = new Set();
 const krillAdminTokens = new Map();
 function revokeKrillAdmin(socket){ if(socket.data.krillAdminToken) krillAdminTokens.delete(socket.data.krillAdminToken); delete socket.data.krillAdminToken; }
 function validKrillAdmin(token){ if(typeof token!=="string"||token.length!==64)return false; const id=krillAdminTokens.get(token); const owner=id&&io.sockets.sockets.get(id); return !!(owner?.connected&&owner.data.isAdmin&&adminSessions.has(id)&&owner.data.krillAdminToken===token); }
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+// Only the new private owner credential is accepted; never expose it in static files.
+const ADMIN_PASSWORD = process.env.FRED_OWNER_PASSWORD || "";
+const ownerLoginAttempts = new Map();
+function revokeOwner(socket){
+  revokeKrillAdmin(socket);socket.data.isAdmin=false;socket.data.adminTools={};adminSessions.delete(socket.id);
+}
+function ownerLoginAllowed(socket){
+  const now=Date.now(),key=socket.handshake.address||"unknown";
+  for(const [k,v] of ownerLoginAttempts)if(v.until<=now)ownerLoginAttempts.delete(k);
+  let a=ownerLoginAttempts.get(key);
+  if(!a){if(ownerLoginAttempts.size>=10000)return false;a={count:0,until:now+60000};ownerLoginAttempts.set(key,a);}
+  if(a.count>=8)return false;a.count++;return true;
+}
 const COLORS = [0x2f7de1, 0xd9402f, 0x2fc4c4, 0xd98a2f];
 // Damage/rate limits are enforced by the server, never accepted from the client.
 // Weapon order must match WEAPONS in index.html.
@@ -167,11 +179,15 @@ io.on("connection", (socket) => {
 
   // Owner-only tools: password is checked on the server and never stored in the browser.
   socket.on("admin-login", (data = {}) => {
-    if (!ADMIN_PASSWORD) return socket.emit("admin-login-result", { ok: false, message: "Admin is nog niet ingesteld. Voeg ADMIN_PASSWORD toe bij Environment op je hosting." });
-    const supplied = Buffer.from(String(data.password || ""));
+    if (ADMIN_PASSWORD.length<16) return socket.emit("admin-login-result", { ok: false, message: "Eigenaarlogin is niet ingesteld. Stel FRED_OWNER_PASSWORD in (minimaal 16 tekens)." });
+    if (!ownerLoginAllowed(socket)) return socket.emit("admin-login-result", {ok:false,message:"Te veel pogingen. Probeer over een minuut opnieuw."});
+    const supplied = Buffer.from(typeof data?.password==="string"&&data.password.length<=1024?data.password:"");
     const expected = Buffer.from(ADMIN_PASSWORD);
     const valid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
-    if (!valid) {revokeKrillAdmin(socket);socket.data.isAdmin=false;socket.data.adminTools={};adminSessions.delete(socket.id);return socket.emit("admin-login-result", { ok: false, message: "Onjuist adminwachtwoord." });}
+    if (!valid) {revokeOwner(socket);return socket.emit("admin-login-result", { ok: false, message: "Onjuist eigenaarwachtwoord." });}
+    // One active owner session. A new successful login invalidates all older sessions and tokens.
+    for(const id of [...adminSessions])if(id!==socket.id){const previous=io.sockets.sockets.get(id);if(previous){revokeOwner(previous);previous.emit("admin-logout-result");}else adminSessions.delete(id);}
+    ownerLoginAttempts.delete(socket.handshake.address||"unknown");
     socket.data.isAdmin = true;
     socket.data.adminTools={};
     adminSessions.add(socket.id);
