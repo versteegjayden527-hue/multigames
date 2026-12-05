@@ -133,7 +133,7 @@ function createDiveScene(canvas, counter, tierName) {
       ctx.fillStyle=sky;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);
       for(let x=w;x>=-8;x-=8)ctx.lineTo(x,surface+2.3*Math.sin(x/90+t*.65));
       ctx.closePath();ctx.fill();
-      ctx.save();ctx.translate(Math.round(w*.29),Math.round(surface));
+      ctx.save();ctx.translate(Math.round(w*.29),Math.round(surface+Math.sin(t*1.4)*2));ctx.rotate(Math.sin(t*.8)*.025);
       const s=clamp(w/1000,.65,1.25);ctx.scale(s,s);
       ctx.fillStyle='#192d40';ctx.fillRect(-33,-9,65,5);ctx.fillRect(-26,-4,52,5);ctx.fillRect(-17,1,34,4);
       ctx.fillRect(-14,-18,23,9);ctx.fillRect(2,-40,2,23);
@@ -173,7 +173,7 @@ function createDiveScene(canvas, counter, tierName) {
       }
       if(shown>=1000){ctx.save();ctx.fillStyle='rgba(6,15,28,.32)';ctx.beginPath();ctx.moveTo(0,h);for(let n=0;n<=12;n++)ctx.lineTo(w*n/12,h*(.92-.07*Math.sin(n*2.7+zone)));ctx.lineTo(w,h);ctx.fill();ctx.restore();}
     }
-    drawDeepMist(surface,shown,t);
+    if(shown>4000){ctx.save();ctx.globalAlpha=.12+.05*Math.sin(t*.5);ctx.translate(w*.5+Math.sin(t*.2)*w*.15,h*.68);ctx.fillStyle='#7792ae';ctx.beginPath();ctx.ellipse(0,0,w*.26,h*.10,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-w*.22,0);ctx.lineTo(-w*.39,-h*.13);ctx.lineTo(-w*.36,h*.13);ctx.closePath();ctx.fill();ctx.fillStyle='#a1c9e8';ctx.fillRect(w*.17,-h*.028,3,3);ctx.restore();}drawDeepMist(surface,shown,t);
     const abyssVignette=ctx.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.16,w*.5,h*.55,Math.max(w,h)*.82);
     abyssVignette.addColorStop(0,'rgba(0,0,0,0)');
     abyssVignette.addColorStop(.66,'rgba(0,0,0,'+(abyssShade*0.16)+')');

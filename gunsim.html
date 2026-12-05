@@ -65,7 +65,8 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
   #start>.fredSideRoom {position:static!important;box-sizing:border-box;width:100%!important;max-width:540px;max-height:none!important;margin:10px auto 0}
   .fredSideRoom input,.fredSideRoom select{box-sizing:border-box;width:min(100%,126px);margin:3px;font-size:16px}
   .fredSideRoom button{font-size:13px;min-height:44px;padding:5px 9px;margin:2px}
-  }</style></head>
+  }</style><script src="fred-graphics.js"></script>
+</head>
 <body>
 <div id="hud">
  <div id="stats" class="panel">
@@ -273,8 +274,8 @@ const UPS=[
  {id:'ammo',name:'Grotere munitiepakketten',icon:'📦',max:5,base:45,f:1.6,txt:l=>'Pakketten bevatten '+(l*25)+'% extra kogels'},
  {id:'coins',name:'Munten-multiplier',icon:'🪙',max:8,base:60,f:1.5,txt:l=>'Munten ×'+(1+.25*l)}];
 const stock=Object.fromEntries(GUNS.map(p=>[p.id,0])),up={rate:0,coins:0,ammo:0};
-let rebirths=0;try{rebirths=Math.max(0,Number(localStorage.getItem("fredGunRebirth"))||0)}catch{}let sel=0,hits=0,coins=0,started=false,paused=false,shopOpen=false,msgT=0,flash=0,cd=0,scopeOn=false,shake=0,curMenu=null;
-const cdMul=()=>1-.13*up.rate,cMul=()=> (1+.25*up.coins)*(1+.15*rebirths)*(gunPet&&!gunOnline?1.10:1),levelOf=h=>Math.min(10,1+Math.floor(h/6));
+let petEvolution=0,prestige=0;try{petEvolution=Math.max(0,Math.min(3,Number(localStorage.getItem('fredPetEvolution'))||0));prestige=Math.max(0,Number(localStorage.getItem('fredGunPrestige'))||0)}catch{}let rebirths=0;try{rebirths=Math.max(0,Number(localStorage.getItem("fredGunRebirth"))||0)}catch{}let sel=0,hits=0,coins=0,started=false,paused=false,shopOpen=false,msgT=0,flash=0,cd=0,scopeOn=false,shake=0,curMenu=null;
+const cdMul=()=>1-.13*up.rate,cMul=()=> (1+.25*up.coins)*(1+.15*rebirths)*(gunPet&&!gunOnline?1.10+.10*petEvolution:1)*(gunOnline?1:1+.25*prestige),levelOf=h=>Math.min(10,1+Math.floor(h/6));
 const unlocked=p=>hits>=p.need||ADMIN.unlock;
 function say(t){$('msg').textContent=t;msgT=3.2;}
 function hudBelly(){const p=GUNS[sel];$('btxt').textContent=p.icon+' '+p.name+' · '+(p.inf?'∞':stock[p.id])+' kogels';}
@@ -290,7 +291,7 @@ function renderShop(){
  const ups=UPS.map(u=>{const l=up[u.id],mx=l>=u.max;return `<div class="item"><div class="ic">${u.icon}</div><div class="tx"><b>${u.name}</b> <small>(niveau ${l}/${u.max})</small><br>${u.txt(l)}${mx?' ✅ MAX':' → <b>'+u.txt(l+1)+'</b>'}</div><div class="buy">${mx?'':`<button data-up="${u.id}">🪙${ADMIN.free?'GRATIS':upCost(u)}</button>`}</div></div>`;}).join('');
  const ps=GUNS.filter(p=>p.cost>0).map(p=>{const ok=unlocked(p),k=Math.round((p.pack||1)*(1+.25*up.ammo)),k2=(p.pack||1)>1?3:5;
   return `<div class="item${ok?'':' lock'}"><div class="ic">${ok?p.icon:'🔒'}</div><div class="tx"><b>${p.name}</b> <small>(voorraad ${stock[p.id]}/${p.max||20})</small><br>${ok?p.desc:'Nog '+(p.need-hits)+' kills om dit te ontgrendelen'}</div><div class="buy">${ok?`<button data-buy="${p.id}" data-n="1">${k}x 🪙${ADMIN.free?'GRATIS':p.cost}</button><button data-buy="${p.id}" data-n="${k2}">${k*k2}x 🪙${ADMIN.free?'GRATIS':p.cost*k2}</button>`:''}</div></div>`;}).join('');
- $('shopList').innerHTML='<h3>⬆️ Upgrades</h3>'+ups+'<h3>🔫 Wapens &amp; munitie</h3>'+ps;for(const [label,cost,owned,fn] of [['🐾 Pet · +10% offline munten',250,gunPet,()=>{gunPet=true;localStorage.setItem('fredGunPet','1')}],['✨ Shiny gouden wapen',150,gunShiny,()=>{gunShiny=true;localStorage.setItem('fredGunShiny','1')}]]){const b=document.createElement('button');b.textContent=label+' · '+(owned?'In bezit':cost+' munten');b.disabled=owned||gunOnline;b.onclick=()=>{if(coins<cost){say('Te weinig munten');return}coins-=cost;fn();renderShop();hud()};$('shopList').append(b);}}
+ $('shopList').innerHTML='<h3>⬆️ Upgrades</h3>'+ups+'<h3>🔫 Wapens &amp; munitie</h3>'+ps;for(const [label,cost,owned,fn] of [['🐾 Pet · +10% offline munten',250,gunPet,()=>{gunPet=true;localStorage.setItem('fredGunPet','1')}],['✨ Shiny gouden wapen',150,gunShiny,()=>{gunShiny=true;localStorage.setItem('fredGunShiny','1')}]]){const b=document.createElement('button');b.textContent=label+' · '+(owned?'In bezit':cost+' munten');b.disabled=owned||gunOnline;b.onclick=()=>{if(coins<cost){say('Te weinig munten');return}coins-=cost;fn();renderShop();hud()};$('shopList').append(b);}const addUpgrade=(label,disabled,fn)=>{const b=document.createElement('button');b.textContent=label;b.disabled=disabled||gunOnline;b.onclick=fn;$('shopList').append(b);};addUpgrade('Pet evolueren '+petEvolution+'/3 · '+(500*(petEvolution+1))+' munten',!gunPet||petEvolution>=3,()=>{const cost=500*(petEvolution+1);if(coins<cost)return say('Te weinig munten');coins-=cost;petEvolution++;localStorage.setItem('fredPetEvolution',String(petEvolution));renderShop();hud();});addUpgrade('Prestige '+prestige+' · 5 rebirths → +25% munten',rebirths<5,()=>{if(rebirths<5||!confirm('Vijf rebirths inruilen voor één prestige?'))return;rebirths-=5;prestige++;localStorage.setItem('fredGunRebirth',String(rebirths));localStorage.setItem('fredGunPrestige',String(prestige));renderShop();hud();});}
 function buyUp(id){const u=UPS.find(x=>x.id===id);if(!u||up[id]>=u.max)return;const c=upCost(u);
  if(!ADMIN.free&&coins<c){$('shopMsg').textContent='Te weinig munten 😢';return;}
  if(!ADMIN.free)coins-=c;up[id]++;$('shopMsg').textContent='Upgrade gekocht: '+u.name+' '+u.icon;renderShop();hud();}
@@ -459,7 +460,7 @@ function animate(){
   player.legs.forEach((l,i)=>l.rotation.x=moving?Math.sin(player.walk+i*Math.PI)*.7:0);
   model.scale.y=1;model.rotation.y=player.yaw+Math.PI;model.position.y=0;
   if(frame%6===0)hudBelly();}
- petGroup.visible=started&&gunPet;if(petGroup.visible){const tx=player.x+Math.cos(player.yaw)*1.5,tz=player.z+Math.sin(player.yaw)*1.5;petGroup.position.lerp(new THREE.Vector3(tx,player.y+.65+Math.sin(frame*.06)*.14,tz),.12);petGroup.rotation.y=player.yaw+Math.PI;}
+ petGroup.scale.setScalar(1+petEvolution*.28);petGroup.visible=started&&gunPet;if(petGroup.visible){const tx=player.x+Math.cos(player.yaw)*1.5,tz=player.z+Math.sin(player.yaw)*1.5;petGroup.position.lerp(new THREE.Vector3(tx,player.y+.65+Math.sin(frame*.06)*.14,tz),.12);petGroup.rotation.y=player.yaw+Math.PI;}
  player.g.position.set(player.x,player.y,player.z);
  scoped=started&&!paused&&scopeOn&&!!GUNS[sel].scope;
  model.visible=!scoped;$('scope').style.display=scoped?'block':'none';$('cross').style.display=scoped?'none':'';
@@ -476,7 +477,7 @@ function animate(){
  camera.lookAt(camera.position.clone().add(f));
  if(frame%4===0){ray.set(camera.position,f);const h=ray.intersectObjects(npcMeshes,false)[0];$('cross').classList.toggle('hot',!!(h&&!h.object.userData.npc.shot&&h.distance<45));}
  if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent='';}
- try{renderer.render(scene,camera);}catch(e){fredError(e,"Gun Simulator 3D");}}
+ try{window.FredGraphics?.sample(renderer,'Gun Simulator');renderer.render(scene,camera);}catch(e){fredError(e,"Gun Simulator 3D");}}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 try{const sv=JSON.parse(localStorage.getItem('gunsim_v1')||'null');if(sv){hits=sv.hits|0;coins=sv.coins|0;Object.assign(stock,sv.stock);Object.assign(up,sv.up);lvl=levelOf(hits);if(sv.skin<lvl)skin=sv.skin|0;}}catch(e){}
 setInterval(()=>{try{localStorage.setItem('gunsim_v1',JSON.stringify({hits,coins,stock,up,skin}));}catch(e){}},3000);

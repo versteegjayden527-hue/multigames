@@ -1,0 +1,85 @@
+FRED'S MADNESS – EXPANSION DEEL 6
+Cumulatieve code-update bovenop Deel 5. Vervang de codebestanden uit deze ZIP (ook de vier nieuwe fred-arcade* / fred-graphics bestanden). Laat bestaande vragenbanken, assets, package.json en overige repositorybestanden staan. De UPDATE-*.txt bestanden zijn documentatie; upload ze ook als je de links in Club > Updates wilt gebruiken.
+
+STATUS VAN DE 70 NIEUWE VOORSTELLEN
+TOEGEVOEGD = nieuwe code aanwezig, niet automatisch volledig end-to-end getest. BASIS = beperkte uitvoering. BESTAAND = eerdere functie, niet als nieuwe uitbreiding geteld. OPEN = niet geïmplementeerd.
+1 Speed: toegevoegd, 5 seconden solo en online.
+2 Reverse: toegevoegd, online; meeste geldige antwoorden eerst, daarna laagste punten. Overslaan levert geen voordeel op.
+3 Unique: toegevoegd, online; dubbele canonieke antwoorden worden pas na alle antwoorden op nul gezet. Afwijkende synoniemen in de vragenbank zijn niet gegarandeerd gededupliceerd.
+4 Perfect Run: toegevoegd, solo 7x 100 punten, stopt bij eerste niet-gouden antwoord.
+5 Custom Questions: OPEN.
+6 Diepzeemonsters: BASIS, grote schaduwfiguur vanaf 4000m.
+7 Geanimeerde boot: toegevoegd, subtiel deinen.
+8 Zuurstofmeter: toegevoegd, uitsluitend visueel en geen gameplaystraf.
+9 Rarity Collection: toegevoegd lokaal, maximaal 500 unieke zeldzame vondsten, eerste 40 in Club > Aquarium.
+10 Vraagcategorieën: BASIS, Classic solo, zes onderwerpen via metadata/trefwoorden; niet online.
+11 Capture the Flag: OPEN.
+12 Free for All: BESTAAND offline botspel; geen nieuwe online FFA.
+13 Infection: OPEN.
+14 Juggernaut: OPEN.
+15 Trickshot Mode: BESTAAND trainingsruimte; specifiek trickshotformat OPEN.
+16 Advanced Movement: OPEN; bestaande slide/double jump behouden.
+17 Training Bots: BASIS, offline snelheid instelbaar; bewegende trainingsdoelen schieten niet terug.
+18 Weapon Trails: BESTAAND basis-tracers; nieuwe cosmetische keuze OPEN.
+19 Finishers: OPEN.
+20 Ping/FPS: BASIS optionele FPS-meter in drie 3D-spellen, geen pingmeter.
+21 Hitbox-debugger: OPEN.
+22 Netcode: OPEN, geen wijziging van de bestaande netwerkcode voor beweging/damage.
+23 Map Builder: OPEN.
+24 Sound Settings: OPEN, bestaand hoofdvolume behouden.
+25 Advanced Aim Assist: BASIS, bestaande instelbare touch-assist ook op controller-look, niet in echte browser getest.
+26 Open World: OPEN, bestaande stad behouden.
+27 Vliegtuigen: OPEN.
+28 Motoren: OPEN.
+29 Car Dealer: OPEN (bestaande shop behouden).
+30 Car Insurance: BESTAAND respawn van auto; afzonderlijk verzekeringssysteem OPEN.
+31 Nitro Effects: OPEN.
+32 Roadblocks: BESTAAND vaste roadblocks; dynamische blokkades OPEN.
+33 Car Customization: BESTAAND autotuning en kleur; velgen/spoilers/neon OPEN.
+34 Monster Trucks: BESTAAND bestuurbare Monster Truck.
+35 Survival: OPEN.
+36 Gigantische bazen: BESTAAND grote bossmodellen; unieke aanvallen OPEN.
+37 Pet Evolution: toegevoegd offline, 3 evoluties met lokale opslag en extra muntbonus.
+38 Weapon Enchantments: OPEN.
+39 Secret Weapons: OPEN.
+40 Skill Tree: OPEN.
+41 Prestige: toegevoegd offline, vijf rebirths inruilen voor +25% muntmultiplier per prestige.
+42 Training Area/DPS: OPEN.
+43 Cooperative Raids: OPEN, bestaande gezamenlijke boss behouden.
+44 Multiplayer Dice: toegevoegd, 5 rondes, server bepaalt D6.
+45 Coinflip Tournament: BASIS, 5 rondes voorspellingen met uitsluitend virtuele score; geen geld, inzet of automatische bracket.
+46 Wrong or Right: toegevoegd, online 5 rondes uit kleine vragenbank.
+47 Reaction Time: toegevoegd, solo, lokale beste tijd.
+48 Memory: toegevoegd, solo kleurvolgorde met lokale topscore.
+49 GeoGuess: BASIS, 8 aanwijzingen met landnamen; geen kaarten of straatbeelden.
+50 Typing Race: toegevoegd, online exacte zinnen, snelheidspunten op basis van resterende servertijd; geen anti-paste/anticheat.
+51 Cloud Save: OPEN, bestaande profielopslag blijft zoals in Deel 5; geen nieuw accountsysteem.
+52 Custom Avatars: BESTAAND emoji-avatars; eigen personage OPEN.
+53 Daily Rewards: toegevoegd, 25 lokale virtuele Fred Coins per UTC-dag per spelersnaam/browser, niet server-authoritatief.
+54 Private Chat: toegevoegd, alleen wederzijdse Club-vrienden, blokkeren en rapporteren; laatste berichten in tijdelijk servergeheugen, niet end-to-end versleuteld.
+55 Notifications: BASIS, overzicht open Club-uitnodigingen.
+56 Global Settings: BASIS, centrale toggles FPS en adaptive graphics in Club.
+57 Game Updates: toegevoegd, links naar updatebestanden in Club.
+58 Maintenance Mode: BESTAAND Club Lock beperkt tot Club, volledige website OPEN.
+59 Bug Reporter: toegevoegd, serverrapporten via Club > Meldingen; admin ziet deze onder Serveroverzicht > Antwoordmeldingen.
+60 Adaptive Graphics: BASIS, na twee lage-FPS meetvensters resolutie stapsgewijs verlagen, geen automatische verhoging; uitschakelen herstelt startresolutie. Niet WebGL-getest.
+61 Noclip: OPEN.
+62 Teleport All: OPEN.
+63 Giant Mode: OPEN.
+64 Tiny Mode: OPEN.
+65 Spawn Boss: BESTAAND via host/missies; nieuw admincommand OPEN.
+66 Control Weather: BASIS, adminknop schakelt bestaand lokaal weer door.
+67 Unlimited Ammo: BESTAAND Gun Simulator-admin, Shooters OPEN.
+68 Time Control: OPEN.
+69 Random Event: BASIS, admin kiest willekeurig low gravity/double damage in private Shooters-lobby.
+70 Emergency Reset: toegevoegd, admin zet actieve private niet-ranked Shooters-match terug naar lobby; spelers blijven in kamer. Geen globale reset van andere spellen.
+
+TESTS
+- Alle externe JS/CJS en inline scripts van alle HTML: node --check.
+- Echte Krillion-serverhandlers met bestaande vragenbank en fake sockets: zeven Unique-rondes, duplicaten, hostcontrole, 5s deadline, bestaande 4 rematches (Classic/Brawl/Clash/Classic), oude antwoorden geweigerd.
+- Echte arcade-serverhandlers met fake sockets: alle 4 modi, 5 rondes, start door host, dubbele inzendingen geweigerd, onjuiste typetekst geweigerd.
+- Club fake sockets: privébericht alleen vrienden, geen lek naar derde speler, blokkering, rapportage, bugmelding, adminautorisatie.
+- Bestaande duels, Freeze, events en toernooibracket-regressietest; Emergency Reset behoudt beide spelers.
+- Canvas mock: 5 rarities, landingscallback, Mystery-goud en permanente gouden kleur; bestaande progressietest.
+- Echte Chromium-browsernavigatie naar lokale testserver geblokkeerd met ERR_BLOCKED_BY_ADMINISTRATOR. Geen volledige browser/WebGL, mobiele of live multiplayer-test. Solo nieuwe modi, UI, visuele effecten en nieuw simulatorgedrag niet end-to-end geverifieerd. Eerst op testbranch.
+- Geen vragenbankbestanden aangepast. Geen nieuwe echte online accounts, 3D-netcode of volledige mapbouwer. Eerdere open punten uit Deel 3–5 blijven open.

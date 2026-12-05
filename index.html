@@ -221,7 +221,8 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
   #start>.fredSideRoom {position:static!important;box-sizing:border-box;width:100%!important;max-width:540px;max-height:none!important;margin:10px auto 0}
   .fredSideRoom input,.fredSideRoom select{box-sizing:border-box;width:min(100%,126px);margin:3px;font-size:16px}
   .fredSideRoom button{font-size:13px;min-height:44px;padding:5px 9px;margin:2px}
-  }</style><style>.shHubNav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.shHubNav button,#shHubContent button{background:#263c59;color:white;border:1px solid #7994b8;padding:8px;margin:3px}#shHubContent{background:#101b2b;padding:10px;border-radius:8px}#shHubContent[hidden]{display:none}.hubArt{max-width:180px;margin:auto}.hubArt svg{width:100%}</style></head>
+  }</style><style>.shHubNav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.shHubNav button,#shHubContent button{background:#263c59;color:white;border:1px solid #7994b8;padding:8px;margin:3px}#shHubContent{background:#101b2b;padding:10px;border-radius:8px}#shHubContent[hidden]{display:none}.hubArt{max-width:180px;margin:auto}.hubArt svg{width:100%}</style><script src="fred-graphics.js"></script>
+</head>
 <body>
 <header id="nav">
   <div class="brand"><span class="dice-logo" aria-hidden="true"></span><span class="brand-name">FRED'S MADNESS</span></div>
@@ -1002,7 +1003,7 @@ function buyCar(n,who){const T=carTypes[n],car=who===2?p2.car:inCar;if(!T||!car)
  if(who===2)p2.type=n;else {type1=n;saveGarage();updateShop();}
  updateTankLook(car.g,n===6);if(T.col!==null&&car.g.children[0]?.material?.color)car.g.children[0].material.color.setHex(T.col);car.g.scale.setScalar(T.s);car.g.rotation.x=car.g.rotation.z=0;if(who===1){carSpeed=0;carSlip=0;carAirborne=false;carAirVy=0;launchV.set(0,0,0);car.g.visible=true;deadT=0;lastGh=groundHeightAt(car.g.position);car.g.position.y=Math.max(car.g.position.y,lastGh+.72);}else{p2.speed=0;p2.slip=0;p2.air=false;p2.vy=0;}sy(T.n+' gekozen!');(who===2?updateHud2:updateMissionHud)();}
 function sunAt(p){sun.position.set(p.x-35,65,p.z+25);sun.target.position.copy(p);sun.target.updateMatrixWorld();}
-function renderAll(){
+function renderAll(){window.FredGraphics?.sample(renderer,'Madness');
  const W=canvas.clientWidth||innerWidth,H=canvas.clientHeight||innerHeight-54; const size=renderer.getSize(new THREE.Vector2());if(size.x!==W||size.y!==H)resizeGame();
  if(!split){renderer.setScissorTest(false);renderer.setViewport(0,0,W,H);sunAt((inCar?inCar.g:player).position);updateMissionArrows();renderer.render(scene,camera);return;}
  updateMissionArrows();
@@ -1217,7 +1218,7 @@ const speedHud=document.createElement('div');speedHud.style.cssText='position:ab
 const secretSites=[[-80,-80],[40,120],[120,-40],[-40,-120]];let secretFound=new Set();try{secretFound=new Set(JSON.parse(localStorage.getItem('fredCarSecrets')||'[]'))}catch{}const secrets=secretSites.map(([x,z],i)=>{const m=new THREE.Mesh(new THREE.OctahedronGeometry(.65),new THREE.MeshBasicMaterial({color:0xffcf57}));m.position.set(x,1.3,z);m.visible=!secretFound.has(i);scene.add(m);return m;});
 function secretUpdate(dt){if(gameOver)return;const pos=(inCar?inCar.g:player).position;secrets.forEach((m,i)=>{if(!m.visible)return;m.rotation.y+=dt*2;if(Math.hypot(pos.x-m.position.x,pos.z-m.position.z)<2.5&&Math.abs(pos.y-m.position.y)<3){m.visible=false;secretFound.add(i);cash+=150;saveGarage();updateMissionHud();try{localStorage.setItem('fredCarSecrets',JSON.stringify([...secretFound]))}catch{}say('Geheime schat! +150 munten · '+secretFound.size+'/'+secrets.length);}});}
 function showCarDamage(g,d){if(!g||g.children.length<6)return;const cabin=g.children[1];if(!g.userData.damagePose){g.userData.damagePose={y:cabin.position.y,z:cabin.position.z,rx:cabin.rotation.x};}const p=g.userData.damagePose,t=Math.max(0,Math.min(1,d/100));cabin.position.y=p.y-.22*t;cabin.position.z=p.z+.16*t;cabin.rotation.x=p.rx+.28*t;for(let i=2;i<6;i++)g.children[i].visible=d<(i===2?82:i===3?95:110);}
-const weatherButton=document.createElement('button');weatherButton.textContent='Weer: helder';weatherButton.style.cssText='position:absolute;bottom:10%;right:12px;z-index:6';document.getElementById('gta').append(weatherButton);weatherButton.onclick=()=>{const list=['clear','fog','rain','snow','storm'];carWeather=list[(list.indexOf(carWeather)+1)%list.length];weatherButton.textContent='Weer: '+({clear:'helder',fog:'mist',rain:'regen',snow:'sneeuw',storm:'onweer'}[carWeather]);};
+const weatherButton=document.createElement('button');window.FredCarWeather=()=>{if(window.FRED_OWNER_AUTHORIZED===true)weatherButton.click();};weatherButton.textContent='Weer: helder';weatherButton.style.cssText='position:absolute;bottom:10%;right:12px;z-index:6';document.getElementById('gta').append(weatherButton);weatherButton.onclick=()=>{const list=['clear','fog','rain','snow','storm'];carWeather=list[(list.indexOf(carWeather)+1)%list.length];weatherButton.textContent='Weer: '+({clear:'helder',fog:'mist',rain:'regen',snow:'sneeuw',storm:'onweer'}[carWeather]);};
 const stuntButton=document.createElement('button');stuntButton.textContent='Stuntparcours';stuntButton.style.cssText='position:absolute;bottom:5%;right:12px;z-index:6';document.getElementById('gta').append(stuntButton);const stuntRing=new THREE.Mesh(new THREE.TorusGeometry(4,.13,8,36),new THREE.MeshBasicMaterial({color:0x79f0bd}));scene.add(stuntRing);stuntRing.rotation.x=Math.PI/2;stuntRing.visible=false;stuntButton.onclick=()=>{if(!inCar)return say('Stap eerst in een auto.');stuntActive=!stuntActive;stuntIndex=0;stuntTime=0;stuntRing.visible=stuntActive;stuntButton.textContent=stuntActive?'Stop stuntparcours':'Stuntparcours';};function stuntUpdate(dt){if(!stuntActive)return;if(!inCar||gameOver){stuntActive=false;stuntRing.visible=false;stuntButton.textContent='Stuntparcours';return;}stuntTime+=dt;const rp=ramps[stuntIndex];if(!rp)return;stuntRing.position.set(rp.x,1.2,rp.z);if(Math.hypot(inCar.g.position.x-rp.x,inCar.g.position.z-rp.z)<12&&carAirborne){stuntIndex++;if(stuntIndex===Math.min(4,ramps.length)){stuntActive=false;stuntRing.visible=false;stuntButton.textContent='Stuntparcours';if(!stuntBest||stuntTime<stuntBest){stuntBest=stuntTime;try{localStorage.setItem('fredStuntBest',String(stuntBest))}catch{}}say('Stuntparcours: '+stuntTime.toFixed(1)+' sec · record '+stuntBest.toFixed(1));}else say('Sprong '+stuntIndex+'/4');}}
 const weatherCanvas=document.createElement('canvas');weatherCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none';document.getElementById('gta').append(weatherCanvas);const weatherCtx=weatherCanvas.getContext('2d');
 function drawCarWeather(dt){if(!weatherCtx)return;const w=Math.max(1,weatherCanvas.clientWidth),h=Math.max(1,weatherCanvas.clientHeight);if(weatherCanvas.width!==w||weatherCanvas.height!==h){weatherCanvas.width=w;weatherCanvas.height=h;}weatherCtx.clearRect(0,0,w,h);if(!['rain','snow','storm'].includes(carWeather))return;if(carWeather==='storm'&&localStorage.getItem('fredPerformance')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&dayClock%9<.10){weatherCtx.fillStyle='rgba(185,205,255,.10)';weatherCtx.fillRect(0,0,w,h);}weatherCtx.strokeStyle=(carWeather==='rain'||carWeather==='storm')?'#abcde866':'#ffffff99';weatherCtx.lineWidth=1;weatherCtx.beginPath();for(let n=0;n<65;n++){const x=((n*197+dayClock*((carWeather==='rain'||carWeather==='storm')?-70:12))%w+w)%w,y=(n*127+dayClock*((carWeather==='rain'||carWeather==='storm')?480:55))%h;weatherCtx.moveTo(x,y);weatherCtx.lineTo(x+((carWeather==='rain'||carWeather==='storm')?-5:2),y+((carWeather==='rain'||carWeather==='storm')?18:2));}weatherCtx.stroke();}
@@ -2117,7 +2118,7 @@ function playerUpdate(c,dt){
  if((c.w===10||W.kind==='dash')&&ability&&!c.prevAbility&&!c.scytheCD){c.scytheCD=3;c.dashT=.65;c.dashX=-Math.sin(c.yaw);c.dashZ=-Math.cos(c.yaw);c.vy=17;c.onGround=false;c.vmKick=1;say(c,W.n.toUpperCase()+' DASH',1);}
  if(c.w===51&&(ability||c.scopeHold)&&!c.prevLobAbility){c.bouncyShot=true;fire(c,dt);c.bouncyShot=false;}c.prevLobAbility=ability||c.scopeHold;
  c.prevAbility=ability;
- c.yaw+=inp.ly*dt*sl;c.pitch=clamp(c.pitch+inp.lp*dt*sl,-1.45,1.45);
+ let lookY=inp.ly*dt*sl,lookP=inp.lp*dt*sl;if(c.pi===0&&(lookY||lookP)&&window.FredPad.pads().length)[lookY,lookP]=mobileAimDelta(c,lookY,lookP,shSettings.assist/100);c.yaw+=lookY;c.pitch=clamp(c.pitch+lookP,-1.45,1.45);
  c.crouching=inp.crouch;
  c.scoped=c.w!==51&&(c.scopeHold||c.scopeTog)&&c.reloadT<=0;
  // No sprint: the old saved sprint binding is now the dedicated slide action.
@@ -2141,8 +2142,9 @@ function playerUpdate(c,dt){
  else if(inp.fire){if(W.auto||!c.fireHeld){if(fire(c,dt))c.fireHeld=true;}}else c.fireHeld=false;
 }
 function pickWp(b){for(let i=0;i<8;i++){const p=validPts[Math.floor(Math.random()*validPts.length)];if(Math.hypot(p.x-b.x,p.z-b.z)>14){b.wp=p;return;}}b.wp=validPts[0];}
+let trainingBotSpeed=1;const botSpeedInput=document.createElement('select');for(const [v,t] of [[0,'Stilstaande trainingbots'],[.5,'Langzame trainingbots'],[1,'Normale trainingbots'],[1.4,'Snelle trainingbots']])botSpeedInput.add(new Option(t,v));botSpeedInput.value='0';trainingBotSpeed=0;botSpeedInput.onchange=()=>trainingBotSpeed=Number(botSpeedInput.value);$('shTraining').after(botSpeedInput);
 function botUpdate(b,dt){
- const D=DIFF[cfg.diff],W=WEAPONS[b.w];
+ const base=DIFF[cfg.diff],D=training?{...base,speed:base.speed*trainingBotSpeed}:base,W=WEAPONS[b.w];
  b.react-=dt;b.thinkT-=dt;
  if(b.thinkT<=0){b.thinkT=.18+Math.random()*.12;
   let best=null,bd=1e9;
@@ -2215,7 +2217,7 @@ function update(dt){
   if(c.remote)continue; // remote models have their own network/render update
   if(!c.alive){if(!c.remote){c.respawn-=dt;if(c.respawn<=0&&!ended&&!net.online)spawn(c);}c.fall=c.alive?0:Math.min(1,c.fall+dt*2.5);if(c.msgT>0)c.msgT-=dt;if(c.dmgFlash>0)c.dmgFlash=Math.max(0,c.dmgFlash-dt);if(c.hitT>0)c.hitT-=dt;syncModel(c,dt);continue;}
   if(c.spawnProt>0)c.spawnProt-=dt;
-  if(c.isPlayer)playerUpdate(c,dt);else if(!c.remote&&!training)botUpdate(c,dt);
+  if(c.isPlayer)playerUpdate(c,dt);else if(!c.remote&&!training)botUpdate(c,dt);else if(!c.remote&&training&&trainingBotSpeed>0){const a=timeNow*.8+c.x*.03+c.z*.02;physics(c,dt,Math.cos(a),Math.sin(a),3*trainingBotSpeed);}
   common(c,dt);syncModel(c,dt);
  }
  if(training&&rangeGates.length&&players[0]?.alive){const p=players[0],g=rangeGates[rangeGateIndex];if(rangeGateIndex)rangeTime+=dt;if(g&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<1.15){g.visible=false;rangeGateIndex++;if(rangeGateIndex===rangeGates.length){if(!rangeBest||rangeTime<rangeBest){rangeBest=rangeTime;try{localStorage.setItem('fredRangeBest',String(rangeBest))}catch{}}say(p,'Movement-parcours: '+rangeTime.toFixed(2)+' s · record '+rangeBest.toFixed(2)+' s',5);rangeGateIndex=0;rangeTime=0;}else say(p,'Checkpoint '+rangeGateIndex+'/'+rangeGates.length+' · volgende ring',2);rangeGates[rangeGateIndex].visible=true;}}
@@ -2289,7 +2291,7 @@ function renderView(pi,x,y,w,h,dt){
  try{vmUpdate(c,dt);}catch(e){console.error("Viewmodel",e);c.vm.g.visible=false;}
  c.model.g.visible=false;
  renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);renderer.setScissorTest(players.length>1);try{renderer.render(scene,cm);}finally{c.model.g.visible=true;}}
-function render(dt){
+function render(dt){window.FredGraphics?.sample(renderer,'Shooters');
  const W=pane.clientWidth,H=pane.clientHeight;
  if(W<2||H<2)return;
  if(W!==SW||H!==SHh){SW=W;SHh=H;renderer.setSize(W,H,false);}
@@ -2699,8 +2701,8 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  function syncFrame(id,type,group){const f=document.getElementById(id);try{f?.contentWindow?.postMessage({type,authenticated:auth(),flags:{...window.FRED_ADMIN[group]},...(group==='krillion'?{token:auth()?krillAdminToken:null}:{})},location.origin);}catch{}}
  const syncGun=()=>syncFrame('gunsimFrame','fredAdminGun','gunsim'),syncKrill=()=>syncFrame('krillFrame','fredAdminKrillion','krillion');
  document.getElementById('gunsimFrame')?.addEventListener('load',syncGun);document.getElementById('krillFrame')?.addEventListener('load',syncKrill);
- function render(){document.querySelector('#fredAdminBox h2').textContent='🔐 '+mode.toUpperCase()+' ADMIN';const box=document.getElementById('ownerCheats');box.replaceChildren();for(const [k,label] of Object.entries(configs[mode]||{})){const b=document.createElement('button');b.type='button';b.dataset.cheat=k;b.textContent=label+': '+(window.FRED_ADMIN[key(mode)][k]?'AAN':'UIT');b.setAttribute('aria-pressed',String(!!window.FRED_ADMIN[key(mode)][k]));b.disabled=!auth()||(mode==='shooters'&&pending);box.append(b);}if(auth()){const b=document.createElement("button");b.type="button";b.textContent="Serverbeheer / meldingen";b.onclick=()=>{close();window.FredClubAdmin?.(krillAdminToken)};box.append(b);}}
- function refresh(){const ok=auth();login.style.display=ok?'none':'flex';tools.style.display=ok?'block':'none';loginBtn.disabled=pending;render();}
+ function render(){document.querySelector('#fredAdminBox h2').textContent='🔐 '+mode.toUpperCase()+' ADMIN';const box=document.getElementById('ownerCheats');box.replaceChildren();for(const [k,label] of Object.entries(configs[mode]||{})){const b=document.createElement('button');b.type='button';b.dataset.cheat=k;b.textContent=label+': '+(window.FRED_ADMIN[key(mode)][k]?'AAN':'UIT');b.setAttribute('aria-pressed',String(!!window.FRED_ADMIN[key(mode)][k]));b.disabled=!auth()||(mode==='shooters'&&pending);box.append(b);}if(auth()&&mode==='gta'){const w=document.createElement('button');w.textContent='Verander weer';w.onclick=()=>weatherButtonSafe();box.append(w);}if(auth()){const b=document.createElement("button");b.type="button";b.textContent="Serverbeheer / meldingen";b.onclick=()=>{close();window.FredClubAdmin?.(krillAdminToken)};box.append(b);}}
+ function weatherButtonSafe(){window.FredCarWeather?.();}function refresh(){const ok=auth();login.style.display=ok?'none':'flex';tools.style.display=ok?'block':'none';loginBtn.disabled=pending;render();}
  function reset(message){krillAdminToken=null;window.FRED_OWNER_AUTHORIZED=false;endPending();for(const f of Object.values(window.FRED_ADMIN))for(const k of Object.keys(f))f[k]=false;list.replaceChildren();syncGun();syncKrill();refresh();if(message)status.textContent=message;}
  function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function connectAdmin(){if(adminSocket)return adminSocket;if(!window.io){status.textContent='Server niet beschikbaar. Open de online website.';return null;}adminSocket=window.FRED_SHOOTER_SOCKET||window.io({transports:['websocket','polling']});window.FRED_SHOOTER_SOCKET=adminSocket;
@@ -2743,6 +2745,6 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  for(const f of document.querySelectorAll('#gunsimFrame,#krillFrame'))f.addEventListener('load',syncAll);
  new MutationObserver(()=>{if(window.fredPlayerName)syncAll();}).observe(document.body,{childList:true,subtree:true});
 })();
-</script><script src="mobile-controls.js"></script><script src="launcher.js"></script><script src="fred-progress.js"></script><script src="fred-hub.js"></script>
+</script><script src="mobile-controls.js"></script><script src="launcher.js"></script><script src="fred-progress.js"></script><script src="fred-hub.js"></script><script src="fred-arcade-data.js"></script><script src="fred-arcade.js"></script>
 </body>
 </html>
