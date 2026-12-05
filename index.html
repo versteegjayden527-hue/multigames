@@ -234,7 +234,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
   <button class="tabbtn" data-tab="shooters">🎯 Shooters</button>
   <button class="tabbtn" data-tab="gunsim">🔫 Gun Simulator</button>
   <button class="tabbtn" data-tab="krillion">🦐 Krillion</button>
-<button class="tabbtn" data-tab="launcher" hidden>Home</button><button id="fredHome" type="button">← Spellen</button><span id="fredCurrent"></span><button type="button" id="fredAdminOpen" hidden aria-label="Admin Commands" style="margin-left:auto;white-space:nowrap;padding:6px 9px">🔐 Admin</button><button type="button" id="shSettingsOpen" hidden aria-label="Shooter-instellingen">⚙ Settings</button></header>
+<button class="tabbtn" data-tab="launcher" hidden>Home</button><button id="fredHome" type="button">← Spellen</button><span id="fredCurrent"></span><button type="button" id="fredAdminOpen" hidden aria-label="Admin Commands" style="margin-left:auto;white-space:nowrap;padding:6px 9px">🔐 Admin (V)</button><button type="button" id="shSettingsOpen" hidden aria-label="Shooter-instellingen">⚙ Settings</button></header>
 <section id="launcher" class="pane"><main class="launchMain"><p class="launchEyebrow">FRED'S MADNESS</p><h1>Alle spellen</h1><p>Kies een spel en begin met spelen.</p><input id="launchSearch" type="search" placeholder="Zoek een spel…" aria-label="Zoek een spel" autocomplete="off"><div id="launchGrid"></div><p id="launchEmpty" hidden>Geen spellen gevonden.</p></main></section>
 <section id="gta" class="pane active"><canvas id="game"></canvas><div id="shopOverlay"><div class="shop-overlay-inner"><div class="shop-overlay-top"><div><h1>🛒 Fred's Auto Shop</h1><p>Open/sluit de shop met <span class="shop-key">B</span>. Je geld en auto's blijven opgeslagen.</p></div><div><span class="shop-cash">💰 $<span id="shopCash">0</span></span> <button class="shop-close" id="shopClose">Sluiten (B)</button></div></div><div id="carShopGrid" class="car-shop-grid"></div><div class="shop-note">Missies geven $500 en gevonden munten $25. Zwaardere auto's vliegen minder snel weg bij botsingen.</div></div></div></section>
 <section id="dice" class="pane">
@@ -365,7 +365,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
 <div id="missionHud"><strong>GETAWAY JOB</strong><br><span id="objective">Zoek de overvaller</span><br>Cash: $<span id="cash">0</span><br>Schade<div id="damageTrack"><div id="damageFill"></div></div><span id="damageText">0%</span><br>Knockback<div id="knockTrack"><div id="knockFill"></div></div><span id="knockText">0%</span><br>Boost<div id="boostTrack"><div id="boostFill"></div></div></div>
 <div id="gameOver"><div><h2>Auto total loss!</h2><p id="gameOverText">Je bent gepakt.</p><button id="restartGame">OPNIEUW SPELEN</button></div></div>
 <div id="help">WASD / pijltjes = rijden &nbsp; | &nbsp; SPATIE = remmen &nbsp; | &nbsp; B = achterom kijken &nbsp; | &nbsp; SHIFT = reset</div>
-<div id="start"><div id="panel"><div class="logo-lockup"><span class="dice-logo" aria-hidden="true"></span><span>FRED'S MADNESS</span></div><p>Word de ultieme getaway-driver! Pak de overvaller op, ontwijk de politie en breng hem naar het groene safehouse om $500 te verdienen.</p><p><b>Besturing:</b> WASD / pijltjes, spatie = rem, M = achterom, B = shop, F = slaan, 1/2/3 = auto kopen, Shift = boost, spatie + sturen = driften. <b>Splitscreen:</b> speler 1 = WASD, speler 2 = pijltjes (Enter = rem, M = achterom, 7/8/9 = auto kopen, rechter Shift = boost).</p><button id="play">START GAME</button> <button id="play2">👥 SPLITSCREEN (2 spelers)</button><p style="font-size:12px">Laadt Three.js via internet. Open dit bestand in Chrome of Edge.</p></div></div>
+<div id="start"><div id="panel"><div class="logo-lockup"><span class="dice-logo" aria-hidden="true"></span><span>FRED'S MADNESS</span></div><p>Word de ultieme getaway-driver! Pak de overvaller op, ontwijk de politie en breng hem naar het groene safehouse om $500 te verdienen.</p><p><b>Besturing:</b> WASD / pijltjes, spatie = rem, M = achterom, B = shop, F = slaan, 1/2/3 = auto kopen, Shift = boost, spatie + sturen = driften. <b>Splitscreen:</b> speler 1 = WASD, speler 2 = pijltjes (Enter = rem, M = achterom, 7/8/9 = auto kopen, rechter Shift = boost).</p><div style="margin:14px 0"><button type="button" id="carPoliceChoice" aria-pressed="false" style="min-height:44px;width:100%;max-width:320px;background:#233b54;color:white;border:1px solid #7996b6;border-radius:10px;padding:10px 14px;font-weight:bold">🚓 Met politie · AAN</button><p id="carPoliceHint" style="font-size:12px;margin:5px 0" aria-live="polite">Tik om zonder politie te spelen.</p></div><button id="play">START GAME</button> <button id="play2">👥 SPLITSCREEN (2 spelers)</button><p style="font-size:12px">Laadt Three.js via internet. Open dit bestand in Chrome of Edge.</p></div></div>
 <div id="boostfx"></div><div id="boostfx2"></div><div id="flash"></div><div id="p2ui"><div id="divider"></div><div id="missionHud2"><strong>SPELER 2</strong><br><span id="objective2"></span><br>Cash: $<span id="cash2">0</span><br>Schade<div id="damageTrack2"><div id="damageFill2"></div></div><span id="damageText2">0%</span><br>Knockback<div id="knockTrack2"><div id="knockFill2"></div></div><span id="knockText2">0%</span><br>Boost<div id="boostTrack2"><div id="boostFill2"></div></div></div><div id="message2"></div><div id="wanted2"></div></div>
 <div id="error"></div>
 <script src="/vendor/three.min.js"></script>
@@ -617,7 +617,19 @@ for(let i=0;i<19;i++){const k=laneRoads[i%6],lane=(i%2?1:-1)*2.3,zmax=R1.br.incl
 const police=[];
 const chaseHeli=new THREE.Group(),chaseRotor=new THREE.Group();scene.add(chaseHeli);chaseHeli.visible=false;function heliPart(w,h,d,x,y,z,c,parent=chaseHeli){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);parent.add(m);return m;}heliPart(2.4,1.7,4.1,0,0,0,0x293d55);heliPart(1.9,1.1,1.1,0,.2,1.65,0x7ab5d0);heliPart(.4,.55,4,0,.05,-3.3,0x293d55);heliPart(.25,1.3,1.1,0,.6,-5,0x293d55);chaseHeli.add(chaseRotor);chaseRotor.position.y=1.1;heliPart(8,.08,.23,0,0,0,0x192a38,chaseRotor);heliPart(.23,.08,8,0,0,0,0x192a38,chaseRotor);
 
-function policeDisabled(){return window.FRED_OWNER_AUTHORIZED===true&&window.FRED_ADMIN?.gta?.noPolice===true;}
+let carLobbyPoliceOff=false,carRoomPoliceOff=null,carRunPoliceOff=false,carRoomHost=false,carRoomStarted=false,carPoliceRequest=null;
+const carPoliceChoice=document.getElementById('carPoliceChoice'),carPoliceHint=document.getElementById('carPoliceHint');
+function renderCarPoliceChoice(){
+ const inRoom=carRoomPoliceOff!==null,off=inRoom?carRoomPoliceOff:carLobbyPoliceOff;
+ carPoliceChoice.textContent=off?'🚫 Zonder politie · AAN':'🚓 Met politie · AAN';
+ carPoliceChoice.setAttribute('aria-pressed',String(off));
+ carPoliceChoice.style.background=off?'#20533d':'#233b54';
+ carPoliceChoice.disabled=inRoom&&(!carRoomHost||carRoomStarted);
+ carPoliceHint.textContent=inRoom?(carRoomStarted?'Politie-instelling van dit potje.':carRoomHost?'Jij kiest voor iedereen in de kamer.':'De host kiest de politie-instelling.'):'Tik om '+(off?'met':'zonder')+' politie te spelen.';
+ document.getElementById('play').disabled=inRoom;document.getElementById('play2').disabled=inRoom;
+}
+carPoliceChoice.onclick=()=>{if(carRoomPoliceOff!==null){if(carRoomHost&&!carRoomStarted)carPoliceRequest?.(!carRoomPoliceOff);}else{carLobbyPoliceOff=!carLobbyPoliceOff;renderCarPoliceChoice();}};
+function policeDisabled(){return carRunPoliceOff||(window.FRED_OWNER_AUTHORIZED===true&&window.FRED_ADMIN?.gta?.noPolice===true);}
 let policeWasDisabled=false;
 function syncPoliceState(){
  const off=policeDisabled();
@@ -1201,9 +1213,10 @@ function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
  const heistPanel=document.createElement('details');heistPanel.style.cssText='max-width:250px;white-space:pre-line';const heistSummary=document.createElement('summary');heistSummary.textContent='🚓 Teammissie';heistPanel.append(heistSummary);for(const [role,label] of [['robber','Overvaller'],['police','Politie']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>sock.emit('car-heist-role',{role});heistPanel.append(b);}const heistStart=document.createElement('button');heistStart.textContent='Start teammissie (90s)';heistStart.onclick=()=>sock.emit('car-heist-start');const heistText=document.createElement('div');heistPanel.append(heistStart,heistText);racePanel.append(heistPanel);let heistData=null;const heistMarkers=[];sock.on('car-heist',d=>{heistData=d;heistPanel.open=true;});setInterval(()=>{heistStart.hidden=room?.host!==sock.id;const d=heistData,active=!!(room?.started&&d&&d.endAt>Date.now());if(!d||!room?.started){heistText.textContent='Kies je rol en laat de host starten.';for(const m of heistMarkers)m.visible=false;return;}const me=d.players.find(p=>p.id===sock.id);heistText.textContent=(active?'Tijd: '+Math.ceil((d.endAt-Date.now())/1000)+'s':d.endAt?'Eindstand':'Kies rol')+'\nJij: '+(me?.role==='police'?'Politie: onderschep overvallers met buit':me?.loot?'Breng buit naar groene ring':'Haal buit bij gele ring')+'\nOvervallers '+d.teamScore+' · Politie '+d.policeScore+'\n'+d.players.map(p=>p.name+' · '+p.role+' · '+p.score).join('\n');if(active&&!heistMarkers.length){for(const [i,[x,z]] of [...d.sites,d.base].entries()){const m=new THREE.Mesh(new THREE.TorusGeometry(4,.3,8,28),new THREE.MeshBasicMaterial({color:i===2?0x33ff99:0xffdd44}));m.rotation.x=-Math.PI/2;m.position.set(x,.5,z);scene.add(m);heistMarkers.push(m);}}for(const m of heistMarkers)m.visible=active;},250);
  panel.addEventListener('keydown',e=>e.stopPropagation());panel.addEventListener('keyup',e=>e.stopPropagation());
  const refresh=()=>{if(sock.connected)sock.emit('side-list',{mode});};
- const render=d=>{room=d;start.disabled=d.started||d.host!==sock.id;status.textContent='Code: '+d.code+' | '+(d.started?'Spelen':'Lobby')+' | '+d.members.map(p=>p.name+(p.id===d.host?' (host)':'')).join(' · ');if(d.started&&activeCode!==d.code){try{onStart();activeCode=d.code;sock.emit('car-heist-sync');}catch(e){console.error(e);status.textContent='Startfout: '+e.message;}}};
- const clear=()=>{room=null;raceData=null;driftData=null;heistData=null;raceRender();activeCode=null;peers.clear();draw(peers);start.disabled=true;status.textContent='Niet verbonden met kamer';};
- make.onclick=()=>sock.emit('side-join',{mode,name:name.value,visibility:panel.querySelector('select').value});enter.onclick=()=>{if(join.value.trim())sock.emit('side-join',{mode,name:name.value,code:join.value});};leave.onclick=()=>{sock.emit('side-leave');clear();refresh();};search.onclick=refresh;start.onclick=()=>sock.emit('side-start');
+ if(mode==='car')carPoliceRequest=off=>{if(sock.connected)sock.emit('car-police-setting',{off});};
+ const render=d=>{room=d;if(mode==='car'){carRoomPoliceOff=d.noPolice===true;carRoomHost=d.host===sock.id;carRoomStarted=d.started===true;renderCarPoliceChoice();}start.disabled=d.started||d.host!==sock.id;status.textContent='Code: '+d.code+' | '+(d.started?'Spelen':'Lobby')+' | '+d.members.map(p=>p.name+(p.id===d.host?' (host)':'')).join(' · ');if(d.started&&activeCode!==d.code){try{onStart();activeCode=d.code;sock.emit('car-heist-sync');}catch(e){console.error(e);status.textContent='Startfout: '+e.message;}}};
+ const clear=()=>{room=null;if(mode==='car'){carRoomPoliceOff=null;carRoomHost=false;carRoomStarted=false;renderCarPoliceChoice();}raceData=null;driftData=null;heistData=null;raceRender();activeCode=null;peers.clear();draw(peers);start.disabled=true;status.textContent='Niet verbonden met kamer';};
+ make.onclick=()=>sock.emit('side-join',{mode,name:name.value,visibility:panel.querySelector('select').value,...(mode==='car'?{noPolice:carLobbyPoliceOff}:{})});enter.onclick=()=>{if(join.value.trim())sock.emit('side-join',{mode,name:name.value,code:join.value});};leave.onclick=()=>{sock.emit('side-leave');clear();refresh();};search.onclick=refresh;start.onclick=()=>sock.emit('side-start');
  sock.on('connect',()=>{status.textContent='Online verbonden';refresh();});sock.on('connect_error',()=>status.textContent='Server niet bereikbaar');
  sock.on('side-list',rows=>{results.replaceChildren();for(const r of rows){const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin-top:5px';b.textContent=r.code+' · '+r.members[0]?.name+' · '+r.members.length+'/6 · '+(r.started?'Speelt':'Lobby')+' · JOIN';b.disabled=room?.code===r.code;b.onclick=()=>sock.emit('side-join',{mode,name:name.value,code:r.code});results.append(b);}if(!rows.length)results.textContent='Geen openbare kamers';});
  sock.on('side-joined',d=>{raceData=null;driftData=null;heistData=null;peers.clear();draw(peers);activeCode=null;render(d);refresh();});sock.on('side-update',d=>{if(room?.code===d.code)render(d);});sock.on('side-error',d=>status.textContent=d);sock.on('side-state',d=>{if(room?.started&&room.members.some(p=>p.id===d.id))peers.set(d.id,d);});sock.on('side-left',id=>{peers.delete(id);draw(peers);});sock.on('disconnect',clear);
@@ -1212,7 +1225,7 @@ function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
 function namePlate(T,name){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#101b2cdd';x.fillRect(0,0,512,96);x.font='bold 38px Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='white';x.fillText(String(name).slice(0,18),256,48,490);const m=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:true}));m.scale.set(2.5,.47,1);return m;}
 function peerModels(T,scene,car){const models=new Map();return peers=>{for(const [id,m] of models)if(!peers.has(id)){scene.remove(m);models.delete(id);}for(const [id,p] of peers){let m=models.get(id);if(!m){m=new T.Group();const vehicle=new T.Group(),human=new T.Group();const part=(g,w,h,d,x,y,z,color)=>{const a=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));a.position.set(x,y,z);g.add(a);return a;};part(vehicle,2,.75,4,0,0,0,0xe34b50);part(vehicle,1.55,.7,1.9,0,.68,-.1,0x263e55);for(const x of [-1,1])for(const z of [-1,1]){const w=new T.Mesh(new T.CylinderGeometry(.38,.38,.24,16),new T.MeshStandardMaterial({color:0x171717}));w.rotation.z=Math.PI/2;w.position.set(x*.98,-.28,z*1.25);vehicle.add(w);}for(const x of [-.65,.65])part(vehicle,.4,.18,.05,x,.1,-2.02,0xffeeaa);part(human,.65,.7,.35,0,1.05,0,0x3479b8);part(human,.45,.45,.45,0,1.65,0,0xe2b48c);for(const x of [-.22,.22])part(human,.25,.65,.28,x,.35,0,0x263348);for(const x of [-.43,.43])part(human,.2,.65,.23,x,1.05,0,0xe2b48c);m.add(vehicle,human);m.userData={vehicle,human};const tag=namePlate(T,p.name);tag.position.y=2.35;m.add(tag);scene.add(m);models.set(id,m);}m.userData.vehicle.visible=car&&p.driving;m.userData.human.visible=!m.userData.vehicle.visible;m.position.set(p.x,p.y,p.z);m.rotation.y=p.yaw;}};}
 
-window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:yaw,score:cash,driving:!!inCar,drifting:!!inCar&&driftRun>0}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{if(!started)startGame(false,false);say("Online gestart. Klik in het spel om te sturen.");});});
+window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:yaw,score:cash,driving:!!inCar,drifting:!!inCar&&driftRun>0}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{carRunPoliceOff=carRoomPoliceOff===true;if(!started)startGame(false,false);else syncPoliceState();say("Online gestart. Klik in het spel om te sturen.");});});
 let carSpeedRecord=0,carWeather='clear',carHudTime=0,stuntActive=false,stuntIndex=0,stuntTime=0,stuntBest=0;try{stuntBest=+localStorage.getItem('fredStuntBest')||0}catch{}try{carSpeedRecord=Number(localStorage.getItem('fredSpeedRecord'))||0;}catch{}
 const speedHud=document.createElement('div');speedHud.style.cssText='position:absolute;bottom:15%;right:12px;z-index:5;background:#111b;color:white;padding:8px;border-radius:8px;pointer-events:none';speedHud.hidden=true;document.getElementById('gta').append(speedHud);
 const secretSites=[[-80,-80],[40,120],[120,-40],[-40,-120]];let secretFound=new Set();try{secretFound=new Set(JSON.parse(localStorage.getItem('fredCarSecrets')||'[]'))}catch{}const secrets=secretSites.map(([x,z],i)=>{const m=new THREE.Mesh(new THREE.OctahedronGeometry(.65),new THREE.MeshBasicMaterial({color:0xffcf57}));m.position.set(x,1.3,z);m.visible=!secretFound.has(i);scene.add(m);return m;});
@@ -1227,7 +1240,7 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta
  const fl=(performance.now()/160|0)%2;police.concat(blocks).forEach(c=>{if(c.bar){c.bar.material.emissive.setHex(fl?0xff0010:0x0030ff);c.bar.material.color.setHex(fl?0xff2030:0x2a50ff);}});
  if(gtaOn){try{renderAll();}catch(e){window.fredError(e,"Autospel 3D");}}}
 let started=false;
-function startGame(two, capture=true){if(!window.fredPlayerName)return;split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;document.getElementById('start').style.display='none';
+function startGame(two, capture=true){if(!window.fredPlayerName||carRoomPoliceOff!==null&&!carRoomStarted)return;carRunPoliceOff=carRoomPoliceOff??carLobbyPoliceOff;split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;document.getElementById('start').style.display='none';
  document.getElementById('help').innerHTML=two?'SPELER 1: WASD, Shift = boost, spatie + sturen = DRIFT/SLIDE, M = achterom, B = shop, F = slaan, 1/2/3 = auto &nbsp;|&nbsp; SPELER 2: pijltjes, rechter Shift = boost, Enter + sturen = driften, M = achterom, 7/8/9 = auto':'WASD / pijltjes = rijden &nbsp;|&nbsp; SHIFT = boost &nbsp;|&nbsp; SPATIE = DRIFT / SLIDE (met sturen) &nbsp;|&nbsp; M = achterom &nbsp;|&nbsp; B = shop &nbsp;|&nbsp; F = slaan &nbsp;|&nbsp; 1/2/3 = auto kopen (Sport $500, Truck $1000)';
  if(!two&&capture)captureCarPointer();}
 document.getElementById('play').addEventListener('click',()=>startGame(false));
@@ -2324,7 +2337,7 @@ function onlineRosterUpsert(info){
  $('shRoomPanel').style.display='block';
  $('shRoomInfo').textContent=(info.visibility==='public'?'🌍 Openbare kamer':'🔒 Privékamer')+' · Code: '+info.code+' · '+(info.players||[]).length+'/'+(2*(info.settings?.teamSize||1))+' spelers';
  $('shRoomInfo').textContent+=(info.eventMode&&info.eventMode!=='normal'?' · Event: '+info.eventMode:'');$('shRoomInfo').textContent+=(info.ranked?' · RANKED · rating '+info.rating:'');const vote=$('shMapVote');vote.hidden=!!info.started;vote.querySelector('span').textContent=Object.entries(info.mapVotes||{}).map(([m,n])=>m+': '+n).join(' · ');$('shRoomPlayers').innerHTML=(info.players||[]).map((p,i)=>'<div>• '+escapeNet(p.name)+(p.id===info.hostId?' 👑':'')+'</div>').join('');
- $('shStartOnline').style.display=net.host?'inline-block':'none';$('shStartOnline').disabled=net.roster.length!==2*(info.settings?.teamSize||1);
+ $('shStartOnline').style.display=net.host?'inline-block':'none';$('shStartOnline').disabled=!!info.started||net.roster.length!==2*(info.settings?.teamSize||1);
 }
 function escapeNet(s){return String(s||'Speler').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function rankIdentify(){const name=localPlayerName();if(!name||!net.socket?.connected)return;const key='fredRankToken:'+name.toLowerCase();let token;try{token=localStorage.getItem(key)}catch{}net.socket.emit('rank-identify',{name,token},r=>{if(r?.token)try{localStorage.setItem(key,r.token)}catch{}});}
@@ -2333,7 +2346,7 @@ function initNetwork(){
  try{
   net.socket=window.FRED_SHOOTER_SOCKET||window.io({transports:['websocket','polling']});
   window.FRED_SHOOTER_SOCKET=net.socket;net.socket.on('admin-login-result',d=>{net.adminAuthorized=d?.ok===true;});net.socket.on('admin-logout-result',()=>{net.adminAuthorized=false;});net.socket.on('connect',()=>{net.adminAuthorized=false;net.id=net.socket.id;rankIdentify();netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
-  net.socket.on('disconnect',()=>{net.adminAuthorized=false;netStatus('🔴 Verbinding verbroken.');net.online=false;});
+  net.socket.on('disconnect',()=>{net.adminAuthorized=false;const wasOnline=net.online||!!net.room;net.room=null;net.host=false;net.online=false;net.remotes.clear();$('shRoomPanel').style.display='none';if(wasOnline)showMenu();netStatus('🔴 Verbinding verbroken. Maak opnieuw verbinding en join een kamer.');});
   net.socket.on('connect_error',()=>netStatus('Server niet bereikbaar. Open de game via de online server, niet als los HTML-bestand.'));
   net.socket.on('room-created',d=>{onlineRosterUpsert(d);netStatus('Kamer gemaakt! Deel code '+d.code+' met je vrienden.');});
   net.socket.on('room-joined',d=>{onlineRosterUpsert(d);netStatus('Je zit in kamer '+d.code+'.');});
@@ -2425,13 +2438,13 @@ function sendMyState(force=false){
 }
 function leaveOnlineRoom(){
  if(net.socket&&net.room)netEmit('leave-room',{});
- net.online=false;net.room=null;net.host=false;net.remotes.clear();
+ net.online=false;net.room=null;net.host=false;net.remotes.clear();$('shRoomPanel').style.display='none';
 }
 
 // ===== Match-beheer =====
 function lockPointer(){if(pad()||matchMedia("(pointer:coarse)").matches){lockFailed=true;setPause(false);return;}try{const r=cvs.requestPointerLock&&cvs.requestPointerLock();if(r&&r.catch)r.catch(()=>{if(!everLocked){lockFailed=true;setPause(false);}});}catch(e){if(!everLocked){lockFailed=true;setPause(false);}}}
 function setPause(p){paused=p&&running&&!ended;$('shPause').style.display=paused?'flex':'none';if(paused){mouseFire=false;players.forEach(c=>{c.scopeHold=false;});}}
-function startMatch(m){if(!localPlayerName())return;
+function startMatch(m){if(!localPlayerName())return;if(net.room)leaveOnlineRoom();
  try{startMatchImpl(m);}catch(e){showMenu();reportShooterError(e,"Startfout");}
 }
 function startMatchImpl(m){
@@ -2455,7 +2468,7 @@ function startMatchImpl(m){
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  showRoundKit(20000,true,true);
 }
-function showMenu(keepRoom=false){clearArenaProjectiles();training=false;closeRoundKit();$('shRuntimeError')?.remove();if(keepRoom){net.online=false;net.remotes.clear();}else if(net.room)leaveOnlineRoom();running=false;ended=false;players=[];setPause(false);$('shEnd').style.display='none';$('shMenu').style.display='flex';$('shViews').innerHTML='';$('shDivider').style.display='none';$('shBoard').innerHTML='';try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}}
+function showMenu(keepRoom=false){keepRoom=keepRoom===true;clearArenaProjectiles();training=false;closeRoundKit();$('shRuntimeError')?.remove();if(keepRoom){net.online=false;net.remotes.clear();}else if(net.room)leaveOnlineRoom();running=false;ended=false;players=[];setPause(false);$('shEnd').style.display='none';$('shMenu').style.display='flex';$('shViews').innerHTML='';$('shDivider').style.display='none';$('shBoard').innerHTML='';try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}}
 function endMatch(w){if(training)return;if(!ended)window.FredProgress?.record("shMatch",{xp:20});if(!net.online&&!ended){hubDay();hub.matches++;hubSave();}closeRoundKit();ended=true;mouseFire=false;
  const arr=[...chars].sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths);
  $('shEndTitle').textContent=(w.isPlayer?'🏆 ':'💀 ')+w.name+' wint!';
@@ -2471,7 +2484,7 @@ function onEnter(){
  if(running&&!ended&&!lockFailed)setPause(true);
  last=performance.now();if(!raf)raf=requestAnimationFrame(frame);}
 function onLeave(){
- if(!active)return;if($('roundKit'))showMenu();active=false;
+ if(!active)return;if($('roundKit')||net.online||net.room)showMenu();active=false;
  if(raf){cancelAnimationFrame(raf);raf=0;}
  for(const k in K)K[k]=false;mouseFire=false;players.forEach(c=>{c.scopeHold=false;});
  try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}}
@@ -2517,8 +2530,8 @@ $('shPublicList').addEventListener('click',e=>{const b=e.target.closest('button[
 $('shTraining').addEventListener('click',()=>{training=true;startMatch(1);});$('shStart1').addEventListener('click',()=>{training=false;startMatch(1);});
 $('shStart2').addEventListener('click',()=>{training=false;startMatch(2);});
 $('shPauseMenu').addEventListener('click',e=>{e.stopPropagation();showMenu();});$('shPause').addEventListener('click',()=>{if(lockFailed)setPause(false);else lockPointer();});
-$('shAgain').addEventListener('click',()=>startMatch(mode));
-$('shToMenu').addEventListener('click',showMenu);
+$('shAgain').addEventListener('click',()=>{if(net.online&&net.room){showMenu(true);netStatus('Klaar voor een nieuw potje in dezelfde kamer. De host kan starten.');return;}startMatch(mode);});
+$('shToMenu').addEventListener('click',()=>showMenu());
 $('shViews').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.shChip');if(!b)return;const v=b.closest('.shView'),p=players[+v.dataset.p];if(!p)return;if(b.dataset.a==='crouch')p.crouchTog=!p.crouchTog;else if(b.dataset.a==='scope')p.scopeTog=!p.scopeTog;});
 addEventListener('keydown',e=>{
  if(!active||shInputBlocked()||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;const code=e.code;if(training&&running&&code==='KeyT'&&!e.repeat){e.preventDefault();showRoundKit(600000,true,true);return;}if(adminEnabled('fly')&&(code==='Digit1'||code==='Digit2')){K[code]=true;e.preventDefault();return;}
@@ -2732,7 +2745,7 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
   adminSocket.on('admin-player-list',players=>{if(!auth()||!Array.isArray(players))return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(String(p.id).slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">Kick</button><button data-teleport="'+escapeHtml(p.id)+'">Teleport</button><button data-freeze="'+escapeHtml(p.id)+'">Freeze (5 sec.)</button><button data-unfreeze="'+escapeHtml(p.id)+'">Unfreeze</button></div>').join():'<p>Geen spelers online.</p>';});
   adminSocket.on('admin-action-result',d=>{status.textContent=d?.message||'';});adminSocket.on('admin-kicked',d=>{status.textContent=d?.message||'Je bent verwijderd.';});return adminSocket;
  }
- function show(forced,ownerLogin=false){if(!auth()&&!ownerLogin)return;const next=forced||activeMode();if(!configs[next])return;mode=next;window.FRED_CLOSE_SHOOTER_SETTINGS?.();resumeShooter=mode==='shooters'&&!!document.pointerLockElement;overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');window.dispatchEvent(new Event('fred-admin-open'));if(document.pointerLockElement)document.exitPointerLock();connectAdmin();refresh();if(!auth())password.focus();window.dispatchEvent(new Event('fred-touch-refresh'));}
+ function show(forced,ownerLogin=false){if(!auth()&&!ownerLogin)return;const next=forced||activeMode();if(!configs[next])return;mode=next;window.FRED_CLOSE_SHOOTER_SETTINGS?.();resumeShooter=mode==='shooters'&&!!document.pointerLockElement;overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');window.dispatchEvent(new Event('fred-admin-open'));if(document.pointerLockElement)document.exitPointerLock();connectAdmin();refresh();if(!auth())password.focus();else document.getElementById('fredAdminClose').focus({preventScroll:true});window.dispatchEvent(new Event('fred-touch-refresh'));}
  function close(){if(overlay.getAttribute('aria-hidden')!=='false')return;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');window.dispatchEvent(new Event('fred-admin-close'));window.dispatchEvent(new Event('fred-touch-refresh'));if(mode==='shooters'&&resumeShooter)window.FRED_RESUME_SHOOTER_ADMIN?.();else if(mode==='gunsim')document.getElementById('gunsimFrame')?.contentWindow?.focus();else if(mode==='krillion')document.getElementById('krillFrame')?.contentWindow?.focus();resumeShooter=false;}
  function updateTrigger(){trigger.hidden=!auth()||!configs[activeMode()];if(overlay.getAttribute('aria-hidden')==='false'&&mode!==activeMode())close();}
  document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(updateTrigger)));updateTrigger();trigger.onclick=()=>show();
@@ -2741,7 +2754,13 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  loginBtn.onclick=doLogin;password.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLogin();}});
  document.getElementById('fredAdminClose').onclick=close;document.getElementById('ownerAdminRefresh').onclick=()=>{if(auth())adminSocket.emit('admin-list-players');};document.getElementById('ownerAdminLogout').onclick=()=>{if(adminSocket?.connected)adminSocket.emit('admin-logout');reset('Uitgelogd.');close();};
  window.addEventListener('message',e=>{if(!auth()||e.origin!==location.origin||e.data?.type!=='openFredAdmin')return;if(e.source===document.getElementById('gunsimFrame')?.contentWindow&&activeMode()==='gunsim')show('gunsim');else if(e.source===document.getElementById('krillFrame')?.contentWindow&&activeMode()==='krillion')show('krillion');});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.getAttribute('aria-hidden')==='false'){e.preventDefault();close();return;}if(!document.getElementById('shSettings')?.hidden)return;if(auth()&&(e.key==='F8'||(typeof e.key==='string'&&e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.altKey&&!e.metaKey))&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){e.preventDefault();if(!e.repeat)show();}});
+ document.addEventListener('keydown',e=>{
+  const open=overlay.getAttribute('aria-hidden')==='false';
+  if(e.key==='Escape'&&open){e.preventDefault();e.stopImmediatePropagation();close();return;}
+  if(!auth()||!configs[activeMode()]||e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.key?.toLowerCase()!=='v')return;
+  if(e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
+  e.preventDefault();e.stopImmediatePropagation();if(open)close();else show();
+ },true);
  list.addEventListener('click',e=>{const f=e.target.closest('button[data-freeze],button[data-unfreeze]');if(f&&auth()){adminSocket.emit('admin-freeze',{id:f.dataset.freeze||f.dataset.unfreeze,value:!!f.dataset.freeze});return;}const t=e.target.closest('button[data-teleport]');if(t&&auth()){adminSocket.emit('admin-teleport',{id:t.dataset.teleport});return;}const b=e.target.closest('button[data-kick]');if(b&&auth()&&confirm('Deze speler uit de game verwijderen?'))adminSocket.emit('admin-kick-player',{id:b.dataset.kick});});
  connectAdmin();refresh();
  // The link is a way to open the login form, not a credential.

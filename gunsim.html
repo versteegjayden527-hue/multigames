@@ -78,14 +78,14 @@ addEventListener('unhandledrejection',e=>fredError(e.reason,'Promise'));
  <div id="msg">Klik of druk F om te schieten!</div>
  <div id="bar"></div>
  <div id="help"><b>WASD</b> lopen · <b>SHIFT</b> rennen · <b>SPATIE</b> springen · <b>1</b> omhoog / <b>2</b> omlaag (admin fly) · <b>F</b>/<b>klik</b> = schieten (automatische wapens: ingedrukt houden) · <b>1-9</b>/<b>Q</b>/scrollen = wapen · <b>rechtermuis</b>/<b>Z</b> = scope (sniper) · <b>B</b> = winkel · <b>C</b> = poppetje<br>Kijken: muis (of sleep) of de <b>pijltjestoetsen</b> · ESC = muis loslaten</div>
- <div id="btns"><button id="bThrow">🔫 Schieten (F)</button><button id="bChar">🧍 Poppetje (C)</button><button id="bShop">🛒 Winkel (B)</button><button id="gunMissions">Missies / Werelden / Boss</button><button id="bAdmin" hidden style="display:none">🔐 Admin Commands (F8)</button></div>
+ <div id="btns"><button id="bThrow">🔫 Schieten (F)</button><button id="bChar">🧍 Poppetje (C)</button><button id="bShop">🛒 Winkel (B)</button><button id="gunMissions">Missies / Werelden / Boss</button><button id="bAdmin" hidden style="display:none">🔐 Admin Commands (V)</button></div>
 </div>
 <div id="start" class="overlay"><div class="box">
  <h1>🔫 GUN SIMULATOR</h1>
  <p>Richt met je crosshair op de <b>witte</b> mensen en schiet ze neer met echte wapens: pistool, SMG, shotgun, sniper, RPG en meer.</p>
  <p>Elke treffer geeft <b>bloed</b> en een <b>kogelgat in het hoofd</b> 💀 Na <b>10 seconden</b> wordt elk slachtoffer vervangen door een nieuwe witte! Headshots leveren dubbele munten op.</p>
  <p>Verdien munten, koop <b>wapens</b>, <b>munitie</b> en <b>upgrades</b> in de winkel (B), en haal levels om een ander <b>poppetje</b> te kiezen (C)!</p>
- <p>Controller: linker stick lopen, rechter stick richten, RT/R2 schieten, LT/L2 scope, A/✕ springen, LB/L1 wapen, RB/R1 sprint, View/Share winkel.</p><button id="play">SPELEN</button><button id="startAdmin" hidden style="display:none">🔐 Admin Commands</button>
+ <p>Controller: linker stick lopen, rechter stick richten, RT/R2 schieten, LT/L2 scope, A/✕ springen, LB/L1 wapen, RB/R1 sprint, View/Share winkel.</p><button id="play">SPELEN</button><button id="startAdmin" hidden style="display:none">🔐 Admin Commands (V)</button>
 </div></div>
 <div id="shop" class="overlay" style="display:none"><div class="box wide">
  <h1>🛒 Wapenwinkel</h1><div id="coinsShop"></div><div id="shopMsg"></div><div id="shopList"></div>
@@ -484,6 +484,6 @@ try{const sv=JSON.parse(localStorage.getItem('gunsim_v1')||'null');if(sv){hits=s
 setInterval(()=>{try{localStorage.setItem('gunsim_v1',JSON.stringify({hits,coins,stock,up,skin}));}catch(e){}},3000);
 setSkin(skin);hud();animate();
 </script>
-<script>function openGunAdmin(){if(window.FRED_GUN_OWNER!==true)return;if(document.pointerLockElement)document.exitPointerLock();parent.postMessage({type:'openFredAdmin'},location.origin);}document.getElementById('bAdmin').onclick=openGunAdmin;document.getElementById('startAdmin').onclick=openGunAdmin;document.addEventListener('keydown',e=>{if(e.key==='F8'&&window.FRED_GUN_OWNER===true){e.preventDefault();openGunAdmin();}});</script><script src="mobile-controls.js"></script><script src="fred-progress.js"></script>
+<script>function openGunAdmin(){if(window.FRED_GUN_OWNER!==true)return;if(document.pointerLockElement)document.exitPointerLock();parent.postMessage({type:'openFredAdmin'},location.origin);}document.getElementById('bAdmin').onclick=openGunAdmin;document.getElementById('startAdmin').onclick=openGunAdmin;window.addEventListener('keydown',e=>{if(window.FRED_GUN_OWNER===true&&parent!==window&&!e.repeat&&!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key?.toLowerCase()==='v'&&!e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')){e.preventDefault();e.stopImmediatePropagation();openGunAdmin();}},true);</script><script src="mobile-controls.js"></script><script src="fred-progress.js"></script>
 </body>
 </html>
