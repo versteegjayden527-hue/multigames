@@ -57,6 +57,42 @@ function createDiveScene(canvas, counter, tierName) {
     ctx.globalAlpha=alpha;ctx.strokeStyle='#a2d0e0';ctx.lineWidth=1;
     ctx.beginPath();ctx.arc(Math.round(x),Math.round(y),r,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
   }
+  // Deep-water haze grows beyond the twilight zone and keeps increasing in the abyss.
+  function drawDeepMist(surface,depth,t){
+    const strength=ease(clamp((depth-450)/6550,0,1));
+    if(strength<=0)return;
+    const top=clamp(surface,0,h);
+    if(top>=h)return;
+    ctx.save();ctx.beginPath();ctx.rect(0,top,w,h-top);ctx.clip();
+    const haze=ctx.createLinearGradient(0,top,0,h);
+    haze.addColorStop(0,'rgba(9,24,39,'+(strength*.08)+')');
+    haze.addColorStop(.55,'rgba(13,30,46,'+(strength*.22)+')');
+    haze.addColorStop(1,'rgba(3,12,25,'+(strength*.58)+')');
+    ctx.fillStyle=haze;ctx.fillRect(0,top,w,h-top);
+    // Soft drifting banks: low contrast, no flashing, no expensive canvas filters.
+    for(let n=0;n<4;n++){
+      const x=w*(.12+n*.26)+Math.sin(t*.12+n*2.4)*w*.12;
+      const y=top+(h-top)*(.24+n*.19)+Math.sin(t*.09+n)*h*.06;
+      const r=Math.max(w*.42,h*.32);
+      const cloud=ctx.createRadialGradient(x,y,0,x,y,r);
+      cloud.addColorStop(0,'rgba(29,48,66,'+(strength*.16)+')');
+      cloud.addColorStop(.52,'rgba(17,35,53,'+(strength*.08)+')');
+      cloud.addColorStop(1,'rgba(17,35,53,0)');
+      ctx.fillStyle=cloud;ctx.fillRect(0,top,w,h-top);
+    }
+    ctx.restore();
+  }
+  function rarityGlow(x,y,r,points,depth,raw){
+    if(points<60)return;
+    const rgb=points===100?'255,205,64':points===85?'184,117,255':'79,179,255';
+    const intensity=(points===100?.43:points===85?.34:.24)*(.65+.35*ease(clamp(depth/2600,0,1)));
+    const appear=ease(clamp(raw/.24,0,1));
+    const glow=ctx.createRadialGradient(x,y,0,x,y,r);
+    glow.addColorStop(0,'rgba('+rgb+','+(intensity*appear)+')');
+    glow.addColorStop(.35,'rgba('+rgb+','+(intensity*appear*.62)+')');
+    glow.addColorStop(1,'rgba('+rgb+',0)');
+    ctx.save();ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
+  }
   function draw(now){
     frame=0;const still=motion.matches;
     const raw=score===null?1:still?1:clamp((now-start)/duration(score),0,1);
@@ -121,6 +157,7 @@ function createDiveScene(canvas, counter, tierName) {
       ctx.fillStyle='rgba(185,232,239,'+(0.14*(1-depthShade)+0.04)+')';ctx.fillRect(Math.round(x),Math.round(y),1.5,1.5);
       if(n%9===0)bubble(x,y,1.5,0.10*(1-depthShade)+0.04);
     }
+    drawDeepMist(surface,shown,t);
     const abyssVignette=ctx.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.16,w*.5,h*.55,Math.max(w,h)*.82);
     abyssVignette.addColorStop(0,'rgba(0,0,0,0)');
     abyssVignette.addColorStop(.66,'rgba(0,0,0,'+(abyssShade*0.16)+')');
@@ -148,10 +185,12 @@ function createDiveScene(canvas, counter, tierName) {
         // The small dark answer tag travels through the water with the krill.
         const enter=ease(clamp(raw/.22,0,1));
         const tagX=w*.5,tagY=anchor+(h*.30-anchor)*(1-enter)+Math.sin(raw*Math.PI*4)*6;
+        rarityGlow(tagX,tagY,clamp(w*.24,74,210),score,shown,raw);
         ctx.save();ctx.translate(tagX,tagY);ctx.rotate(still?0:Math.sin(raw*Math.PI*4)*.19);
         ctx.font='bold '+clamp(w/65,11,16)+'px monospace';ctx.textAlign='center';
         const text=String(answer||'').toUpperCase();
         const tw=Math.min(w*.72,Math.max(94,ctx.measureText(text).width+26));
+        if(score>=60){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=still?0:score===100?18:score===85?12:7;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(-tw/2-1,-14,tw+2,28);ctx.restore();}
         ctx.fillStyle='#0c2036';ctx.fillRect(-tw/2,-13,tw,26);
         ctx.fillStyle='#152e47';ctx.fillRect(-tw/2+3,-16,tw-6,3);ctx.fillRect(-tw/2+3,13,tw-6,3);
         ctx.fillStyle='#d9e8f2';ctx.fillText('“'+text+'”',0,4,tw-12);
@@ -178,6 +217,8 @@ function createDiveScene(canvas, counter, tierName) {
         ctx.quadraticCurveTo(attachX-18,(Math.max(-8,surface-23)+attachY)/2,attachX,attachY);ctx.stroke();
         ctx.restore();
       }
+      const glowPoints=golden?100:score??0;
+      rarityGlow(x,y,size*(glowPoints===100?3.5:glowPoints===85?2.9:2.4),glowPoints,shown,golden?1:raw);
       ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(angle);
       ctx.imageSmoothingEnabled=false;
       if(golden){
