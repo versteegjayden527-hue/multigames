@@ -17,6 +17,7 @@ const io = new Server(server, {
 
 const PORT = process.env.PORT || 3000;
 const rooms = new Map();
+const roomLocks=new Set();const lockedRoom=(game,code)=>roomLocks.has(game+":"+code);
 const adminSessions = new Set();
 const krillAdminTokens = new Map();
 function revokeKrillAdmin(socket){ if(socket.data.krillAdminToken) krillAdminTokens.delete(socket.data.krillAdminToken); delete socket.data.krillAdminToken; }
@@ -119,6 +120,7 @@ function joinRoom(socket, room, name) {
   if(typeof name!=="string"||!name.replace(/[<>]/g,"").trim())return socket.emit("room-error",{message:"Vul eerst je naam in."});
   if (!room) return socket.emit("room-error", { message: "Kamer niet gevonden." });
   if (socket.data.roomCode === room.code && room.players.has(socket.id)) return socket.emit("room-joined", roomInfo(room, socket.id));
+  if (lockedRoom("shooters",room.code))return socket.emit("room-error",{message:"Deze kamer is gesloten door de admin."});
   if (room.started) return socket.emit("room-error", { message: "Dit potje is al bezig." });
   if (room.players.size >= 2*(room.settings.teamSize||1)) return socket.emit("room-error", { message: "Deze kamer zit vol (maximaal het gekozen aantal spelers)." });
   if (socket.data.roomCode) leaveRoom(socket);
@@ -140,8 +142,8 @@ io.on("connection", (socket) => {
  const info=r=>({code:r.code,host:r.host,started:r.started,visibility:r.visibility,members:[...r.members].map(([id,name])=>({id,name}))});
  const update=r=>io.to('side:'+r.code).emit('side-update',info(r));
  const sideLeave=()=>{const r=sideRooms.get(socket.data.sideCode);if(!r)return;socket.leave('side:'+r.code);r.members.delete(socket.id);socket.data.sideCode=null;io.to('side:'+r.code).emit('side-left',socket.id);if(!r.members.size)sideRooms.delete(r.code);else{if(r.host===socket.id)r.host=r.members.keys().next().value;update(r);}};
- socket.on('side-list',(d={})=>socket.emit('side-list',[...sideRooms.values()].filter(r=>r.mode===d.mode&&r.visibility==='public'&&r.members.size<6).map(info)));
- socket.on('side-join',(d={})=>{if(typeof d.name!=='string'||!d.name.replace(/[<>]/g,'').trim())return socket.emit('side-error','Vul eerst je naam in.');if(!['car','gun'].includes(d.mode))return;let r;if(d.code){r=sideRooms.get(String(d.code).trim().toUpperCase());if(!r||r.mode!==d.mode||r.members.size>=6)return socket.emit('side-error','Kamer niet gevonden of vol');}else{let c;do{c=crypto.randomBytes(3).toString('hex').toUpperCase();}while(sideRooms.has(c));r={code:c,mode:d.mode,host:socket.id,started:false,visibility:d.visibility==='public'?'public':'private',members:new Map()};sideRooms.set(c,r);}if(socket.data.sideCode===r.code)return;sideLeave();r.members.set(socket.id,cleanName(d.name));socket.data.sideCode=r.code;socket.join('side:'+r.code);socket.emit('side-joined',info(r));if(r.race)socket.emit('car-race',raceView(r));update(r);});
+ socket.on('side-list',(d={})=>socket.emit('side-list',[...sideRooms.values()].filter(r=>r.mode===d.mode&&r.visibility==='public'&&!lockedRoom(r.mode,r.code)&&r.members.size<6).map(info)));
+ socket.on('side-join',(d={})=>{if(typeof d.name!=='string'||!d.name.replace(/[<>]/g,'').trim())return socket.emit('side-error','Vul eerst je naam in.');if(!['car','gun'].includes(d.mode))return;let r;if(d.code){r=sideRooms.get(String(d.code).trim().toUpperCase());if(!r||r.mode!==d.mode||r.members.size>=6)return socket.emit('side-error','Kamer niet gevonden of vol');}else{let c;do{c=crypto.randomBytes(3).toString('hex').toUpperCase();}while(sideRooms.has(c));r={code:c,mode:d.mode,host:socket.id,started:false,visibility:d.visibility==='public'?'public':'private',members:new Map()};sideRooms.set(c,r);}if(socket.data.sideCode===r.code)return;if(lockedRoom(r.mode,r.code))return socket.emit('side-error','Deze kamer is gesloten door de admin.');sideLeave();r.members.set(socket.id,cleanName(d.name));socket.data.sideCode=r.code;socket.join('side:'+r.code);socket.emit('side-joined',info(r));if(r.race)socket.emit('car-race',raceView(r));update(r);});
  socket.on('car-race-start',()=>{const r=sideRooms.get(socket.data.sideCode);if(r?.mode!=='car'||!r.started||r.host!==socket.id||r.members.size<2)return;const now=Date.now();if(r.race&&now-r.race.startAt<180000&&[...r.members.keys()].some(id=>r.race.progress.get(id)?.ms==null))return;r.race={startAt:now+5000,progress:new Map()};io.to('side:'+r.code).emit('car-race',raceView(r));});
  socket.on('side-start',()=>{const r=sideRooms.get(socket.data.sideCode);if(!r||r.host!==socket.id||r.started)return;r.started=true;update(r);io.to('side:'+r.code).emit('side-start');});
  const driftView=r=>({endAt:r.drift.endAt,players:[...r.members].map(([id,name])=>({id,name,score:Math.round(r.drift.scores.get(id)||0)})).sort((a,b)=>b.score-a.score)});
@@ -212,7 +214,7 @@ io.on("connection", (socket) => {
     if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
     const room=rooms.get(socket.data.roomCode);
     if(room?.started&&room.visibility!=="private")return socket.emit("admin-tools-result",{ok:false,authenticated:true,flags:socket.data.adminTools,message:"Admin commands werken alleen in training en privékamers."});
-    socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true};
+    socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true,invisible:d?.invisible===true,speed:d?.speed===true,lowGravity:d?.lowGravity===true};
     socket.emit("admin-tools-result",{ok:true,authenticated:true,flags:socket.data.adminTools,message:"Admin commands bijgewerkt. Vliegen: 1 omhoog, 2 omlaag."});
   });
   socket.on("admin-logout", () => {
@@ -249,14 +251,14 @@ io.on("connection", (socket) => {
   });
 
   socket.on("quick-join", (data = {}) => {
-    const room = [...rooms.values()].find(r => r.visibility === "public" && !r.started && r.players.size < 2*(r.settings.teamSize||1));
+    const room = [...rooms.values()].find(r => r.visibility === "public" && !r.started && !lockedRoom("shooters",r.code) && r.players.size < 2*(r.settings.teamSize||1));
     if (!room) return socket.emit("room-error", { message: "Geen openbare kamer beschikbaar. Maak er zelf één aan." });
     joinRoom(socket, room, data.name);
   });
 
   socket.on("list-public-rooms", () => {
     socket.emit("public-rooms", [...rooms.values()]
-      .filter(r => r.visibility === "public" && !r.started && r.players.size < 2*(r.settings.teamSize||1))
+      .filter(r => r.visibility === "public" && !r.started && !lockedRoom("shooters",r.code) && r.players.size < 2*(r.settings.teamSize||1))
       .map(publicRoom));
   });
 
@@ -312,7 +314,7 @@ io.on("connection", (socket) => {
       hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: player.kit?.includes(state.w)?state.w:(player.kit?.[0]??2),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: false,
-      scoped: !!state.scoped, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
+      scoped: !!state.scoped, invisible:room.visibility==="private"&&socket.data.isAdmin&&adminSessions.has(socket.id)&&!!socket.data.adminTools?.invisible, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding,reloadT:clampNum(state.reloadT,0,5),vmKick:clampNum(state.vmKick,0,1)
     };
     room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
@@ -373,7 +375,7 @@ io.on("connection", (socket) => {
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=(room.settings.rounds||5);
       if(finished&&room.ranked){const teams=[0,1].map(t=>[...room.players].filter(([,p])=>p.team===t));const avg=teams.map(t=>t.reduce((n,[id])=>n+ratingOf(io.sockets.sockets.get(id)),0)/Math.max(1,t.length));for(const [id,p] of room.players){const s=io.sockets.sockets.get(id);if(!s)continue;const before=ratingOf(s),expected=1/(1+10**((avg[1-p.team]-avg[p.team])/400));s.data.rating=Math.max(0,Math.round(before+32*((p.team===winner?1:0)-expected)));if(s.data.rankToken){const entry=rankings.get(s.data.rankToken);if(entry){entry.name=p.name;entry.rating=s.data.rating;entry.games++;}}s.emit('rank-result',{rating:s.data.rating,delta:s.data.rating-before});}}
       if(finished&&room.ranked)saveRankings();
-      io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000});
+      const clutch=room.settings.teamSize>1&&[...room.players.values()].filter(p=>p.team===winner&&p.hp>0).length===1?socket.id:null;io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000,clutch});
       const matchId=room.matchId;if(!finished)setTimeout(()=>{if(!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
   });
@@ -389,8 +391,10 @@ function clampNum(v, min, max) {
   return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : min;
 }
 
-const krillRooms=require("./krillion-race")(io,{validAdmin:validKrillAdmin});
-require("./fred-social.cjs")(io,{store,validAdmin:validKrillAdmin,roomList:()=>[...[...rooms.values()].map(r=>({code:r.code,game:"shooters",players:r.players.size,started:r.started})),...[...sideRooms.values()].map(r=>({code:r.code,game:r.mode,players:r.members.size,started:r.started})),...krillRooms()]});
+const krillRecords=store.get('krillionRecords',{});
+app.get('/api/krillion-records',(_req,res)=>res.json(Object.values(krillRecords).sort((a,b)=>b.points-a.points).slice(0,100)));
+const krillRooms=require("./krillion-race")(io,{validAdmin:validKrillAdmin,isLocked:code=>lockedRoom("krillion",code),onFinished(mode,rows){for(const row of rows){const key=mode+'|'+row.name.toLowerCase();if(!Object.hasOwn(krillRecords,key)||row.points>krillRecords[key].points)krillRecords[key]={...row,mode};}const entries=Object.entries(krillRecords).sort((a,b)=>b[1].points-a[1].points).slice(0,500);for(const key of Object.keys(krillRecords))delete krillRecords[key];Object.assign(krillRecords,Object.fromEntries(entries));store.set('krillionRecords',krillRecords);}});
+require("./fred-social.cjs")(io,{store,validAdmin:validKrillAdmin,isLocked:lockedRoom,setLocked(game,code,value){if(roomLocks.size>=2000&&!roomLocks.has(game+":"+code)&&value)return false;const key=game+":"+code;if(value)roomLocks.add(key);else roomLocks.delete(key);return true;},roomList:()=>[...[...rooms.values()].map(r=>({code:r.code,game:"shooters",players:r.players.size,started:r.started})),...[...sideRooms.values()].map(r=>({code:r.code,game:r.mode,players:r.members.size,started:r.started})),...krillRooms()]});
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Fred's Madness multiplayer server draait op poort ${PORT}`);
 });

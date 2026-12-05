@@ -1,0 +1,80 @@
+FRED'S MADNESS – EXPANSION DEEL 4
+Basis: Expansion Deel 3 + Krillion Glow & Mist.
+Dit is een cumulatieve code-update, geen volledige nieuwe website. Behoud alle bestaande JSON-vragenbanken, answer-shards, assets, package.json en overige bestanden.
+Vervang de codebestanden in de root van je repository. De UPDATE-*.txt zijn alleen documentatie. Test eerst op een aparte branch.
+
+STATUS VAN DE 50 NIEUWE VOORSTELLEN
+TOEGEVOEGD = nieuwe implementatie, niet noodzakelijk live getest. BASIS = slechts een deel van het gevraagde. BESTOND = aanwezig in de bestaande code; niet opnieuw gebouwd. OPEN = niet geïmplementeerd.
+
+KRILLION
+1 TOEGEVOEGD – Silhouetten van haaien, kwallen en diepzeevissen, afhankelijk van diepte.
+2 BASIS – Dieptezones met verschillende dieren en achtergrondsilhouetten, geen volledig afzonderlijke maps.
+3 TOEGEVOEGD – Serverrecords voor normale online 7-vragen-races; geen 18+, practice, team of elimination. Namen zijn niet geverifieerd; geen wereldwijd accountrecord.
+4 TOEGEVOEGD – Solo streak-label met vuur en licht, geen extra punten.
+5 BASIS – Mystery solo: punten, raritylijnen en nieuwe gloed verborgen tijdens duik. Diepte en duur kunnen de rarity nog verraden.
+6 TOEGEVOEGD – Sudden Death solo: eerste onjuist antwoord of skip stopt na het scorebord; netwerk-/laadfouten tellen niet als fout antwoord.
+7 TOEGEVOEGD – Endless solo: nieuwe unieke vragen totdat je fout antwoordt, skipt of de vragenbank op is.
+8 BESTOND – Raritygeluiden zijn al geïmplementeerd en behouden.
+9 TOEGEVOEGD – Subtiele shake bij 85/100 punten, uit bij reduced motion.
+10 TOEGEVOEGD – Diepzee-lamp vanaf 1800 m, gecombineerd met de bestaande Glow & Mist.
+
+SHOOTERS
+11 OPEN – Directe private 1v1-uitdaging vanuit een spelersprofiel.
+12 TOEGEVOEGD – Movement-checkpoints in Training Range met timer en lokaal record.
+13 BASIS – Lokale schoten, treffers, hoofdtreffers, kills per wapen; treffers kunnen bij shotgun per pellet tellen. Geen zuiver online nauwkeurigheidspercentage.
+14 TOEGEVOEGD – Servergestuurd clutch-effect als laatste levende teamlid een ronde wint (2v2/3v3).
+15 TOEGEVOEGD – Lokale wapencharms in het Wapens-menu; zichtbaar op je eigen viewmodel.
+16 BASIS – Random Loadout bij start en respawn in offline deathmatch, niet bij online rondes.
+17 TOEGEVOEGD – Snipers Only offline, ook bots gebruiken de sniper.
+18 BESTOND – Lage zwaartekracht in offline custom en private online matches.
+19 OPEN – Volledig replay-systeem.
+20 TOEGEVOEGD – Drie loadoutpresets tijdens wapenselectie, ook voor online selectie.
+
+MADNESS
+21 BESTOND – Wanted-sterren en agressie per ster; bestaande politie blijft behouden en extra politieauto's zijn begrensd tot negen om onbegrensde groei te beperken.
+22 BASIS – Visuele 3D-politiehelikopter volgt je vanaf drie sterren. Geen helikopteraanvallen.
+23 BASIS – Bestuurbare tank in autoshop met rupsbanden en koepel; geen afvuurfunctie, geen aangepaste netwerkreplicatie van het model.
+24 BASIS – Vier bestaande schansen als tijdchallenge, geen nieuwe loopings.
+25 OPEN – Zichtbare schade per auto-onderdeel.
+26 BASIS – Keuzeknop helder/mist/regen/sneeuw. Geen onweer. Lokaal visueel.
+27 TOEGEVOEGD – Snelheidsmeter in km/h (spelunits x 3,6) en lokaal snelheidsrecord.
+28 OPEN – Nieuwe geheime locaties met beloningen.
+
+GUN SIMULATOR
+29 TOEGEVOEGD – Koopbare pet met 3D-model en +10% offline munten.
+30 BASIS – Koopbare gouden shiny-look, geen willekeurige rare drops of collectie.
+31 BASIS – Zwevende HP-schade bij bosses en K.O./headshot bij gewone NPC's (offline). Gewone NPC's hebben geen numerieke schadepunten.
+32 TOEGEVOEGD – Offline Enemy Waves in Missies, met oplopend aantal tegenstanders, HP en muntenbeloning.
+33 OPEN – Afzonderlijke dungeons.
+34 OPEN – Weapon fusion.
+
+WEBSITE
+35 BASIS – Fred Coins via lokale XP voor Club/launcher-thema's. Geen beveiligde serverwallet of gezamenlijke in-game aankoopwinkel.
+36 TOEGEVOEGD – Lokale gratis Battle Pass met 10 beloningsniveaus.
+37 TOEGEVOEGD – Serverclans maken, joinen en verlaten, maximaal 30 leden, opgeslagen met bestaande serveropslag.
+38 BASIS – Toernooi aanmelden, inschrijven/uitschrijven, 16 spelers; geen automatische bracket, matchstart of winnaars.
+39 TOEGEVOEGD – Online Club-spelerslijst met actief spel, geen lijst van gebruikers zonder Club-verbinding.
+40 BASIS – Spelgebonden Club-chat met tekstweergave en rate limit; geen apart chatvenster in elk 3D-spel of uitgebreide moderatie.
+41 BASIS – Club en launcher kleuren aanpassen met vrijgespeelde thema's; geen volledig nieuw UI-thema voor alle spellen.
+42 TOEGEVOEGD – Performance Mode: lagere renderresolutie en uitgeschakelde schaduwen in drie 3D-spellen, herladen nodig.
+
+ADMIN
+43 OPEN – Freeze van andere spelers.
+44 BASIS – Invisible in private Shooters: server-geautoriseerde onzichtbaarheid van het model. Geen effect in public/ranked, geen garantie op onraakbaarheid.
+45 BASIS – Lage zwaartekracht als admin-toggle voor training/offline/private Shooters, geen vrije waarde.
+46 BASIS – 2x snelheid als admin-toggle voor training/offline/private Shooters, geen vrije multiplier.
+47 BASIS – Server-bonuscoins uitdelen aan Club-profielen, apart zichtbaar; nog niet besteedbaar in lokale Fred Coins-winkel.
+48 TOEGEVOEGD – Admin kan bestaande Shooters, Krillion, car en gun kamers vergrendelen voor nieuwe deelnemers; alleen huidige sessie. Daarnaast Club-lock voor nieuwe Club-verbindingen.
+49 OPEN – Nieuwe geautomatiseerde Event Mode-spelregels. Bestaande eventmeldingen en car-events uit Deel 3 behouden.
+50 BASIS – Club-admin toont alle actieve kamers en kan per kamer nieuwe joins blokkeren. Geen volledige remote bediening van alle spelregels of spelers.
+
+TESTS & BEPERKINGEN
+- Node syntaxcontrole van alle .js/.cjs en inline scripts van alle drie HTML-bestanden: geslaagd.
+- Gesimuleerde Social-serveracties: chat, rate limit, spelisolatie, clans, toernooi-inschrijving, admin-autorisatie, bonuscoins en room-lock-acties: geslaagd.
+- Canvas-mocktest (geen echte rendering) voor vijf rarities: correcte duur, landing callback, mystery gold-reveal en permanent goud: geslaagd.
+- Lokale XP/coins en wapenstatistieken in VM: geslaagd.
+- Vijf bestaande Krillion-extra/rematch tests: geslaagd; testharnas gebruikt verkorte animatiebudgetten voor de servertransities. De echte animatiebudgetten in de productiecode zijn niet gewijzigd.
+- Een eerdere gecombineerde run met de volledige legacy vragenbanktest liep tegen de tijdslimiet aan; geen volledige uitslag.
+- Chromium blokkeert de lokale testwebsite met ERR_BLOCKED_BY_ADMINISTRATOR. Volledige browser-, 3D-, mobiele en live multiplayer-tests konden niet worden uitgevoerd. Nieuwe 3D-functies daarom eerst testen in een testbranch. Geen garantie dat alle nieuwe functies zonder bugs werken.
+- Geen vragenbanken aangepast. Render moet de bestaande vragenbanken, assets en NPM-dependencies behouden. Permanente serverdata alleen bij geschikte persistente opslag; namen zijn geen geverifieerde accounts.
+- Oude resterende functies uit Deel 3 (zoals reconnect, trading, volledige killcam) zijn niet stilzwijgend als voltooid gemarkeerd.

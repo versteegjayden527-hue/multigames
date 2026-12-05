@@ -115,8 +115,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd8ff);scene.fog=new THREE.Fog(0x9bd8ff,70,230);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,300);
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.25:2));renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));
-renderer.shadowMap.enabled=true;document.body.insertBefore(renderer.domElement,document.body.firstChild);
+renderer.setPixelRatio(Math.min(devicePixelRatio,localStorage.getItem('fredPerformance')==='1'?.75:matchMedia("(pointer:coarse)").matches?1.25:2));renderer.setSize(Math.max(1,innerWidth),Math.max(1,innerHeight));
+renderer.shadowMap.enabled=localStorage.getItem('fredPerformance')!=='1';document.body.insertBefore(renderer.domElement,document.body.firstChild);
 const dom=renderer.domElement;
 scene.add(new THREE.HemisphereLight(0xffffff,0x5d7a4a,1.3));
 const sun=new THREE.DirectionalLight(0xfff3d6,1.4);sun.position.set(40,70,25);sun.castShadow=true;const shadowSize=matchMedia("(pointer:coarse)").matches?1024:2048;sun.shadow.mapSize.set(shadowSize,shadowSize);
@@ -211,7 +211,9 @@ const SKINS=[
  {n:'Superheld',i:'🦸',b:0xe02a2a,s:0xffd2a0,l:0x2a4ae0,a:g=>{box(0,1.3,-.5,.95,1.3,.06,yel,g);box(0,2.38,.3,.86,.16,.3,blk,g);}},
  {n:'Soldaat',i:'🪖',b:0x4b5d2a,s:0xffd2a0,l:0x2f3a1c,a:g=>{cyl(0,2.72,0,.52,.56,.34,mat(0x3a4a22),g);}}];
 const gunMesh=box(.45,1.5,.5,.13,.17,.8,mat(0x222428),model);
-function gunLook(){const p=GUNS[sel];gunMesh.scale.set(p.th||1,p.th||1,p.len||1);gunMesh.position.z=.5+((p.len||1)-1)*.4;}
+let gunPet=false,gunShiny=false;try{gunPet=localStorage.getItem('fredGunPet')==='1';gunShiny=localStorage.getItem('fredGunShiny')==='1';}catch{}
+const petGroup=new THREE.Group();scene.add(petGroup);petGroup.visible=false;const petBody=ball(0,0,0,.28,mat(0xffbe6a),petGroup);ball(-.13,.25,0,.13,mat(0xffbe6a),petGroup);ball(.13,.25,0,.13,mat(0xffbe6a),petGroup);ball(-.095,.035,.23,.04,mat(0x161b23),petGroup);ball(.095,.035,.23,.04,mat(0x161b23),petGroup);
+function gunLook(){const p=GUNS[sel];gunMesh.material.color.setHex(gunShiny?0xffcf55:0x222428);gunMesh.material.emissive?.setHex(gunShiny?0x443000:0); gunMesh.scale.set(p.th||1,p.th||1,p.len||1);gunMesh.position.z=.5+((p.len||1)-1)*.4;}
 function setSkin(i){skin=i;const s=SKINS[i];bodyM.color.set(s.b);skinM.color.set(s.s);legM.color.set(s.l);while(acc.children.length)acc.remove(acc.children[0]);s.a(acc);}
 function renderChars(){
  $('charList').innerHTML=SKINS.map((s,i)=>{const ok=ADMIN.skins||lvl>=i+1;return `<div class="item${ok?'':' lock'}"><div class="ic">${ok?s.i:'🔒'}</div><div class="tx"><b>${s.n}</b> <small>Level ${i+1}</small>${i===skin?'<br>✅ Je speelt hiermee':ok?'':'<br>Haal level '+(i+1)+' ('+(i*6)+' kills)'}</div><div class="buy">${ok&&i!==skin?`<button data-skin="${i}">Kies</button>`:''}</div></div>`;}).join('');
@@ -271,7 +273,7 @@ const UPS=[
  {id:'coins',name:'Munten-multiplier',icon:'🪙',max:8,base:60,f:1.5,txt:l=>'Munten ×'+(1+.25*l)}];
 const stock=Object.fromEntries(GUNS.map(p=>[p.id,0])),up={rate:0,coins:0,ammo:0};
 let rebirths=0;try{rebirths=Math.max(0,Number(localStorage.getItem("fredGunRebirth"))||0)}catch{}let sel=0,hits=0,coins=0,started=false,paused=false,shopOpen=false,msgT=0,flash=0,cd=0,scopeOn=false,shake=0,curMenu=null;
-const cdMul=()=>1-.13*up.rate,cMul=()=> (1+.25*up.coins)*(1+.15*rebirths),levelOf=h=>Math.min(10,1+Math.floor(h/6));
+const cdMul=()=>1-.13*up.rate,cMul=()=> (1+.25*up.coins)*(1+.15*rebirths)*(gunPet&&!gunOnline?1.10:1),levelOf=h=>Math.min(10,1+Math.floor(h/6));
 const unlocked=p=>hits>=p.need||ADMIN.unlock;
 function say(t){$('msg').textContent=t;msgT=3.2;}
 function hudBelly(){const p=GUNS[sel];$('btxt').textContent=p.icon+' '+p.name+' · '+(p.inf?'∞':stock[p.id])+' kogels';}
@@ -287,7 +289,7 @@ function renderShop(){
  const ups=UPS.map(u=>{const l=up[u.id],mx=l>=u.max;return `<div class="item"><div class="ic">${u.icon}</div><div class="tx"><b>${u.name}</b> <small>(niveau ${l}/${u.max})</small><br>${u.txt(l)}${mx?' ✅ MAX':' → <b>'+u.txt(l+1)+'</b>'}</div><div class="buy">${mx?'':`<button data-up="${u.id}">🪙${ADMIN.free?'GRATIS':upCost(u)}</button>`}</div></div>`;}).join('');
  const ps=GUNS.filter(p=>p.cost>0).map(p=>{const ok=unlocked(p),k=Math.round((p.pack||1)*(1+.25*up.ammo)),k2=(p.pack||1)>1?3:5;
   return `<div class="item${ok?'':' lock'}"><div class="ic">${ok?p.icon:'🔒'}</div><div class="tx"><b>${p.name}</b> <small>(voorraad ${stock[p.id]}/${p.max||20})</small><br>${ok?p.desc:'Nog '+(p.need-hits)+' kills om dit te ontgrendelen'}</div><div class="buy">${ok?`<button data-buy="${p.id}" data-n="1">${k}x 🪙${ADMIN.free?'GRATIS':p.cost}</button><button data-buy="${p.id}" data-n="${k2}">${k*k2}x 🪙${ADMIN.free?'GRATIS':p.cost*k2}</button>`:''}</div></div>`;}).join('');
- $('shopList').innerHTML='<h3>⬆️ Upgrades</h3>'+ups+'<h3>🔫 Wapens &amp; munitie</h3>'+ps;}
+ $('shopList').innerHTML='<h3>⬆️ Upgrades</h3>'+ups+'<h3>🔫 Wapens &amp; munitie</h3>'+ps;for(const [label,cost,owned,fn] of [['🐾 Pet · +10% offline munten',250,gunPet,()=>{gunPet=true;localStorage.setItem('fredGunPet','1')}],['✨ Shiny gouden wapen',150,gunShiny,()=>{gunShiny=true;localStorage.setItem('fredGunShiny','1')}]]){const b=document.createElement('button');b.textContent=label+' · '+(owned?'In bezit':cost+' munten');b.disabled=owned||gunOnline;b.onclick=()=>{if(coins<cost){say('Te weinig munten');return}coins-=cost;fn();renderShop();hud()};$('shopList').append(b);}}
 function buyUp(id){const u=UPS.find(x=>x.id===id);if(!u||up[id]>=u.max)return;const c=upCost(u);
  if(!ADMIN.free&&coins<c){$('shopMsg').textContent='Te weinig munten 😢';return;}
  if(!ADMIN.free)coins-=c;up[id]++;$('shopMsg').textContent='Upgrade gekocht: '+u.name+' '+u.icon;renderShop();hud();}
@@ -327,22 +329,26 @@ function spawnWhite(){let x,z,t=0;do{x=rnd(-48,48);z=rnd(-48,48);t++;}while(t<30
 function removeNPC(n){puff(n.x,1.2,n.z,16,0xffffff,5);scene.remove(n.g);scene.remove(n.pool);
  let i=npcs.indexOf(n);if(i>=0)npcs.splice(i,1);i=downList.indexOf(n);if(i>=0)downList.splice(i,1);
  for(let k=npcMeshes.length-1;k>=0;k--)if(npcMeshes[k].userData.npc===n)npcMeshes.splice(k,1);}
-let gunWorldLevel=0,missionKills=0,missionGoal=10,bossWins=0,gunBoss=null;
+let gunWorldLevel=0,missionKills=0,missionGoal=10,bossWins=0,gunBoss=null,wave=0,waveActive=false;
+function spawnWave(){for(const n of [...npcs])removeNPC(n);gunBoss=null;wave++;for(let j=0;j<Math.min(32,5+wave*3);j++){spawnWhite();const n=npcs.at(-1);n.bossHP=Math.min(8,Math.floor(wave/2)+1);if(wave>=3)n.mats.forEach(m=>m.color.setHex(0xf6d88e));}say('Wave '+wave+' · versla alle tegenstanders');}
+function stopWave(){waveActive=false;wave=0;for(const n of [...npcs])removeNPC(n);for(let j=0;j<NPC_COUNT;j++)spawnWhite();}
+
 const worldThemes=[['Stad',0x9bd8ff,0x9bd8ff],['Nacht',0x192844,0x25344c],['Woestijn',0xd9ac73,0xd9ac73]];
 function missionProgress(k){missionKills+=k;if(missionKills>=missionGoal){const reward=missionGoal*10;coins+=reward;missionKills-=missionGoal;missionGoal+=5;say('Missie voltooid! +'+reward+' munten');window.FredProgress?.record('gunMission',{xp:20});}}
-function showGunMissions(){if(!started)return;if(gunOnline){gunSocket.emit('gun-boss-start');say('De kamerhost kan een gezamenlijke boss starten. Missies tellen ook online.');return;}const dialog=document.createElement('dialog');dialog.style.cssText='background:#18273a;color:white;padding:20px;max-width:90vw';const title=document.createElement('h2');title.textContent='Missies en werelden';dialog.append(title);const line=document.createElement('p');line.textContent='Kills missie: '+missionKills+'/'+missionGoal+' · Boss wins: '+bossWins;dialog.append(line);for(let i=0;i<worldThemes.length;i++){const b=document.createElement('button');b.textContent=worldThemes[i][0]+(hits<i*15?' ( '+i*15+' kills nodig)':'');b.disabled=hits<i*15;b.onclick=()=>{gunWorldLevel=i;scene.background.setHex(worldThemes[i][1]);scene.fog.color.setHex(worldThemes[i][2]);dialog.close()};dialog.append(b);}const boss=document.createElement('button');boss.textContent=gunBoss&&!gunBoss.shot?'Boss actief':'Start boss (10 kills nodig)';boss.disabled=hits<10||!!(gunBoss&&!gunBoss.shot);boss.onclick=()=>{const n=makeNPC(-20,-20);n.bossHP=12;n.g.scale.setScalar(1.7);gunBoss=n;say('BOSS · 12 treffers nodig');dialog.close()};dialog.append(boss);const close=document.createElement('button');close.textContent='Sluiten';close.onclick=()=>dialog.close();dialog.append(close);dialog.addEventListener('close',()=>{dialog.remove();paused=shopOpen});document.body.append(dialog);if(document.pointerLockElement)document.exitPointerLock();paused=true;dialog.showModal();}
+function showGunMissions(){if(!started)return;if(gunOnline){gunSocket.emit('gun-boss-start');say('De kamerhost kan een gezamenlijke boss starten. Missies tellen ook online.');return;}const dialog=document.createElement('dialog');dialog.style.cssText='background:#18273a;color:white;padding:20px;max-width:90vw';const title=document.createElement('h2');title.textContent='Missies en werelden';dialog.append(title);const wb=document.createElement('button');wb.textContent=waveActive?'Stop Enemy Waves':'Start Enemy Waves';wb.onclick=()=>{if(waveActive)stopWave();else{wave=0;waveActive=true;spawnWave();}dialog.close()};dialog.append(wb);const line=document.createElement('p');line.textContent='Kills missie: '+missionKills+'/'+missionGoal+' · Boss wins: '+bossWins;dialog.append(line);for(let i=0;i<worldThemes.length;i++){const b=document.createElement('button');b.textContent=worldThemes[i][0]+(hits<i*15?' ( '+i*15+' kills nodig)':'');b.disabled=hits<i*15;b.onclick=()=>{gunWorldLevel=i;scene.background.setHex(worldThemes[i][1]);scene.fog.color.setHex(worldThemes[i][2]);dialog.close()};dialog.append(b);}const boss=document.createElement('button');boss.textContent=gunBoss&&!gunBoss.shot?'Boss actief':'Start boss (10 kills nodig)';boss.disabled=waveActive||hits<10||!!(gunBoss&&!gunBoss.shot);boss.onclick=()=>{const n=makeNPC(-20,-20);n.bossHP=12;n.g.scale.setScalar(1.7);gunBoss=n;say('BOSS · 12 treffers nodig');dialog.close()};dialog.append(boss);const close=document.createElement('button');close.textContent='Sluiten';close.onclick=()=>dialog.close();dialog.append(close);dialog.addEventListener('close',()=>{dialog.remove();paused=shopOpen});document.body.append(dialog);if(document.pointerLockElement)document.exitPointerLock();paused=true;dialog.showModal();}
 $('gunMissions').onclick=showGunMissions;
 function shootNPC(n,head){
  n.shot=true;n.t=0;n.life=10;downList.push(n);n.wound.visible=true;n.g.rotation.y=Math.atan2(player.x-n.x,player.z-n.z);
  for(let k=npcMeshes.length-1;k>=0;k--)if(npcMeshes[k].userData.npc===n)npcMeshes.splice(k,1);
  puff(n.x,2.4,n.z,head?28:18,0xb0121b,5,.9,1.2);puff(n.x,1.6,n.z,8,0x7a0c12,3,.8);
  for(let i=0;i<4;i++)splat(n.x+rnd(-1.2,1.2),n.z+rnd(-1.2,1.2));}
+function gunDamagePopup(n,label){const pos=new THREE.Vector3(n.x,n.g.position.y+2.7,n.z).project(camera);if(pos.z< -1||pos.z>1)return;const e=document.createElement('div');e.textContent=label;e.style.cssText='position:fixed;pointer-events:none;z-index:30;color:#ffe479;text-shadow:1px 2px #111;font:bold 20px system-ui;left:'+((pos.x+1)*innerWidth/2)+'px;top:'+((1-pos.y)*innerHeight/2)+'px';document.body.append(e);e.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-42px)',opacity:0}],{duration:650});setTimeout(()=>e.remove(),700);}
 function strike(x,y,z,p,target,head){
  const victims=p.rad>0?npcs.filter(n=>!n.shot&&Math.hypot(n.x-x,n.z-z)<=p.rad):[];
  if(target&&!victims.includes(target))victims.push(target);
  if(gunOnline){if(gunReady)for(const n of victims)if(!n.shot)gunSocket.emit("gun-kill",{id:n.netId,gen:n.gen,weapon:p.id,head:!!head&&n===target});boomFx(x,y,z,p);return;}
  let gain=0,k=0;
- for(const n of victims){if(n.shot)continue;const hs=!!head&&n===target;if(n.bossHP>0){n.bossHP-=hs?2:1;if(n.bossHP>0){say('BOSS · '+n.bossHP+' HP');continue;}bossWins++;gain+=200;window.FredProgress?.record('gunBoss',{xp:50});}hits++;k++;shootNPC(n,hs);gain+=p.pay*(hs?2:1);}if(k)missionProgress(k);
+ for(const n of victims){if(n.shot)continue;const hs=!!head&&n===target;if(n.bossHP>0){n.bossHP-=hs?2:1;gunDamagePopup(n,hs?'−2 HP':'−1 HP');if(n.bossHP>0){say('BOSS · '+n.bossHP+' HP');continue;}if(!waveActive){bossWins++;gain+=200;window.FredProgress?.record('gunBoss',{xp:50});}}hits++;k++;gunDamagePopup(n,hs?'HEADSHOT':'K.O.');shootNPC(n,hs);gain+=p.pay*(hs?2:1);}if(k)missionProgress(k);
  gain=Math.round(gain*cMul());coins+=gain;if(k)window.FredProgress?.record("gunKill",{count:k,xp:k*5});boomFx(x,y,z,p);
  if(k)say((head&&!p.rad?'💀 HEADSHOT! ':'💥 RAAK! ')+(k>1?k+' neergeschoten ':'')+' +'+gain+' 🪙');
  checkLevel();hud();}
@@ -447,12 +453,13 @@ function animate(){
   player.legs.forEach((l,i)=>l.rotation.x=moving?Math.sin(player.walk+i*Math.PI)*.7:0);
   model.scale.y=1;model.rotation.y=player.yaw+Math.PI;model.position.y=0;
   if(frame%6===0)hudBelly();}
+ petGroup.visible=started&&gunPet;if(petGroup.visible){const tx=player.x+Math.cos(player.yaw)*1.5,tz=player.z+Math.sin(player.yaw)*1.5;petGroup.position.lerp(new THREE.Vector3(tx,player.y+.65+Math.sin(frame*.06)*.14,tz),.12);petGroup.rotation.y=player.yaw+Math.PI;}
  player.g.position.set(player.x,player.y,player.z);
  scoped=started&&!paused&&scopeOn&&!!GUNS[sel].scope;
  model.visible=!scoped;$('scope').style.display=scoped?'block':'none';$('cross').style.display=scoped?'none':'';
  if(!paused){[...npcs].forEach(n=>{if(!gunOnline||n.shot)updateNPC(n,dt);});
-  const dead=npcs.filter(n=>n.dead);if(!gunOnline)dead.forEach(n=>{removeNPC(n);if(n===gunBoss)gunBoss=null;else spawnWhite();});if(dead.length)say('🔄 Een slachtoffer is na 10 seconden vervangen door een nieuwe witte');
-  updateShots(dt);}
+  const dead=npcs.filter(n=>n.dead);if(!gunOnline)dead.forEach(n=>{removeNPC(n);if(n===gunBoss)gunBoss=null;else if(!waveActive)spawnWhite();});if(dead.length)say('🔄 Een slachtoffer is na 10 seconden vervangen door een nieuwe witte');
+  updateShots(dt);if(gunOnline){waveActive=false;wave=0;}else if(waveActive&&npcs.every(n=>n.shot)){coins+=wave*40;spawnWave();hud();}}
  flash=Math.max(0,flash-dt*1.2);$('flash').style.opacity=Math.min(1,flash);
  // camera (over de schouder, of scope) + crosshair
  const f=aimDir(),rt2=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw));

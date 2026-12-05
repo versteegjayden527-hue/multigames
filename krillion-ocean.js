@@ -11,7 +11,7 @@ function createDiveScene(canvas, counter, tierName) {
   const toyRows=['.......rrr','......rpppr','.....rphhppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rphpppr','.....rpppppr','....rpppppppr','...rrrrrrrrrrr'];
   const toySprite=makeSprite({p:'#ba66de',r:'#69378c',h:'#e6b5fb'},toyRows);
   const goldToySprite=makeSprite({p:'#ffcc37',r:'#a66a15',h:'#fff1a0'},toyRows);
-  let adult=false, golden=false;
+  let adult=false, golden=false, mystery=false;
   function duration(points){return ({0:600,10:3000,30:3150,60:3300,85:3500,100:3750}[points]??3000);}
   function drawRush(raw,points){
     const strength=Math.sin(Math.PI*clamp(raw,0,1))*(points===100?.93:.72);
@@ -104,6 +104,8 @@ function createDiveScene(canvas, counter, tierName) {
     const t=still?0:now/1000, anchor=h*.49;
     const scale=clamp(h/260,1.15,3.8);
     const surface=h*.17-shown*scale;
+    const concealed=mystery&&score!==null&&!ready&&raw<1;
+    if(score===100&&raw>=1&&!golden)setGolden(true);
     const depthShade=clamp(shown/2600,0,1);
     const abyssShade=Math.pow(depthShade,1.45);
     const bg=ctx.createLinearGradient(0,0,0,h);
@@ -157,6 +159,20 @@ function createDiveScene(canvas, counter, tierName) {
       ctx.fillStyle='rgba(185,232,239,'+(0.14*(1-depthShade)+0.04)+')';ctx.fillRect(Math.round(x),Math.round(y),1.5,1.5);
       if(n%9===0)bubble(x,y,1.5,0.10*(1-depthShade)+0.04);
     }
+    // Depth-specific marine life silhouettes, softly drifting in the background.
+    if(!adult){
+      const zone=shown<200?0:shown<1000?1:shown<4000?2:shown<6000?3:4;
+      for(let n=0;n<3;n++){
+        const x=wrap(n*w*.34+t*(zone===0?17:7),w+130)-65,y=h*(.25+n*.23)+Math.sin(t*.7+n)*12;
+        if(y<surface+22)continue;
+        ctx.save();ctx.translate(x,y);ctx.globalAlpha=.22;ctx.fillStyle=zone>=2?'#638fa9':'#092d46';ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1.5;
+        if(zone===0){ctx.beginPath();ctx.ellipse(0,0,27,7,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-20,0);ctx.lineTo(-38,-12);ctx.lineTo(-38,12);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(-4,-5);ctx.lineTo(3,-18);ctx.lineTo(12,-5);ctx.fill();}
+        else if(zone===1||zone===3){ctx.beginPath();ctx.ellipse(0,0,13,9,0,Math.PI,0);ctx.fill();for(let j=-2;j<=2;j++){ctx.beginPath();ctx.moveTo(j*5,0);ctx.quadraticCurveTo(j*5+Math.sin(t+j)*8,13,j*5,26);ctx.stroke();}}
+        else{fish(0,0,3,1);ctx.beginPath();ctx.moveTo(6,-6);ctx.quadraticCurveTo(10,-21,20,-16);ctx.stroke();ctx.fillStyle='#a1d8df';ctx.fillRect(18,-18,3,3);}
+        ctx.restore();
+      }
+      if(shown>=1000){ctx.save();ctx.fillStyle='rgba(6,15,28,.32)';ctx.beginPath();ctx.moveTo(0,h);for(let n=0;n<=12;n++)ctx.lineTo(w*n/12,h*(.92-.07*Math.sin(n*2.7+zone)));ctx.lineTo(w,h);ctx.fill();ctx.restore();}
+    }
     drawDeepMist(surface,shown,t);
     const abyssVignette=ctx.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.16,w*.5,h*.55,Math.max(w,h)*.82);
     abyssVignette.addColorStop(0,'rgba(0,0,0,0)');
@@ -164,7 +180,7 @@ function createDiveScene(canvas, counter, tierName) {
     abyssVignette.addColorStop(1,'rgba(0,0,0,'+(0.12+abyssShade*0.46)+')');
     ctx.fillStyle=abyssVignette;ctx.fillRect(0,0,w,h);
     if(active){
-      if(score>=85&&!ready&&!still)drawRush(raw,score);
+      if(score>=85&&!ready&&!still&&!concealed)drawRush(raw,score);
       const phase=still?1:ease(clamp((now-turn)/680,0,1));
       position=origin+(destination-origin)*phase;
       let x=w*position,y=anchor+(score===null?Math.sin(t*1.7)*3:0);
@@ -173,7 +189,7 @@ function createDiveScene(canvas, counter, tierName) {
         // Position of each boundary corresponds to the actual points earned.
         ctx.font='600 11px monospace';ctx.textAlign='right';
         const left=Math.max(12,w*.15),right=w-left;
-        for(const [points,c] of bands){
+        for(const [points,c] of (concealed?[]:bands)){
           const yy=anchor+(from+points*10-shown)*scale;
           if(yy<12||yy>h-8)continue;
           const reached=points<=score&&shown>=from+points*10-1;
@@ -185,26 +201,26 @@ function createDiveScene(canvas, counter, tierName) {
         // The small dark answer tag travels through the water with the krill.
         const enter=ease(clamp(raw/.22,0,1));
         const tagX=w*.5,tagY=anchor+(h*.30-anchor)*(1-enter)+Math.sin(raw*Math.PI*4)*6;
-        rarityGlow(tagX,tagY,clamp(w*.24,74,210),score,shown,raw);
+        if(!concealed)rarityGlow(tagX,tagY,clamp(w*.24,74,210),score,shown,raw);
         ctx.save();ctx.translate(tagX,tagY);ctx.rotate(still?0:Math.sin(raw*Math.PI*4)*.19);
         ctx.font='bold '+clamp(w/65,11,16)+'px monospace';ctx.textAlign='center';
         const text=String(answer||'').toUpperCase();
         const tw=Math.min(w*.72,Math.max(94,ctx.measureText(text).width+26));
-        if(score>=60){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=still?0:score===100?18:score===85?12:7;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(-tw/2-1,-14,tw+2,28);ctx.restore();}
+        if(score>=60&&!concealed){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=still?0:score===100?18:score===85?12:7;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(-tw/2-1,-14,tw+2,28);ctx.restore();}
         ctx.fillStyle='#0c2036';ctx.fillRect(-tw/2,-13,tw,26);
         ctx.fillStyle='#152e47';ctx.fillRect(-tw/2+3,-16,tw-6,3);ctx.fillRect(-tw/2+3,13,tw-6,3);
         ctx.fillStyle='#d9e8f2';ctx.fillText('“'+text+'”',0,4,tw-12);
         ctx.restore();
         x=tagX+tw*.49+3;y=tagY-13;
-        const count=score===100?46:score===85?34:score===60?26:score===30?20:14;
+        const count=concealed?14:score===100?46:score===85?34:score===60?26:score===30?20:14;
         for(let n=0;n<count;n++){
           const age=wrap(raw*2.7+n/count,1);
           const bx=tagX+Math.sin(n*2.4+age*2)*(14+age*45);
           const by=tagY-5-age*(40+score*.35);
           bubble(bx,by,1+age*2.5,Math.sin(age*Math.PI)*.52);
-          if(score>=60&&n%4===0){ctx.globalAlpha=Math.sin(age*Math.PI)*.65;ctx.fillStyle=color;ctx.fillRect(bx,by,2,2);ctx.globalAlpha=1;}
+          if(!concealed&&score>=60&&n%4===0){ctx.globalAlpha=Math.sin(age*Math.PI)*.65;ctx.fillStyle=color;ctx.fillRect(bx,by,2,2);ctx.globalAlpha=1;}
         }
-        if(score>=85&&raw>.70){const p=clamp((raw-.70)/.30,0,1);ctx.globalAlpha=(1-p)*.45;ctx.strokeStyle=color;ctx.beginPath();ctx.arc(tagX,tagY,12+p*75,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;}
+        if(!concealed&&score>=85&&raw>.70){const p=clamp((raw-.70)/.30,0,1);ctx.globalAlpha=(1-p)*.45;ctx.strokeStyle=color;ctx.beginPath();ctx.arc(tagX,tagY,12+p*75,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;}
       }
       if(ready){x=w*.28;y=h*.31+Math.sin(t*1.7)*3;}
       const size=clamp(w/45,19,30);
@@ -217,7 +233,8 @@ function createDiveScene(canvas, counter, tierName) {
         ctx.quadraticCurveTo(attachX-18,(Math.max(-8,surface-23)+attachY)/2,attachX,attachY);ctx.stroke();
         ctx.restore();
       }
-      const glowPoints=golden?100:score??0;
+      if(shown>1800&&!adult){const r=Math.min(w*.30,140),lamp=ctx.createRadialGradient(x,y,0,x,y,r);lamp.addColorStop(0,'rgba(151,216,230,.23)');lamp.addColorStop(1,'rgba(151,216,230,0)');ctx.fillStyle=lamp;ctx.fillRect(x-r,y-r,r*2,r*2);}
+      const glowPoints=golden?100:concealed?0:score??0;
       rarityGlow(x,y,size*(glowPoints===100?3.5:glowPoints===85?2.9:2.4),glowPoints,shown,golden?1:raw);
       ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(angle);
       ctx.imageSmoothingEnabled=false;
@@ -236,10 +253,10 @@ function createDiveScene(canvas, counter, tierName) {
   }
   motion.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
   return {
-    setMode(mode){adult=mode==='18+';schedule();},
+    setMode(mode){adult=mode==='18+';schedule();},setMystery(value){mystery=!!value;},
     reset(value=0){adult=false;setGolden(false);position=origin=destination=.045;from=target=shown=value;score=null;active=false;ready=false;onLanded=null;schedule();},
     question(){origin=position;destination=.045;turn=performance.now();from=shown=target;score=null;active=true;ready=false;onLanded=null;schedule();},
-    dive(value,points,label,landed){if(points===100)setGolden(true);answer=label;origin=position;destination=.5;turn=performance.now();from=shown;target=value;score=points;start=performance.now();active=true;ready=false;onLanded=landed;schedule();},
+    dive(value,points,label,landed){if(points===100&&!mystery)setGolden(true);answer=label;origin=position;destination=.5;turn=performance.now();from=shown;target=value;score=points;start=performance.now();active=true;ready=false;onLanded=landed;schedule();},
     end(){from=shown=target;score=null;active=false;ready=false;onLanded=null;schedule();}
   };
 }

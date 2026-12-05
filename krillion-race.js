@@ -33,7 +33,7 @@ module.exports = function(io, options = {}) {
     r.votes=new Set();r.phase='transition';state(r);
     r.timer=setTimeout(()=>{
       if(rooms.get(r.code)!==r||r.matchId!==matchId||r.phase!=='transition')return;
-      if(++r.i===7||(r.format==='elimination'&&[...r.players.values()].filter(p=>!p.eliminated).length<=1)){r.phase='finished';state(r);return;}
+      if(++r.i===7||(r.format==='elimination'&&[...r.players.values()].filter(p=>!p.eliminated).length<=1)){r.phase='finished';if(r.format!=='team'&&r.format!=='elimination'&&!r.practiceMatch&&r.mode!=='18+'&&r.i===7){try{options.onFinished?.(r.mode,[...r.players.values()].filter(p=>p.answers.length===7).map(p=>({name:p.name,points:p.depth/10})));}catch(err){console.error('Krillion records:',err.message);}}state(r);return;}
       r.phase='playing';for(const p of r.players.values())p.done=!!p.eliminated;
       r.revision=0;r.votes=new Set();r.deadline=Date.now()+roundMs;state(r);
       n.to(r.code).emit('question',{i:r.i,q:r.questions[r.i].q,nl:r.questions[r.i].nl,deadline:r.deadline,remainingMs:Math.max(0,r.deadline-Date.now()),revision:r.revision,matchId:r.matchId});
@@ -53,7 +53,7 @@ module.exports = function(io, options = {}) {
       if(typeof d?.name!=='string'||!d.name.trim())return reply(ack,{error:'Vul eerst je naam in'});
       const r=rooms.get(String(d?.code||'').toUpperCase().trim());
       if(!r||r.phase!=='lobby'||(r.players.size>=8&&s.data.code!==r.code))return reply(ack,{error:'Room unavailable'});
-      if(s.data.code!==r.code){leave(s);join(s,r,d.name,false);}
+      if(s.data.code!==r.code){if(options.isLocked?.(r.code))return reply(ack,{error:'Deze kamer is gesloten door de admin.'});leave(s);join(s,r,d.name,false);}
       reply(ack,{ok:true});state(r);
     });
     s.on('adminConsent',(d,ack)=>{const r=current(s),p=r?.players.get(s.id);if(!p||r.phase!=='lobby')return reply(ack,{error:'Only in the lobby'});p.adminConsent=d?.allowed===true;reply(ack,{ok:true});state(r);});
