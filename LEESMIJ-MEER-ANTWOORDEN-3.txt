@@ -1,0 +1,14 @@
+FRED'S MADNESS – KRILLION MEER ANTWOORDEN 3
+Cumulatief boven op Meer Antwoorden 2.
+Upload alleen krillion-dive-scores.js en krillion.html; behoud alle andere bestanden en vragenbanken. De overige bestanden in deze ZIP zijn documentatie.
+
+53.890 nieuwe canonieke antwoorden per vraag, verdeeld over 107 Classic-vragen; 1.003 extra schrijfwijzen/vertalingen. Daarvan 999 handmatig opgestelde specifieke antwoorden, 1.169 uit gerelateerde bestaande categorieën en 51.722 uit gefilterde bestaande basisvragen. Niet elk antwoord is individueel online geverifieerd. De nieuwe scores zijn 30; eerdere scores en gouden antwoorden zijn behouden. De telling geldt voor de beschikbare referentiebank, niet een live GitHub-deployment. De zwembadvraag heeft 215 directe antwoorden, naast aliassen.
+
+Tests: 1.132 vragen vergeleken met vorige versie, behoud van bestaande scores en aliassen, precies één gouden antwoord per vraag, geen nieuwe genormaliseerde dubbelen inclusief bestaande supplementen, controle op lettervoorwaarden, specifieke Nederlandse voorbeelden en enkele ongeldige invoeren met gedeelde solo- en servervalidatie, JavaScript-syntaxis. Geen live multiplayer- of telefoontest.
+
+Bronnen voor steekproeven zwembad en fietsenwinkel:
+https://www.decathlon.nl/sporten/zwemmen/waterspeelgoed
+https://www.toppy.nl/category/4970/zwembad/accessoires/zwembad-speelgoed/zwembadspeelgoed-dieren-figuren/opblaasdieren.html
+https://www.zwemmaterialen.nl/webshop/zwemmen/recreatief-zwemmen/grote-speelobjecten/
+https://www.bikezone.nl/fietsonderdelen
+https://www.rosebikes.nl/nl/fietsonderdelen/aandrijving/derailleurwieltjes

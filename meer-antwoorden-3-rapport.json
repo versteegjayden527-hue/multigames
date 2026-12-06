@@ -1,0 +1,549 @@
+{
+  "questions": 107,
+  "counts": {
+    "curated": 999,
+    "aliases": 1003,
+    "category": 1169,
+    "filtered": 51722
+  },
+  "per_question": {
+    "Name something you can find in a kitchen.": {
+      "new": 36,
+      "aliases": 34,
+      "curated": 36
+    },
+    "Name a type of nonalcoholic drink.": {
+      "new": 110,
+      "aliases": 0,
+      "category": 110
+    },
+    "Name something in a bathroom.": {
+      "new": 44,
+      "aliases": 42,
+      "curated": 44
+    },
+    "Name something in a bedroom.": {
+      "new": 33,
+      "aliases": 29,
+      "curated": 33
+    },
+    "Name something you take to school.": {
+      "new": 64,
+      "aliases": 0,
+      "category": 64
+    },
+    "Name something you find in a living room.": {
+      "new": 18,
+      "aliases": 16,
+      "curated": 18
+    },
+    "Name something you find in a classroom.": {
+      "new": 72,
+      "aliases": 0,
+      "category": 72
+    },
+    "Name something you find in a garage.": {
+      "new": 28,
+      "aliases": 26,
+      "curated": 28
+    },
+    "Name something you take to a swimming pool.": {
+      "new": 42,
+      "aliases": 78,
+      "curated": 42
+    },
+    "Name something you find at a train station.": {
+      "new": 20,
+      "aliases": 23,
+      "curated": 20
+    },
+    "Name something you find in a hospital.": {
+      "new": 27,
+      "aliases": 25,
+      "curated": 27
+    },
+    "Name something you find in a restaurant.": {
+      "new": 24,
+      "aliases": 20,
+      "curated": 24
+    },
+    "Name something you find in a hotel room.": {
+      "new": 25,
+      "aliases": 25,
+      "curated": 25
+    },
+    "Name something you find on a farm.": {
+      "new": 41,
+      "aliases": 37,
+      "curated": 41
+    },
+    "Name something you find at a football stadium.": {
+      "new": 20,
+      "aliases": 20,
+      "curated": 20
+    },
+    "Name something you find in a gym.": {
+      "new": 18,
+      "aliases": 27,
+      "curated": 18
+    },
+    "Name something you find in a pencil case.": {
+      "new": 24,
+      "aliases": 25,
+      "curated": 24
+    },
+    "Name something you find in a garden.": {
+      "new": 23,
+      "aliases": 28,
+      "curated": 23
+    },
+    "Name something you might give as a birthday present.": {
+      "new": 91,
+      "aliases": 0,
+      "category": 91
+    },
+    "Name something you can draw with.": {
+      "new": 17,
+      "aliases": 16,
+      "curated": 17
+    },
+    "Name something you can find at an airport.": {
+      "new": 26,
+      "aliases": 22,
+      "curated": 26
+    },
+    "Name a food whose name is one word.": {
+      "new": 7,
+      "aliases": 0,
+      "filtered": 7
+    },
+    "Name a movie with the letter I in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a musical artist or band with the letter E in its name.": {
+      "new": 549,
+      "aliases": 0,
+      "filtered": 549
+    },
+    "Name a city, town or village whose name ends in O.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter M in its title.": {
+      "new": 6,
+      "aliases": 0,
+      "filtered": 6
+    },
+    "Name a sportsperson with the letter E in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name something you can eat or drink whose name is one word.": {
+      "new": 1,
+      "aliases": 0,
+      "filtered": 1
+    },
+    "Name a footballer whose name consists of at least two words.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a food with the letter A in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter A in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name begins with G.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name an actor or actress whose name consists of at least two words.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter E in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a sportsperson with the letter A in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter L in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name is one word.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter A in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a sportsperson with the letter O in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter O in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name ends in T.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter L in its title.": {
+      "new": 430,
+      "aliases": 0,
+      "filtered": 430
+    },
+    "Name a sportsperson whose name consists of at least two words.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter T in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter Z in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game whose title consists of at least two words.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a sportsperson with the letter R in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter E in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter W in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter O in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a sportsperson with the letter N in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter R in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name ends in R.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter R in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a sportsperson with the letter I in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter S in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name ends in E.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter T in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter H in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter C in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter S in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie whose title consists of at least two words.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter Y in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter I in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie with the letter N in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter J in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a video game with the letter N in its title.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter V in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name begins with L.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village with the letter A in its name.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name begins with P.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a city, town or village whose name ends in Y.": {
+      "new": 1100,
+      "aliases": 0,
+      "filtered": 1100
+    },
+    "Name a movie whose title begins with A.": {
+      "new": 8,
+      "aliases": 0,
+      "filtered": 8
+    },
+    "Name a movie whose title begins with B.": {
+      "new": 10,
+      "aliases": 0,
+      "filtered": 10
+    },
+    "Name a movie whose title begins with C.": {
+      "new": 7,
+      "aliases": 0,
+      "filtered": 7
+    },
+    "Name a movie whose title begins with M.": {
+      "new": 21,
+      "aliases": 0,
+      "filtered": 21
+    },
+    "Name a movie whose title begins with S.": {
+      "new": 13,
+      "aliases": 0,
+      "filtered": 13
+    },
+    "Name a movie whose title begins with T.": {
+      "new": 10,
+      "aliases": 0,
+      "filtered": 10
+    },
+    "Name a song whose title begins with A.": {
+      "new": 14,
+      "aliases": 0,
+      "filtered": 14
+    },
+    "Name a song whose title begins with B.": {
+      "new": 14,
+      "aliases": 0,
+      "filtered": 14
+    },
+    "Name a song whose title begins with C.": {
+      "new": 6,
+      "aliases": 0,
+      "filtered": 6
+    },
+    "Name a song whose title begins with S.": {
+      "new": 18,
+      "aliases": 0,
+      "filtered": 18
+    },
+    "Name a song whose title begins with T.": {
+      "new": 8,
+      "aliases": 0,
+      "filtered": 8
+    },
+    "Name something you find in a bike shop.": {
+      "new": 45,
+      "aliases": 45,
+      "curated": 45
+    },
+    "Name something you can find in a museum.": {
+      "new": 28,
+      "aliases": 26,
+      "curated": 28
+    },
+    "Name something you can find in an office.": {
+      "new": 28,
+      "aliases": 26,
+      "curated": 28
+    },
+    "Name something you can buy at a bakery.": {
+      "new": 128,
+      "aliases": 0,
+      "category": 128
+    },
+    "Name something you can find in a laundry room.": {
+      "new": 19,
+      "aliases": 22,
+      "curated": 19
+    },
+    "Name something you can find in a post office.": {
+      "new": 20,
+      "aliases": 21,
+      "curated": 20
+    },
+    "Name something you can find at a hairdresser.": {
+      "new": 26,
+      "aliases": 23,
+      "curated": 26
+    },
+    "Name something you can find in a swimming pool changing room.": {
+      "new": 17,
+      "aliases": 20,
+      "curated": 17
+    },
+    "Name something you can find in a music shop.": {
+      "new": 209,
+      "aliases": 28,
+      "curated": 34,
+      "category": 175
+    },
+    "Name something you can find in an art supply shop.": {
+      "new": 35,
+      "aliases": 29,
+      "curated": 35
+    },
+    "Name something you might find at a flea market.": {
+      "new": 233,
+      "aliases": 46,
+      "curated": 50,
+      "category": 183
+    },
+    "Name something you find at a campsite.": {
+      "new": 53,
+      "aliases": 31,
+      "curated": 32,
+      "category": 21
+    },
+    "Name something you find at a bus stop.": {
+      "new": 14,
+      "aliases": 18,
+      "curated": 14
+    },
+    "Name something you find in a bakery window.": {
+      "new": 147,
+      "aliases": 0,
+      "category": 147
+    },
+    "Name something you find at a car wash.": {
+      "new": 23,
+      "aliases": 20,
+      "curated": 23
+    },
+    "Name something you find in an aquarium shop.": {
+      "new": 27,
+      "aliases": 28,
+      "curated": 27
+    },
+    "Name something you find in a pottery studio.": {
+      "new": 21,
+      "aliases": 19,
+      "curated": 21
+    },
+    "Name something you find in a music rehearsal room.": {
+      "new": 178,
+      "aliases": 0,
+      "category": 178
+    },
+    "Name something you find in a woodworking workshop.": {
+      "new": 22,
+      "aliases": 25,
+      "curated": 22
+    },
+    "Name something you find at a flower shop.": {
+      "new": 19,
+      "aliases": 20,
+      "curated": 19
+    },
+    "Name something you find on an ice rink.": {
+      "new": 23,
+      "aliases": 15,
+      "curated": 23
+    },
+    "Name something you find in a theatre backstage.": {
+      "new": 24,
+      "aliases": 23,
+      "curated": 24
+    },
+    "Name something you find at a skating park.": {
+      "new": 10,
+      "aliases": 10,
+      "curated": 10
+    },
+    "Name something you can find in a train carriage.": {
+      "new": 16,
+      "aliases": 15,
+      "curated": 16
+    }
+  }
+}
