@@ -327,7 +327,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
    <div class="shOpts">
     <label>Bots <select id="shBots"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
     <label>Moeilijkheid <select id="shDiff"><option value="easy">Makkelijk</option><option value="normal" selected>Normaal</option><option value="hard">Moeilijk</option></select></label>
-    <label><input type="checkbox" id="shRanked"> Ranked (openbare kamer, sessie)</label><label>Privé: rondes om te winnen <select id="shWinRounds"><option>1</option><option>3</option><option selected>5</option><option>7</option></select></label><label>Arena <select id="shMap"><option value="duel">Duel Core</option><option value="yard">Container Yard</option><option value="towers">Twin Towers</option><option value="neon">Neon Pit</option><option value="temple">Temple Ruins</option><option value="castle">Castle Court</option></select></label><label>1 · Primary<select id="shLoadout"><option value="2">Rifle</option><option value="1">SMG</option><option value="3">Shotgun</option><option value="4">Sniper</option></select></label><label>2 · Secondary<select id="shSecondary"><option value="0">Pistol</option><option value="5">Revolver</option></select></label><label>3 · Melee<select id="shMelee"><option value="6">Knife</option><option value="7">Bat</option><option value="10">Scythe</option></select></label><label>4 · Utility<select id="shUtility"><option value="8">Medkit</option><option value="9">Shield</option><option value="11">War Horn</option></select></label><label>Online teams<select id="shTeam"><option value="1">1v1</option><option value="2">2v2</option><option value="3">3v3</option></select></label><label>Offline kills tot winst <input id="shLimit" type="number" min="1" max="100" value="5"></label><label>Offline mode <select id="shCustomMode"><option value="normal">Normaal</option><option value="gun">Gun Game</option><option value="random">Random Loadout</option><option value="snipers">Snipers Only</option></select></label><label>Offline damage <select id="shCustomDamage"><option value="1">Normaal</option><option value="0.5">Half</option><option value="2">Dubbel</option></select></label><label>Offline zwaartekracht <select id="shCustomGravity"><option value="1">Normaal</option><option value="0.5">Laag</option><option value="1.5">Hoog</option></select></label>
+    <label><input type="checkbox" id="shRanked"> Ranked (openbare kamer, sessie)</label><label>Privé: rondes om te winnen <select id="shWinRounds"><option>1</option><option>3</option><option selected>5</option><option>7</option></select></label><label>Arena <select id="shMap"><option value="duel">Duel Core</option><option value="yard">Container Yard</option><option value="towers">Twin Towers</option><option value="neon">Neon Pit</option><option value="temple">Temple Ruins</option><option value="castle">Castle Court</option></select></label><label>1 · Primary<select id="shLoadout"><option value="2">Rifle</option><option value="1">SMG</option><option value="3">Shotgun</option><option value="4">Sniper</option></select></label><label>2 · Secondary<select id="shSecondary"><option value="0">Pistol</option><option value="5">Revolver</option></select></label><label>3 · Melee<select id="shMelee"><option value="6">Knife</option><option value="7">Bat</option><option value="10">Scythe</option></select></label><label>4 · Utility<select id="shUtility"><option value="8">Medkit</option><option value="9">Shield</option><option value="11">War Horn</option></select></label><label>Online teams<select id="shTeam"><option value="1">1v1</option><option value="2">2v2</option><option value="3">3v3</option><option value="ffa3">1v1v1 · iedereen tegen iedereen</option></select></label><label>Offline kills tot winst <input id="shLimit" type="number" min="1" max="100" value="5"></label><label>Offline mode <select id="shCustomMode"><option value="normal">Normaal</option><option value="gun">Gun Game</option><option value="random">Random Loadout</option><option value="snipers">Snipers Only</option></select></label><label>Offline damage <select id="shCustomDamage"><option value="1">Normaal</option><option value="0.5">Half</option><option value="2">Dubbel</option></select></label><label>Offline zwaartekracht <select id="shCustomGravity"><option value="1">Normaal</option><option value="0.5">Laag</option><option value="1.5">Hoog</option></select></label>
    </div>
    <div class="shHubNav"><button id="shArmory">Wapens & skins</button><button id="shShop">Winkel</button><button id="shTasks">Taken</button><button id="shEmotes">Emotes</button></div><div id="shHubContent" hidden></div><div class="shBtns"><button id="shTraining" type="button">TRAINING · alle wapens gratis testen</button><button id="shStart1">🎯 SINGLEPLAYER (tegen bots)</button><button id="shStart2">👥 SPLITSCREEN (2 spelers)</button></div>
    <div class="shNet">
@@ -1784,7 +1784,7 @@ function buildModel(color){
 // ===== Personages =====
 function namePlate(T,name){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#101b2cdd';x.fillRect(0,0,512,96);x.font='bold 38px Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='white';x.fillText(String(name).slice(0,18),256,48,490);const m=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:true}));m.scale.set(2.5,.47,1);return m;}
 function newChar(name,isPlayer,pi,color){
- const c={name,isPlayer,pi,color,x:0,y:0,z:0,vx:0,vz:0,vy:0,yaw:0,pitch:0,hp:100,alive:false,respawn:0,kills:0,deaths:0,cr:0,crouching:false,sprinting:false,invincible:false,fly:false,aimbot:false,scoped:false,scopeHold:false,scopeTog:false,crouchTog:false,zoomK:0,
+ const c={name,isPlayer,pi,color,x:0,y:0,z:0,vx:0,vz:0,vy:0,yaw:0,pitch:0,hp:150,alive:false,respawn:0,kills:0,deaths:0,cr:0,crouching:false,sprinting:false,invincible:false,fly:false,aimbot:false,scoped:false,scopeHold:false,scopeTog:false,crouchTog:false,zoomK:0,
   w:2,ammo:[],reloadT:0,cool:0,onGround:true,jumpReq:false,recoil:0,bloom:0,swayX:0,swayY:0,flashT:0,hitT:0,hitHead:false,hitKill:false,dmgFlash:0,msg:'',msgT:0,fall:0,spawnProt:0,camY:0,vmKick:0,fireHeld:false,blocked:false,
   target:null,seen:0,vis:false,lastKnown:null,thinkT:Math.random()*.3,react:0,errT:0,ex:0,ey:0,strT:0,strDir:1,burstT:1,restT:0,scopeT:0,wp:null,stuckT:0,stuckN:0,px:0,pz:0,alertT:0,airT:0};
  c.model=buildModel(color);if(!isPlayer){const tag=namePlate(T,name);tag.position.y=2.25;c.model.g.add(tag);}if(isPlayer)c.vm=vms[pi];return c;}
@@ -1834,7 +1834,7 @@ function spawn(c){
  for(let i=0;i<14;i++){const p=validPts[Math.floor(Math.random()*validPts.length)];let md=1e9;for(const o of chars){if(o===c||!o.alive)continue;md=Math.min(md,Math.hypot(o.x-p.x,o.z-p.z));}if(md>bs){bs=md;best=p;}}
  if(training){const i=chars.indexOf(c)-players.length;best=c.isPlayer?{x:-3,z:13}:{x:-13+(i%6)*4.5,z:-8-Math.floor(i/6)*5};}
  if(!best)throw new Error("Geen geldig spawnpunt voor deze arena");
- c.x=best.x;c.z=best.z;c.y=0;c.camY=0;c.vx=c.vz=c.vy=0;c.onGround=true;c.airJumps=new Set();c.jumpHeld=false;c.yaw=Math.atan2(c.x,c.z)+(Math.random()-.5)*.6;c.pitch=0;c.hp=100;c.alive=true;c.fall=0;c.cr=0;c.spawnProt=1.5;
+ c.x=best.x;c.z=best.z;c.y=0;c.camY=0;c.vx=c.vz=c.vy=0;c.onGround=true;c.airJumps=new Set();c.jumpHeld=false;c.yaw=Math.atan2(c.x,c.z)+(Math.random()-.5)*.6;c.pitch=0;c.hp=150;c.alive=true;c.fall=0;c.cr=0;c.spawnProt=1.5;
  c.ammo=WEAPONS.map(w=>({mag:w.mag,res:w.res}));c.reloadT=0;c.cool=.3;c.scopeTog=c.scopeHold=false;c.scoped=false;c.zoomK=0;c.target=null;c.seen=0;c.vis=false;c.wp=null;c.hitKill=false;c.recoil=0;
  c.shieldT=0;c.hornT=0;c.scytheCD=0;c.dashT=0;c.prevAbility=false;c.slideT=0;c.slideCD=0;c.prevCrouch=false;c.slideX=0;c.slideZ=0;c.crouching=false;c.sprinting=false;c.react=0;c.restT=0;c.burstT=0;c.errT=0;c.ex=0;c.ey=0;c.scopeT=0;c.lastKnown=null;c.alertT=0;c.aimTarget=null;c.model.g.rotation.set(0,c.yaw,0);c.model.g.visible=true;c.model.g.position.set(c.x,c.y,c.z);c.model.g.scale.set(1,1,1);c.model.visual=false;c.visualTarget=null;c.netSeq=-1;c.remoteReady=!c.remote;if(c.remote){c.alive=false;c.model.g.visible=false;}
  if(!net.online&&!training&&cfg.custom==='random'&&c.isPlayer){c.kit=KIT_GROUPS.map(g=>g[Math.floor(Math.random()*g.length)]);c.w=c.kit[0];}if(!net.online&&!training&&cfg.custom==='snipers'&&c.isPlayer){c.kit=Array(4).fill(sniperId());c.w=sniperId();}setWeapon(c,c.isPlayer?c.w:botWeapon());if(training){c.yaw=0;c.spawnProt=0;}if(!c.remote)syncModel(c,1);}
@@ -1888,7 +1888,7 @@ function rayChar(ox,oy,oz,dx,dy,dz,c,maxT){
  return hit?{t:hit.distance,head:hit.object.userData.shooterHead===true}:null;
 }
 function shooterDamage(weapon,head,dist){
- const w=WEAPONS[weapon];if(weapon===4&&head)return 100;
+ const w=WEAPONS[weapon];if(weapon===4&&head)return 150;
  return w.dmg*(head?w.head:1)*(w.fall?Math.max(w.fall[2],1-Math.max(0,dist-w.fall[0])/w.fall[1]):1);
 }
 const eyeOf=c=>c.y+1.65-.6*c.cr;
@@ -1928,7 +1928,7 @@ function spreadDir(d,sp){const a=Math.random()*6.2832,r=sp*Math.sqrt(Math.random
  const ca=Math.cos(a)*r,sa=Math.sin(a)*r;
  const x=d.x+rx*ca+ux*sa,y=d.y+uy*sa,z=d.z+rz*ca+uz*sa,l=Math.hypot(x,y,z);return {x:x/l,y:y/l,z:z/l};}
 function reload(c){const W=WEAPONS[c.w],A=c.ammo[c.w];if(c.reloadT>0||A.mag>=W.mag||(c.isPlayer&&A.res<=0))return;c.reloadT=W.reload;c.scopeTog=false;if(c.isPlayer)tickSnd(500,.08,.2);}
-function adminEnabled(k){return window.FRED_ADMIN?.shooters?.[k]===true&&window.FRED_OWNER_AUTHORIZED===true&&net.socket?.connected===true&&net.socket===window.FRED_SHOOTER_SOCKET&&(!net.online||net.privateRoom===true);}
+function adminEnabled(k){return window.FRED_ADMIN?.shooters?.[k]===true&&window.FRED_OWNER_AUTHORIZED===true&&net.socket?.connected===true&&net.socket===window.FRED_SHOOTER_SOCKET&&(!net.online||!net.ranked);}
 window.FRED_SHOOTER_ADMIN_ENABLED=adminEnabled;
 function getAimbotTarget(c){
  if(!c.isPlayer||!adminEnabled('aimbot')||!c.alive)return null;
@@ -1961,7 +1961,7 @@ function fire(c,dt=0){
  const W=WEAPONS[c.w],A=c.ammo[c.w];
  if(!c.alive||c.cool>0||c.reloadT>0||(net.online&&c.freezeUntil>performance.now()))return false;
  if(A.mag<=0&&!isMelee(c.w)){if(isGun(c.w))reload(c);return false;}
- if(isUtility(c.w)){if(net.online){netEmit("use-utility",{weapon:c.w});A.mag--;c.cool=1;c.vmKick=1;return true;}A.mag--;c.cool=1;c.vmKick=1;if(c.w===8)c.hp=Math.min(100,c.hp+40);else if(c.w===9){c.spawnProt=3;c.shieldT=3;}else if(c.w===11){c.hornT=5;say(c,"WAR HORN · +50% SPEED",5);}else if(W.kind==='jump'){c.vy=15;c.onGround=false;say(c,W.n+' · BOOST',2);}return true;}
+ if(isUtility(c.w)){if(net.online){netEmit("use-utility",{weapon:c.w});A.mag--;c.cool=1;c.vmKick=1;return true;}A.mag--;c.cool=1;c.vmKick=1;if(c.w===8)c.hp=Math.min(150,c.hp+40);else if(c.w===9){c.spawnProt=3;c.shieldT=3;}else if(c.w===11){c.hornT=5;say(c,"WAR HORN · +50% SPEED",5);}else if(W.kind==='jump'){c.vy=15;c.onGround=false;say(c,W.n+' · BOOST',2);}return true;}
  if(c.w===9)return false; if(isMelee(c.w))return meleeAttack(c,W);
  const aimTarget=getAimbotTarget(c);
  let shotYaw=c.yaw,shotPitch=c.pitch;
@@ -2007,7 +2007,7 @@ function meleeAttack(att,W){
  const flat=Math.hypot(dx,dz);if(flat>.001&&(-Math.sin(att.yaw)*dx-Math.cos(att.yaw)*dz)/flat<.65)continue;
  if(!los(att,c))continue;target=c;best=dist;}
  tickSnd(220,.08,.15);if(!target||target.spawnProt>0)return true;
- const back=(-Math.sin(target.yaw)*(att.x-target.x)-Math.cos(target.yaw)*(att.z-target.z))<-.6;const dmg=att.w===6&&back?100:shooterDamage(att.w,false,Math.hypot(att.x-target.x,att.y-target.y,att.z-target.z));
+ const back=(-Math.sin(target.yaw)*(att.x-target.x)-Math.cos(target.yaw)*(att.z-target.z))<-.6;const dmg=att.w===6&&back?150:shooterDamage(att.w,false,Math.hypot(att.x-target.x,att.y-target.y,att.z-target.z));
  if(target.remote&&net.online){sendMyState(true);netEmit('player-hit',{targetId:target.netId,weapon:att.w,head:false,round:net.roundNumber});}else takeDamage(target,dmg,att,false);
  return true;
 }
@@ -2059,8 +2059,8 @@ function shootRay(att,o,d,W,mz,drawTr,segment=undefined,weapon=att.w){
 function takeDamage(v,d,a,head){
  if(!v.alive||v.spawnProt>0)return;
  if(!net.online)d*=cfg.damage||1;
- if(v.w===9&&a&&isGun(a.w)){const dx=a.x-v.x,dz=a.z-v.z;if(-Math.sin(v.yaw)*dx-Math.cos(v.yaw)*dz>Math.hypot(dx,dz)*.45)return;}
- if((v.isPlayer||v.remote)&&(v.invincible||(v.isPlayer&&adminEnabled('invincible'))))return;
+ if(!net.online&&v.w===9&&a&&isGun(a.w)){const dx=a.x-v.x,dz=a.z-v.z;if(-Math.sin(v.yaw)*dx-Math.cos(v.yaw)*dz>Math.hypot(dx,dz)*.45)return;}
+ if(!net.online&&(v.isPlayer||v.remote)&&(v.invincible||(v.isPlayer&&adminEnabled('invincible'))))return;
  v.hp-=d;if(!training&&!net.online&&a?.isPlayer&&a!==v)window.FredProgress?.record('shHit',{weapon:WEAPONS[a.w]?.n,head,xp:0});if(!training&&a?.isPlayer)a.damageOut=(a.damageOut||0)+d;if(!training&&v.isPlayer)v.damageIn=(v.damageIn||0)+d;
  if(v.isPlayer){v.dmgFlash=Math.min(1,v.dmgFlash+d/45);}
  else if(a&&a!==v){v.lastKnown={x:a.x,z:a.z};v.seen=3;v.alertT=2;}
@@ -2251,7 +2251,7 @@ function updateRemoteModels(dt){
  }
 }
 function board(){const el=$('shBoard');if(!el)return;const arr=[...chars].sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths),show=new Set(arr.slice(0,5));players.forEach(p=>show.add(p));
- el.innerHTML='<b>'+(net.online?'RONDE '+net.roundNumber+' · BLAUW '+net.roundScore[0]+' : '+net.roundScore[1]+' ROOD':'🏆 Eerste naar '+cfg.limit)+'</b>'+arr.filter(c=>show.has(c)).map(c=>'<div'+(c.isPlayer?' class="me"':'')+'>'+c.name+' <span>'+c.kills+'</span></div>').join('');}
+ el.innerHTML='<b>'+(net.online?'RONDE '+net.roundNumber+' · '+(net.ffa?[...chars].sort((a,b)=>a.team-b.team).map(c=>escapeNet(c.name)+': '+(net.roundScore[c.team]||0)).join(' · '):'BLAUW '+net.roundScore[0]+' : '+net.roundScore[1]+' ROOD'):'🏆 Eerste naar '+cfg.limit)+'</b>'+arr.filter(c=>show.has(c)).map(c=>'<div'+(c.isPlayer?' class="me"':'')+'>'+escapeNet(c.name)+' <span>'+c.kills+'</span></div>').join('');}
 
 // ===== Weergave / HUD =====
 function viewHTML(pi){return '<div class="shVig"></div><div class="shScope"><div class="ring"></div><div class="h"></div><div class="v"></div><div class="dot"></div></div>'
@@ -2269,7 +2269,7 @@ function buildViews(){
  $('shDivider').style.display=players.length===2?'block':'none';if(training){const b=document.createElement('button');b.id='rangeKit';b.textContent='Wapens veranderen [T]';b.onclick=()=>showRoundKit(600000,true,true);el.appendChild(b);}}
 function hudUpdate(c,dt){
  const v=views[c.pi],W=WEAPONS[c.w],A=c.ammo[c.w];
- v.hpF.style.width=clamp(c.hp,0,100)+'%';v.hpF.style.background=c.hp>60?'#4cd964':c.hp>30?'#f5a524':'#ef4444';v.hpT.textContent=Math.max(0,Math.ceil(c.hp));
+ v.hpF.style.width=clamp(c.hp/150*100,0,100)+'%';v.hpF.style.background=c.hp>90?'#4cd964':c.hp>45?'#f5a524':'#ef4444';v.hpT.textContent=Math.max(0,Math.ceil(c.hp));
  v.wn.textContent=W.n;v.am.textContent=c.reloadT>0?'HERLADEN…':c.chargeT>0?'SPANNEN '+Math.round(c.chargeT/.75*100)+'%':c.spinT>0&&c.spinT<.35?'OPSTARTEN…':A.mag+' / '+A.res;
  v.weps.forEach((s,i)=>{s.className=c.kit[i]===c.w?'on':'';s.textContent=(i+1)+' '+WEAPONS[c.kit[i]].n;s.style.borderColor='#'+WEAPON_COLORS[c.kit[i]].toString(16).padStart(6,'0');});
  const sc=!!W.scope&&c.zoomK>.85&&c.alive;
@@ -2295,7 +2295,7 @@ function vmUpdate(c,dt){
 function startVisual(){SW=SHh=0;last=performance.now();render(0);if(!raf&&active)raf=requestAnimationFrame(frame);}
 function renderView(pi,x,y,w,h,dt){
  const c=players[pi],cm=cam[pi],W=WEAPONS[c.w];
- const spectate=!c.alive&&(!net.online&&c.deathView?.alive?c.deathView:chars.find(o=>o!==c&&o.alive&&(!net.online||o.team===c.team)));
+ const spectate=!c.alive&&(!net.online&&c.deathView?.alive?c.deathView:chars.find(o=>o!==c&&o.alive&&(!net.online||net.ffa||o.team===c.team)));
  if(spectate){cm.fov=shSettings.fov;cm.aspect=w/h;cm.updateProjectionMatrix();cm.position.set(spectate.x+Math.sin(spectate.yaw)*4,spectate.y+3,spectate.z+Math.cos(spectate.yaw)*4);cm.lookAt(spectate.x,spectate.y+1.4,spectate.z);renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);renderer.setScissorTest(players.length>1);renderer.render(scene,cm);return;}
  if(getAimbotTarget(c))updateAimbot(c,dt);
  if(![c.x,c.y,c.z,c.yaw,c.pitch,c.camY].every(Number.isFinite)){spawn(c);}
@@ -2335,11 +2335,11 @@ function frame(){
 const votePanel=document.createElement('div');votePanel.id='shMapVote';votePanel.hidden=true;votePanel.innerHTML='<button type="button">Stem op gekozen arena</button><span></span>';$('shRoomPlayers').after(votePanel);votePanel.querySelector('button').onclick=()=>netEmit('map-vote',{map:$('shMap').value});
 function onlineRosterUpsert(info){
  if(!info)return;
- net.room=info.code;if(info.visibility)net.privateRoom=info.visibility==='private';net.host=!!info.isHost;net.roster=info.players||[];
+ net.room=info.code;if(info.visibility)net.privateRoom=info.visibility==='private';net.host=!!info.isHost;net.roster=info.players||[];net.ranked=!!info.ranked;net.ffa=info.settings?.format==='ffa3';net.capacity=info.capacity||(net.ffa?3:2*(info.settings?.teamSize||1));
  $('shRoomPanel').style.display='block';
- $('shRoomInfo').textContent=(info.visibility==='public'?'🌍 Openbare kamer':'🔒 Privékamer')+' · Code: '+info.code+' · '+(info.players||[]).length+'/'+(2*(info.settings?.teamSize||1))+' spelers';
+ $('shRoomInfo').textContent=(info.visibility==='public'?'🌍 Openbare kamer':'🔒 Privékamer')+' · Code: '+info.code+' · '+(info.players||[]).length+'/'+net.capacity+' spelers · '+(info.format||(net.ffa?'1v1v1':(info.settings?.teamSize||1)+'v'+(info.settings?.teamSize||1)));
  $('shRoomInfo').textContent+=(info.eventMode&&info.eventMode!=='normal'?' · Event: '+info.eventMode:'');$('shRoomInfo').textContent+=(info.ranked?' · RANKED · rating '+info.rating:'');const vote=$('shMapVote');vote.hidden=!!info.started;vote.querySelector('span').textContent=Object.entries(info.mapVotes||{}).map(([m,n])=>m+': '+n).join(' · ');$('shRoomPlayers').innerHTML=(info.players||[]).map((p,i)=>'<div>• '+escapeNet(p.name)+(p.id===info.hostId?' 👑':'')+'</div>').join('');
- $('shStartOnline').style.display=net.host?'inline-block':'none';$('shStartOnline').disabled=!!info.started||net.roster.length!==2*(info.settings?.teamSize||1);
+ $('shStartOnline').style.display=net.host?'inline-block':'none';$('shStartOnline').disabled=!!info.started||net.roster.length!==net.capacity;
 }
 function escapeNet(s){return String(s||'Speler').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function rankIdentify(){const name=localPlayerName();if(!name||!net.socket?.connected)return;const key='fredRankToken:'+name.toLowerCase();let token;try{token=localStorage.getItem(key)}catch{}net.socket.emit('rank-identify',{name,token},r=>{if(r?.token)try{localStorage.setItem(key,r.token)}catch{}});}
@@ -2347,7 +2347,7 @@ function initNetwork(){
  if(!window.io){netStatus('Multiplayer-server niet gevonden. Start de meegeleverde Node-server en open de game via http://localhost:3000.');return;}
  try{
   net.socket=window.FRED_SHOOTER_SOCKET||window.io({transports:['websocket','polling']});
-  window.FRED_SHOOTER_SOCKET=net.socket;net.socket.on('admin-login-result',d=>{net.adminAuthorized=d?.ok===true;});net.socket.on('admin-logout-result',()=>{net.adminAuthorized=false;});net.socket.on('connect',()=>{net.adminAuthorized=false;net.id=net.socket.id;rankIdentify();netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
+  window.FRED_SHOOTER_SOCKET=net.socket;if(net.socket.connected){net.id=net.socket.id;rankIdentify();netEmit('list-public-rooms',{});}net.socket.on('admin-login-result',d=>{net.adminAuthorized=d?.ok===true;});net.socket.on('admin-logout-result',()=>{net.adminAuthorized=false;});net.socket.on('connect',()=>{net.adminAuthorized=false;net.id=net.socket.id;rankIdentify();netStatus('🟢 Verbonden met multiplayer-server.');netEmit('list-public-rooms',{});});
   net.socket.on('disconnect',()=>{net.adminAuthorized=false;const wasOnline=net.online||!!net.room;net.room=null;net.host=false;net.online=false;net.remotes.clear();$('shRoomPanel').style.display='none';if(wasOnline)showMenu();netStatus('🔴 Verbinding verbroken. Maak opnieuw verbinding en join een kamer.');});
   net.socket.on('connect_error',()=>netStatus('Server niet bereikbaar. Open de game via de online server, niet als los HTML-bestand.'));
   net.socket.on('room-created',d=>{onlineRosterUpsert(d);netStatus('Kamer gemaakt! Deel code '+d.code+' met je vrienden.');});
@@ -2356,7 +2356,7 @@ function initNetwork(){
   net.socket.on('room-error',d=>{if(d.reset){net.online=false;running=false;showMenu(true);}netStatus('⚠️ '+(d.message||'Er ging iets mis.'));});
   net.socket.on('public-rooms',rooms=>{
    const el=$('shPublicList');if(!el)return;
-   el.innerHTML=rooms.length?rooms.map(r=>'<div class="shRoomItem"><span>'+escapeNet(r.code)+' · '+r.count+'/'+r.capacity+' · '+escapeNet(r.hostName)+(r.ranked?' · Ranked':'')+'</span><button data-join="'+escapeNet(r.code)+'">MEEDOEN</button></div>').join():'<span style="font-size:12px;color:#8798ae">Geen openbare kamers beschikbaar.</span>';
+   el.innerHTML=rooms.length?rooms.map(r=>'<div class="shRoomItem"><span>'+escapeNet(r.code)+' · '+r.count+'/'+r.capacity+' · '+escapeNet(r.format||'')+' · '+escapeNet(r.hostName)+(r.ranked?' · Ranked':'')+'</span><button data-join="'+escapeNet(r.code)+'">MEEDOEN</button></div>').join():'<span style="font-size:12px;color:#8798ae">Geen openbare kamers beschikbaar.</span>';
   });
   net.socket.on('room-left',()=>{net.room=null;net.host=false;net.online=false;net.remotes.clear();$('shRoomPanel').style.display='none';netStatus('Je hebt de kamer verlaten.');});
   net.socket.on('match-start',data=>{try{startOnlineMatch(data);}catch(e){console.error('Online start',e);const message=String(e.message||e);netEmit('shooter-start-failed',{matchId:data.matchId,message});showMenu(true);netStatus('Startfout: '+message);}});
@@ -2366,7 +2366,8 @@ function initNetwork(){
  net.socket.on('admin-freeze-result',d=>{const c=players[0];if(!net.online||!c?.alive||d.round!==net.roundNumber)return;c.freezeUntil=performance.now()+Math.min(5000,Math.max(0,Number(d.ms)||0));if(d.ms>0)say(c,'BEVROREN · 5 sec',5);});
  net.socket.on('admin-teleport-result',d=>{const c=players[0];if(!net.online||!c?.alive||![d.x,d.y,d.z].every(Number.isFinite))return;c.x=d.x;c.y=d.y;c.z=d.z;c.vy=0;c.onGround=false;sendMyState(true);});
  net.socket.on('rank-result',d=>{net.lastRating=d;});
- net.socket.on('round-result',d=>{net.roundScore=d.score;net.roundNumber=d.round;players.forEach(p=>say(p,d.clutch===net.id?'🔥 CLUTCH! Laatste speler wint de ronde!':'Team '+(d.winner+1)+' wint ronde '+d.round,3));if(d.clutch===net.id){feed('🔥 CLUTCH!');tickSnd(880,.22,.25);}if(!d.finished)showRoundKit(d.breakMs||10000,false);if(d.finished){const w=chars.find(c=>c.team===d.winner);if(w){endMatch(w);if(net.lastRating){$('shEndTitle').textContent+=' · Rating '+net.lastRating.rating+' ('+(net.lastRating.delta>=0?'+':'')+net.lastRating.delta+')';net.lastRating=null;}}}});
+ net.socket.on('admin-practice-notice',d=>{if(net.online){feed(escapeNet(d.message));players.forEach(p=>say(p,d.message,4));}});
+ net.socket.on('round-result',d=>{net.roundScore=d.score;net.roundNumber=d.round;players.forEach(p=>say(p,d.clutch===net.id?'🔥 CLUTCH! Laatste speler wint de ronde!':(net.ffa?(chars.find(c=>c.team===d.winner)?.name||'Speler'):'Team '+(d.winner+1))+' wint ronde '+d.round,3));if(d.clutch===net.id){feed('🔥 CLUTCH!');tickSnd(880,.22,.25);}if(!d.finished)showRoundKit(d.breakMs||10000,false);if(d.finished){const w=chars.find(c=>c.team===d.winner);if(w){endMatch(w);if(net.lastRating){$('shEndTitle').textContent+=' · Rating '+net.lastRating.rating+' ('+(net.lastRating.delta>=0?'+':'')+net.lastRating.delta+')';net.lastRating=null;}}}});
  net.socket.on('round-start',d=>{if(!net.online||!running)return;try{clearArenaProjectiles();net.roundNumber=d.round;net.roundScore=d.score;closeRoundKit();for(const k in K)K[k]=false;mouseFire=false;setPause(!pad()&&!matchMedia('(pointer:coarse)').matches);players.forEach(c=>{if(Array.isArray(d.kits?.[net.id]))c.kit=KIT_GROUPS.map((g,i)=>g.includes(d.kits[net.id][i])&&WEAPONS[d.kits[net.id][i]]&&GUNS[d.kits[net.id][i]]?d.kits[net.id][i]:selectedKit()[i]);c.w=c.kit[0];});chars.forEach(c=>c.alive=false);chars.forEach(c=>{spawn(c);if(c.remote)setWeapon(c,2);});net.sendT=0;sendMyState(true);}catch(e){console.error('Round start',e);netEmit('shooter-start-failed',{message:String(e.message||e)});showMenu(true);netStatus('Rondefout: '+e.message);}});
   net.socket.on('player-left',data=>{
    const c=net.remotes.get(data.id);if(c){scene.remove(c.model.g);chars.splice(chars.indexOf(c),1);net.remotes.delete(data.id);board();}
@@ -2416,7 +2417,7 @@ function applyRemoteHit(d){
 function startOnlineMatch(data){training=false;replayReset();
  if(!built){if(buildErr)throw buildErr;build();}if(!built)throw new Error('3D is nog niet klaar');
  const roster=data.players||[];
- net.roundScore=[0,0];net.roundNumber=1;net.online=true;if(data.visibility)net.privateRoom=data.visibility==='private';net.room=data.code||net.room;net.remotes.clear();net.sendT=0;net.sendSeq=0;
+ net.ffa=data.settings?.format==='ffa3';net.ranked=!!data.ranked;net.roundScore=Array(net.ffa?3:2).fill(0);net.roundNumber=1;net.online=true;cfg.custom='normal';if(data.visibility)net.privateRoom=data.visibility==='private';net.room=data.code||net.room;net.remotes.clear();net.sendT=0;net.sendSeq=0;
  buildLayout(data.settings?.map||"duel");
  mode=3;cfg.bots=0;cfg.diff=data.settings?.diff||'normal';cfg.limit=+(data.settings?.limit||15);cfg.gravity=data.settings?.gravity||1;cfg.damage=data.settings?.damage||1;
  audio();ensureFx();
@@ -2473,8 +2474,8 @@ function startMatchImpl(m){
 function showMenu(keepRoom=false){keepRoom=keepRoom===true;clearArenaProjectiles();training=false;closeRoundKit();$('shRuntimeError')?.remove();if(keepRoom){net.online=false;net.remotes.clear();}else if(net.room)leaveOnlineRoom();running=false;ended=false;players=[];setPause(false);$('shEnd').style.display='none';$('shMenu').style.display='flex';$('shViews').innerHTML='';$('shDivider').style.display='none';$('shBoard').innerHTML='';try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}}
 function endMatch(w){if(training)return;if(!ended)window.FredProgress?.record("shMatch",{xp:20});if(!net.online&&!ended){hubDay();hub.matches++;hubSave();}closeRoundKit();ended=true;mouseFire=false;
  const arr=[...chars].sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths);
- $('shEndTitle').textContent=(w.isPlayer?'🏆 ':'💀 ')+w.name+' wint!';
- $('shEndTable').innerHTML='<tr><th>#</th><th>Naam</th><th>Kills</th><th>Dood</th><th>Damage + / −</th></tr>'+arr.map((c,i)=>'<tr'+(c.isPlayer?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+escapeNet(c.name)+'</td><td>'+c.kills+'</td><td>'+c.deaths+'</td><td>'+Math.round(c.damageOut||0)+' / '+Math.round(c.damageIn||0)+'</td></tr>').join('');
+ $('shEndTitle').textContent=net.online&&!net.ffa?((players[0]?.team===w.team?'🏆 ':'💀 ')+(w.team===0?'Blauw':'Rood')+' wint!'):(w.isPlayer?'🏆 ':'💀 ')+w.name+' wint!';
+ $('shEndTable').innerHTML='<tr><th>#</th><th>Naam</th><th>Kills</th><th>Dood</th><th>Damage + / −</th>'+(net.online&&net.ffa?'<th>Rondes</th>':'')+'</tr>'+arr.map((c,i)=>'<tr'+(c.isPlayer?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+escapeNet(c.name)+'</td><td>'+c.kills+'</td><td>'+c.deaths+'</td><td>'+Math.round(c.damageOut||0)+' / '+Math.round(c.damageIn||0)+'</td>'+(net.online&&net.ffa?'<td>'+(net.roundScore[c.team]||0)+'</td>':'')+'</tr>').join('');
  $('shEnd').style.display='flex';$('shPause').style.display='none';try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}}
 function onEnter(){
  if(active)return;
@@ -2520,12 +2521,13 @@ document.addEventListener('pointerlockerror',()=>{if(active&&running&&!everLocke
 
 initNetwork();
 setInterval(()=>{if(active&&!running)netEmit('list-public-rooms',{});},3000);
-$('shCreatePrivate').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('create-room',{name:net.name,visibility:'private',settings:{teamSize:+$('shTeam').value,map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}});});
-$('shCreatePublic').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('create-room',{name:net.name,visibility:'public',ranked:$('shRanked').checked,settings:{teamSize:+$('shTeam').value,map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}});});
+$('shTeam').addEventListener('change',()=>{const ffa=$('shTeam').value==='ffa3';if(ffa)$('shRanked').checked=false;$('shRanked').disabled=ffa;});
+$('shCreatePrivate').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('create-room',{name:net.name,visibility:'private',settings:{teamSize:$('shTeam').value==='ffa3'?1:+$('shTeam').value,format:$('shTeam').value==='ffa3'?'ffa3':'teams',map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}});});
+$('shCreatePublic').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('create-room',{name:net.name,visibility:'public',ranked:$('shRanked').checked,settings:{teamSize:$('shTeam').value==='ffa3'?1:+$('shTeam').value,format:$('shTeam').value==='ffa3'?'ffa3':'teams',map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}});});
 $('shJoinCode').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('join-room',{code:$('shRoomCode').value.trim().toUpperCase(),name:net.name});});
-$('shQuickJoin').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('quick-join',{name:net.name});});
+$('shQuickJoin').addEventListener('click',()=>{net.name=localPlayerName();rankIdentify();netEmit('quick-join',{name:net.name,settings:{format:$('shTeam').value==='ffa3'?'ffa3':'teams',teamSize:$('shTeam').value==='ffa3'?1:+$('shTeam').value}});});
 $('shRefreshRooms').addEventListener('click',()=>netEmit('list-public-rooms',{}));
-$('shStartOnline').addEventListener('click',()=>netEmit('start-match',{settings:{damage:+$('shCustomDamage').value,gravity:+$('shCustomGravity').value,rounds:+$('shWinRounds').value,teamSize:+$('shTeam').value,map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}}));
+$('shStartOnline').addEventListener('click',()=>netEmit('start-match',{settings:{damage:+$('shCustomDamage').value,gravity:+$('shCustomGravity').value,rounds:+$('shWinRounds').value,teamSize:$('shTeam').value==='ffa3'?1:+$('shTeam').value,format:$('shTeam').value==='ffa3'?'ffa3':'teams',map:$('shMap').value,diff:$('shDiff').value,limit:+$('shLimit').value}}));
 $('shLeaveRoom').addEventListener('click',leaveOnlineRoom);
 $('shPublicList').addEventListener('click',e=>{const b=e.target.closest('button[data-join]');if(!b)return;net.name=localPlayerName();rankIdentify();netEmit('join-room',{code:b.dataset.join,name:net.name});});
 
@@ -2720,7 +2722,7 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 (()=>{
  const overlay=document.getElementById('fredAdminOverlay'),status=document.getElementById('ownerAdminStatus'),login=document.getElementById('ownerAdminLogin'),tools=document.getElementById('ownerAdminTools'),list=document.getElementById('ownerAdminPlayers'),trigger=document.getElementById('fredAdminOpen'),password=document.getElementById('ownerAdminPassword'),loginBtn=document.getElementById('ownerAdminLoginBtn');
  const flags={aimbot:false,invincible:false,fly:false,invisible:false,speed:false,lowGravity:false};
- const configs={shooters:{aimbot:'Aimbot',invincible:'Godmode',fly:'Vliegen',invisible:'Onzichtbaar (privé)',speed:'2× snelheid (privé)',lowGravity:'Lage zwaartekracht (privé)'},gta:{fly:'Vliegende auto',unlock:'Alle auto’s',rpg:'RPG',repair:'Automatisch repareren',boost:'Onbeperkte boost',noPolice:'Politie uitschakelen'},gunsim:{free:'Gratis aankopen',skins:'Alle skins',unlock:'Alle wapens',ammo:'Onbeperkte munitie',speed:'Sneller lopen',aimbot:'NPC Aimbot',fly:'Vliegen'},dice:{luck:'Altijd winnen',unlock:'Achievements'},slots:{luck:'Geluk',points:'Extra punten'},wrongright:{luck:'Juiste tegel',unlock:'Achievements'},coinflip:{luck:'Juiste voorspelling',unlock:'Achievements'},krillion:{adult:'18+ modus',practice:'Oefenhulp (solo, geen record)',acceptAll:'Alles goed (solo / toegestane online lobby)'}};
+ const configs={shooters:{aimbot:'Aimbot',invincible:'Godmode',fly:'Vliegen',invisible:'Onzichtbaar',speed:'2× snelheid',lowGravity:'Lage zwaartekracht'},gta:{fly:'Vliegende auto',unlock:'Alle auto’s',rpg:'RPG',repair:'Automatisch repareren',boost:'Onbeperkte boost',noPolice:'Politie uitschakelen'},gunsim:{free:'Gratis aankopen',skins:'Alle skins',unlock:'Alle wapens',ammo:'Onbeperkte munitie',speed:'Sneller lopen',aimbot:'NPC Aimbot',fly:'Vliegen'},dice:{luck:'Altijd winnen',unlock:'Achievements'},slots:{luck:'Geluk',points:'Extra punten'},wrongright:{luck:'Juiste tegel',unlock:'Achievements'},coinflip:{luck:'Juiste voorspelling',unlock:'Achievements'},krillion:{adult:'18+ modus',practice:'Oefenhulp (solo, geen record)',acceptAll:'Alles goed (solo / toegestane online lobby)'}};
  window.FRED_ADMIN={shooters:flags,gta:{},gunsim:{},dice:{},slot:{},wrong:{},coin:{},krillion:{}};
  window.FRED_OWNER_AUTHORIZED=false;
  const key=t=>({slots:'slot',wrongright:'wrong',coinflip:'coin'}[t]||t);
@@ -2733,7 +2735,7 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  const syncGun=()=>syncFrame('gunsimFrame','fredAdminGun','gunsim'),syncKrill=()=>syncFrame('krillFrame','fredAdminKrillion','krillion');
  document.getElementById('gunsimFrame')?.addEventListener('load',syncGun);document.getElementById('krillFrame')?.addEventListener('load',syncKrill);
  const adminNames={shooters:'Shooters',gta:'Madness',gunsim:'Gun Simulator',dice:'Dice',slots:'Slot Machine',wrongright:'Wrong or Right',coinflip:'Coinflip',krillion:'Krillion'};
- function render(){document.getElementById('ownerAdminTitle').textContent=adminNames[mode]+' · Admin';document.getElementById('ownerAdminHelp').textContent=mode==='shooters'?'Beschikbaar in training en privékamers, niet in openbare wedstrijden.':mode==='krillion'?'Oefenhulp: solo, zonder record. Alles goed: solo of online wanneer alle spelers akkoord zijn. 18+ vereist leeftijdsbevestiging.':'Tik op een command om het aan of uit te zetten.';const box=document.getElementById('ownerCheats');box.replaceChildren();for(const [k,label] of Object.entries(configs[mode]||{})){const b=document.createElement('button');b.type='button';b.dataset.cheat=k;const on=!!window.FRED_ADMIN[key(mode)][k];const name=document.createElement('span');name.className='admin-command-label';name.textContent=label;const state=document.createElement('span');state.className='admin-state';state.textContent=on?'✓ AAN':'UIT';state.setAttribute('aria-hidden','true');b.append(name,state);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(on));b.disabled=!auth()||(mode==='shooters'&&pending);box.append(b);}if(auth()&&mode==='gta'){const w=document.createElement('button');w.className='admin-link';w.textContent='Verander weer';w.onclick=()=>weatherButtonSafe();box.append(w);}if(auth()){const b=document.createElement('button');b.type='button';b.className='admin-link';b.textContent='Serverbeheer / meldingen →';b.onclick=()=>{close();window.FredClubAdmin?.(krillAdminToken)};box.append(b);}}
+ function render(){document.getElementById('ownerAdminTitle').textContent=adminNames[mode]+' · Admin';document.getElementById('ownerAdminHelp').textContent=mode==='shooters'?'Beschikbaar in training en gewone openbare/privékamers. Adminvoordelen zijn uitgeschakeld in Ranked.':mode==='krillion'?'Oefenhulp: solo, zonder record. Alles goed: solo of online wanneer alle spelers akkoord zijn. 18+ vereist leeftijdsbevestiging.':'Tik op een command om het aan of uit te zetten.';const box=document.getElementById('ownerCheats');box.replaceChildren();for(const [k,label] of Object.entries(configs[mode]||{})){const b=document.createElement('button');b.type='button';b.dataset.cheat=k;const on=!!window.FRED_ADMIN[key(mode)][k];const name=document.createElement('span');name.className='admin-command-label';name.textContent=label;const state=document.createElement('span');state.className='admin-state';state.textContent=on?'✓ AAN':'UIT';state.setAttribute('aria-hidden','true');b.append(name,state);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(on));b.disabled=!auth()||(mode==='shooters'&&pending);box.append(b);}if(auth()&&mode==='gta'){const w=document.createElement('button');w.className='admin-link';w.textContent='Verander weer';w.onclick=()=>weatherButtonSafe();box.append(w);}if(auth()){const b=document.createElement('button');b.type='button';b.className='admin-link';b.textContent='Serverbeheer / meldingen →';b.onclick=()=>{close();window.FredClubAdmin?.(krillAdminToken)};box.append(b);}}
  function weatherButtonSafe(){window.FredCarWeather?.();}function refresh(){const ok=auth();login.style.display=ok?'none':'flex';tools.style.display=ok?'block':'none';loginBtn.disabled=pending;trigger.hidden=!ok||!configs[activeMode()];render();}
  function reset(message){krillAdminToken=null;window.FRED_OWNER_AUTHORIZED=false;window.dispatchEvent(new Event("fred-owner-logout"));endPending();for(const f of Object.values(window.FRED_ADMIN))for(const k of Object.keys(f))f[k]=false;list.replaceChildren();syncGun();syncKrill();refresh();if(message)status.textContent=message;}
  function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2744,7 +2746,7 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
   adminSocket.on('admin-login-result',d=>{endPending();if(!d?.ok){reset(d?.message||'Inloggen mislukt.');return;}krillAdminToken=typeof d.krillAdminToken==='string'?d.krillAdminToken:null;window.FRED_OWNER_AUTHORIZED=true;Object.keys(flags).forEach(k=>flags[k]=false);status.textContent=d.message||'Ingelogd.';syncGun();syncKrill();refresh();if(!configs[activeMode()])close();adminSocket.emit('admin-list-players');});
   adminSocket.on('admin-tools-result',d=>{endPending();if(!d?.ok){if(d?.authenticated===false)reset(d.message);else{Object.keys(flags).forEach(k=>flags[k]=d?.flags?.[k]===true);status.textContent=d?.message||'Command geweigerd.';refresh();}return;}Object.keys(flags).forEach(k=>flags[k]=d.flags?.[k]===true);status.textContent=d.message||'Commands bijgewerkt.';refresh();});
   adminSocket.on('admin-logout-result',()=>{reset('Uitgelogd.');close();});
-  adminSocket.on('admin-player-list',players=>{if(!auth()||!Array.isArray(players))return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(String(p.id).slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">Kick</button><button data-teleport="'+escapeHtml(p.id)+'">Teleport</button><button data-freeze="'+escapeHtml(p.id)+'">Freeze (5 sec.)</button><button data-unfreeze="'+escapeHtml(p.id)+'">Unfreeze</button></div>').join():'<p>Geen spelers online.</p>';});
+  adminSocket.on('admin-player-list',players=>{if(!auth()||!Array.isArray(players))return;list.innerHTML=players.length?players.map(p=>'<div class="owner-row"><span>'+escapeHtml(p.name)+'<small>Kamer: '+escapeHtml(p.room)+' · '+escapeHtml(p.game||'shooters')+' · '+escapeHtml(String(p.id).slice(0,8))+'</small></span><button data-kick="'+escapeHtml(p.id)+'">Kick</button>'+((p.game||'shooters')==='shooters'?'<button data-teleport="'+escapeHtml(p.id)+'">Teleport</button><button data-freeze="'+escapeHtml(p.id)+'">Freeze (5 sec.)</button><button data-unfreeze="'+escapeHtml(p.id)+'">Unfreeze</button>':'')+'</div>').join():'<p>Geen spelers online.</p>';});
   adminSocket.on('admin-action-result',d=>{status.textContent=d?.message||'';});adminSocket.on('admin-kicked',d=>{status.textContent=d?.message||'Je bent verwijderd.';});return adminSocket;
  }
  function show(forced,ownerLogin=false){if(!auth()&&!ownerLogin)return;const next=forced||activeMode();if(!configs[next])return;mode=next;window.FRED_CLOSE_SHOOTER_SETTINGS?.();resumeShooter=mode==='shooters'&&!!document.pointerLockElement;overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');window.dispatchEvent(new Event('fred-admin-open'));if(document.pointerLockElement)document.exitPointerLock();connectAdmin();refresh();if(!auth())password.focus();else document.getElementById('fredAdminClose').focus({preventScroll:true});window.dispatchEvent(new Event('fred-touch-refresh'));}

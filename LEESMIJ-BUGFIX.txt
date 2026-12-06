@@ -1,0 +1,47 @@
+FRED'S MADNESS – cumulatieve bugfix + 1v1v1
+Basis: Expansion Deel 7, Krillion mobiel typen, Admin Panel, Alleen Eigenaar Admin,
+Stability Bugfix, Admin V & Politie, Mobiele Bediening Compleet (in die volgorde).
+
+INSTALLATIE
+Pak de ZIP uit en vervang de codebestanden in je bestaande repository.
+Laat je package.json, package-lock.json, vragenbanken, JSON-shards, krillion-extra,
+krillion-load, krillion-autocorrect, krillion-language, launcher en overige bestaande
+bestanden staan. Dit is een cumulatieve code-update, geen standalone installatie.
+Commit/push, deploy opnieuw via Render, vernieuw op alle apparaten. Maak een nieuwe
+Shooters-kamer met Online teams -> 1v1v1. De ronde eindigt als één speler over is.
+1v1v1 is niet-Ranked; 1v1, 2v2 en 3v3 blijven bestaan.
+
+ADMIN
+Gebruik /#owner-login en je bestaande FRED_OWNER_PASSWORD in Render (min. 16 tekens).
+V opent/sluit admin alleen als eigenaar. Wachtwoord niet in deze ZIP.
+Shooters-voordelen werken in training en niet-Ranked private/openbare kamers.
+Ranked blijft beschermd; bij gebruik van adminvoordelen in een gewone wedstrijd
+krijgen spelers een melding. Freeze en teleport vereisen dezelfde actieve wedstrijd.
+Spelerslijst bevat nu ook Madness en Gun Simulator; Freeze/Teleport zijn Shooters-acties.
+Krillion behoudt zijn bestaande toestemmingsregels. 18+ behoudt leeftijdsbevestiging.
+
+VERDER
+Hersteld: 150 HP, medkitlimiet en gezondheidsbalk; sniper-headshot en knife-backstab
+bij standaard schade; correcte Free-for-All scores/eindstand; teamwinnaar; cooldowns
+bij nieuwe rondes; match-specifiek zoeken; al verbonden socket-ID in Shooters.
+Mobiele scripts, Krillion-animaties en vragenbanken zijn niet veranderd.
+
+TESTS
+- 18 losse JS/CJS en 14 inline scripts door node --check.
+- Gesimuleerde serverhandlers met echte oudere vragenbanken: FFA start/3 rondes/finish/
+  rematch, 1v1/2v2/3v3, eigenaarlogin, alle zes adminflags, Godmode, Freeze/Unfreeze,
+  Teleport, logout, ranked-beveiliging, Madness politie, Gun Simulator kill, pakketfilter.
+- 12 bestaande Krillion-tests geslaagd, inclusief vier opeenvolgende 7-vragenpotjes,
+  modewissels, geldige antwoorden, extra antwoorden en afwijzen oude ronde-antwoorden.
+- Chromium met gesimuleerde socket: eigenaarlogin, V, Godmode-knop en logout op 390x844
+  en 1280x720.
+- Chromium geïsoleerde mobiele HUD-test op vier formaten: pijlen, gelijktijdige input,
+  loslaten, joystick, Shooters-HUD en opslag.
+- Wapenlijst/modelinitialisatie, quickscopevoorwaarde, double jump: zie testuitvoer.
+
+BEPERKINGEN
+Geen live deployment, echte Socket.IO-verbinding of volledige 3D-wedstrijd getest.
+Servertransport en browseradminrespons zijn gesimuleerd. Niet alle oudere uitbreidingen
+zijn volledig af of getest; geen garantie dat alle bugs weg zijn. Dit is geen compleet
+anti-cheatsysteem. Vragenbanken uit de huidige live repository zijn niet beschikbaar;
+voor de lokale tests is de oudere volledige 150HP-versie gebruikt.

@@ -76,11 +76,14 @@ function code() {
   } while (rooms.has(result));
   return result;
 }
+const capacity=room=>room.settings.format==="ffa3"?3:2*(room.settings.teamSize||1);
+const canUseShooterAdmin=(room,socket)=>!!(socket?.data.isAdmin&&adminSessions.has(socket.id)&&!room?.ranked);
+const matchFormat=room=>room.settings.format==="ffa3"?"1v1v1":`${room.settings.teamSize||1}v${room.settings.teamSize||1}`;
 function publicRoom(room) {
   return {
     code: room.code,
     visibility: room.visibility,
-    count: room.players.size, capacity:2*(room.settings.teamSize||1),
+    count: room.players.size, capacity:capacity(room), format:matchFormat(room),
     hostName: room.players.get(room.hostId)?.name || "Host", ranked:!!room.ranked
   };
 }
@@ -91,7 +94,7 @@ function roomInfo(room, socketId) {
     hostId: room.hostId,
     isHost: room.hostId === socketId,
     players: [...room.players.entries()].map(([id, p]) => ({ id, name: p.name, color: p.color })),
-    settings: room.settings,eventMode:room.eventMode||"normal", mapVotes:mapVotes(room), ranked:!!room.ranked, started:room.started, rating:ratingOf(io.sockets.sockets.get(socketId))
+    settings: room.settings,capacity:capacity(room),format:matchFormat(room),eventMode:room.eventMode||"normal", mapVotes:mapVotes(room), ranked:!!room.ranked, started:room.started, rating:ratingOf(io.sockets.sockets.get(socketId))
   };
 }
 function sendRoomUpdate(room) {
@@ -133,7 +136,7 @@ function joinRoom(socket, room, name) {
   if (socket.data.roomCode === room.code && room.players.has(socket.id)) return socket.emit("room-joined", roomInfo(room, socket.id));
   if (lockedRoom("shooters",room.code))return socket.emit("room-error",{message:"Deze kamer is gesloten door de admin."});
   if (room.started) return socket.emit("room-error", { message: "Dit potje is al bezig." });
-  if (room.players.size >= 2*(room.settings.teamSize||1)) return socket.emit("room-error", { message: "Deze kamer zit vol (maximaal het gekozen aantal spelers)." });
+  if (room.players.size >= capacity(room)) return socket.emit("room-error", { message: "Deze kamer zit vol (maximaal het gekozen aantal spelers)." });
   if (socket.data.roomCode) leaveRoom(socket);
   if(!room.hostId)room.hostId=socket.id;
   room.players.set(socket.id, { name: cleanName(name), color: COLORS[room.players.size % COLORS.length] });
@@ -198,16 +201,16 @@ io.on("connection", (socket) => {
     socket.emit("admin-login-result", { ok: true, krillAdminToken:socket.data.krillAdminToken, message: "Je bent ingelogd als eigenaar." });
   });
 
+  const adminPlayerList=()=>[...io.sockets.sockets.values()].flatMap(peer=>{
+    const r=rooms.get(peer.data.roomCode),p=r?.players.get(peer.id),side=sideRooms.get(peer.data.sideCode),sideName=side?.members.get(peer.id);
+    if(peer.id===socket.id)return [];
+    if(p)return [{id:peer.id,name:p.name,room:r.code,game:"shooters"}];
+    if(sideName)return [{id:peer.id,name:sideName,room:side.code,game:side.mode}];
+    return [];
+  });
   socket.on("admin-list-players", () => {
     if (!socket.data.isAdmin || !adminSessions.has(socket.id)) return;
-    const players = [];
-    for (const [id, playerSocket] of io.sockets.sockets) {
-      if (id === socket.id) continue;
-      const room = rooms.get(playerSocket.data.roomCode);
-      const player = room?.players.get(id);
-      if (player) players.push({ id, name: player.name, room: room.code });
-    }
-    socket.emit("admin-player-list", players);
+    socket.emit("admin-player-list",adminPlayerList());
   });
 
   socket.on("admin-kick-player", (data = {}) => {
@@ -219,22 +222,19 @@ io.on("connection", (socket) => {
     leaveRoom(target);
     target.disconnect(true);
     socket.emit("admin-action-result", { message: "Speler verwijderd." });
-    socket.emit("admin-player-list", [...io.sockets.sockets.values()].flatMap(s => {
-      const room = rooms.get(s.data.roomCode);
-      const player = room?.players.get(s.id);
-      return player ? [{ id: s.id, name: player.name, room: room.code }] : [];
-    }));
+    socket.emit("admin-player-list",adminPlayerList());
   });
 
-  socket.on('admin-freeze',(d={})=>{if(!socket.data.isAdmin||!adminSessions.has(socket.id))return;const r=rooms.get(socket.data.roomCode),target=r?.players.get(d.id);if(!r?.started||r.roundOver||r.visibility!=='private'||!target?.pose||target.hp<=0||d.id===socket.id)return socket.emit('admin-action-result',{message:'Freeze alleen in dezelfde actieve privématch.'});const ms=d.value===false?0:5000;target.freezeUntil=Date.now()+ms;io.sockets.sockets.get(d.id)?.emit('admin-freeze-result',{ms,round:r.round,matchId:r.matchId});socket.emit('admin-action-result',{message:ms?'Speler 5 seconden bevroren.':'Speler vrijgegeven.'});});
-  socket.on("admin-teleport",(d={})=>{if(!socket.data.isAdmin||!adminSessions.has(socket.id))return;const r=rooms.get(socket.data.roomCode),me=r?.players.get(socket.id),target=r?.players.get(d.id);if(!r?.started||r.visibility!=="private"||!me||me.hp<=0||!target?.pose||target.hp<=0||d.id===socket.id)return socket.emit("admin-action-result",{message:"Teleport alleen naar een levende speler in dezelfde privématch."});const pos={x:clampNum(target.pose.x,-58,58),y:clampNum(target.pose.y+2,0,35),z:clampNum(target.pose.z,-58,58)};socket.emit("admin-teleport-result",pos);socket.emit("admin-action-result",{message:"Teleport uitgevoerd."});});
+  socket.on('admin-freeze',(d={})=>{if(!socket.data.isAdmin||!adminSessions.has(socket.id))return;const r=rooms.get(socket.data.roomCode),target=r?.players.get(d.id);if(!r?.started||r.roundOver||r.ranked||!target?.pose||target.hp<=0||d.id===socket.id)return socket.emit('admin-action-result',{message:'Freeze alleen in dezelfde actieve niet-Ranked-wedstrijd.'});const ms=d.value===false?0:5000;target.freezeUntil=Date.now()+ms;io.sockets.sockets.get(d.id)?.emit('admin-freeze-result',{ms,round:r.round,matchId:r.matchId});socket.emit('admin-action-result',{message:ms?'Speler 5 seconden bevroren.':'Speler vrijgegeven.'});});
+  socket.on("admin-teleport",(d={})=>{if(!socket.data.isAdmin||!adminSessions.has(socket.id))return;const r=rooms.get(socket.data.roomCode),me=r?.players.get(socket.id),target=r?.players.get(d.id);if(!r?.started||r.ranked||!me||me.hp<=0||!target?.pose||target.hp<=0||d.id===socket.id)return socket.emit("admin-action-result",{message:"Teleport alleen naar een levende speler in dezelfde niet-Ranked-wedstrijd."});const pos={x:clampNum(target.pose.x,-58,58),y:clampNum(target.pose.y+2,0,35),z:clampNum(target.pose.z,-58,58)};socket.emit("admin-teleport-result",pos);socket.emit("admin-action-result",{message:"Teleport uitgevoerd."});});
   socket.on("admin-tools", (d={})=>{
     const authenticated=socket.data.isAdmin===true&&adminSessions.has(socket.id);
     if(!authenticated)return socket.emit("admin-tools-result",{ok:false,authenticated:false,message:"Log opnieuw in als eigenaar."});
     const room=rooms.get(socket.data.roomCode);
-    if(room?.started&&room.visibility!=="private")return socket.emit("admin-tools-result",{ok:false,authenticated:true,flags:socket.data.adminTools,message:"Admin commands werken alleen in training en privékamers."});
+    if(room?.ranked)return socket.emit("admin-tools-result",{ok:false,authenticated:true,flags:socket.data.adminTools,message:"Adminvoordelen zijn uitgeschakeld in Ranked."});
     socket.data.adminTools={invincible:d?.invincible===true,fly:d?.fly===true,aimbot:d?.aimbot===true,invisible:d?.invisible===true,speed:d?.speed===true,lowGravity:d?.lowGravity===true};
     socket.emit("admin-tools-result",{ok:true,authenticated:true,flags:socket.data.adminTools,message:"Admin commands bijgewerkt. Vliegen: 1 omhoog, 2 omlaag."});
+    if(room?.started&&Object.values(socket.data.adminTools).some(Boolean))io.to(room.code).emit("admin-practice-notice",{message:"Eigenaar gebruikt adminvoordelen in deze niet-Ranked-wedstrijd."});
   });
   socket.on("admin-logout", () => {
     revokeKrillAdmin(socket);
@@ -251,10 +251,11 @@ io.on("connection", (socket) => {
       code: code(),
       visibility: data.visibility === "public" ? "public" : "private",
       hostId: socket.id,
-      ranked:data.visibility==='public'&&data.ranked===true, mapVotes:new Map(),
+      ranked:data.visibility==='public'&&data.ranked===true&&data.settings?.format!=="ffa3", mapVotes:new Map(),
       started: false,
       settings: {
-        teamSize: [1,2,3].includes(+data.settings?.teamSize)?+data.settings.teamSize:1,
+        format:data.settings?.format==="ffa3"?"ffa3":"teams",
+        teamSize: data.settings?.format==="ffa3"?1:[1,2,3].includes(+data.settings?.teamSize)?+data.settings.teamSize:1,
         map: MAP_IDS.includes(data.settings?.map)?data.settings.map:"duel",
       diff: ["easy", "normal", "hard"].includes(data.settings?.diff) ? data.settings.diff : "normal",
         limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : 15
@@ -271,14 +272,14 @@ io.on("connection", (socket) => {
   });
 
   socket.on("quick-join", (data = {}) => {
-    const room = [...rooms.values()].find(r => r.visibility === "public" && !r.started && !lockedRoom("shooters",r.code) && r.players.size < 2*(r.settings.teamSize||1));
+    const room = [...rooms.values()].find(r => r.visibility === "public" && !r.started && !lockedRoom("shooters",r.code) && r.players.size < capacity(r) && (!data.settings?.format || (data.settings.format==="ffa3"?r.settings.format==="ffa3":r.settings.format!=="ffa3"&&r.settings.teamSize===Number(data.settings.teamSize))));
     if (!room) return socket.emit("room-error", { message: "Geen openbare kamer beschikbaar. Maak er zelf één aan." });
     joinRoom(socket, room, data.name);
   });
 
   socket.on("list-public-rooms", () => {
     socket.emit("public-rooms", [...rooms.values()]
-      .filter(r => r.visibility === "public" && !r.started && !lockedRoom("shooters",r.code) && r.players.size < 2*(r.settings.teamSize||1))
+      .filter(r => r.visibility === "public" && !r.started && !lockedRoom("shooters",r.code) && r.players.size < capacity(r))
       .map(publicRoom));
   });
 
@@ -286,11 +287,11 @@ io.on("connection", (socket) => {
   socket.on("start-match", (data = {}) => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || room.hostId !== socket.id) return socket.emit("room-error", { message: "Alleen de host kan het potje starten." });
-    if (room.started || room.players.size !== 2*room.settings.teamSize) return socket.emit("room-error", { message: "Wacht tot beide teams volledig zijn." });
+    if (room.started || room.players.size !== capacity(room)) return socket.emit("room-error", { message: "Wacht tot alle spelers aanwezig zijn." });
     room.started = true;
     room.matchId = (room.matchId || 0) + 1;
     room.settings = {
-      teamSize:room.settings.teamSize,
+      teamSize:room.settings.teamSize,format:room.settings.format||"teams",
       damage:room.visibility==='private'&&[.5,1,2].includes(+data.settings?.damage)?+data.settings.damage:1,
       gravity:room.visibility==='private'&&[.5,1,1.5].includes(+data.settings?.gravity)?+data.settings.gravity:1,
       rounds:room.visibility==='private'&&[1,3,5,7].includes(+data.settings?.rounds)?+data.settings.rounds:5,
@@ -299,15 +300,16 @@ io.on("connection", (socket) => {
       limit: [5, 10, 15, 25].includes(Number(data.settings?.limit)) ? Number(data.settings.limit) : room.settings.limit
     };
     if(room.eventMode==='lowGravity')room.settings.gravity=.5;if(room.eventMode==='doubleDamage')room.settings.damage=2;
-    room.score=[0,0];room.round=1;room.roundOver=true;room.choosingKit=true;room.readyPlayers=new Set();
+    room.score=Array(room.settings.format==="ffa3"?3:2).fill(0);room.round=1;room.roundOver=true;room.choosingKit=true;room.readyPlayers=new Set();
     for(const id of room.players.keys()){const peer=io.sockets.sockets.get(id);if(peer){peer.data.lastWeaponShotAt=Array(WEAPON_RULES.length).fill(0);peer.data.pelletWindows={};}}
-    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=i%2;p.pose=null;p.lastPoseSeq=null;p.freezeUntil=0;p.hp=100;p.kit=DEFAULT_KIT.slice();p.utilityUsed=false;p.shieldUntil=0;p.color=p.team?0xe34b50:0x398bff;return {id,name:p.name,color:p.color,team:p.team};});
+    const roster = [...room.players.entries()].map(([id,p],i)=>{p.team=room.settings.format==="ffa3"?i:i%2;p.pose=null;p.lastPoseSeq=null;p.freezeUntil=0;p.hp=150;p.kit=DEFAULT_KIT.slice();p.utilityUsed=false;p.shieldUntil=0;p.color=[0x398bff,0xe34b50,0x32cf90][p.team];return {id,name:p.name,color:p.color,team:p.team};});
     room.protectUntil=Date.now()+LOADOUT_MS+1500;
-    io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, settings: room.settings,loadoutMs:LOADOUT_MS,matchId:room.matchId });
+    io.to(room.code).emit("match-start", { code: room.code, visibility: room.visibility, players: roster, ranked:!!room.ranked, settings: room.settings,loadoutMs:LOADOUT_MS,matchId:room.matchId });
     const matchId=room.matchId;
     setTimeout(()=>{if(!room.started||room.matchId!==matchId||rooms.get(room.code)!==room)return;
       if(room.readyPlayers.size!==room.players.size){abortShooterStart(room,"Niet alle spelers konden de arena laden. Probeer opnieuw.");return;}
       room.choosingKit=false;room.roundOver=false;room.protectUntil=Date.now()+1500;
+      if([...room.players.keys()].some(id=>{const peer=io.sockets.sockets.get(id);return canUseShooterAdmin(room,peer)&&Object.values(peer.data.adminTools||{}).some(Boolean)}))io.to(room.code).emit('admin-practice-notice',{message:'Eigenaar gebruikt adminvoordelen in deze niet-Ranked-wedstrijd.'});
       for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;}
       io.to(room.code).emit('round-start',{round:1,score:room.score,kits:Object.fromEntries([...room.players].map(([id,p])=>[id,p.kit]))});
     },LOADOUT_MS);
@@ -326,6 +328,7 @@ io.on("connection", (socket) => {
     if (!state || ![state.x,state.y,state.z,state.yaw,state.pitch].every(Number.isFinite)) return;
     if (state.round != null && state.round !== room.round) return;
     const player=room.players.get(socket.id);
+    if(player.hp<=0)return;
     if(player.freezeUntil>Date.now()&&player.pose)return;
     if (Number.isSafeInteger(state.seq) && player.lastPoseSeq != null && state.seq <= player.lastPoseSeq) return;
     if (Number.isSafeInteger(state.seq)) player.lastPoseSeq=state.seq;
@@ -337,7 +340,7 @@ io.on("connection", (socket) => {
       hp: room.players.get(socket.id).hp, alive: room.players.get(socket.id).hp>0, w: player.kit?.includes(state.w)?state.w:(player.kit?.[0]??2),
       kills: Math.floor(clampNum(state.kills, 0, 9999)), deaths: Math.floor(clampNum(state.deaths, 0, 9999)),
       cr: clampNum(state.cr, 0, 1), crouching: !!state.crouching, sprinting: false,
-      scoped: !!state.scoped, invisible:room.visibility==="private"&&socket.data.isAdmin&&adminSessions.has(socket.id)&&!!socket.data.adminTools?.invisible, invincible: room.visibility==="private" && socket.data.isAdmin && !!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
+      scoped: !!state.scoped, invisible:canUseShooterAdmin(room,socket)&&!!socket.data.adminTools?.invisible, invincible: canUseShooterAdmin(room,socket)&&!!socket.data.adminTools?.invincible, spawnProt: clampNum(state.spawnProt, 0, 5),
       flashT: clampNum(state.flashT, 0, 1), vx: clampNum(state.vx,-40,40), vz: clampNum(state.vz,-40,40), onGround: state.onGround!==false, sliding: !!state.sliding,reloadT:clampNum(state.reloadT,0,5),vmKick:clampNum(state.vmKick,0,1)
     };
     room.players.get(socket.id).pose=safe;safe.team=room.players.get(socket.id).team;socket.to(room.code).emit("player-state", safe);
@@ -345,8 +348,8 @@ io.on("connection", (socket) => {
 
   socket.on("use-utility", (d={})=>{
     const r=rooms.get(socket.data.roomCode),p=r?.players.get(socket.id);
-    if(!r?.started||r.roundOver||!p||p.freezeUntil>Date.now()||p.hp<=0||p.utilityUsed||!SHOOTER_KITS[3].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
-    p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(100,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else if(d.weapon===11)p.hornUntil=Date.now()+5000;
+    if(!r?.started||r.choosingKit||r.roundOver||!p||p.freezeUntil>Date.now()||p.hp<=0||p.utilityUsed||!SHOOTER_KITS[3].includes(d.weapon)||!p.kit?.includes(d.weapon))return;
+    p.utilityUsed=true;if(d.weapon===8)p.hp=Math.min(150,p.hp+40);else if(d.weapon===9)p.shieldUntil=Date.now()+3000;else if(d.weapon===11)p.hornUntil=Date.now()+5000;
     io.to(r.code).emit('utility-result',{id:socket.id,weapon:d.weapon,hp:p.hp});
   });
   socket.on("player-hit", (data = {}) => {
@@ -357,7 +360,7 @@ io.on("connection", (socket) => {
     const attacker=room.players.get(socket.id),target=room.players.get(targetId);
     if(attacker.freezeUntil>Date.now()||attacker.team===target.team||attacker.hp<=0||target.hp<=0||Date.now()<(target.shieldUntil||0))return;
     const targetSocket=io.sockets.sockets.get(targetId);
-    if(room.visibility==="private"&&targetSocket?.data.isAdmin&&targetSocket.data.adminTools?.invincible)return;
+    if(canUseShooterAdmin(room,targetSocket)&&targetSocket.data.adminTools?.invincible)return;
     const now = Date.now();
     const weapon = data.weapon;
     if(weapon===9||!Number.isInteger(weapon)||!WEAPON_RULES[weapon]||!attacker.kit?.includes(weapon))return;
@@ -385,7 +388,8 @@ io.on("connection", (socket) => {
     }
     // The client may report hit location, but cannot choose its own damage value.
     const head = data.head === true;
-    const damage = (weapon === 4 && head ? 100 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):1))*(room.settings.damage||1);
+    const backstab=weapon===6&&(-Math.sin(b.yaw)*(a.x-b.x)-Math.cos(b.yaw)*(a.z-b.z))<-.6;
+    const damage = (weapon === 4 && head || backstab ? 150 : rule.damage * (head ? rule.head : 1) * (rule.fall?Math.max(rule.fall[2],1-Math.max(0,dist-rule.fall[0])/rule.fall[1]):1))*(room.settings.damage||1);
     target.hp=Math.max(0,target.hp-damage);
     io.to(room.code).emit("player-hit", {
       attackerId: socket.id,
@@ -394,13 +398,13 @@ io.on("connection", (socket) => {
       head,
       weapon
     });
-    if([...room.players.values()].filter(p=>p.team===target.team).every(p=>p.hp<=0)){
+    if([...room.players.values()].every(p=>p.team===attacker.team||p.hp<=0)){
       room.roundOver=true;const winner=attacker.team;room.score[winner]++;const finished=room.score[winner]>=(room.settings.rounds||5);
       if(finished&&room.ranked){const teams=[0,1].map(t=>[...room.players].filter(([,p])=>p.team===t));const avg=teams.map(t=>t.reduce((n,[id])=>n+ratingOf(io.sockets.sockets.get(id)),0)/Math.max(1,t.length));for(const [id,p] of room.players){const s=io.sockets.sockets.get(id);if(!s)continue;const before=ratingOf(s),expected=1/(1+10**((avg[1-p.team]-avg[p.team])/400));s.data.rating=Math.max(0,Math.round(before+32*((p.team===winner?1:0)-expected)));if(s.data.rankToken){const entry=rankings.get(s.data.rankToken);if(entry){entry.name=p.name;entry.rating=s.data.rating;entry.games++;}}s.emit('rank-result',{rating:s.data.rating,delta:s.data.rating-before});}}
       if(finished&&room.ranked)saveRankings();
       const clutch=room.settings.teamSize>1&&[...room.players.values()].filter(p=>p.team===winner&&p.hp>0).length===1?socket.id:null;io.to(room.code).emit('round-result',{winner,score:room.score,round:room.round,finished,breakMs:10000,clutch});
       if(finished){room.started=false;room.choosingKit=false;room.readyPlayers.clear();sendRoomUpdate(room);return;}
-      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(rooms.get(room.code)!==room||!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.freezeUntil=0;p.hp=100;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
+      const matchId=room.matchId;if(!finished)setTimeout(()=>{if(rooms.get(room.code)!==room||!room.started||room.matchId!==matchId)return;room.round++;room.roundOver=false;room.protectUntil=Date.now()+1500;for(const id of room.players.keys()){const peer=io.sockets.sockets.get(id);if(peer){peer.data.lastWeaponShotAt=Array(WEAPON_RULES.length).fill(0);peer.data.pelletWindows={};}}for(const p of room.players.values()){p.pose=null;p.lastPoseSeq=null;p.freezeUntil=0;p.hp=150;p.utilityUsed=false;p.shieldUntil=0;}io.to(room.code).emit('round-start',{round:room.round,score:room.score});},10000);
     }
   });
 

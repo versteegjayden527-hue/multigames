@@ -39,6 +39,8 @@ function createDiveScene(canvas, counter, tierName) {
   const ease=n=>n*n*(3-2*n);
   const wrap=(v,m)=>((v%m)+m)%m;
   const mix=(a,b,t)=>a+(b-a)*t;
+  const oceanPalettes={classic:[[92,166,196],[54,122,161],[25,78,112],[14,48,73]],arctic:[[150,202,218],[88,155,181],[37,93,125],[16,52,80]],tropical:[[73,196,171],[32,144,142],[18,82,100],[9,44,66]],volcanic:[[111,127,164],[74,79,130],[42,50,91],[23,28,58]]};
+  let oceanTheme='classic';
   const mixColor=(from,to,t)=>'rgb('+from.map((v,i)=>Math.round(mix(v,to[i],t))).join(',')+')';
   function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(draw);}
   function resize(){
@@ -108,11 +110,12 @@ function createDiveScene(canvas, counter, tierName) {
     if(score===100&&raw>=1&&!golden)setGolden(true);
     const depthShade=clamp(shown/2600,0,1);
     const abyssShade=Math.pow(depthShade,1.45);
+    const palette=oceanPalettes[oceanTheme];
     const bg=ctx.createLinearGradient(0,0,0,h);
-    bg.addColorStop(0,mixColor([92,166,196],[4,10,18],abyssShade*.92));
-    bg.addColorStop(.28,mixColor([54,122,161],[3,11,22],abyssShade*.96));
-    bg.addColorStop(.7,mixColor([25,78,112],[2,9,20],abyssShade));
-    bg.addColorStop(1,mixColor([14,48,73],[1,6,14],Math.min(1,abyssShade*1.1)));
+    bg.addColorStop(0,mixColor(palette[0],[4,10,18],abyssShade*.92));
+    bg.addColorStop(.28,mixColor(palette[1],[3,11,22],abyssShade*.96));
+    bg.addColorStop(.7,mixColor(palette[2],[2,9,20],abyssShade));
+    bg.addColorStop(1,mixColor(palette[3],[1,6,14],Math.min(1,abyssShade*1.1)));
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
     const waterShadow=ctx.createLinearGradient(0,0,0,h);
     waterShadow.addColorStop(0,'rgba(0,10,24,'+(0.06+abyssShade*0.24)+')');
@@ -253,6 +256,7 @@ function createDiveScene(canvas, counter, tierName) {
   }
   motion.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
   return {
+    setOcean(value){oceanTheme=Object.hasOwn(oceanPalettes,value)?value:'classic';schedule();},
     setMode(mode){adult=mode==='18+';schedule();},setMystery(value){mystery=!!value;},
     reset(value=0){adult=false;setGolden(false);position=origin=destination=.045;from=target=shown=value;score=null;active=false;ready=false;onLanded=null;schedule();},
     question(){origin=position;destination=.045;turn=performance.now();from=shown=target;score=null;active=true;ready=false;onLanded=null;schedule();},
