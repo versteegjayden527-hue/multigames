@@ -5,7 +5,7 @@ function recordCarPose(room,pose,now=Date.now()){
  if(room.mode!=='car')return;
  (room.footPoses??=new Map()).set(pose.id,{...pose,at:now});
 }
-function forgetCarPose(room,id){room.footPoses?.delete(id);room.footPunches?.delete(id);}
+function forgetCarPose(room,id){room.footPoses?.delete(id);room.footPunches?.delete(id);room.carShots?.delete(id);}
 function installCarPunch(io,rooms,socket,now=Date.now){
  socket.on('car-punch',d=>{
   const r=rooms.get(socket.data.sideCode),t=now();

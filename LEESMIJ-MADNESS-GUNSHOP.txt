@@ -1,0 +1,7 @@
+MADNESS – Gunshops en stadskaart
+Gebouwd op Lopen & Slaan Multiplayer, inclusief de grote map.
+Upload alle acht code/data-bestanden uit deze ZIP in de bestaande repository; laat andere spellen en vragenbanken staan. Deploy opnieuw op Render.
+N = stadskaart, G = winkel openen bij gele ring, Q = wapen wisselen, F = slaan of schieten; M blijft achterom. Met muis in pointer lock kun je ook schieten. Mobiel: Kaart, Gunshop nabij een winkel, Wissel, Sla/Schiet.
+Vier winkels, uitsluitend te voet bij de gele ring. Wapens en munitie worden met bestaande Madness-munten betaald en in fredGarage opgeslagen. Dit is lokale browseropslag, niet een server-authoritative economie.
+Online: server selecteert een doel op basis van recente posities, controleert cooldown, afstand, richting en de vaste stadsgebouwen; clients tonen schoten en verwerken gezondheid. NPC's zijn lokaal; geen volledig anti-cheatsysteem. De tweede splitscreen-speler blijft bestuurder. De routepuntlijn is een richtinglijn en geen navigatie over wegen. Geheime schatten staan niet op de kaart.
+Tests: gesimuleerde 3D-geometrie: 34 bruggen, 10 schansen, 6 geheime landingsplatforms bij drie dt-waarden, vier winkelroutes en 4000 botsingsstappen; loop/punch-regressie; server-schotvalidatie; JavaScript-syntaxis. Geen volledige browser/WebGL of live Render test.

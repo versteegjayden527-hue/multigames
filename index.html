@@ -368,7 +368,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
 <div id="start"><div id="panel"><div class="logo-lockup"><span class="dice-logo" aria-hidden="true"></span><span>FRED'S MADNESS</span></div><p>Word de ultieme getaway-driver! Pak de overvaller op, ontwijk de politie en breng hem naar het groene safehouse om $500 te verdienen.</p><p><b>Besturing:</b> WASD / pijltjes, spatie = rem, M = achterom, B = shop, F = slaan, 1/2/3 = auto kopen, Shift = boost, spatie + sturen = driften. <b>Splitscreen:</b> speler 1 = WASD, speler 2 = pijltjes (Enter = rem, M = achterom, 7/8/9 = auto kopen, rechter Shift = boost).</p><div style="margin:14px 0"><button type="button" id="carPoliceChoice" aria-pressed="false" style="min-height:44px;width:100%;max-width:320px;background:#233b54;color:white;border:1px solid #7996b6;border-radius:10px;padding:10px 14px;font-weight:bold">🚓 Met politie · AAN</button><p id="carPoliceHint" style="font-size:12px;margin:5px 0" aria-live="polite">Tik om zonder politie te spelen.</p></div><button id="play">START GAME</button> <button id="play2">👥 SPLITSCREEN (2 spelers)</button><p style="font-size:12px">Laadt Three.js via internet. Open dit bestand in Chrome of Edge.</p></div></div>
 <div id="boostfx"></div><div id="boostfx2"></div><div id="flash"></div><div id="p2ui"><div id="divider"></div><div id="missionHud2"><strong>SPELER 2</strong><br><span id="objective2"></span><br>Cash: $<span id="cash2">0</span><br>Schade<div id="damageTrack2"><div id="damageFill2"></div></div><span id="damageText2">0%</span><br>Knockback<div id="knockTrack2"><div id="knockFill2"></div></div><span id="knockText2">0%</span><br>Boost<div id="boostTrack2"><div id="boostFill2"></div></div></div><div id="message2"></div><div id="wanted2"></div></div>
 <div id="error"></div>
-<script src="/vendor/three.min.js"></script>
+<script src="/vendor/three.min.js"></script><script src="fred-car-weapons.js"></script>
 <script>
 (() => {
 const errorBox=document.getElementById('error');
@@ -527,6 +527,15 @@ for(let i=-GRID;i<GRID;i++)for(let j=-GRID;j<GRID;j++){
   else{beach((-115.5+R2.x0)/2,cz,R2.x0+115.5,BLOCK);beach((R2.x1-84.5)/2,cz,-84.5-R2.x1,BLOCK);}
   continue;
  }
+ const gunSite=window.FredCarWeapons.shops.find(s=>s.cx===cx&&s.cz===cz);
+ if(gunSite){
+  box(BLOCK,.12,BLOCK,sideMat,cx,.06,cz,false);
+  addBox(cx,cz+4,12,8,4.2,mat(0x394751));
+  box(11,.6,.35,mat(0xe9aa45),cx,3.8,cz-.15,false);
+  box(2.6,2.7,.12,mat(0x1d2631),cx,1.55,cz-.13,false);
+  const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g)=>{g.fillStyle='#192532';g.fillRect(0,0,256,64);g.fillStyle='#ffd176';g.font='bold 34px Arial';g.textAlign='center';g.fillText('GUN SHOP',128,44);})}));sign.position.set(cx,5.1,cz);sign.scale.set(9,2.25,1);scene.add(sign);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.12,8,32),new THREE.MeshBasicMaterial({color:0xffcb65}));ring.rotation.x=-Math.PI/2;ring.position.set(gunSite.x,.19,gunSite.z);scene.add(ring);continue;
+ }
  if(Math.abs(cx)>160||Math.abs(cz)>160){
   // Sparse outer districts: clear run-ups, open meadows and industrial lots.
   const district=(i*17+j*31+500)%7;
@@ -631,7 +640,8 @@ function makeWalkingRig(T,color){
   box(shoulder,.22,.29,.24,0,-.145,0,cloth);box(elbow,.18,.26,.20,0,-.13,0,skin);box(elbow,.23,.20,.23,0,-.30,.025,skin);
   hips.push(hip);knees.push(knee);ankles.push(ankle);shoulders.push(shoulder);elbows.push(elbow);
  }
- return {root,torso,hips,knees,ankles,shoulders,elbows,phase:0,blend:0,punch:1,hit:1};
+ const held=new T.Group();elbows[1].add(held);held.position.set(0,-.30,.04);held.rotation.x=Math.PI/2;box(held,.13,.15,.46,0,.03,.19,shoe);box(held,.12,.19,.12,0,-.09,.05,shoe);held.visible=false;
+ return {root,torso,hips,knees,ankles,shoulders,elbows,held,armed:false,shot:1,phase:0,blend:0,punch:1,hit:1};
 }
 function startWalkPunch(rig){rig.punch=0;}
 function stepWalkingRig(rig,dt,speed,ground=true){
@@ -661,6 +671,9 @@ function stepWalkingRig(rig,dt,speed,ground=true){
  rig.elbows[1].rotation.x=rig.elbows[1].rotation.x*(1-punch)-punch*.10;
  rig.shoulders[0].rotation.x-=punch*.36;
  rig.elbows[0].rotation.x-=punch*.48;
+ rig.held.visible=!!rig.armed;rig.shot=Math.min(1,rig.shot+dt/.22);
+ if(rig.armed){rig.shoulders[1].rotation.set(-1.43-Math.sin(rig.shot*Math.PI)*.17,0,.02);rig.elbows[1].rotation.x=-.14;rig.shoulders[0].rotation.x=-.78;rig.elbows[0].rotation.x=-.5;}
+
 }
 const walkRig=makeWalkingRig(THREE,0x2379cf),player=walkRig.root;scene.add(player);
 player.position.set(0,0,-6);
@@ -745,9 +758,11 @@ const p2Walk={active:false,vel:new THREE.Vector3(),yaw:0,onGround:true,vy:0,atta
 // Mission state and objects used by the render/update loop.
 let cash=0, damage=0, carrying=false, jobActive=true, gameOver=false, missionTime=0, policeTimer=0, policeSpawnCount=1;
 try{const saved=JSON.parse(localStorage.getItem('fredGarage')||'null');if(saved&&Number.isFinite(saved.cash))cash=saved.cash;if(saved&&Array.isArray(saved.own1))own[1]=carTypes.map((_,i)=>saved.own1[i]?1:0);}catch(e){}
+const carInventory={};let carEquipped='',footHP=100,carShotAt=-Infinity,carShotSend=null,carMapPeers=new Map();
+try{const inv=JSON.parse(localStorage.getItem('fredGarage')||'{}').footWeapons||{};for(const id of Object.keys(FredCarWeapons.weapons))if(Number.isFinite(inv[id])&&inv[id]>=0)carInventory[id]=Math.min(999,Math.floor(inv[id]));}catch{}
 let tune={engine:0,turbo:0,tires:0,color:''},driftRun=0,driftBest=0,dayClock=0;try{Object.assign(tune,JSON.parse(localStorage.getItem('fredCarTune')||'{}'));driftBest=+localStorage.getItem('fredDriftBest')||0}catch{}function saveTune(){try{localStorage.setItem('fredCarTune',JSON.stringify(tune));localStorage.setItem('fredDriftBest',String(driftBest))}catch{}}
 window.addEventListener('load',()=>{const btn=document.createElement('button');btn.id='fredCarTuning';btn.textContent='🔧 Tuning / drift';btn.style.cssText='position:absolute;top:125px;left:12px;z-index:1100';document.getElementById('gta').append(btn);btn.onclick=()=>{const d=document.createElement('dialog');d.style.cssText='color:white;background:#142339;padding:20px;max-width:90vw';document.body.append(d);const draw=()=>{d.replaceChildren();const h=document.createElement('h2');h.textContent='Garage tuning • $'+Math.floor(cash)+' · Driftrecord '+Math.floor(driftBest);d.append(h);for(const [k,l] of [['engine','Motor'],['turbo','Turbo'],['tires','Banden']]){const b=document.createElement('button');const cost=150*(tune[k]+1);b.textContent=l+' '+tune[k]+'/3 · $'+cost;b.disabled=tune[k]>=3||cash<cost;b.onclick=()=>{cash-=cost;tune[k]++;saveTune();saveGarage();updateShop();draw()};d.append(b)}const c=document.createElement('input');c.type='color';c.value=tune.color||'#4488ff';c.onchange=()=>{tune.color=c.value;saveTune();if(inCar?.g?.children[0]?.material?.color)inCar.g.children[0].material.color.set(c.value)};d.append(c);const x=document.createElement('button');x.textContent='Sluiten';x.onclick=()=>d.close();d.append(x)};draw();d.addEventListener('close',()=>d.remove(),{once:true});if(document.pointerLockElement)document.exitPointerLock();d.showModal()}});
-function saveGarage(){try{localStorage.setItem('fredGarage',JSON.stringify({cash,own1:own[1],type1}));}catch(e){}}
+function saveGarage(){try{localStorage.setItem('fredGarage',JSON.stringify({cash,own1:own[1],type1,footWeapons:carInventory}));}catch(e){}}
 function updateShop(){const el=document.getElementById('shopCash');if(el)el.textContent=Math.floor(cash);const grid=document.getElementById('carShopGrid');if(!grid)return;grid.innerHTML=carTypes.map((T,i)=>{const owned=!!own[1][i]||!!window.FRED_ADMIN?.gta?.unlock,selected=type1===i;return `<div class="car-card ${owned?'owned':''} ${selected?'selected':''}"><h2>${T.n}</h2><div class="car-price">${T.cost?'$'+T.cost:'Gratis'} ${owned?'· BEZIT':''}</div><div style="color:#aebbd0;font-size:13px">${T.desc}</div><div class="car-stat"><div class="car-stat-top"><span>⚡ Snelheid</span><b>${T.max}/34</b></div><div class="car-bar"><i style="width:${T.max/34*100}%"></i></div></div><div class="car-stat"><div class="car-stat-top"><span>💪 Kracht</span><b>${T.power}/100</b></div><div class="car-bar"><i style="width:${T.power}%"></i></div></div><div class="car-stat"><div class="car-stat-top"><span>⚖️ Gewicht</span><b>${Math.round(T.weight*100)}%</b></div><div class="car-bar"><i style="width:${Math.min(100,T.weight/2.2*100)}%"></i></div></div><div class="car-stat"><div class="car-stat-top"><span>🛡️ Schadebestendigheid</span><b>${T.dur}/175</b></div><div class="car-bar"><i style="width:${T.dur/175*100}%"></i></div></div><div class="car-stat"><div class="car-stat-top"><span>🛞 Soepelheid</span><b>${T.smooth}/100</b></div><div class="car-bar"><i style="width:${T.smooth}%"></i></div></div><button data-car="${i}">${selected?'Geselecteerd':owned?'Selecteer auto':'Koop voor $'+T.cost}</button></div>`}).join('');grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{buyCar(+b.dataset.car,1);updateShop();});}
 updateShop();
 function toggleShop(){const o=document.getElementById('shopOverlay');if(!o)return;o.classList.toggle('open');if(o.classList.contains('open')){updateShop();say('Shop geopend — druk B om te sluiten');}else{say('Shop gesloten');}}
@@ -869,7 +884,7 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
     document.getElementById('damageFill').style.background=damage>70?'#ed4545':damage>40?'#f0a52d':'#62d36f';
   }
   function resetRun(){
-    damage=0;knockback=0;carrying=false;carFlyActive=false;jobActive=true;gameOver=false;missionTime=0;policeTimer=0;policeSpawnCount=1;hits=0;crashes=0;carAirborne=false;carFlightTimer=0;carAirVy=0;launchV.set(0,0,0);carSlip=0;boostE=100;launches=0;doomed=false;deadT=0;lastGh=0;
+    footHP=100;damage=0;knockback=0;carrying=false;carFlyActive=false;jobActive=true;gameOver=false;missionTime=0;policeTimer=0;policeSpawnCount=1;hits=0;crashes=0;carAirborne=false;carFlightTimer=0;carAirVy=0;launchV.set(0,0,0);carSlip=0;boostE=100;launches=0;doomed=false;deadT=0;lastGh=0;
     if(inCar)inCar.player=false;inCar=cars[0];inCar.player=true;player.visible=false;walkVel.set(0,0,0);walkPush.set(0,0,0);walkSpeed=0;inCar.g.position.set(0,.72,-6);inCar.g.rotation.y=0;inCar.g.rotation.x=0;inCar.g.rotation.z=0;carSpeed=0;carAirVy=0;carAirborne=false;
     randomizeMission1();
     robberMarker.visible=true;robber.visible=true;safehouse.visible=true;safeRing.visible=true;coins.forEach(c=>c.visible=true);missionArrow.visible=true;safeArrow.visible=false;
@@ -881,6 +896,10 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
   updateMissionHud();
   addEventListener('keydown',e=>{
  if(!document.getElementById('gta').classList.contains('active')||e.target?.closest?.('input,textarea,select')||document.getElementById('fredAdminOverlay')?.getAttribute('aria-hidden')==='false')return;
+ if(carDialog?.open)return;
+ if(started&&!e.repeat&&e.code==='KeyN'){openCarMap();return;}
+ if(started&&!e.repeat&&e.code==='KeyG'){openCarGunshop();return;}
+ if(started&&!e.repeat&&e.code==='KeyQ'&&!inCar){cycleCarWeapon();return;}
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(e.code==='KeyB'){
   if(!e.repeat && started && document.getElementById('gta').classList.contains('active')) toggleShop();
@@ -891,7 +910,7 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
   return;
  }
  if(e.code==='KeyF'){
-  if(!e.repeat && started && document.getElementById('gta').classList.contains('active')) punchPlayer1();
+  if(!e.repeat && started && document.getElementById('gta').classList.contains('active')) carFootAction();
   return;
  }
  if(e.code==='Numpad0'){
@@ -905,7 +924,7 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
 });
 addEventListener('keyup',e=>{keys[kc(e.code)]=false;});
 function captureCarPointer(){if(matchMedia('(pointer:coarse)').matches)return;try{const p=canvas.requestPointerLock?.();p?.catch?.(()=>{});}catch(e){}}
-let mouseDown=false;canvas.addEventListener('click',()=>{if(document.pointerLockElement!==canvas&&!split)captureCarPointer();});
+let mouseDown=false;canvas.addEventListener('click',()=>{if(carDialog?.open)return;if(document.pointerLockElement===canvas&&!inCar&&carEquipped)carFootAction();else if(document.pointerLockElement!==canvas&&!split)captureCarPointer();});
 addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!inCar){yaw-=e.movementX*.0025;if(walkSpeed<.1&&walkRig.punch>=1){walkFacing=yaw;player.rotation.y=yaw;}}});
 addEventListener('fred-touch-look',e=>{if(e.detail.mode==='car'&&started&&!inCar){yaw-=e.detail.dx*.005;if(walkSpeed<.1&&walkRig.punch>=1){walkFacing=yaw;player.rotation.y=yaw;}}});
 addEventListener('blur',()=>{for(const key in keys)keys[key]=false;});
@@ -1113,9 +1132,9 @@ function update(dt){
  const noPolice=syncPoliceState();
  const gp=window.FredPad.blocked()?window.FredPad.zero:window.FredPad.state();
  const pressed=carPadEdges.sample(gp,[0,1,2,3,4,5,8,9]);
- if(gp.connected&&pressed(8))toggleShop();
- const carInput=document.getElementById('shopOverlay').classList.contains('open')?window.FredPad.zero:gp;
- if(carInput.connected&&pressed(2))toggleCar();if(carInput.connected&&pressed(3))punchPlayer1();
+ if(!carDialog?.open&&gp.connected&&pressed(8))toggleShop();
+ const carInput=carDialog?.open||document.getElementById('shopOverlay').classList.contains('open')?window.FredPad.zero:gp;
+ if(carInput.connected&&pressed(2))toggleCar();if(carInput.connected&&pressed(3))carFootAction();
  if(window.FRED_ADMIN?.gta?.repair)damage=0;if(window.FRED_ADMIN?.gta?.boost)boostE=100;
  policeGrace=Math.max(0,policeGrace-dt);meleeCooldown=Math.max(0,meleeCooldown-dt);p2.attackCooldown=Math.max(0,(p2.attackCooldown||0)-dt);
  if(!inCar){
@@ -1143,7 +1162,7 @@ function update(dt){
   const footHeight=groundHeightAt(player.position,0,oldY);if(onGround&&oldY>footHeight+.35)onGround=false;
   if(!onGround){vertical-=CAR_GRAVITY*dt;player.position.y+=vertical*dt;}
   if(player.position.y<=footHeight){player.position.y=footHeight;vertical=0;onGround=true;}
-  stepWalkingRig(walkRig,dt,walkSpeed,onGround);
+  walkRig.armed=!!carEquipped;stepWalkingRig(walkRig,dt,walkSpeed,onGround);
 
  }else{
   let g=inCar.g,th=THREE.MathUtils.clamp((keys.KeyW?1:0)-(keys.KeyS?1:0)-carInput.y+(carInput.b(7)?1:0)-(carInput.b(6)?1:0),-1,1),st=THREE.MathUtils.clamp((keys.KeyA?1:0)-(keys.KeyD?1:0)-carInput.x,-1,1);
@@ -1302,7 +1321,14 @@ function setupSideRoom(mode,read,draw,root=document.body,onStart=()=>{}){
  if(mode==='car'){
   carPoliceRequest=off=>{if(sock.connected)sock.emit('car-police-setting',{off});};
   carPunchSend=facing=>{if(room?.started&&sock.connected)sock.emit('car-punch',{yaw:facing});};
-  carPeerTick=dt=>draw.tick?.(dt);
+  carPeerTick=dt=>draw.tick?.(dt);carMapPeers=peers;
+  carShotSend=(weapon,yaw)=>{if(!room?.started||!sock.connected)return false;sock.emit('car-shot',{weapon,yaw});return true;};
+  sock.on('car-shot',d=>{if(!room?.started||!room.members.some(p=>p.id===d?.id)||!Object.hasOwn(FredCarWeapons.weapons,d.weapon))return;
+   if(d.id===sock.id){if(d.targetId)say('Schot geregistreerd');return;}
+   draw.shoot?.(d.id,d.yaw);const a=new THREE.Vector3(d.x,d.y+1.15,d.z),f=new THREE.Vector3(Math.sin(d.yaw),0,Math.cos(d.yaw));
+   const clear=carTrace(a,f,d.range);carTracer(a,f,clear);
+   if(d.targetId===sock.id&&!inCar&&carRoot.classList.contains('active')&&clear>=d.range-.15){footHP=Math.max(0,footHP-d.damage);walkRig.hit=0;say('Geraakt! '+footHP+' HP');if(!footHP){footHP=100;player.position.copy(safeCityPosition(new THREE.Vector3(0,0,-6),.48,0,safeP));walkPush.set(0,0,0);walkVel.set(0,0,0);vertical=0;onGround=true;say('Opnieuw gestart · wapens behouden');}}
+  });
   sock.on('car-punch',d=>{if(!room?.started||!room.members.some(p=>p.id===d?.id))return;if(d.id!==sock.id)draw.punch?.(d.id,d.yaw);if(d.targetId===sock.id&&!inCar){walkPush.set(Math.sin(d.yaw)*4.5,0,Math.cos(d.yaw)*4.5);walkRig.hit=0;say('👊 Geraakt!');}else if(d.id===sock.id&&d.targetId){say('👊 Speler geraakt!');}if(d.targetId&&d.targetId!==sock.id)draw.hit?.(d.targetId);});
  }
  const render=d=>{room=d;if(mode==='car'){carRoomPoliceOff=d.noPolice===true;carRoomHost=d.host===sock.id;carRoomStarted=d.started===true;renderCarPoliceChoice();}start.disabled=d.started||d.host!==sock.id;status.textContent='Code: '+d.code+' | '+(d.started?'Spelen':'Lobby')+' | '+d.members.map(p=>p.name+(p.id===d.host?' (host)':'')).join(' · ');if(d.started&&activeCode!==d.code){try{onStart();activeCode=d.code;sock.emit('car-heist-sync');}catch(e){console.error(e);status.textContent='Startfout: '+e.message;}}};
@@ -1329,7 +1355,7 @@ function peerModels(T,scene,car){
    }
    const u=m.userData;u.target.set(p.x,p.y,p.z);u.yaw=p.yaw;u.speed=Number.isFinite(p.walkSpeed)?p.walkSpeed:0;u.ground=p.onGround!==false;
    if(u.driving!==driving||m.position.distanceTo(u.target)>12){m.position.copy(u.target);m.rotation.y=u.yaw;u.rig.blend=0;u.rig.punch=1;}
-   u.driving=driving;u.vehicle.visible=driving;u.human.visible=!driving;
+   u.driving=driving;u.vehicle.visible=driving;u.human.visible=!driving;u.rig.armed=!driving&&Object.hasOwn(FredCarWeapons.weapons,p.footWeapon);
   }
  };
  draw.tick=dt=>{for(const m of models.values()){
@@ -1338,11 +1364,35 @@ function peerModels(T,scene,car){
   if(!u.driving){const moved=dt>0?Math.hypot(m.position.x-oldX,m.position.z-oldZ)/dt:0;stepWalkingRig(u.rig,dt,u.speed>.05?Math.min(u.speed,moved):0,u.ground);}
  }};
  draw.punch=(id,yaw)=>{const m=models.get(id);if(m&&!m.userData.driving){m.rotation.y=yaw;m.userData.yaw=yaw;startWalkPunch(m.userData.rig);}};
+ draw.shoot=(id,yaw)=>{const m=models.get(id);if(m&&!m.userData.driving){m.rotation.y=yaw;m.userData.yaw=yaw;m.userData.rig.armed=true;m.userData.rig.shot=0;}};
  draw.hit=id=>{const m=models.get(id);if(m&&!m.userData.driving)m.userData.rig.hit=0;};
  return draw;
 }
 
-window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:walkFacing,score:cash,driving:!!inCar,drifting:!!inCar&&driftRun>0,walkSpeed:inCar?0:walkSpeed,onGround:inCar?!carAirborne:onGround}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{carRunPoliceOff=carRoomPoliceOff===true;if(!started)startGame(false,false);else syncPoliceState();say("Online gestart. Klik in het spel om te sturen.");});});
+window.addEventListener('load',()=>{if(window.io)setupSideRoom('car',()=>started&&document.getElementById('gta').classList.contains('active')?{x:(inCar?inCar.g:player).position.x,y:(inCar?inCar.g:player).position.y,z:(inCar?inCar.g:player).position.z,yaw:inCar?inCar.g.rotation.y:walkFacing,score:cash,driving:!!inCar,drifting:!!inCar&&driftRun>0,walkSpeed:inCar?0:walkSpeed,footWeapon:inCar?'':carEquipped,onGround:inCar?!carAirborne:onGround}:null,peerModels(THREE,scene,true),document.getElementById('gta'),()=>{carRunPoliceOff=carRoomPoliceOff===true;if(!started)startGame(false,false);else syncPoliceState();say("Online gestart. Klik in het spel om te sturen.");});});
+// Madness weapon shop and street map. Local garage currency is shared with car purchases.
+const carRoot=document.getElementById('gta'),carDialog=document.createElement('dialog');carDialog.id='fredCarMapShop';carDialog.style.cssText='background:#142333;color:#fff;border:1px solid #7991a5;border-radius:12px;width:min(92vw,650px);max-height:88dvh;overflow:auto;padding:14px;';carRoot.append(carDialog);
+const carMapButton=document.createElement('button');carMapButton.id='fredCarMap';carMapButton.textContent='🗺 Kaart';carMapButton.style.cssText='position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;font-size:13px;padding:8px 13px';carMapButton.hidden=true;carRoot.append(carMapButton);carMapButton.onclick=openCarMap;
+const footHUD=document.createElement('div');footHUD.id='fredCarFootHUD';footHUD.style.cssText='position:absolute;top:45px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:5px;align-items:center;background:#122335d9;color:white;font-size:12px;border-radius:8px;padding:5px;white-space:nowrap';footHUD.style.display='none';carRoot.append(footHUD);
+const footLabel=document.createElement('span'),footCycle=document.createElement('button'),footShop=document.createElement('button');footCycle.textContent='Wissel';footShop.textContent='Gunshop';for(const b of [footCycle,footShop])b.style.cssText='font-size:12px;padding:7px 9px';window.FRED_CAR_WEAPON=()=>!!carEquipped;footCycle.onclick=cycleCarWeapon;footShop.onclick=openCarGunshop;footHUD.append(footLabel,footCycle,footShop);
+const carWeapons=FredCarWeapons.weapons;let mapCanvas=null,waypoint=null,mapTick=0;
+function carDialogOpen(title){if(carDialog.open)carDialog.close();for(const k in keys)keys[k]=false;if(document.pointerLockElement)document.exitPointerLock();carDialog.replaceChildren();const h=document.createElement('h2');h.textContent=title;const close=document.createElement('button');close.textContent='Sluiten';close.onclick=()=>carDialog.close();carDialog.append(h,close);carDialog.showModal();}
+carDialog.addEventListener('close',()=>{mapCanvas=null;for(const k in keys)keys[k]=false;});carDialog.addEventListener('keydown',e=>e.stopPropagation());
+function cycleCarWeapon(){if(inCar)return;const choices=['',...Object.keys(carWeapons).filter(k=>Object.hasOwn(carInventory,k))];carEquipped=choices[(choices.indexOf(carEquipped)+1)%choices.length];walkRig.armed=!!carEquipped;say(carEquipped?carWeapons[carEquipped].name:'Vuisten');}
+function openCarGunshop(){if(!started||gameOver||inCar||!FredCarWeapons.nearShop(player.position)){say('Stap uit bij een Gunshop (zie kaart · N).');return;}carDialogOpen('Gunshop');const content=document.createElement('div');carDialog.append(content);
+ function draw(){content.replaceChildren();const balance=document.createElement('p');balance.textContent='Saldo: $'+Math.floor(cash);content.append(balance);
+ for(const [id,w] of Object.entries(carWeapons)){const row=document.createElement('div');row.style.cssText='padding:10px 0;border-bottom:1px solid #526376;display:flex;flex-wrap:wrap;gap:6px;align-items:center';const name=document.createElement('strong');name.textContent=w.name+(Object.hasOwn(carInventory,id)?' · '+carInventory[id]+' munitie':' · $'+w.price);row.append(name);
+ const buy=document.createElement('button'),owned=Object.hasOwn(carInventory,id);buy.textContent=owned?'Munitie +'+w.pack+' · $'+w.ammoPrice:'Kopen';buy.disabled=cash<(owned?w.ammoPrice:w.price)||(owned&&carInventory[id]>=999);buy.onclick=()=>{if(inCar||!FredCarWeapons.nearShop(player.position))return carDialog.close();const cost=owned?w.ammoPrice:w.price;if(cash<cost)return;cash-=cost;carInventory[id]=Math.min(999,(owned?carInventory[id]+w.pack:w.ammo));carEquipped=id;saveGarage();updateMissionHud();draw();};row.append(buy);if(owned){const equip=document.createElement('button');equip.textContent='Selecteer';equip.onclick=()=>{carEquipped=id;carDialog.close();};row.append(equip);}content.append(row);}}
+ draw();}
+function carTrace(a,f,range){for(let d=.35;d<range;d+=.3){const x=a.x+f.x*d,z=a.z+f.z*d;for(const b of nearbyCity(x,z,.1))if(a.y>(b.bottom||0)&&a.y<b.h&&Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.z)<b.d/2)return d;}return range;}
+function carTracer(a,f,range){const end=a.clone().addScaledVector(f,range),geo=new THREE.BufferGeometry().setFromPoints([a,end]),m=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffda84,transparent:true,opacity:.85}));scene.add(m);setTimeout(()=>{scene.remove(m);geo.dispose();m.material.dispose();},95);}
+function carFootAction(){if(!started||inCar||carDialog?.open||!carRoot.classList.contains('active'))return;if(!carEquipped)return punchPlayer1();const w=carWeapons[carEquipped],t=performance.now();if(t-carShotAt<w.delay)return;if(!carInventory[carEquipped]){say('Geen munitie. Bezoek een Gunshop.');return;}carShotAt=t;carInventory[carEquipped]--;saveGarage();walkFacing=yaw;player.rotation.y=yaw;walkRig.armed=true;walkRig.shot=0;const a=player.position.clone().add(new THREE.Vector3(0,1.15,0)),f=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)),range=carTrace(a,f,w.range);carTracer(a,f,range);carShotSend?.(carEquipped,yaw);
+ let best=null,dist=range;for(const p of peds){if(p.down>0||Math.abs(p.g.position.y-player.position.y)>1.3)continue;const dx=p.g.position.x-a.x,dz=p.g.position.z-a.z,d=dx*f.x+dz*f.z;if(d>.1&&d<dist&&Math.abs(dx*f.z-dz*f.x)<.6){best=p;dist=d;}}if(best){best.down=1.5;best.fly=0;best.g.rotation.z=.9;say('Treffer');}}
+function openCarMap(){if(!started||gameOver||document.getElementById('shopOverlay').classList.contains('open'))return;carDialogOpen('Stadskaart');const legend=document.createElement('p');legend.textContent='▲ Jij  ·  ● Speler  ·  G Gunshop  ·  $ Missie  ·  H Safehouse  ·  R Schans  ·  B Brug  ·  ☆ Routepunt';legend.style.fontSize='12px';carDialog.append(legend);mapCanvas=document.createElement('canvas');mapCanvas.width=620;mapCanvas.height=620;mapCanvas.style.cssText='width:100%;max-height:59dvh;object-fit:contain;touch-action:manipulation;cursor:crosshair;display:block';carDialog.append(mapCanvas);const info=document.createElement('p');info.textContent='Tik op de kaart om een routepunt te plaatsen.';carDialog.append(info);const clear=document.createElement('button');clear.textContent='Routepunt wissen';clear.onclick=()=>{waypoint=null;drawCarMap();};carDialog.append(clear);mapCanvas.onclick=e=>{const r=mapCanvas.getBoundingClientRect(),size=Math.min(r.width,r.height),x=(e.clientX-r.left-(r.width-size)/2)/size,z=(e.clientY-r.top-(r.height-size)/2)/size;if(x<0||x>1||z<0||z>1)return;waypoint={x:(x-.5)*ROADLEN,z:(z-.5)*ROADLEN};drawCarMap();};drawCarMap();}
+function drawCarMap(){if(!mapCanvas||!carDialog.open)return;const g=mapCanvas.getContext('2d'),n=mapCanvas.width,k=n/ROADLEN,X=x=>n/2+x*k,Z=z=>n/2+z*k;g.fillStyle='#31483d';g.fillRect(0,0,n,n);g.fillStyle='#78818a';for(let i=-GRID;i<=GRID;i++){g.fillRect(X(i*40-ROAD/2),0,ROAD*k,n);g.fillRect(0,Z(i*40-ROAD/2),n,ROAD*k);}g.fillStyle='#376a93';g.fillRect(0,Z(R1.z0),n,(R1.z1-R1.z0)*k);g.fillRect(X(R2.x0),0,(R2.x1-R2.x0)*k,n);g.fillStyle='#9ca5ab';for(const i of R1.br)g.fillRect(X(i*40-ROAD/2),Z(R1.z0),ROAD*k,(R1.z1-R1.z0)*k);for(const i of R2.br)g.fillRect(X(R2.x0),Z(i*40-ROAD/2),(R2.x1-R2.x0)*k,ROAD*k);g.fillStyle='#202e36';for(const b of buildingColliders)g.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*k,b.d*k);
+ function marker(x,z,label,color,r=9){g.beginPath();g.arc(X(x),Z(z),r,0,Math.PI*2);g.fillStyle=color;g.fill();g.fillStyle='#142333';g.font='bold 12px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(label,X(x),Z(z));}
+ for(const r of ramps)marker(r.x,r.z,'R','#edaa57',7);for(const i of [-6,-2,2,6]){marker(i*40,(R1.z0+R1.z1)/2,'B','#b5c5ce',6);marker((R2.x0+R2.x1)/2,i*40,'B','#b5c5ce',6);}for(const s of FredCarWeapons.shops)marker(s.x,s.z,'G','#ffcf69',11);if(!carrying)marker(robber.position.x,robber.position.z,'$','#ffdf6b');marker(safehouse.position.x,safehouse.position.z,'H','#78e0a1');for(const p of carMapPeers.values())marker(p.x,p.z,'●','#8ed8ff',6);const pos=(inCar?inCar.g:player).position;
+ if(waypoint){g.setLineDash([6,5]);g.strokeStyle='#e2bbff';g.lineWidth=2;g.beginPath();g.moveTo(X(pos.x),Z(pos.z));g.lineTo(X(waypoint.x),Z(waypoint.z));g.stroke();g.setLineDash([]);marker(waypoint.x,waypoint.z,'☆','#e2bbff');}g.save();g.translate(X(pos.x),Z(pos.z));g.rotate(-(inCar?inCar.g.rotation.y:walkFacing));g.fillStyle='#fff';g.strokeStyle='#182a39';g.beginPath();g.moveTo(0,12);g.lineTo(-8,-8);g.lineTo(0,-4);g.lineTo(8,-8);g.closePath();g.fill();g.stroke();g.restore();}
 let carSpeedRecord=0,carWeather='clear',carHudTime=0,stuntActive=false,stuntIndex=0,stuntTime=0,stuntBest=0;try{stuntBest=+localStorage.getItem('fredStuntBest')||0}catch{}try{carSpeedRecord=Number(localStorage.getItem('fredSpeedRecord'))||0;}catch{}
 const speedHud=document.createElement('div');speedHud.id='fredCarSpeed';speedHud.style.cssText='position:absolute;bottom:15%;right:12px;z-index:5;background:#111b;color:white;padding:8px;border-radius:8px;pointer-events:none';speedHud.hidden=true;document.getElementById('gta').append(speedHud);
 const secretSites=[[-80,-80],[40,120],[120,-40],[-40,-120]].map(([x,z])=>({x,z,y:1.3,name:'Geheime schat'})).concat(secretPlatforms);let secretFound=new Set();try{secretFound=new Set(JSON.parse(localStorage.getItem('fredCarSecrets')||'[]'))}catch{}
@@ -1353,13 +1403,13 @@ const weatherButton=document.createElement('button');weatherButton.id='fredCarWe
 const stuntButton=document.createElement('button');stuntButton.id='fredCarStunt';stuntButton.textContent='Stuntparcours';stuntButton.style.cssText='position:absolute;bottom:5%;right:12px;z-index:6';document.getElementById('gta').append(stuntButton);const stuntRing=new THREE.Mesh(new THREE.TorusGeometry(4,.13,8,36),new THREE.MeshBasicMaterial({color:0x79f0bd}));scene.add(stuntRing);stuntRing.rotation.x=Math.PI/2;stuntRing.visible=false;stuntButton.onclick=()=>{if(!inCar)return say('Stap eerst in een auto.');stuntActive=!stuntActive;stuntIndex=0;stuntTime=0;stuntRing.visible=stuntActive;stuntButton.textContent=stuntActive?'Stop stuntparcours':'Stuntparcours';};function stuntUpdate(dt){if(!stuntActive)return;if(!inCar||gameOver){stuntActive=false;stuntRing.visible=false;stuntButton.textContent='Stuntparcours';return;}stuntTime+=dt;const rp=ramps[stuntIndex];if(!rp)return;stuntRing.position.set(rp.x,1.2,rp.z);if(Math.hypot(inCar.g.position.x-rp.x,inCar.g.position.z-rp.z)<12&&carAirborne){stuntIndex++;if(stuntIndex===Math.min(4,ramps.length)){stuntActive=false;stuntRing.visible=false;stuntButton.textContent='Stuntparcours';if(!stuntBest||stuntTime<stuntBest){stuntBest=stuntTime;try{localStorage.setItem('fredStuntBest',String(stuntBest))}catch{}}say('Stuntparcours: '+stuntTime.toFixed(1)+' sec · record '+stuntBest.toFixed(1));}else say('Sprong '+stuntIndex+'/4');}}
 const weatherCanvas=document.createElement('canvas');weatherCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none';document.getElementById('gta').append(weatherCanvas);const weatherCtx=weatherCanvas.getContext('2d');
 function drawCarWeather(dt){if(!weatherCtx)return;const w=Math.max(1,weatherCanvas.clientWidth),h=Math.max(1,weatherCanvas.clientHeight);if(weatherCanvas.width!==w||weatherCanvas.height!==h){weatherCanvas.width=w;weatherCanvas.height=h;}weatherCtx.clearRect(0,0,w,h);if(!['rain','snow','storm'].includes(carWeather))return;if(carWeather==='storm'&&localStorage.getItem('fredPerformance')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&dayClock%9<.10){weatherCtx.fillStyle='rgba(185,205,255,.10)';weatherCtx.fillRect(0,0,w,h);}weatherCtx.strokeStyle=(carWeather==='rain'||carWeather==='storm')?'#abcde866':'#ffffff99';weatherCtx.lineWidth=1;weatherCtx.beginPath();for(let n=0;n<65;n++){const x=((n*197+dayClock*((carWeather==='rain'||carWeather==='storm')?-70:12))%w+w)%w,y=(n*127+dayClock*((carWeather==='rain'||carWeather==='storm')?480:55))%h;weatherCtx.moveTo(x,y);weatherCtx.lineTo(x+((carWeather==='rain'||carWeather==='storm')?-5:2),y+((carWeather==='rain'||carWeather==='storm')?18:2));}weatherCtx.stroke();}
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);const gtaOn=document.getElementById('gta').classList.contains('active');if(!gtaOn||!started||document.hidden){speedHud.hidden=weatherButton.hidden=weatherCanvas.hidden=stuntButton.hidden=true;return;}speedHud.hidden=!inCar;weatherButton.hidden=weatherCanvas.hidden=stuntButton.hidden=false;stuntUpdate(dt);secretUpdate(dt);if(inCar)showCarDamage(inCar.g,damage);if(split)showCarDamage(p2.car.g,p2.damage);carHudTime+=dt;if(carHudTime>.25){carHudTime=0;const kmh=Math.round(Math.abs(carSpeed)*3.6);if(kmh>carSpeedRecord){carSpeedRecord=kmh;try{localStorage.setItem('fredSpeedRecord',String(kmh))}catch{}}speedHud.textContent=kmh+' km/h · Record '+carSpeedRecord; }dayClock+=dt;drawCarWeather(dt);const daylight=.5+.5*Math.cos(dayClock/75);scene.background.setRGB(.10+.45*daylight,.15+.58*daylight,.26+.65*daylight);scene.fog.color.copy(scene.background);if(scene.fog.isFog){scene.fog.near=carWeather==='fog'?7:['rain','snow','storm'].includes(carWeather)?25:90;scene.fog.far=carWeather==='fog'?48:['rain','snow','storm'].includes(carWeather)?100:240;}if(!gameOver){try{update(dt);}catch(e){started=false;document.getElementById("start").style.display="flex";window.fredError(e,"Autospel update");}}robberMarker.visible=!carrying;robberMarker.rotation.z+=dt*.8;safeRing.rotation.z+=dt*.8;coins.forEach(c=>{if(c.visible)c.rotation.z+=dt*1.8;});updateFx(dt);flash=Math.max(0,flash-dt*1.6);document.getElementById('flash').style.opacity=flash;camShake=Math.max(0,camShake-dt*2.2);wt1.offset.x+=dt*.03;wt2.offset.y+=dt*.03;wheels.forEach(w=>{w.g.rotation.z+=dt*.22;w.pods.forEach(p=>p.rotation.z=-w.g.rotation.z);});rotors.forEach(r=>r.rotation.y+=dt*18);
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);const gtaOn=document.getElementById('gta').classList.contains('active');if(!gtaOn||!started||document.hidden){speedHud.hidden=weatherButton.hidden=weatherCanvas.hidden=stuntButton.hidden=true;carMapButton.hidden=true;footHUD.style.display='none';if(carDialog.open)carDialog.close();return;}carMapButton.hidden=gameOver||document.getElementById('shopOverlay').classList.contains('open');footHUD.style.display=inCar||gameOver||carMapButton.hidden?'none':'flex';footLabel.textContent=(carEquipped?carWeapons[carEquipped].name+' · '+carInventory[carEquipped]:'Vuisten')+' · '+footHP+' HP';footCycle.hidden=!Object.keys(carInventory).length;footShop.hidden=!!inCar||!FredCarWeapons.nearShop(player.position);if(carDialog.open&&mapCanvas&&(mapTick+=dt)>.15){mapTick=0;drawCarMap();}speedHud.hidden=!inCar;weatherButton.hidden=weatherCanvas.hidden=stuntButton.hidden=false;stuntUpdate(dt);secretUpdate(dt);if(inCar)showCarDamage(inCar.g,damage);if(split)showCarDamage(p2.car.g,p2.damage);carHudTime+=dt;if(carHudTime>.25){carHudTime=0;const kmh=Math.round(Math.abs(carSpeed)*3.6);if(kmh>carSpeedRecord){carSpeedRecord=kmh;try{localStorage.setItem('fredSpeedRecord',String(kmh))}catch{}}speedHud.textContent=kmh+' km/h · Record '+carSpeedRecord; }dayClock+=dt;drawCarWeather(dt);const daylight=.5+.5*Math.cos(dayClock/75);scene.background.setRGB(.10+.45*daylight,.15+.58*daylight,.26+.65*daylight);scene.fog.color.copy(scene.background);if(scene.fog.isFog){scene.fog.near=carWeather==='fog'?7:['rain','snow','storm'].includes(carWeather)?25:90;scene.fog.far=carWeather==='fog'?48:['rain','snow','storm'].includes(carWeather)?100:240;}if(!gameOver){try{update(dt);}catch(e){started=false;document.getElementById("start").style.display="flex";window.fredError(e,"Autospel update");}}robberMarker.visible=!carrying;robberMarker.rotation.z+=dt*.8;safeRing.rotation.z+=dt*.8;coins.forEach(c=>{if(c.visible)c.rotation.z+=dt*1.8;});updateFx(dt);flash=Math.max(0,flash-dt*1.6);document.getElementById('flash').style.opacity=flash;camShake=Math.max(0,camShake-dt*2.2);wt1.offset.x+=dt*.03;wt2.offset.y+=dt*.03;wheels.forEach(w=>{w.g.rotation.z+=dt*.22;w.pods.forEach(p=>p.rotation.z=-w.g.rotation.z);});rotors.forEach(r=>r.rotation.y+=dt*18);
  if(split){p2.mk.visible=!p2.carrying;p2.mk.rotation.z+=dt*.8;p2.ring.rotation.z+=dt*.8;}
  const fl=(performance.now()/160|0)%2;police.concat(blocks).forEach(c=>{if(c.bar){c.bar.material.emissive.setHex(fl?0xff0010:0x0030ff);c.bar.material.color.setHex(fl?0xff2030:0x2a50ff);}});
  if(gtaOn){carPeerTick?.(dt);try{renderAll();}catch(e){window.fredError(e,"Autospel 3D");}}}
 let started=false;
 function startGame(two, capture=true){if(!window.fredPlayerName||carRoomPoliceOff!==null&&!carRoomStarted)return;carRunPoliceOff=carRoomPoliceOff??carLobbyPoliceOff;split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;document.getElementById('start').style.display='none';
- document.getElementById('help').innerHTML=two?'SPELER 1: WASD, Shift = boost, spatie + sturen = DRIFT/SLIDE, M = achterom, B = shop, F = slaan, 1/2/3 = auto &nbsp;|&nbsp; SPELER 2: pijltjes, rechter Shift = boost, Enter + sturen = driften, M = achterom, 7/8/9 = auto':'WASD / pijltjes = rijden &nbsp;|&nbsp; SHIFT = boost &nbsp;|&nbsp; A/D = sturen in de lucht &nbsp;|&nbsp; W/S = neus kantelen &nbsp;|&nbsp; SPATIE = DRIFT / SLIDE (met sturen) &nbsp;|&nbsp; M = achterom &nbsp;|&nbsp; B = shop &nbsp;|&nbsp; F = slaan &nbsp;|&nbsp; 1/2/3 = auto kopen (Sport $500, Truck $1000)';
+ document.getElementById('help').innerHTML=two?'SPELER 1: WASD, Shift = boost, spatie + sturen = DRIFT/SLIDE, M = achterom, B = shop, F = slaan, 1/2/3 = auto &nbsp;|&nbsp; SPELER 2: pijltjes, rechter Shift = boost, Enter + sturen = driften, M = achterom, 7/8/9 = auto':'WASD / pijltjes = rijden &nbsp;|&nbsp; SHIFT = boost &nbsp;|&nbsp; A/D = sturen in de lucht &nbsp;|&nbsp; W/S = neus kantelen &nbsp;|&nbsp; SPATIE = DRIFT / SLIDE (met sturen) &nbsp;|&nbsp; M = achterom &nbsp;|&nbsp; B = shop &nbsp;|&nbsp; F = slaan / schieten · Q = wapen wisselen · G = Gunshop · N = kaart &nbsp;|&nbsp; 1/2/3 = auto kopen (Sport $500, Truck $1000)';
  if(!two&&capture)captureCarPointer();}
 document.getElementById('play').addEventListener('click',()=>startGame(false));
 document.getElementById('play2').addEventListener('click',()=>startGame(true));
