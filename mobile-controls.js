@@ -55,7 +55,7 @@
     body.fred-mobile-playing #msg{bottom:calc(112px + env(safe-area-inset-bottom));font-size:13px;max-width:80%}
     body.fred-mobile-playing #stats{width:auto;max-width:75vw;font-size:12px}body.fred-mobile-playing #stats h1{font-size:15px}
     body.fred-mobile-playing #fredCarSpeed{bottom:calc(114px + env(safe-area-inset-bottom))!important;font-size:12px}
-    body.fred-mobile-playing #fredCarTuning,body.fred-mobile-playing #fredCarWeather,body.fred-mobile-playing #fredCarStunt,body.fred-mobile-playing #fredCarRacePanel{display:none!important}
+    body.fred-mobile-playing #fredCarWeather,body.fred-mobile-playing #fredCarStunt,body.fred-mobile-playing #fredCarRacePanel{display:none!important}
     body.fred-mobile-playing.fred-car-events #fredCarRacePanel:not([hidden]){display:block!important;left:8px!important;top:8px!important;max-height:45vh;overflow:auto;max-width:min(82vw,300px)!important}
     body.fred-mobile-playing #missionHud{font-size:11px;min-width:0;max-width:40vw;padding:6px;top:62px}body.fred-mobile-playing #hud #title{display:none}
   `;
@@ -71,7 +71,7 @@
   const directActions={GunMissions:'gunMissions',CarTuning:'fredCarTuning',CarWeather:'fredCarWeather',CarStunt:'fredCarStunt',RangeKit:'rangeKit'};
   const buttons = {
     shooter: [['Schiet','Fire'],['Spring','Space'],['Hurken','KeyC'],['Glij','Slide'],['Herladen','KeyR'],['Richt','KeyZ'],['Wapen','Cycle'],['Hoofdwapen','Slot1'],['Pistool','Slot2'],['Melee','Slot3'],['Utility','Slot4'],['Slag','KeyQ'],['Utility','KeyE'],['Dash','KeyF'],['Loadout','RangeKit'],['Inspect','KeyI'],['Vlieg ↑','FlyUp','fly'],['Vlieg ↓','FlyDown','fly']],
-    car: [['Instap','KeyE'],['Boost','ShiftLeft'],['Rem','Space'],['Actie','KeyF'],['Winkel','KeyB'],['Achterom','KeyM'],['Tuning','CarTuning'],['Weer','CarWeather'],['Stunts','CarStunt'],['Wedstrijd','CarEvents'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']],
+    car: [['Instap','KeyE'],['Boost','ShiftLeft'],['Rem','Space'],['Actie','KeyF'],['Winkel','KeyB'],['Achterom','KeyM'],['Weer','CarWeather'],['Stunts','CarStunt'],['Wedstrijd','CarEvents'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']],
     gun: [['Schiet','KeyF'],['Spring','Space'],['Sprint','ShiftLeft'],['Richt','KeyZ'],['Wapen','KeyQ'],['Winkel','KeyB'],['Poppetje','KeyC'],['Wapenlijst','GunWeapons'],['Missies','GunMissions'],['Admin','Admin'],['Vlieg ↑','Digit1','fly'],['Vlieg ↓','Digit2','fly']]
   };
   const emitKey = (code,on) => window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{
