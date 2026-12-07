@@ -1,6 +1,6 @@
 /* Independent city gameplay rules, shared with the regression tests. */
 (function(root,factory){const v=factory();if(typeof module==='object'&&module.exports)module.exports=v;else root.FredCarLife=v;})(typeof globalThis!=='undefined'?globalThis:this,()=>{
- const jobs={taxi:{label:'Taxi',base:90,rate:.65,limit:105,color:0xffd76b},delivery:{label:'Bezorgdienst',base:130,rate:.8,limit:115,color:0x7cead2},race:{label:'Tijdrit',base:160,rate:.9,limit:105,color:0xd9a5ff}};
+ const jobs={taxi:{label:'Taxi',base:90,rate:.65,limit:105,color:0xffd76b},delivery:{label:'Bezorgdienst',base:130,rate:.8,limit:115,color:0x7cead2},race:{label:'Tijdrit',base:160,rate:.9,limit:105,color:0xd9a5ff},vip:{label:'VIP-chauffeur (schadevrij)',base:250,rate:1.1,limit:145,color:0x84e7ac}};
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
  function path(graph,a,b){if(!graph.has(a)||!graph.has(b))return [];const q=[a],prev=new Map([[a,null]]);for(let i=0;i<q.length;i++){const u=q[i];if(u===b){const out=[];for(let p=b;p!==null;p=prev.get(p))out.push(p);return out.reverse();}for(const v of graph.get(u)||[])if(!prev.has(v)){prev.set(v,u);q.push(v);}}return [];}
@@ -8,9 +8,10 @@
  const point=id=>{const [x,z]=id.split(',').map(Number);return{x:x*40,z:z*40};};
  function nearest(graph,p){let k=null,best=Infinity;for(const id of graph.keys()){const d=distance(point(id),p);if(d<best){best=d;k=id;}}return k;}
  function createJob(kind,points){const spec=jobs[kind];if(!spec||!Array.isArray(points)||points.length<2||points.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.z)))return null;const length=points.slice(1).reduce((sum,p,i)=>sum+distance(p,points[i]),0);return {kind,points:points.map(p=>({x:p.x,z:p.z})),index:0,left:spec.limit+Math.ceil(length/5),reward:Math.round(spec.base+length*spec.rate),state:'active'};}
- function stepJob(j,p,dt,driving,speed,alive=true){if(!j||j.state!=='active')return '';if(!alive){j.state='failed';return 'failed';}j.left=Math.max(0,j.left-clamp(dt,0,.1));if(!j.left){j.state='failed';return 'failed';}if(!driving||distance(p,j.points[j.index])>6||p.y>2.2)return '';if(j.kind!=='race'&&Math.abs(speed)>3.5)return 'slow';j.index++;if(j.index===j.points.length){j.state='complete';return 'complete';}return 'checkpoint';}
+ function stepJob(j,p,dt,driving,speed,alive=true,conditions={}){if(!j||j.state!=='active')return '';if(j.kind==='vip'){const damage=Number.isFinite(conditions.damage)?conditions.damage:0;j.damageTaken=(j.damageTaken||0)+Math.max(0,damage-(j.lastDamage??damage));j.lastDamage=damage;if(j.damageTaken>8||conditions.wanted>0)alive=false;}if(!alive){j.state='failed';return 'failed';}j.left=Math.max(0,j.left-clamp(dt,0,.1));if(!j.left){j.state='failed';return 'failed';}if(!driving||distance(p,j.points[j.index])>6||p.y>2.2)return '';if(j.kind!=='race'&&Math.abs(speed)>3.5)return 'slow';j.index++;if(j.index===j.points.length){j.state='complete';return 'complete';}return 'checkpoint';}
  function wantedTick(s,dt,{disabled=false,carrying=false,seen=false}={}){if(disabled){s.heat=0;s.quiet=0;return 0;}if(carrying){s.heat=Math.max(2,s.heat);s.quiet=0;}else if(seen){s.quiet=0;}else if(s.heat>0){s.quiet+=dt;if(s.quiet>8)s.heat=Math.max(0,s.heat-dt*.24);}return clamp(Math.ceil(s.heat/2),0,5);}
  function crime(s,amount){s.heat=clamp(s.heat+amount,0,10);s.quiet=0;}
  function bankTransfer(cash,bank,amount,deposit){if(![cash,bank,amount].every(Number.isFinite)||cash<0||bank<0||!Number.isSafeInteger(amount)||amount<=0||amount>(deposit?cash:bank))return null;return deposit?{cash:cash-amount,bank:bank+amount}:{cash:cash+amount,bank:bank-amount};}
- return {jobs,distance,path,buildGraph,point,nearest,createJob,stepJob,wantedTick,crime,bankTransfer};
+ function roadImpact(speed,weight,dur,dist,radius){const impact=Math.abs(speed);return {speed:impact<.3?0:-Math.sign(speed)*Math.min(2.2,impact*.16),damage:clamp((impact-1.5)*.45*100/Math.max(50,dur),0,13),push:clamp(radius-dist+.12,.12,.85)/Math.max(.85,Math.min(1.35,weight))};}
+ return {jobs,distance,path,buildGraph,point,nearest,createJob,stepJob,wantedTick,crime,bankTransfer,roadImpact};
 });
