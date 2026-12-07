@@ -1,0 +1,10 @@
+FRED'S MADNESS – Krillion Meer Antwoorden 4
+Basis: Freds_Madness_Krillion_Meer_Antwoorden_3.zip.
+Upload krillion-dive-scores.js en krillion.html naar dezelfde locatie als de bestaande bestanden. Laat alle JSON-vragenbanken, shards, overige scripts en serverbestanden staan. Deploy opnieuw en vernieuw de pagina.
+
+Gemeten op de beschikbare basisvragenbanken, ten opzichte van versie 3:
+87.345 aanvullende directe antwoorden verdeeld over 55 Classic-vragen; 1.532 aanvullende aliasbenamingen. Daarvan zijn 1.242 directe antwoorden specifiek samengesteld en 86.103 overgenomen uit bestaande passende categorieën (inclusief enkele nieuwe specifieke antwoorden uit subcategorieën). Nieuwe antwoorden krijgen 30 punten, bestaande scores en gouden antwoorden blijven behouden. Zwembadvraag: 215 -> 248 directe antwoorden, exclusief aliasbenamingen en eventuele shards.
+
+Tests: alle 1.132 vragen in de beschikbare vier basisbanken vergeleken met versie 3; bestaande directe scores en aliasverwijzingen ongewijzigd; één gouden antwoord per vraag; nieuwe directe antwoorden niet dubbel na normalisatie, inclusief bestaande shards; nieuwe aliassen verwijzen naar bestaande directe antwoorden; synchrone servervalidatie en asynchrone browservalidatiefunctie met positieve en negatieve voorbeelden; JavaScript-syntax. HTML is alleen gewijzigd voor de cacheversie van de antwoordmodule. Geen live multiplayer- of volledige browsertest.
+
+Beperkingen: bestaande databanken niet individueel opnieuw op inhoud geverifieerd; geselecteerde zwem- en naaiartikelen online gecontroleerd (zie rapport). Niet alle vragen uitgebreid. Werkelijke aantallen op een afwijkende live vragenbank kunnen verschillen. Geen wijziging in Brawl Stars, Clash Royale of 18+.
