@@ -1,0 +1,21 @@
+FRED'S MADNESS – GROTE MAP & SCHANSEN
+Basis: Freds_Madness_Alles_Bugfix_1v1v1.zip (laatste beschikbare cumulatieve gamecode; de recentere Krillion-antwoordupdates veranderen index.html niet).
+
+UPLOAD: vervang index.html en fred-car-event.cjs in de bestaande repository. Laat alle andere bestanden, waaronder Krillion-vragenbanken, de mobiele HUD en de serverconfiguratie, staan. Deploy opnieuw. Alle spelers moeten dezelfde versie openen.
+
+- Stadsraster van 8x8 naar 16x16; wegennet van 360x360 naar 680x680 m (ca. 3,57x oppervlakte). Nieuwe buitendistricten zijn ruimer en lichter opgebouwd. Wereldgeometrie wordt nu deterministisch gegenereerd, zodat dezelfde versie op verschillende apparaten dezelfde gebouwen heeft.
+- 10 verspreide schansen in één richting, zonder naast elkaar geplaatste tegenovergestelde schansen. Alle 34 bruggen bieden normale oversteekroutes. De bestaande stuntwedstrijd gebruikt de eerste vier schansen.
+- 6 nieuwe easter eggs op verhoogde landingsplatforms (4 x 500 en 2 x 1000 munten); de oorspronkelijke vier blijven bewaard. Geen adminvlucht of dure auto vereist. De laatste twee vragen bijsturen in de lucht. Oude lokaal opgeslagen vondsten behouden hun index.
+- Schansen geven een verticale snelheid afgeleid van de helling en de actuele voorwaartse snelheid, niet een vaste lanceerboost. Zwaartekracht: 9,81 m/s². A/D of links/rechts stuurt het voertuig en de vliegrichting geleidelijk; W/S of omhoog/omlaag kantelt de neus. In splitscreen gelden de pijltjes voor speler twee. Bestaande mobiele bediening en gamepad-input blijven gekoppeld. De bestaande knockback door botsingen is als spelmechaniek behouden.
+- Botsingscontrole in kleine deelstappen, voertuigafhankelijke radius, glijden langs muren, controle van hellingen/gebouwen/veel decorstukken, grotere grenzen en automatisch herstel van een ongeldige positie. Bij uitstappen worden beide zijden op vrije ruimte gecontroleerd. De veilige respawn wordt niet opgeslagen op een schans of in water. De lokale zoekindex beperkt het aantal te controleren obstakels.
+- Politie respawnt binnen de nieuwe grenzen; teammissie accepteert ook posities in de nieuwe buitenwijken. Missielocaties worden gezocht op het grotere wegennet.
+
+UITGEVOERDE CONTROLES (lokale JavaScript-simulatie):
+- Volledige kaartgeneratie met vervangende 3D-objecten: 1.843 colliders, 714 ruimtelijke cellen, 1.084 scene-objecten.
+- Alle 34 bruggen en alle tien aanlooproutes bereikbaar; 278 onderling verbonden kruispunten in het gecontroleerde wegennet.
+- Alle zes nieuwe landingsplatforms bereikt, opgepakt en weer verlaten met de standaardauto, bij tijdstappen 1/60 s, 1/30 s en 0,04 s (18 trajecttests).
+- 4.000 willekeurige snelle bewegingsproeven met twee voertuigradii; geen overlappende eindposities.
+- Afzonderlijke botsingstest, muursliding, randbegrenzing, herstel, landen op dak, luchtsturing en brugtest.
+- Alle inline JavaScript-scripts en fred-car-event.cjs: node --check geslaagd. Scripts na het Madness-gedeelte zijn byte voor byte gelijk aan de basis.
+
+BEPERKINGEN: dit zijn geen echte WebGL-gameplaytests, geen live Render-multiplayertest en geen FPS-meting op een fysieke telefoon. Geen garantie dat iedere mogelijke combinatie van objecten, botsingen of voertuigstanden glitchvrij is. Instanced kruispunten, sparse buitenwijken en ruimtelijke index beperken de extra belasting. De easter egg-test gebruikt de werkelijke gegenereerde collidergeometrie met gesimuleerde 3D-objecten. De exacte geheime locaties staan bewust niet in dit overzicht.
