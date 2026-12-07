@@ -145,7 +145,7 @@
       clear();more(false);document.body.classList.remove('fred-car-events','fred-gun-weapons');mode=next;appliedLayout=layout;panel.hidden=!mode;actions.replaceChildren();extra.replaceChildren();
       let items=buttons[mode]||[];if(cfg)items=[...items].sort((a,b)=>(a[2]?100:cfg.order.indexOf(a[1]==='KeyC'?'ShiftLeft':a[1]))-(b[2]?100:cfg.order.indexOf(b[1]==='KeyC'?'ShiftLeft':b[1])));
       for(const [originalLabel,code,admin] of items){
-        const label=mode==='car'?(code==='KeyE'?(driving?'Uitstap':'Instap'):code==='Space'?(driving?'Rem / drift':'Spring'):code==='ShiftLeft'?(driving?'Boost':'Ren'):originalLabel):originalLabel;
+        const label=mode==='car'?(code==='KeyE'?(driving?'Uitstap':'Instap'):code==='Space'?(driving?'Rem / drift':'Spring'):code==='ShiftLeft'?(driving?'Boost':'Ren'):code==='KeyF'?'Sla':originalLabel):originalLabel;
         const primary=hudState?!!hudState[code]?.show:mainCodes[mode]?.includes(code)||(mode==='car'&&!driving&&code==='KeyF');
         const b=document.createElement('button');
         b.type='button'; b.textContent=label;b.dataset.action=code;if(admin)b.dataset.admin=admin;
