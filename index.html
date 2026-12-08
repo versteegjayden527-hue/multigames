@@ -803,7 +803,7 @@ function syncPoliceState(){
  const off=policeDisabled();
  if(off){
   policeTimer=0;policeSpawnCount=1;
-  for(const c of police.concat(blocks)){if(c.player)continue;c.g.visible=false;c.v=0;c.stuck=0;c.cool=0;}
+  for(const c of police.concat(blocks)){if(c.player)continue;c.g.visible=false;hideOfficer(c);c.v=0;c.stuck=0;c.cool=0;}
  }else if(policeWasDisabled){
   policeTimer=0;policeSpawnCount=1;
   for(const c of blocks){if(!c.player)c.g.visible=true;}
@@ -821,13 +821,77 @@ for(let i=0;i<4;i++)makePolice();
 // pedestrians
 const peds=[];
 const pedColors=[0xe7a63c,0x42a5a0,0xb45b72,0x6c8bd2,0xd7d0bc,0x68a64e];
-for(let i=0;i<45;i++){
+for(let i=0;i<18;i++){
  const g=new THREE.Group();scene.add(g);
  let torso=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),mat(pedColors[i%pedColors.length]));torso.scale.set(.85,1.05,.8);torso.position.y=.91;torso.castShadow=true;g.add(torso);
  let h=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),mats.skin);h.position.y=1.35;g.add(h);
  const limbs=[];for(const side of [-1,1]){for(const arm of [false,true]){const pivot=new THREE.Group();pivot.position.set(side*(arm?.30:.14),arm?1.13:.60,0);const length=arm?.45:.60;const mesh=new THREE.Mesh(new THREE.BoxGeometry(arm?.14:.18,length,.18),arm?mats.skin:mat(0x263348));mesh.position.y=-length/2;pivot.add(mesh);g.add(pivot);limbs.push(pivot);}}
- const pedStart=pedSpot();g.position.set(pedStart.x,.2,pedStart.z);
- peds.push({g,limbs,phase:i*1.7,dir:Math.random()<.5?-1:1,down:0,home:g.position.z});
+ g.visible=false;
+ peds.push({g,limbs,phase:i*1.7,dir:1,down:0,home:0,axis:'z',speed:1.1});
+}
+// Reuse a small pool of nearby pedestrians rather than spreading them over the entire map.
+let crowdTimer=0;
+function crowdSpawn(p,center){
+ for(let n=0;n<64;n++){
+  const axis=n%2?'x':'z',cross=axis==='x'?'z':'x',q=new THREE.Vector3();
+  q[cross]=Math.round((center[cross]+(Math.random()-.5)*68)/40)*40+(Math.random()<.5?-5.9:5.9);
+  q[axis]=center[axis]+(Math.random()-.5)*72;
+  q.y=onBridge(q.x,q.z)?.45:0;
+  const d=Math.hypot(q.x-center.x,q.z-center.z);
+  if(d<9||d>44||cityBlocked(q,.42,0)||inWater(q)||onRamp(q))continue;
+  if(peds.some(o=>o!==p&&o.g.visible&&o.g.position.distanceToSquared(q)<5))continue;
+  const ahead=q.clone();ahead[axis]+=2;if(cityBlocked(ahead,.42,0)||inWater(ahead))continue;
+  p.g.position.copy(q);p.g.rotation.set(0,0,0);p.g.visible=true;p.axis=axis;p.home=q[axis];p.dir=Math.random()<.5?-1:1;p.speed=.95+Math.random()*.55;p.down=0;p.fly=0;return true;
+ }
+ return false;
+}
+function crowdTick(dt,center){
+ crowdTimer-=dt;
+ if(crowdTimer<=0){crowdTimer=.45;const limit=cityFrameAvg>1/30||cityLowGraphics?10:18;
+  const civilians=peds.filter(p=>!p.cop);
+  civilians.forEach((p,i)=>{if(i>=limit){p.g.visible=false;return;}if(!p.g.visible||p.g.position.distanceToSquared(center)>65*65){p.g.visible=false;crowdSpawn(p,center);}});
+ }
+ for(const p of peds){if(p.cop||!p.g.visible)continue;
+  if(p.down>0){p.down-=dt;p.g.rotation.z=1.35;if(p.fly>0&&p.fv){p.fly-=dt;const q=p.g.position.clone().addScaledVector(p.fv,dt);q.y=p.g.position.y;if(!cityBlocked(q,.38,0)&&!inWater(q))p.g.position.copy(q);}if(p.down<=0){p.g.visible=false;crowdSpawn(p,center);}continue;}
+  const next=p.g.position.clone();next[p.axis]+=p.dir*p.speed*dt;next.y=onBridge(next.x,next.z)?.45:0;
+  const moved=!cityBlocked(next,.35,0)&&!inWater(next)&&!onRamp(next);
+  if(moved)p.g.position.copy(next);else p.dir*=-1;
+  if(Math.abs(p.g.position[p.axis]-p.home)>8)p.dir=-Math.sign(p.g.position[p.axis]-p.home);
+  p.g.rotation.y=p.axis==='z'?(p.dir>0?0:Math.PI):(p.dir>0?Math.PI/2:-Math.PI/2);
+  if(moved)p.phase+=p.speed*dt*5;const swing=moved?Math.sin(p.phase)*.55:0;
+  p.limbs[0].rotation.x=swing;p.limbs[1].rotation.x=-swing;p.limbs[2].rotation.x=-swing;p.limbs[3].rotation.x=swing;
+ }
+}
+function policeOfficer(cop){
+ if(cop.officer)return cop.officer;
+ const rig=makeWalkingRig(THREE,0x243f72);rig.root.visible=false;scene.add(rig.root);
+ const p={g:rig.root,rig,cop,down:0,fly:0,foot:false,wait:0};cop.officer=p;peds.push(p);return p;
+}
+function hideOfficer(cop){const p=cop.officer;if(p){p.g.visible=false;p.foot=false;p.down=0;p.wait=0;}}
+function npcSight(pos,target){const a=pos.clone();a.y+=1;const d=target.clone().sub(pos);d.y=0;const len=d.length();return len<.1||carTrace(a,d.normalize(),len)>=len-.35;}
+function officerTick(cop,target,dt,playerOnFoot){
+ let p=cop.officer;
+ const distance=cop.g.position.distanceTo(target);
+ if(p?.foot){
+  if(!playerOnFoot||distance>38){hideOfficer(cop);return false;}
+  if(p.down>0){p.down-=dt;p.g.rotation.z=1.35;stepWalkingRig(p.rig,dt,0);if(p.down<=0){hideOfficer(cop);cop.stuck=3;}return true;}
+  const d=target.clone().sub(p.g.position);d.y=0;const len=d.length();
+  if(len>.1)p.g.rotation.y=Math.atan2(d.x,d.z);
+  const step=Math.min(Math.max(0,len-1.15),dt*3.1),old=p.g.position.clone();
+  if(step>0){d.normalize();sweepCity(p.g.position,d.x*step,d.z*step,(q,prev)=>collidesWorld(q,.38,null,prev)||inWater(q)||Math.abs(groundHeightAt(q,0)-q.y)>.6);p.g.position.y=groundHeightAt(p.g.position,0);}
+  const moved=Math.hypot(p.g.position.x-old.x,p.g.position.z-old.z);stepWalkingRig(p.rig,dt,dt>0?moved/dt:0);
+  p.wait=moved<.005&&len>2?p.wait+dt:0;
+  if(p.wait>4){hideOfficer(cop);cop.stuck=3;}
+  return true;
+ }
+ if(!playerOnFoot||distance>20||distance<2.8||(!npcSight(cop.g.position,target)&&cop.stuck<.8))return false;
+ // Stop beside the player and leave the car via a clear side, not through its body.
+ for(const side of [1,-1]){
+  const q=cop.g.position.clone();q.x+=Math.cos(cop.g.rotation.y)*side*3.1;q.z-=Math.sin(cop.g.rotation.y)*side*3.1;q.y=groundHeightAt(q,0);
+  if(cityBlocked(q,.42,0)||inWater(q)||collidesWorld(q,.42))continue;
+  p=policeOfficer(cop);p.g.position.copy(q);p.g.rotation.set(0,Math.atan2(target.x-q.x,target.z-q.z),0);p.g.visible=true;p.foot=true;p.down=0;p.wait=0;p.rig.blend=0;p.rig.punch=1;cop.v=0;return true;
+ }
+ return false;
 }
 const keys={};
 let carFlyActive=false;
@@ -973,7 +1037,7 @@ for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,
     if(inCar){inCar.player=false;inCar.parked=true;}inCar=cars[0];inCar.player=true;inCar.personal=true;inCar.parked=false;applyTunedLook(inCar,type1);player.visible=false;walkVel.set(0,0,0);walkPush.set(0,0,0);walkSpeed=0;inCar.g.position.set(0,.72,-6);inCar.g.rotation.y=0;inCar.g.rotation.x=0;inCar.g.rotation.z=0;carSpeed=0;carAirVy=0;carAirborne=false;
     randomizeMission1();
     robberMarker.visible=true;robber.visible=true;safehouse.visible=true;safeRing.visible=true;coins.forEach(c=>c.visible=true);missionArrow.visible=true;safeArrow.visible=false;
-    police.forEach((p,i)=>{p.g.position.set(i?5:-5,.72,-120-i*12);p.g.visible=false;});
+    police.forEach((p,i)=>{p.g.position.set(i?5:-5,.72,-120-i*12);p.g.visible=false;hideOfficer(p);});crowdTimer=0;for(const p of peds)if(!p.cop)p.g.visible=false;
     document.getElementById('gameOver').style.display='none';updateMissionHud();say('Pak de overvaller op!');
   }
   document.getElementById('restartGame').addEventListener('click',resetRun);
@@ -1033,7 +1097,7 @@ function punchPlayer1(){
  if(!started||!document.getElementById('gta').classList.contains('active')||inCar||meleeCooldown>0)return;
  if(window.FRED_ADMIN?.gta?.rpg){
   const forward=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));let tx=player.position.x+forward.x*5,tz=player.position.z+forward.z*5;
-  for(const p of peds){const d=Math.hypot(p.g.position.x-tx,p.g.position.z-tz);if(d<5){p.down=2;p.fly=1.2;p.fv=forward.clone().multiplyScalar(16);p.fv.y=7;}}
+  for(const p of peds){if(!p.g.visible)continue;const d=Math.hypot(p.g.position.x-tx,p.g.position.z-tz);if(d<5){p.down=2;p.fly=1.2;p.fv=forward.clone().multiplyScalar(16);p.fv.y=7;}}
   if(split&&p2.car.g.visible&&Math.hypot(p2.car.g.position.x-tx,p2.car.g.position.z-tz)<5){p2.damage=Math.min(100,p2.damage+12);p2.v.copy(forward).multiplyScalar(14);p2.vy=7;p2.air=true;p2.ft=0;updateHud2();}
   boom(tx,.8,tz);say('💥 RPG!');meleeCooldown=.8;return;
  }
@@ -1041,9 +1105,9 @@ function punchPlayer1(){
  startWalkPunch(walkRig);player.rotation.y=walkFacing;carPunchSend?.(walkFacing);
  const forward=new THREE.Vector3(Math.sin(walkFacing),0,Math.cos(walkFacing));
  let best=null,bestD=1.85;
- for(const p of peds){if(p.down>0||Math.abs(p.g.position.y-player.position.y)>1.05)continue;const d=p.g.position.clone().sub(player.position);d.y=0;const len=d.length();if(len<bestD&&len>.05&&d.normalize().dot(forward)>.15){best=p;bestD=len;}}
+ for(const p of peds){if(!p.g.visible||p.down>0||Math.abs(p.g.position.y-player.position.y)>1.05)continue;const d=p.g.position.clone().sub(player.position);d.y=0;const len=d.length();if(len<bestD&&len>.05&&d.normalize().dot(forward)>.15&&npcSight(player.position,p.g.position)){best=p;bestD=len;}}
  if(split&&p2.car.g.visible){const d=p2.car.g.position.clone().sub(player.position);d.y=0;const len=d.length();if(len<bestD&&len>.05&&d.normalize().dot(forward)>.05){best={g:p2.car.g,isP2:true};bestD=len;}}
- if(best){const target=best.g;if(best.isP2){p2.damage=Math.min(100,p2.damage+1);p2.v.copy(forward).multiplyScalar(7);p2.vy=3;p2.air=true;p2.ft=0;say('👊 Speler 2 geraakt!');updateHud2();}else{raiseCityHeat(1.5);best.down=1.2;best.fly=.55;best.fv=forward.clone().multiplyScalar(7);best.fv.y=3;say('👊 Klap!');}}else say('👊 Mis!');
+ if(best){const target=best.g;if(best.isP2){p2.damage=Math.min(100,p2.damage+1);p2.v.copy(forward).multiplyScalar(7);p2.vy=3;p2.air=true;p2.ft=0;say('👊 Speler 2 geraakt!');updateHud2();}else{raiseCityHeat(1.5);best.down=1.2;best.fly=.55;best.fv=forward.clone().multiplyScalar(7);best.fv.y=3;best.g.rotation.z=1.2;say(best.cop?'Agent geraakt!':'👊 Klap!');}}else say('👊 Mis!');
 }
 function circleBoxHit(x,z,r,b){
  const px=Math.max(b.x-b.w/2,Math.min(x,b.x+b.w/2));
@@ -1260,7 +1324,7 @@ function update(dt){
     if(!adminCarFly&&!carAirborne&&inWater(g.position))drown1();
     if(!carAirborne&&!adminCarFly)hitCarsCheck(g);
     safeT+=dt;if(safeT>.6&&!carAirborne&&!adminCarFly&&!nearWater(g.position,9)&&!onRamp(g.position)&&lastGh<.6&&!cityBlocked(g.position,r,CAR_CLEARANCE)){safeT=0;safeP.x=g.position.x;safeP.z=g.position.z;safeP.ry=g.rotation.y;safeP.h=lastGh;}
-    for(const p of peds){if(p.down>0)continue;const dx=p.g.position.x-g.position.x,dz=p.g.position.z-g.position.z;
+    for(const p of peds){if(!p.g.visible||p.down>0)continue;const dx=p.g.position.x-g.position.x,dz=p.g.position.z-g.position.z;
      if(dx*dx+dz*dz<3.2&&Math.abs(carSpeed)>3){p.down=4;p.fly=.7;p.fv=new THREE.Vector3(bx*carSpeed*.9+dx*2,0,bz*carSpeed*.9+dz*2);p.g.rotation.z=1.5;hits+=1;raiseCityHeat(1.5);say('Voetganger aangereden!');}}
    }
    if(!carrying&&g.position.distanceTo(robber.position)<4){carrying=true;robber.visible=false;missionTime=0;missionArrow.visible=false;safeArrow.visible=true;say('Overvaller opgehaald! Volg de groene pijl naar zijn schuilplaats!');updateMissionHud();}
@@ -1299,7 +1363,7 @@ function update(dt){
     if(hit.hit){const impact=Math.abs(p2.speed);if(impact>2){p2.damage=Math.min(100,p2.damage+impact*.012*(100/carTypes[p2.type].dur));updateHud2();camShake=.25;}if(hit.hitX&&hit.hitZ)p2.speed=0;else p2.speed*=.75;p2.slip*=.2;}
     if(!p2.air&&inWater(g.position))drown2();if(!p2.air)hitCarsCheck2(g);
     p2.safeT+=dt;if(p2.safeT>.6&&!p2.air&&!nearWater(g.position,9)&&!onRamp(g.position)&&p2.gh<.6&&!cityBlocked(g.position,r,CAR_CLEARANCE)){p2.safeT=0;p2.safe.x=g.position.x;p2.safe.z=g.position.z;p2.safe.ry=g.rotation.y;p2.safe.h=p2.gh;}
-    for(const p of peds){if(p.down>0)continue;const dx=p.g.position.x-g.position.x,dz=p.g.position.z-g.position.z;
+    for(const p of peds){if(!p.g.visible||p.down>0)continue;const dx=p.g.position.x-g.position.x,dz=p.g.position.z-g.position.z;
      if(dx*dx+dz*dz<3.2&&Math.abs(p2.speed)>3){p.down=4;p.fly=.7;p.fv=new THREE.Vector3(bx*p2.speed*.9+dx*2,0,bz*p2.speed*.9+dz*2);p.g.rotation.z=1.5;p2.hits+=1;say2('Voetganger aangereden!');}}
    }
    if(!p2.carrying&&g.position.distanceTo(p2.rb.position)<4){p2.carrying=true;p2.rb.visible=false;p2.mt=0;missionArrow2.visible=false;safeArrow2.visible=true;say2('Overvaller opgehaald! Volg de blauwe pijl naar de schuilplaats!');updateHud2();}
@@ -1319,7 +1383,7 @@ function update(dt){
   hits=Math.max(0,hits-dt*.1);const targetPos=(inCar?inCar.g:player).position;
   const seen=police.some(c=>{if(!c.g.visible||c.g.position.distanceTo(targetPos)>36)return false;const a=c.g.position.clone().add(new THREE.Vector3(0,.6,0)),d=targetPos.clone().sub(a);d.y=0;const len=d.length();return len<.1||carTrace(a,d.normalize(),len)>=len-.35;});
   const wanted=cityWanted=cityLife.wantedTick(heatState,dt,{disabled:noPolice,carrying,seen});if(carrying)missionTime+=dt;
-  if(wanted&&police.some(c=>c.g.visible&&c.g.position.distanceTo(targetPos)<3.5)&&(!inCar||Math.abs(carSpeed)<2)&&!carAirborne)cityCaught+=dt;else cityCaught=Math.max(0,cityCaught-dt*2);
+  if(wanted&&police.some(c=>inCar?c.g.visible&&c.g.position.distanceTo(targetPos)<3.5:c.officer?.g.visible&&c.officer.down<=0&&c.officer.g.position.distanceTo(targetPos)<2.1&&npcSight(c.officer.g.position,targetPos))&&(!inCar||Math.abs(carSpeed)<2)&&!carAirborne)cityCaught+=dt;else cityCaught=Math.max(0,cityCaught-dt*2);
   if(noPolice)cityCaught=0;
   if(cityCaught>=6){cityCaught=0;heatState.heat=heatState.quiet=cityWanted=0;const fine=Math.min(cash,150);cash-=fine;saveGarage();carrying=false;robber.visible=true;randomizeMission1();if(cityJob)cityJob.state='failed';if(inCar)respawn1();else{player.position.copy(safeCityPosition(new THREE.Vector3(0,0,-6),.48,0,safeP));footHP=100;walkVel.set(0,0,0);walkPush.set(0,0,0);vertical=0;onGround=true;}updateMissionHud();say('Opgepakt! Boete $'+fine);}
 
@@ -1329,16 +1393,17 @@ function update(dt){
   for(const c of blocks)c.g.visible=!noPolice&&W>=4;
   if(!noPolice){
   policeSpawnCount=W?Math.min(9,1+W):0;while(police.length<policeSpawnCount)makePolice();
-  police.forEach((cop,i)=>{if(cop.player)return;const active=i<policeSpawnCount,was=cop.g.visible;cop.g.visible=active;if(!active)return;
+  police.forEach((cop,i)=>{if(cop.player)return;const active=i<policeSpawnCount,was=cop.g.visible;cop.g.visible=active;if(!active){hideOfficer(cop);return;}
    let target=inCar?inCar.g:player,tp=1;
    if(split&&(wanted2>wanted||(wanted2===wanted&&cop.g.position.distanceTo(p2.car.g.position)<cop.g.position.distanceTo(target.position)))){target=p2.car.g;tp=2;}
    const tv=tp===2?p2.speed:(inCar?carSpeed:0),far=cop.g.position.distanceTo(target.position);
-   if(!was||far>140||cop.stuck>2.2){const a=Math.random()*6.28,r=was?55:70;cop.g.position.set(Math.max(-320,Math.min(320,Math.round((target.position.x+Math.sin(a)*r)/40)*40)),.72,Math.max(-320,Math.min(320,Math.round((target.position.z+Math.cos(a)*r)/40)*40)));cop.g.position.copy(safeCityPosition(cop.g.position,2.15,CAR_CLEARANCE,safeP));cop.stuck=0;cop.v=0;}
+   if(was&&officerTick(cop,target.position,dt,tp===1&&!inCar))return;
+   if(!was||far>140||cop.stuck>2.2){hideOfficer(cop);const a=Math.random()*6.28,r=tp===1&&!inCar?28:was?55:70;cop.g.position.set(Math.max(-320,Math.min(320,Math.round((target.position.x+Math.sin(a)*r)/40)*40)),.72,Math.max(-320,Math.min(320,Math.round((target.position.z+Math.cos(a)*r)/40)*40)));cop.g.position.copy(safeCityPosition(cop.g.position,2.15,CAR_CLEARANCE,safeP));cop.stuck=0;cop.v=0;}
    // slim achtervolgen: mik op de plek waar jij heen rijdt, niet waar je nu bent
    const lead=Math.min(1.2,far/25),ax=target.position.x+Math.sin(target.rotation.y)*tv*lead,az=target.position.z+Math.cos(target.rotation.y)*tv*lead;
    const desired=Math.atan2(ax-cop.g.position.x,az-cop.g.position.z);let delta=Math.atan2(Math.sin(desired-cop.g.rotation.y),Math.cos(desired-cop.g.rotation.y));
    cop.g.rotation.y+=THREE.MathUtils.clamp(delta,-3.4*dt,3.4*dt);
-   const top=27+W*4.8;cop.v=(cop.v||0)+((Math.abs(delta)>1.3?top*.45:top)-(cop.v||0))*Math.min(1,2.2*dt);
+   const top=tp===1&&!inCar?Math.min(16,Math.max(3,far-5)):27+W*4.8;cop.v=(cop.v||0)+((Math.abs(delta)>1.3?top*.45:top)-(cop.v||0))*Math.min(1,2.2*dt);
    const fx_=Math.sin(cop.g.rotation.y),fz_=Math.cos(cop.g.rotation.y);let moved=false;
    for(const [mx,mz] of [[fx_,fz_],[fx_,0],[0,fz_]]){const cp=cop.g.position.clone();cp.x+=mx*cop.v*dt;cp.z+=mz*cop.v*dt;
     if(!collidesWorld(cp,2.15,cop,cop.g.position)&&!inWater({x:cp.x,y:.7,z:cp.z})){cop.g.position.copy(cp);moved=true;break;}}
@@ -1348,7 +1413,7 @@ function update(dt){
   }
   document.getElementById('wanted').textContent=noPolice?'🚓 Politie UIT':'★'.repeat(wanted)+'☆'.repeat(5-wanted);document.getElementById('wanted2').textContent=noPolice?'🚓 Politie UIT':wanted2?'★ '.repeat(wanted2):'';
   updateMissionArrows();
- for(const p of peds){if(p.down>0){p.down-=dt;if(p.fly>0){p.fly-=dt;p.g.position.addScaledVector(p.fv,dt);}if(p.down<=0){p.g.rotation.z=0;const pedStart=pedSpot();p.g.position.set(pedStart.x,.2,pedStart.z);p.home=p.g.position.z;}}else{const next=p.g.position.clone();next.z+=p.dir*dt*1.1;next.y=0;if(cityBlocked(next,.35,0)||inWater(next))p.dir*=-1;else p.g.position.z=next.z;if(Math.abs(p.g.position.z-p.home)>7)p.dir=-Math.sign(p.g.position.z-p.home);p.g.rotation.y=p.dir>0?0:Math.PI;p.phase+=dt*6;const swing=Math.sin(p.phase)*.55;p.limbs[0].rotation.x=swing;p.limbs[1].rotation.x=-swing;p.limbs[2].rotation.x=-swing;p.limbs[3].rotation.x=swing;}}
+ crowdTick(dt,targetPos);
  // Zeer hoge onzichtbare map-borders: raak je ze, dan ga je automatisch af.
  const SKY_LIMIT=95;
  if(inCar && (!Number.isFinite(inCar.g.position.x+inCar.g.position.y+inCar.g.position.z)||Math.abs(inCar.g.position.x)>MAP_LIMIT || Math.abs(inCar.g.position.z)>MAP_LIMIT || inCar.g.position.y>SKY_LIMIT)){
@@ -1470,7 +1535,7 @@ function openCarGunshop(){if(!started||gameOver||inCar||!FredCarWeapons.nearShop
 function carTrace(a,f,range){for(let d=.35;d<range;d+=.3){const x=a.x+f.x*d,z=a.z+f.z*d;for(const b of nearbyCity(x,z,.1))if(a.y>(b.bottom||0)&&a.y<b.h&&Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.z)<b.d/2)return d;}return range;}
 function carTracer(a,f,range){const end=a.clone().addScaledVector(f,range),geo=new THREE.BufferGeometry().setFromPoints([a,end]),m=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffda84,transparent:true,opacity:.85}));scene.add(m);setTimeout(()=>{scene.remove(m);geo.dispose();m.material.dispose();},95);}
 function carFootAction(){if(!started||inCar||carDialog?.open||!carRoot.classList.contains('active'))return;if(!carEquipped)return punchPlayer1();const w=carWeapons[carEquipped],t=performance.now();if(t-carShotAt<w.delay)return;if(!carInventory[carEquipped]){say('Geen munitie. Bezoek een Gunshop.');return;}carShotAt=t;raiseCityHeat(.8);carInventory[carEquipped]--;saveGarage();walkFacing=yaw;player.rotation.y=yaw;walkRig.armed=true;walkRig.shot=0;const a=player.position.clone().add(new THREE.Vector3(0,1.15,0)),f=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)),range=carTrace(a,f,w.range);carTracer(a,f,range);carShotSend?.(carEquipped,yaw);
- let best=null,dist=range;for(const p of peds){if(p.down>0||Math.abs(p.g.position.y-player.position.y)>1.3)continue;const dx=p.g.position.x-a.x,dz=p.g.position.z-a.z,d=dx*f.x+dz*f.z;if(d>.1&&d<dist&&Math.abs(dx*f.z-dz*f.x)<.6){best=p;dist=d;}}if(best){best.down=1.5;best.fly=0;best.g.rotation.z=.9;say('Treffer');}}
+ let best=null,dist=range;for(const p of peds){if(!p.g.visible||p.down>0||Math.abs(p.g.position.y-player.position.y)>1.3)continue;const dx=p.g.position.x-a.x,dz=p.g.position.z-a.z,d=dx*f.x+dz*f.z;if(d>.1&&d<dist&&Math.abs(dx*f.z-dz*f.x)<.6){best=p;dist=d;}}if(best){best.down=1.5;best.fly=0;best.g.rotation.z=1.35;say(best.cop?'Agent geraakt!':'Treffer');}}
 function openCarMap(){if(!started||gameOver||document.getElementById('shopOverlay').classList.contains('open'))return;carDialogOpen('Stadskaart');const legend=document.createElement('p');legend.textContent='▲ Jij  ·  ● Speler  ·  G Gunshop  ·  T Tuninggarage  ·  $ Missie  ·  H Safehouse  ·  J Activiteiten  ·  Bk Bank  ·  + Zorg  ·  D Autodealer  ·  R Schans  ·  B Brug  ·  ☆ Routepunt';legend.style.fontSize='12px';carDialog.append(legend);mapCanvas=document.createElement('canvas');mapCanvas.width=620;mapCanvas.height=620;mapCanvas.style.cssText='width:100%;max-height:59dvh;object-fit:contain;touch-action:manipulation;cursor:crosshair;display:block';carDialog.append(mapCanvas);const info=document.createElement('p');info.textContent='Tik op de kaart om een routepunt te plaatsen.';carDialog.append(info);const clear=document.createElement('button');clear.textContent='Routepunt wissen';clear.onclick=()=>{waypoint=null;drawCarMap();};carDialog.append(clear);mapCanvas.onclick=e=>{const r=mapCanvas.getBoundingClientRect(),size=Math.min(r.width,r.height),x=(e.clientX-r.left-(r.width-size)/2)/size,z=(e.clientY-r.top-(r.height-size)/2)/size;if(x<0||x>1||z<0||z>1)return;waypoint={x:(x-.5)*ROADLEN,z:(z-.5)*ROADLEN};drawCarMap();};drawCarMap();}
 function drawCarMap(){if(!mapCanvas||!carDialog.open)return;const g=mapCanvas.getContext('2d'),n=mapCanvas.width,k=n/ROADLEN,X=x=>n/2+x*k,Z=z=>n/2+z*k;g.fillStyle='#31483d';g.fillRect(0,0,n,n);g.fillStyle='#78818a';for(let i=-GRID;i<=GRID;i++){g.fillRect(X(i*40-ROAD/2),0,ROAD*k,n);g.fillRect(0,Z(i*40-ROAD/2),n,ROAD*k);}g.fillStyle='#376a93';g.fillRect(0,Z(R1.z0),n,(R1.z1-R1.z0)*k);g.fillRect(X(R2.x0),0,(R2.x1-R2.x0)*k,n);g.fillStyle='#9ca5ab';for(const i of R1.br)g.fillRect(X(i*40-ROAD/2),Z(R1.z0),ROAD*k,(R1.z1-R1.z0)*k);for(const i of R2.br)g.fillRect(X(R2.x0),Z(i*40-ROAD/2),(R2.x1-R2.x0)*k,ROAD*k);g.fillStyle='#202e36';for(const b of buildingColliders)g.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*k,b.d*k);
  function marker(x,z,label,color,r=9){g.beginPath();g.arc(X(x),Z(z),r,0,Math.PI*2);g.fillStyle=color;g.fill();g.fillStyle='#142333';g.font='bold 12px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(label,X(x),Z(z));}
@@ -1519,7 +1584,7 @@ function animate(){requestAnimationFrame(animate);const rawDt=clock.getDelta();l
  const fl=(performance.now()/160|0)%2;police.concat(blocks).forEach(c=>{if(c.bar){c.bar.material.emissive.setHex(fl?0xff0010:0x0030ff);c.bar.material.color.setHex(fl?0xff2030:0x2a50ff);}});
  garageTick();cityLifeTick(dt);if(gtaOn){carPeerTick?.(dt);try{renderAll();}catch(e){window.fredError(e,"Autospel 3D");}}}
 let started=false;
-function startGame(two, capture=true){if(!window.fredPlayerName||carRoomPoliceOff!==null&&!carRoomStarted)return;carRunPoliceOff=carRoomPoliceOff??carLobbyPoliceOff;split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;document.getElementById('start').style.display='none';
+function startGame(two, capture=true){if(!window.fredPlayerName||carRoomPoliceOff!==null&&!carRoomStarted)return;carRunPoliceOff=carRoomPoliceOff??carLobbyPoliceOff;split=two;document.body.classList.toggle('split',two);if(two)initP2();else{[p2.rb,p2.mk,p2.sh,p2.ring,p2.car.g].forEach(o=>o.visible=false);}syncPoliceState();resizeGame();try{renderAll();}catch(e){window.fredError(e,'Autospel start');return;}started=true;crowdTimer=0;document.getElementById('start').style.display='none';
  document.getElementById('help').innerHTML=two?'SPELER 1: WASD, Shift = boost, spatie + sturen = DRIFT/SLIDE, M = achterom, B = shop, F = slaan, 1/2/3 = auto &nbsp;|&nbsp; SPELER 2: pijltjes, rechter Shift = boost, Enter + sturen = driften, M = achterom, 7/8/9 = auto':'WASD / pijltjes = rijden &nbsp;|&nbsp; SHIFT = boost &nbsp;|&nbsp; A/D = sturen in de lucht &nbsp;|&nbsp; W/S = neus kantelen &nbsp;|&nbsp; SPATIE = DRIFT / SLIDE (met sturen) &nbsp;|&nbsp; M = achterom &nbsp;|&nbsp; B = shop &nbsp;|&nbsp; F = slaan / schieten · Q = wapen wisselen · G = Gunshop / tuninggarage · N = kaart · J = activiteiten &nbsp;|&nbsp; 1/2/3 = auto kopen (Sport $500, Truck $1000)';
  if(!two&&capture)captureCarPointer();}
 document.getElementById('play').addEventListener('click',()=>startGame(false));
