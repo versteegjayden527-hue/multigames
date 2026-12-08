@@ -1,0 +1,21 @@
+FRED'S MADNESS – MEGA WORLD / REGIONS
+
+Installeer bovenop Tien Stadswijken & Bergen (en eventueel Mega Cities Mountains).
+Pak uit in de hoofdmap van het GitHub-project (de map met regions.html).
+Overschrijf de 7 gewijzigde spel-/kaartbestanden. Laat de bestaande regions/*.bin,
+regions/extra/*.bin, regions/city-reuse/*.bin, regions/people/*, atlasbestanden,
+regions/physics.js, index.html en alle andere games staan. De eerdere extra .bin-
+bestanden buiten de oorspronkelijke 26-spawnversie zijn niet meer nodig, maar
+mogen blijven staan. Herstart Render na wijziging van fred-regions-online.cjs.
+Alle spelers moeten dezelfde versie gebruiken. Geen npm-installatie nodig.
+
+Wereldgrenzen: X -2880..2880, Z -2880..4320, 720 tegels van 240x240.
+Oude 10 hergebruikte stadsmodellen blijven; 111 verdere kopieën staan correct
+gecentreerd in hun tegel. Nieuwe tegels worden lokaal met vaste seed opgebouwd
+wanneer nodig; niet allemaal tegelijk gedownload. Dit is een vaste wereld voor
+multiplayer, met willekeurige startplek en lokale voetgangers. Geen nieuwe
+multiplayer-synchronisatie van NPC's. Liberty City en San Andreas blijven los.
+
+Tests: zie de meegeleverde eindrapportage in de chat. Alleen code- en
+geometrietests, geen live WebGL/FPS of Render-multiplayertest. De kaartafbeelding
+is schematisch; geen screenshot. Gebruik uitsluitend 3D-assets die je mag hosten.
