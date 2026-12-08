@@ -1,0 +1,6 @@
+FRED'S MADNESS – Mobiele bediening compleet
+Combineert Mobiele Bediening Update en Shooters Mobiele HUD met vier nieuwe rijpijlen voor Madness.
+Upload index.html, mobile-controls.js, fred-mobile-menu.js en shooter-mobile-hud.js in de bestaande GitHub-map. Behoud alle overige bestanden (inclusief server.js en vragenbanken). Deploy opnieuw via Render.
+Madness: ↑ vooruit, ↓ achteruit, ← links, → rechts. Meerdere knoppen kunnen tegelijk ingedrukt worden; loslaten, menu openen of wisselen van spel geeft de inputs vrij. Te voet wordt de joystick gebruikt. Boost, rem/drift en in/uitstappen blijven beschikbaar. Extra functies onder Meer.
+Shooters: Settings > Mobiele knoppen: sleep, grootte, dekking, zichtbaarheid en afzonderlijke layouts voor beide schermstanden. Opslag op het apparaat via localStorage. Wissen van browserdata verwijdert de instellingen; bij geblokkeerde opslag blijven wijzigingen alleen deze sessie actief.
+Tests: node --check voor de drie JS-bestanden en inline scripts van index.html. Geïsoleerde Chromium-UI-test op 320x568, 390x844, 667x375, 844x390: geen overlap pijlen/actieknoppen; gelijktijdige invoer, loslaten en menu openen; joystick te voet; Shooters-HUD en terugladen van formaat met gesimuleerde opslag. Browsernavigatie naar test-URL geblokkeerd; echte telefoon, volledige 3D-gameplay en live multiplayer niet getest.

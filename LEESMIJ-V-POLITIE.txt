@@ -1,0 +1,6 @@
+Fred's Madness – V sneltoets en Madness politie-instelling
+Basis: Stability & Bugfix Update + Alleen Eigenaar Admin + Expansion Deel 7.
+Vervang index.html, gunsim.html, krillion.html en server.js. Laat overige bestanden (inclusief fred-packet-guard.cjs en alle vragenbanken) staan. Deploy opnieuw op Render.
+Admin: log in via #owner-login met je bestaande eigenaarwachtwoord. Druk op V buiten een tekstinvoerveld. V sluit ook het paneel. Mobiel: gebruik de Admin-knop. F8 is niet meer de admin-sneltoets.
+Madness: voor het starten kun je Met politie / Zonder politie kiezen. Standaard staat politie aan. Solo en splitscreen: eigen keuze. Online: host kiest voor alle spelers; de instelling wordt bij start vastgezet. Geen admin nodig. Dit schakelt de AI-politie, wegblokkades en politiehelikopter uit; optionele teammissies met menselijke politie blijven een apart spelonderdeel. De bestaande admin-toggle blijft beschikbaar.
+Tests: syntax van alle aangepaste scripts, gesimuleerde serverregressie (eigenaarsrechten, kamers, Shooters, Krillion 14 rondes, Gun Simulator, Arcade), hostrechten en politie-synchronisatie. Afzonderlijke Chromium UI-test op 390x844 en 1280x800. Volledige browsernavigatie naar lokale testserver werd door testomgeving geblokkeerd; echte 3D-gameplay/live Render niet getest.

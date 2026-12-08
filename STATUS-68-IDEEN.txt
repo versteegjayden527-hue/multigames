@@ -1,0 +1,72 @@
+Geactualiseerd overzicht na City Transport & Interaction. Alle statussen gaan over code, niet live geteste gameplay.
+
+STATUS VAN DE 68 IDEEEN (N=niet toegevoegd, D=deels/vereenvoudigd, B=bestond al, U=nieuw/verder uitgebreid). Status op basis van broncode, niet live gameplay.
+1 D GLB import aanwezig; geen professionele menselijke modellen meegeleverd.
+2 U trap/ontwijking solo, afwisselende vuisten bestonden al; geen uitgebreid combosysteem.
+3 N echte ragdollphysics.
+4 D Getimede opstaananimatie na val van burgers; geen echte struikelphysics of ragdoll.
+5 D Solo klimmen op lage brede obstakels met gevalideerde route; geen vrij klimmen.
+6 D bestaande loop/renanimaties en verschillende snelheid, geen unieke motion-capture sets.
+7 D geanimeerd deurpaneel; geen volledige instap-/uitstapanimatie van lichaam.
+8 D zwemmen solo; geen duiken.
+9 D bestaande cabine-/wielschade, geen volledige carrosserievervorming of glasbreuk.
+10 D openend deurpaneel bij in-/uitstappen.
+11 B bestaande NPC-auto-overname.
+12 U ondergrond-/weergrip; bestaande bochtkanteling, geen volledige veringssimulatie.
+13 U Motor en scooter als solo-activiteiten, met arcade wheelie-effect.
+14 U Bestuurbare helikopter en sportvliegtuig als solo-activiteiten; geen volledig vliegveld.
+15 U Speedboot en jetski als solo-activiteiten binnen bevaarbare riviersegmenten.
+16 U richtingaanwijzers, bestaande rem-/achterlichten.
+17 U synthetisch motorgeluid met variatie per autotype.
+18 U drie synthetische radiozenders (geen bestaande muziek).
+19 U bestuurderscamera, eenvoudige dashboardoverlay.
+20 B bestaande binnenstad met hoge gebouwen.
+21 B bestaande villa's met decoratieve zwembaden.
+22 D bestaande zandstranden; geen uitgewerkte boulevard.
+23 N aparte woestijn.
+24 D bestaande bergen/hellingen, geen uitgebreid nieuw bergwegennet.
+25 N vliegveld.
+26 B bestaande haven met containers/kranen; geen bestuurbare schepen.
+27 N tunnels/ondergrondse garages.
+28 D bestaande verhoogde snelweg/stunts; geen uitgebreid nieuw afritnetwerk.
+29 D twee betreedbare woningkamers als aparte solo-scenes; niet alle gebouwen.
+30 B bestaand weer en dag/nacht, geen volumetrische effecten.
+31 N politie-dekking zoeken.
+32 D bestaande achtervolging/wegblokkades, geen uitgebreid tactisch klemrijden.
+33 U getuigenmelding na in-game incidenten.
+34 N SWAT.
+35 D bestaande zicht-/afstand-/afkoelregels, geen apart zoekgebied.
+36 N ambulances/brandweer.
+37 U lokale gespreksgebaren, geen gesproken dialoog.
+38 N NPC-winkelbezoeken.
+39 N NPC's die zelf instappen.
+40 U verkeerslichten en wachtend verkeer.
+41 D herhaalbare checkpoint-overval, geen uitgebreid interactief bankinterieur.
+42 U ingerichte woningkamers solo, bestaande garage-upgrades; geen volledig garage-interieur.
+43 U Geldautomaatmodel met bestaande bankinterface bij vrije banklocaties; geen aparte collider.
+44 U kledingwinkel bestaand + haarkleuren; geen volledige kapperanimatie.
+45 N geen nieuw casino toegevoegd.
+46 B bestaande fitness-timinguitdaging.
+47 U nieuwe sprint-checkpointmissie; bestaande online race blijft.
+48 B bestaande stuntuitdaging.
+49 N schietbaan.
+50 D acht hoofdstukken, geen tussenfilmpjes.
+51 B bestaand verloren-pakket event; getuigen/gesprekken toegevoegd.
+52 U drie virtuele bedrijven en lokale inkomsten.
+53 D bestaande online teammissie/races, geen gedeelde nieuwe verhaallijn.
+54 N samen in dezelfde auto.
+55 D bestaande lobby/teams, geen permanente crews in Madness toegevoegd.
+56 N huisuitnodigingen.
+57 N servergestuurde NPC's/politie.
+58 B bestaande online races.
+59 D bestaande lokale opslag + nieuwe bedrijf/instellingenopslag, geen cloud/accountopslag.
+60 D bestaande chunk-culling en hergebruik verkeer, geen volledige wereldstreaming.
+61 D bestaande optionele GLB-import; geen externe professionele assets/texturen toegevoegd.
+62 U adaptieve resolutie plus instelbare profielen.
+63 N netwerkprotocol ongewijzigd.
+64 U aangepaste grip en stopregels, bestaande botsingskaart en physics behouden.
+65 U automatische Node-regressietests meegeleverd.
+66 U vijf grafische profielen, ook Auto.
+67 U nieuwe bestuurderscamera, eerdere vloeiende volgcamera behouden.
+68 D motor/radio, geen volledige omgevingsaudio.
+

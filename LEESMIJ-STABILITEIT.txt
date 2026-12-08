@@ -1,0 +1,23 @@
+FRED'S MADNESS – STABILITY & BUGFIX
+Basis: Expansion Deel 7 + Krillion Mobiel Typen Fix + Admin Panel Update + Alleen Eigenaar Admin.
+
+INSTALLATIE
+Vervang index.html, server.js, krillion.html, krillion-race.js, fred-arcade.cjs.
+Voeg fred-packet-guard.cjs toe. Upload deze zes codebestanden samen, commit en deploy.
+Laat de bestaande vragenbanken, package.json en alle overige bestanden staan.
+FRED_OWNER_PASSWORD in Render blijft ongewijzigd. Geen nieuw wachtwoord nodig.
+
+HERSTELD
+- Shooters: afgelopen wedstrijd houdt de kamer niet langer bezet; opnieuw brengt je naar dezelfde online lobby. De host kan opnieuw starten. Er wordt geen offline wedstrijd gestart bij online rematch.
+- Shooters: de menu-knop verlaat de kamer echt (een klik-event werd voor keepRoom=true aangezien). Verbindingsverlies en spelwisseling ruimen oude kamerstatus op. Een afgebroken ronde wordt niet later opnieuw geactiveerd door een oude timer.
+- Shooters: hoststatus wordt niet meer eerst verkeerd uitgezonden; startknop uit bij actieve match; schotcooldowns resetten bij nieuwe match.
+- Server: malformed socket-pakketten worden afgewezen. Grenzen op kamercreatie en veilige Gun Simulator NPC-id/positiecontroles. Kamersloten worden verwijderd als de kamer verdwijnt.
+- Server: backend .cjs, server.js en package-manifests niet meer statisch toegankelijk. Dit is geen volledige anti-cheat of security-audit.
+- Krillion: verbindingsfouten bij kamers maken/joinen krijgen na timeout een melding; pending antwoordstatus wordt bij vertrek gewist. Server meldt onvoldoende vragen i.p.v. stil te blijven.
+- Eigenaar: geweigerde login wegens poginglimiet trekt eventuele eerdere sessie ook in (UI/server blijven gelijk).
+
+TESTS (lokaal)
+29 JavaScript-syntaxcontroles (losse scripts en inline scripts van alle drie HTML-bestanden).
+Gesimuleerde server met echte oudere vragenbanken uit 150HP Compleet: start, foutieve netwerkberichten, static padfilter (ook gecodeerd), eigenaarlogin en intrekking, Shooters start/finish/rematch/leave met twee spelers, Madness positiedeling, Gun Simulator wereld/kill, twee Krillion-wedstrijden met elk 7 vragen (Classic en Unique), arcade Dice 5 rondes.
+Chromium: eigenaarpaneel 390x844 en 1280x800, verborgen zonder rechten, login, logout.
+Alle genoemde controles geslaagd. Servertransport, Express en opslag zijn in integratietest gesimuleerd; geen live Render-deploy of volledige 3D-browserwedstrijd getest. Geen fysieke telefoons getest. Niet alle bestaande functies zijn getest of voltooid. Geen nieuwe spellen of wijzigingen aan vragenbanken, animatieduur, adminrechten of wapenbalans.

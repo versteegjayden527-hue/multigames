@@ -1,0 +1,56 @@
+FRED'S MADNESS – UITBREIDING DEEL 2 (cumulatieve code-update)
+
+Basis: Freds_Madness_Expansion_Deel_1.zip. Alle acht codebestanden uit Deel 1
+zitten in deze ZIP, inclusief ongewijzigde bestanden. UPDATE-STATUS.txt is het
+historische statusoverzicht van Deel 1. Dit bestand beschrijft de veranderingen.
+Kopieer uitsluitend de acht codebestanden naar de hoofdmap van de bestaande repo.
+Behoud alle overige bestanden, inclusief vragenbanken, launcher.js, gamepad-controls.js,
+mobile-controls.js, package.json en Krillion-hulpbestanden. Geen volledige standalone site.
+Maak eerst een backupbranch; test op een aparte branch voor live deployment.
+
+Nieuw:
+6 D Spectator: bij overlijden automatisch derde-persoonsperspectief van een levende
+  teamgenoot online, offline ook de tegenstander. Geen externe spectator-join.
+9 D Ranked: openbare Ranked-kamer met Elo-achtige rating (start 1000, K=32),
+  serverresultaat op basis van gewonnen wedstrijd. Rating per socket/sessie;
+  geen persistente accounts, rangdivisies, matchmaking of anti-cheatgarantie.
+10 D Offline camera op tegenstander die je uitschakelde, geen replay van schot.
+13 G Map voting: iedere speler kan stemmen; meerderheid/tellingen, bij gelijkstand
+  hostvoorkeur indien die bij hoogste telling zit, anders vaste mapvolgorde.
+18 D Online private custom match: damage 0.5/1/2, gravity 0.5/1/1.5,
+  1/3/5/7 rondes om te winnen. Openbare kamers behouden standaardregels.
+19 G Bestaande damageoverzicht ook bij online hits verwerkt (clientstatistieken).
+20 D Vernietigbare extra kratten in solo/split, 80 HP. Geen online destructie.
+26 G Team mode: gelijk aantal spelers per team; totale diepte bepaalt winnaar.
+27 G Eliminatie: minimaal 3 spelers, laagste score(s) valt af tenzij iedereen gelijk
+  staat, na maximaal 7 vragen of zodra er één speler over is. Afvallers kijken mee.
+29 G Vraag vervangen door meerderheid, alleen voordat iemand antwoordt en maximaal
+  één vervanging per ronde. Server controleert de ronde en revisie van antwoorden.
+34 D Multiplayer autorace: host start, 5 seconden aftellen, vijf checkpoints op
+  bestaande wegen, server registreert volgorde en finishtijd. 3 minuten limiet.
+  Positie komt uit client, geen fraudebestendige competitie.
+38 D Offline boss: 12 treffers (headshot telt dubbel), beloning; geen co-op boss.
+40 D Offline themavarianten van huidige wereld (stad/nacht/woestijn), ontgrendeld
+  met kills; geen nieuwe fysieke maps.
+43 G Offline killmissies met oplopende doelen en beloningen.
+50 D Private custom regels via host in Shooters, geen universeel adminpaneel.
+Extra: lege naam ook server-side geweigerd in Shooter- en side-kamers.
+
+Nog niet voltooid: permanente accounts/profielen/vrienden/leaderboards; volwaardige
+party die automatisch met spellen meeverhuist; externe spectator; wedstrijdreconnect;
+volledige killcam replay; nieuwe skins; permanente Ranked-rangen/matchmaking;
+online destructible maps; 3D-aquarium en volledig nieuwe shrimp skins; co-op overvallen;
+politie als speelbare rol; online driftcompetities; co-op boss; fysieke nieuwe werelden;
+trading met betrouwbare inventarissen; admin-teleport; universele kick/ban en persistentie;
+automatische events; volledige adminlogs en universele adminregels. Bestaande
+Deel 1-beperkingen blijven voor functies die hierboven niet specifiek gewijzigd zijn.
+De bestaande beperking van Shooter-admincommands in public matches blijft intact.
+
+Controles: node --check voor alle JS/CJS en inline scripts; mock Krillion-server met
+14 fictieve vragen: hostrechten, unieke stemmen, vervanging, verouderde antwoorden,
+eliminatie, vroeg einde, rematch en gelijkwaardige teams. Mock volledige server:
+lege naam, map voting, private regels, damage, standaard public regels, Ranked
+rating na vijf gewonnen rondes, autorace hostrechten, checkpointvolgorde en finishtijd.
+Geen echte browser, telefoon, Render of live multiplayer getest. Geen actuele
+GitHub-merge uitgevoerd. Geen vragenbank aangepast. De ZIP bevat updatebestanden,
+niet alle afhankelijkheden van de website.

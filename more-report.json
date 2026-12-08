@@ -1,0 +1,6045 @@
+{
+  "counts": {
+    "Name an animal.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 0,
+      "archive": 41
+    },
+    "Name a food.": {
+      "mode": "Classic",
+      "new": 1159,
+      "aliases": 0,
+      "archive": 1159
+    },
+    "Name a city.": {
+      "mode": "Classic",
+      "new": 1600,
+      "aliases": 0,
+      "archive": 1600
+    },
+    "Name a video game.": {
+      "mode": "Classic",
+      "new": 47,
+      "aliases": 0,
+      "archive": 47
+    },
+    "Name a sport.": {
+      "mode": "Classic",
+      "new": 90,
+      "aliases": 0,
+      "category": 90
+    },
+    "Name a mammal.": {
+      "mode": "Classic",
+      "new": 232,
+      "aliases": 0,
+      "archive": 25,
+      "category": 207
+    },
+    "Name a tool used for building or repairs.": {
+      "mode": "Classic",
+      "new": 84,
+      "aliases": 0,
+      "archive": 54,
+      "category": 30
+    },
+    "Name something you can find in a kitchen.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 9,
+      "archive": 7
+    },
+    "Name a type of pizza topping.": {
+      "mode": "Classic",
+      "new": 29,
+      "aliases": 25,
+      "archive": 29
+    },
+    "Name a type of reptile.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 0,
+      "archive": 12
+    },
+    "Name a type of insect.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a type of ice cream flavor.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 23,
+      "archive": 31
+    },
+    "Name a type of school subject.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 35,
+      "curated": 30
+    },
+    "Name a type of garden tool.": {
+      "mode": "Classic",
+      "new": 29,
+      "aliases": 36,
+      "curated": 29
+    },
+    "Name a type of power tool.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 34,
+      "curated": 30
+    },
+    "Name a type of room in a house.": {
+      "mode": "Classic",
+      "new": 36,
+      "aliases": 38,
+      "curated": 36
+    },
+    "Name a type of cleaning tool.": {
+      "mode": "Classic",
+      "new": 33,
+      "aliases": 34,
+      "curated": 33
+    },
+    "Name a type of personal hygiene product.": {
+      "mode": "Classic",
+      "new": 38,
+      "aliases": 34,
+      "curated": 38
+    },
+    "Name a type of cooking method.": {
+      "mode": "Classic",
+      "new": 25,
+      "aliases": 27,
+      "curated": 25
+    },
+    "Name a type of egg dish.": {
+      "mode": "Classic",
+      "new": 27,
+      "aliases": 27,
+      "curated": 27
+    },
+    "Name a type of nonalcoholic drink.": {
+      "mode": "Classic",
+      "new": 120,
+      "aliases": 0,
+      "archive": 91,
+      "category": 29
+    },
+    "Name a type of coffee drink.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 27,
+      "curated": 30
+    },
+    "Name a type of sauce.": {
+      "mode": "Classic",
+      "new": 45,
+      "aliases": 0,
+      "archive": 11,
+      "category": 34
+    },
+    "Name a type of candy.": {
+      "mode": "Classic",
+      "new": 23,
+      "aliases": 21,
+      "archive": 23
+    },
+    "Name a type of pasta sauce.": {
+      "mode": "Classic",
+      "new": 37,
+      "aliases": 39,
+      "curated": 37
+    },
+    "Name a type of fruit juice.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 45,
+      "curated": 30
+    },
+    "Name a type of sandwich spread.": {
+      "mode": "Classic",
+      "new": 44,
+      "aliases": 38,
+      "curated": 44
+    },
+    "Name a type of jam or preserve flavor.": {
+      "mode": "Classic",
+      "new": 45,
+      "aliases": 42,
+      "curated": 45
+    },
+    "Name a fast food chain.": {
+      "mode": "Classic",
+      "new": 47,
+      "aliases": 0,
+      "archive": 47
+    },
+    "Name something in a bathroom.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 6,
+      "archive": 3
+    },
+    "Name something in a bedroom.": {
+      "mode": "Classic",
+      "new": 5,
+      "aliases": 4,
+      "archive": 5
+    },
+    "Name something you take to school.": {
+      "mode": "Classic",
+      "new": 34,
+      "aliases": 54,
+      "archive": 34
+    },
+    "Name a social media platform.": {
+      "mode": "Classic",
+      "new": 50,
+      "aliases": 0,
+      "archive": 50
+    },
+    "Name something you see at a beach.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 9,
+      "archive": 3
+    },
+    "Name a chocolate bar brand.": {
+      "mode": "Classic",
+      "new": 67,
+      "aliases": 0,
+      "archive": 67
+    },
+    "Name a soft drink brand.": {
+      "mode": "Classic",
+      "new": 59,
+      "aliases": 0,
+      "archive": 59
+    },
+    "Name a multiplayer video game.": {
+      "mode": "Classic",
+      "new": 143,
+      "aliases": 0,
+      "archive": 143
+    },
+    "Name something you find in a supermarket.": {
+      "mode": "Classic",
+      "new": 702,
+      "aliases": 0,
+      "archive": 702
+    },
+    "Name something you can put on a pancake.": {
+      "mode": "Classic",
+      "new": 32,
+      "aliases": 31,
+      "archive": 32
+    },
+    "Name something you find in a living room.": {
+      "mode": "Classic",
+      "new": 26,
+      "aliases": 47,
+      "archive": 26
+    },
+    "Name an animal that lives in water.": {
+      "mode": "Classic",
+      "new": 133,
+      "aliases": 0,
+      "category": 133
+    },
+    "Name a football club from the Netherlands.": {
+      "mode": "Classic",
+      "new": 111,
+      "aliases": 0,
+      "archive": 111
+    },
+    "Name a common sandwich filling.": {
+      "mode": "Classic",
+      "new": 461,
+      "aliases": 39,
+      "archive": 46,
+      "category": 415
+    },
+    "Name something you see at a birthday party.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 46,
+      "archive": 31
+    },
+    "Name a shoe brand.": {
+      "mode": "Classic",
+      "new": 70,
+      "aliases": 0,
+      "archive": 70
+    },
+    "Name a character from Mario games.": {
+      "mode": "Classic",
+      "new": 76,
+      "aliases": 0,
+      "archive": 75,
+      "category": 1
+    },
+    "Name a topping for fries.": {
+      "mode": "Classic",
+      "new": 46,
+      "aliases": 41,
+      "archive": 46
+    },
+    "Name a type of shop.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 0,
+      "category": 12
+    },
+    "Name a type of snack.": {
+      "mode": "Classic",
+      "new": 79,
+      "aliases": 0,
+      "archive": 79
+    },
+    "Name a type of pet accessory.": {
+      "mode": "Classic",
+      "new": 44,
+      "aliases": 38,
+      "curated": 44
+    },
+    "Name a chip brand.": {
+      "mode": "Classic",
+      "new": 56,
+      "aliases": 0,
+      "archive": 56
+    },
+    "Name a clothing brand.": {
+      "mode": "Classic",
+      "new": 185,
+      "aliases": 0,
+      "archive": 185
+    },
+    "Name a supermarket chain.": {
+      "mode": "Classic",
+      "new": 126,
+      "aliases": 0,
+      "archive": 126
+    },
+    "Name something you find in a classroom.": {
+      "mode": "Classic",
+      "new": 53,
+      "aliases": 51,
+      "archive": 53
+    },
+    "Name something you can put in a salad.": {
+      "mode": "Classic",
+      "new": 58,
+      "aliases": 45,
+      "archive": 58
+    },
+    "Name something you find in a garage.": {
+      "mode": "Classic",
+      "new": 13,
+      "aliases": 10,
+      "archive": 13
+    },
+    "Name a character from SpongeBob SquarePants.": {
+      "mode": "Classic",
+      "new": 49,
+      "aliases": 0,
+      "archive": 49
+    },
+    "Name something you can find on a desk.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 9,
+      "archive": 8
+    },
+    "Name something you find in a fridge.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 10,
+      "archive": 9
+    },
+    "Name something you find in a freezer.": {
+      "mode": "Classic",
+      "new": 24,
+      "aliases": 45,
+      "archive": 24
+    },
+    "Name something you wear in winter.": {
+      "mode": "Classic",
+      "new": 22,
+      "aliases": 25,
+      "archive": 22
+    },
+    "Name something you take to a swimming pool.": {
+      "mode": "Classic",
+      "new": 72,
+      "aliases": 71,
+      "curated": 50,
+      "archive": 22
+    },
+    "Name something you find on a farm.": {
+      "mode": "Classic",
+      "new": 49,
+      "aliases": 43,
+      "curated": 49
+    },
+    "Name something you find at a football stadium.": {
+      "mode": "Classic",
+      "new": 38,
+      "aliases": 36,
+      "curated": 38
+    },
+    "Name something you find in a gym.": {
+      "mode": "Classic",
+      "new": 49,
+      "aliases": 36,
+      "archive": 49
+    },
+    "Name something you find in a pencil case.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 19,
+      "archive": 16
+    },
+    "Name something you find in a toolbox.": {
+      "mode": "Classic",
+      "new": 11,
+      "aliases": 13,
+      "archive": 11
+    },
+    "Name something you find in a garden.": {
+      "mode": "Classic",
+      "new": 33,
+      "aliases": 13,
+      "archive": 7,
+      "category": 26
+    },
+    "Name something you can put in a smoothie.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 55,
+      "archive": 31
+    },
+    "Name something you can put in a burger.": {
+      "mode": "Classic",
+      "new": 49,
+      "aliases": 44,
+      "archive": 49
+    },
+    "Name something you can put in a taco.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 33,
+      "archive": 41
+    },
+    "Name a fruit that can be red.": {
+      "mode": "Classic",
+      "new": 14,
+      "aliases": 18,
+      "curated": 14
+    },
+    "Name a Nintendo video game series.": {
+      "mode": "Classic",
+      "new": 57,
+      "aliases": 0,
+      "archive": 57
+    },
+    "Name a type of shop you might find in a shopping mall.": {
+      "mode": "Classic",
+      "new": 51,
+      "aliases": 62,
+      "archive": 51
+    },
+    "Name something that needs batteries.": {
+      "mode": "Classic",
+      "new": 43,
+      "aliases": 39,
+      "curated": 43
+    },
+    "Name something you can recycle.": {
+      "mode": "Classic",
+      "new": 47,
+      "aliases": 42,
+      "curated": 47
+    },
+    "Name something you might give as a birthday present.": {
+      "mode": "Classic",
+      "new": 172,
+      "aliases": 155,
+      "curated": 65,
+      "archive": 107
+    },
+    "Name something you can do at the beach.": {
+      "mode": "Classic",
+      "new": 39,
+      "aliases": 31,
+      "curated": 39
+    },
+    "Name something you can draw with.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 27,
+      "curated": 23,
+      "category": 8
+    },
+    "Name something you can find at an airport.": {
+      "mode": "Classic",
+      "new": 44,
+      "aliases": 45,
+      "archive": 44
+    },
+    "Name something you can find in a car.": {
+      "mode": "Classic",
+      "new": 36,
+      "aliases": 37,
+      "archive": 36
+    },
+    "Name something you can find in a backpack.": {
+      "mode": "Classic",
+      "new": 17,
+      "aliases": 21,
+      "archive": 17
+    },
+    "Name a football club.": {
+      "mode": "Classic",
+      "new": 85,
+      "aliases": 0,
+      "archive": 85
+    },
+    "Name a theme park.": {
+      "mode": "Classic",
+      "new": 165,
+      "aliases": 0,
+      "archive": 165
+    },
+    "Name a first name.": {
+      "mode": "Classic",
+      "new": 403,
+      "aliases": 0,
+      "archive": 403
+    },
+    "Name a boy’s first name.": {
+      "mode": "Classic",
+      "new": 57,
+      "aliases": 0,
+      "archive": 57
+    },
+    "Name a girl’s first name.": {
+      "mode": "Classic",
+      "new": 36,
+      "aliases": 0,
+      "archive": 36
+    },
+    "Name a surname.": {
+      "mode": "Classic",
+      "new": 1564,
+      "aliases": 0,
+      "archive": 1564
+    },
+    "Name a first name beginning with A.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 0,
+      "archive": 41
+    },
+    "Name a first name beginning with C.": {
+      "mode": "Classic",
+      "new": 18,
+      "aliases": 0,
+      "archive": 18
+    },
+    "Name a first name beginning with E.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 0,
+      "archive": 21
+    },
+    "Name a first name beginning with M.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 0,
+      "archive": 31
+    },
+    "Name a first name beginning with S.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 0,
+      "archive": 21
+    },
+    "Name a surname beginning with B.": {
+      "mode": "Classic",
+      "new": 119,
+      "aliases": 0,
+      "archive": 119
+    },
+    "Name a surname beginning with C.": {
+      "mode": "Classic",
+      "new": 76,
+      "aliases": 0,
+      "archive": 76
+    },
+    "Name a surname beginning with D.": {
+      "mode": "Classic",
+      "new": 82,
+      "aliases": 0,
+      "archive": 82
+    },
+    "Name a surname beginning with H.": {
+      "mode": "Classic",
+      "new": 58,
+      "aliases": 0,
+      "archive": 58
+    },
+    "Name a surname beginning with L.": {
+      "mode": "Classic",
+      "new": 57,
+      "aliases": 0,
+      "archive": 57
+    },
+    "Name a surname beginning with M.": {
+      "mode": "Classic",
+      "new": 103,
+      "aliases": 0,
+      "archive": 103
+    },
+    "Name a surname beginning with P.": {
+      "mode": "Classic",
+      "new": 58,
+      "aliases": 0,
+      "archive": 58
+    },
+    "Name a surname beginning with R.": {
+      "mode": "Classic",
+      "new": 69,
+      "aliases": 0,
+      "archive": 69
+    },
+    "Name a surname beginning with S.": {
+      "mode": "Classic",
+      "new": 113,
+      "aliases": 0,
+      "archive": 113
+    },
+    "Name a first name ending in A.": {
+      "mode": "Classic",
+      "new": 47,
+      "aliases": 0,
+      "archive": 47
+    },
+    "Name a first name ending in E.": {
+      "mode": "Classic",
+      "new": 27,
+      "aliases": 0,
+      "archive": 27
+    },
+    "Name a first name ending in N.": {
+      "mode": "Classic",
+      "new": 85,
+      "aliases": 0,
+      "archive": 85
+    },
+    "Name a first name ending in R.": {
+      "mode": "Classic",
+      "new": 19,
+      "aliases": 0,
+      "archive": 19
+    },
+    "Name a first name ending in S.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 0,
+      "archive": 21
+    },
+    "Name a girl’s name ending in A.": {
+      "mode": "Classic",
+      "new": 19,
+      "aliases": 0,
+      "archive": 19
+    },
+    "Name a girl’s name ending in E.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a city, town or village.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a city, town or village in Europe.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a city, town or village in the Netherlands.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a city, town or village in Italy.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name an English word.": {
+      "mode": "Classic",
+      "new": 155,
+      "aliases": 0,
+      "archive": 155
+    },
+    "Name an English noun.": {
+      "mode": "Classic",
+      "new": 78,
+      "aliases": 0,
+      "archive": 78
+    },
+    "Name an English verb.": {
+      "mode": "Classic",
+      "new": 91,
+      "aliases": 0,
+      "archive": 91
+    },
+    "Name an English adjective.": {
+      "mode": "Classic",
+      "new": 11,
+      "aliases": 0,
+      "archive": 11
+    },
+    "Name an English adverb.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English word beginning with A.": {
+      "mode": "Classic",
+      "new": 14,
+      "aliases": 0,
+      "archive": 14
+    },
+    "Name an English word beginning with B.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name an English word beginning with C.": {
+      "mode": "Classic",
+      "new": 18,
+      "aliases": 0,
+      "archive": 18
+    },
+    "Name an English word beginning with D.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 0,
+      "archive": 12
+    },
+    "Name an English word beginning with E.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name an English word beginning with F.": {
+      "mode": "Classic",
+      "new": 10,
+      "aliases": 0,
+      "archive": 10
+    },
+    "Name an English word beginning with G.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English word beginning with H.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English word beginning with I.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name an English word beginning with L.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English word beginning with M.": {
+      "mode": "Classic",
+      "new": 5,
+      "aliases": 0,
+      "archive": 5
+    },
+    "Name an English word beginning with P.": {
+      "mode": "Classic",
+      "new": 14,
+      "aliases": 0,
+      "archive": 14
+    },
+    "Name an English word beginning with R.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "archive": 6
+    },
+    "Name an English word beginning with S.": {
+      "mode": "Classic",
+      "new": 17,
+      "aliases": 0,
+      "archive": 17
+    },
+    "Name an English word beginning with T.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name an English word beginning with W.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name an English word ending in D.": {
+      "mode": "Classic",
+      "new": 42,
+      "aliases": 0,
+      "archive": 42
+    },
+    "Name an English word ending in E.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English word ending in G.": {
+      "mode": "Classic",
+      "new": 13,
+      "aliases": 0,
+      "archive": 13
+    },
+    "Name an English word ending in N.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name an English word ending in R.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English word ending in S.": {
+      "mode": "Classic",
+      "new": 72,
+      "aliases": 0,
+      "archive": 72
+    },
+    "Name an English word ending in T.": {
+      "mode": "Classic",
+      "new": 5,
+      "aliases": 0,
+      "archive": 5
+    },
+    "Name an English word ending in Y.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English word with 4 letters.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name an English word with 5 letters.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name an English word with 6 letters.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 0,
+      "archive": 12
+    },
+    "Name an English word with 7 letters.": {
+      "mode": "Classic",
+      "new": 25,
+      "aliases": 0,
+      "archive": 25
+    },
+    "Name an English word with 8 letters.": {
+      "mode": "Classic",
+      "new": 33,
+      "aliases": 0,
+      "archive": 33
+    },
+    "Name an English word with 9 letters.": {
+      "mode": "Classic",
+      "new": 20,
+      "aliases": 0,
+      "archive": 20
+    },
+    "Name an English word with 10 letters.": {
+      "mode": "Classic",
+      "new": 18,
+      "aliases": 0,
+      "archive": 18
+    },
+    "Name an English word containing LL.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name an English word containing SS.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "archive": 6
+    },
+    "Name an English word containing TH.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name an English word containing SH.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English word containing CH.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name an English word containing ING.": {
+      "mode": "Classic",
+      "new": 15,
+      "aliases": 0,
+      "archive": 15
+    },
+    "Name a film or TV series.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a sports team or club.": {
+      "mode": "Classic",
+      "new": 86,
+      "aliases": 0,
+      "archive": 86
+    },
+    "Name a football club or national football team.": {
+      "mode": "Classic",
+      "new": 86,
+      "aliases": 0,
+      "archive": 86
+    },
+    "Name a game, including board games and video games.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a song, musical artist or band.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an actor, musician, band or sportsperson.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a sportsperson or a sports team.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name something you can eat or drink.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an object, tool or piece of equipment.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an animal or a plant.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an animal, a physical object or something edible.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a city, town or village in the Netherlands or Belgium.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a city, town or municipality outside Europe.": {
+      "mode": "Classic",
+      "new": 1600,
+      "aliases": 0,
+      "archive": 1600
+    },
+    "Name something you can eat or drink with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a football club with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 38,
+      "aliases": 0,
+      "archive": 38
+    },
+    "Name a girl’s first name with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 0,
+      "archive": 31
+    },
+    "Name a city, town or village in Belgium with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 1266,
+      "aliases": 0,
+      "archive": 1266
+    },
+    "Name a city, town or village in the Netherlands with the letter O in its name.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name a food whose name is one word.": {
+      "mode": "Classic",
+      "new": 259,
+      "aliases": 0,
+      "archive": 256,
+      "category": 3
+    },
+    "Name a movie with the letter I in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter R.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name a musical artist or band with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an object, tool or piece of equipment whose name is one word.": {
+      "mode": "Classic",
+      "new": 1461,
+      "aliases": 0,
+      "archive": 1382,
+      "category": 79
+    },
+    "Name an English verb containing the letter S.": {
+      "mode": "Classic",
+      "new": 38,
+      "aliases": 0,
+      "archive": 38
+    },
+    "Name an English noun ending in S.": {
+      "mode": "Classic",
+      "new": 65,
+      "aliases": 0,
+      "archive": 65
+    },
+    "Name a city, town or village whose name ends in O.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 44,
+      "aliases": 0,
+      "archive": 44
+    },
+    "Name a first name with the letter J in its name.": {
+      "mode": "Classic",
+      "new": 77,
+      "aliases": 0,
+      "archive": 77
+    },
+    "Name a sports team or club with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 39,
+      "aliases": 0,
+      "archive": 39
+    },
+    "Name an English word containing the letter I.": {
+      "mode": "Classic",
+      "new": 75,
+      "aliases": 0,
+      "archive": 75
+    },
+    "Name a video game with the letter M in its title.": {
+      "mode": "Classic",
+      "new": 2722,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1122
+    },
+    "Name a surname with 6 letters.": {
+      "mode": "Classic",
+      "new": 254,
+      "aliases": 0,
+      "archive": 254
+    },
+    "Name a sportsperson with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name something you can eat or drink whose name is one word.": {
+      "mode": "Classic",
+      "new": 466,
+      "aliases": 0,
+      "archive": 457,
+      "category": 9
+    },
+    "Name a football club with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 67,
+      "aliases": 0,
+      "archive": 67
+    },
+    "Name a girl’s first name with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 0,
+      "archive": 21
+    },
+    "Name a city, town or village in Belgium with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 28,
+      "aliases": 0,
+      "archive": 28
+    },
+    "Name a footballer whose name consists of at least two words.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a city, town or village in the Netherlands with the letter I in its name.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name a food with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a movie with the letter A in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter U.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an object, tool or piece of equipment with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 2568,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 968
+    },
+    "Name an English verb containing the letter F.": {
+      "mode": "Classic",
+      "new": 11,
+      "aliases": 0,
+      "archive": 11
+    },
+    "Name an English noun with 5 letters.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a city, town or village whose name begins with G.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter K in its name.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name an actor or actress whose name consists of at least two words.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a first name with 4 letters.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 0,
+      "archive": 41
+    },
+    "Name a sports team or club with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 0,
+      "archive": 41
+    },
+    "Name an English word containing the letter S.": {
+      "mode": "Classic",
+      "new": 104,
+      "aliases": 0,
+      "archive": 104
+    },
+    "Name a video game with the letter E in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname with the letter G in its name.": {
+      "mode": "Classic",
+      "new": 279,
+      "aliases": 0,
+      "archive": 279
+    },
+    "Name a sportsperson with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name something you can eat or drink with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a football club with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 0,
+      "archive": 41
+    },
+    "Name a girl’s first name with the letter I in its name.": {
+      "mode": "Classic",
+      "new": 27,
+      "aliases": 0,
+      "archive": 27
+    },
+    "Name a city, town or village in the Netherlands with the letter K in its name.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a movie with the letter L in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter G.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name an object, tool or piece of equipment with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 3122,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1522
+    },
+    "Name an English verb beginning with C.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name an English noun containing the letter P.": {
+      "mode": "Classic",
+      "new": 18,
+      "aliases": 0,
+      "archive": 18
+    },
+    "Name a city, town or village whose name is one word.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter N in its name.": {
+      "mode": "Classic",
+      "new": 36,
+      "aliases": 0,
+      "archive": 36
+    },
+    "Name a first name with the letter K in its name.": {
+      "mode": "Classic",
+      "new": 42,
+      "aliases": 0,
+      "archive": 42
+    },
+    "Name a sports team or club with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 67,
+      "aliases": 0,
+      "archive": 67
+    },
+    "Name an English word containing the letter E.": {
+      "mode": "Classic",
+      "new": 125,
+      "aliases": 0,
+      "archive": 125
+    },
+    "Name a video game with the letter A in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname ending in E.": {
+      "mode": "Classic",
+      "new": 113,
+      "aliases": 0,
+      "archive": 113
+    },
+    "Name a sportsperson with the letter O in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a football club whose name consists of at least two words.": {
+      "mode": "Classic",
+      "new": 72,
+      "aliases": 0,
+      "archive": 72
+    },
+    "Name a girl’s first name with the letter N in its name.": {
+      "mode": "Classic",
+      "new": 20,
+      "aliases": 0,
+      "archive": 20
+    },
+    "Name a city, town or village in the Netherlands with the letter D in its name.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name a movie with the letter O in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter D.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an object, tool or piece of equipment with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 2397,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 797
+    },
+    "Name an English verb containing the letter D.": {
+      "mode": "Classic",
+      "new": 67,
+      "aliases": 0,
+      "archive": 67
+    },
+    "Name an English noun containing the letter M.": {
+      "mode": "Classic",
+      "new": 24,
+      "aliases": 0,
+      "archive": 24
+    },
+    "Name a city, town or village whose name ends in T.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name ending in N.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "archive": 16
+    },
+    "Name a first name with 7 letters.": {
+      "mode": "Classic",
+      "new": 41,
+      "aliases": 0,
+      "archive": 41
+    },
+    "Name a sports team or club with the letter S in its name.": {
+      "mode": "Classic",
+      "new": 50,
+      "aliases": 0,
+      "archive": 50
+    },
+    "Name an English word containing the letter B.": {
+      "mode": "Classic",
+      "new": 19,
+      "aliases": 0,
+      "archive": 19
+    },
+    "Name a video game with the letter L in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 953,
+      "aliases": 0,
+      "archive": 953
+    },
+    "Name a sportsperson whose name consists of at least two words.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a football club with the letter N in its name.": {
+      "mode": "Classic",
+      "new": 48,
+      "aliases": 0,
+      "archive": 48
+    },
+    "Name a girl’s first name ending in A.": {
+      "mode": "Classic",
+      "new": 19,
+      "aliases": 0,
+      "archive": 19
+    },
+    "Name a city, town or village in the Netherlands with the letter S in its name.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a movie with the letter T in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter A.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English verb ending in D.": {
+      "mode": "Classic",
+      "new": 60,
+      "aliases": 0,
+      "archive": 60
+    },
+    "Name an English noun containing the letter L.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 0,
+      "archive": 30
+    },
+    "Name a city, town or village with the letter Z in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter H in its name.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name a first name with the letter H in its name.": {
+      "mode": "Classic",
+      "new": 64,
+      "aliases": 0,
+      "archive": 64
+    },
+    "Name a sports team or club with the letter N in its name.": {
+      "mode": "Classic",
+      "new": 48,
+      "aliases": 0,
+      "archive": 48
+    },
+    "Name an English word with 11 letters.": {
+      "mode": "Classic",
+      "new": 15,
+      "aliases": 0,
+      "archive": 15
+    },
+    "Name a video game whose title consists of at least two words.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname ending in A.": {
+      "mode": "Classic",
+      "new": 218,
+      "aliases": 0,
+      "archive": 218
+    },
+    "Name a sportsperson with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a girl’s first name with 7 letters.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a city, town or village in the Netherlands with the letter N in its name.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a movie with the letter E in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter I.": {
+      "mode": "Classic",
+      "new": 5,
+      "aliases": 0,
+      "archive": 5
+    },
+    "Name an English verb containing the letter P.": {
+      "mode": "Classic",
+      "new": 23,
+      "aliases": 0,
+      "archive": 23
+    },
+    "Name an English noun containing the letter Y.": {
+      "mode": "Classic",
+      "new": 5,
+      "aliases": 0,
+      "archive": 5
+    },
+    "Name a city, town or village with the letter W in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name ending in O.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "archive": 16
+    },
+    "Name a first name with the letter C in its name.": {
+      "mode": "Classic",
+      "new": 61,
+      "aliases": 0,
+      "archive": 61
+    },
+    "Name a sports team or club with the letter L in its name.": {
+      "mode": "Classic",
+      "new": 32,
+      "aliases": 0,
+      "archive": 32
+    },
+    "Name an English word containing the letter D.": {
+      "mode": "Classic",
+      "new": 65,
+      "aliases": 0,
+      "archive": 65
+    },
+    "Name a video game with the letter O in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname with the letter T in its name.": {
+      "mode": "Classic",
+      "new": 444,
+      "aliases": 0,
+      "archive": 444
+    },
+    "Name a sportsperson with the letter N in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a girl’s first name with the letter S in its name.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a city, town or village in the Netherlands with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a movie with the letter R in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter E.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name an English verb beginning with R.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "archive": 6
+    },
+    "Name an English noun containing the letter B.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "archive": 16
+    },
+    "Name a city, town or village whose name ends in R.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter O in its name.": {
+      "mode": "Classic",
+      "new": 42,
+      "aliases": 0,
+      "archive": 42
+    },
+    "Name a first name with the letter V in its name.": {
+      "mode": "Classic",
+      "new": 23,
+      "aliases": 0,
+      "archive": 23
+    },
+    "Name a sports team or club with the letter I in its name.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 0,
+      "archive": 31
+    },
+    "Name an English word containing the letter W.": {
+      "mode": "Classic",
+      "new": 15,
+      "aliases": 0,
+      "archive": 15
+    },
+    "Name a video game with the letter R in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname ending in R.": {
+      "mode": "Classic",
+      "new": 104,
+      "aliases": 0,
+      "archive": 104
+    },
+    "Name a sportsperson with the letter I in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a girl’s first name with 8 letters.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "archive": 6
+    },
+    "Name a city, town or village in the Netherlands whose name ends in N.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a movie with the letter S in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective with 8 letters.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English verb with 7 letters.": {
+      "mode": "Classic",
+      "new": 14,
+      "aliases": 0,
+      "archive": 14
+    },
+    "Name an English noun beginning with C.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name a city, town or village whose name ends in E.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 24,
+      "aliases": 0,
+      "archive": 24
+    },
+    "Name a first name with the letter Y in its name.": {
+      "mode": "Classic",
+      "new": 51,
+      "aliases": 0,
+      "archive": 51
+    },
+    "Name a sports team or club with the letter T in its name.": {
+      "mode": "Classic",
+      "new": 27,
+      "aliases": 0,
+      "archive": 27
+    },
+    "Name an English word containing the letter F.": {
+      "mode": "Classic",
+      "new": 23,
+      "aliases": 0,
+      "archive": 23
+    },
+    "Name a video game with the letter T in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname with 10 letters.": {
+      "mode": "Classic",
+      "new": 80,
+      "aliases": 0,
+      "archive": 80
+    },
+    "Name a girl’s first name with the letter G in its name.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name a city, town or village in the Netherlands whose name is one word.": {
+      "mode": "Classic",
+      "new": 691,
+      "aliases": 0,
+      "archive": 673,
+      "category": 18
+    },
+    "Name a movie with the letter H in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter P.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English verb containing the letter G.": {
+      "mode": "Classic",
+      "new": 28,
+      "aliases": 0,
+      "archive": 28
+    },
+    "Name an English noun with 10 letters.": {
+      "mode": "Classic",
+      "new": 10,
+      "aliases": 0,
+      "archive": 10
+    },
+    "Name a city, town or village with the letter C in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with 6 letters.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "archive": 6
+    },
+    "Name a first name with the letter O in its name.": {
+      "mode": "Classic",
+      "new": 174,
+      "aliases": 0,
+      "archive": 174
+    },
+    "Name a sports team or club whose name consists of at least two words.": {
+      "mode": "Classic",
+      "new": 72,
+      "aliases": 0,
+      "archive": 72
+    },
+    "Name an English word containing the letter V.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 0,
+      "archive": 12
+    },
+    "Name a video game with the letter S in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname ending in S.": {
+      "mode": "Classic",
+      "new": 207,
+      "aliases": 0,
+      "archive": 207
+    },
+    "Name a girl’s first name with the letter U in its name.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name a city, town or village in the Netherlands with the letter R in its name.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a movie whose title consists of at least two words.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective containing the letter C.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English verb containing the letter L.": {
+      "mode": "Classic",
+      "new": 28,
+      "aliases": 0,
+      "archive": 28
+    },
+    "Name a city, town or village with the letter Y in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter I in its name.": {
+      "mode": "Classic",
+      "new": 48,
+      "aliases": 0,
+      "archive": 48
+    },
+    "Name a first name with the letter P in its name.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 0,
+      "archive": 21
+    },
+    "Name a sports team or club with the letter O in its name.": {
+      "mode": "Classic",
+      "new": 40,
+      "aliases": 0,
+      "archive": 40
+    },
+    "Name an English word containing the letter K.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name a video game with the letter I in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname with the letter V in its name.": {
+      "mode": "Classic",
+      "new": 250,
+      "aliases": 0,
+      "archive": 250
+    },
+    "Name a girl’s first name with the letter Y in its name.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "archive": 6
+    },
+    "Name a city, town or village in the Netherlands with the letter T in its name.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a movie with the letter N in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name an English adjective ending in E.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name an English verb with 9 letters.": {
+      "mode": "Classic",
+      "new": 17,
+      "aliases": 0,
+      "archive": 17
+    },
+    "Name an English noun containing the letter G.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 0,
+      "archive": 12
+    },
+    "Name a city, town or village with the letter J in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter U in its name.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "archive": 16
+    },
+    "Name a first name with the letter I in its name.": {
+      "mode": "Classic",
+      "new": 230,
+      "aliases": 0,
+      "archive": 230
+    },
+    "Name an English word containing the letter H.": {
+      "mode": "Classic",
+      "new": 26,
+      "aliases": 0,
+      "archive": 26
+    },
+    "Name a video game with the letter N in its title.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a surname with the letter S in its name.": {
+      "mode": "Classic",
+      "new": 539,
+      "aliases": 0,
+      "archive": 539
+    },
+    "Name a girl’s first name with the letter T in its name.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name a city, town or village in the Netherlands with the letter U in its name.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name an English adjective containing the letter O.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English verb containing the letter E.": {
+      "mode": "Classic",
+      "new": 73,
+      "aliases": 0,
+      "archive": 73
+    },
+    "Name an English noun containing the letter T.": {
+      "mode": "Classic",
+      "new": 36,
+      "aliases": 0,
+      "archive": 36
+    },
+    "Name a city, town or village with the letter V in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with 7 letters.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name a first name with the letter T in its name.": {
+      "mode": "Classic",
+      "new": 109,
+      "aliases": 0,
+      "archive": 109
+    },
+    "Name an English word containing the letter T.": {
+      "mode": "Classic",
+      "new": 70,
+      "aliases": 0,
+      "archive": 70
+    },
+    "Name a surname with 5 letters.": {
+      "mode": "Classic",
+      "new": 172,
+      "aliases": 0,
+      "archive": 172
+    },
+    "Name a girl’s first name with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 22,
+      "aliases": 0,
+      "archive": 22
+    },
+    "Name a city, town or village in the Netherlands with the letter E in its name.": {
+      "mode": "Classic",
+      "new": 725,
+      "aliases": 0,
+      "archive": 725
+    },
+    "Name an English adjective containing the letter N.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name an English verb containing the letter O.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 0,
+      "archive": 31
+    },
+    "Name an English noun containing the letter E.": {
+      "mode": "Classic",
+      "new": 64,
+      "aliases": 0,
+      "archive": 64
+    },
+    "Name a city, town or village whose name begins with L.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with 5 letters.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name a first name ending in O.": {
+      "mode": "Classic",
+      "new": 50,
+      "aliases": 0,
+      "archive": 50
+    },
+    "Name an English word containing the letter O.": {
+      "mode": "Classic",
+      "new": 65,
+      "aliases": 0,
+      "archive": 65
+    },
+    "Name a surname with the letter U in its name.": {
+      "mode": "Classic",
+      "new": 438,
+      "aliases": 0,
+      "archive": 438
+    },
+    "Name a girl’s first name with the letter M in its name.": {
+      "mode": "Classic",
+      "new": 18,
+      "aliases": 0,
+      "archive": 18
+    },
+    "Name a city, town or village in the Netherlands with the letter G in its name.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English adjective containing the letter M.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name an English verb containing the letter U.": {
+      "mode": "Classic",
+      "new": 28,
+      "aliases": 0,
+      "archive": 28
+    },
+    "Name an English noun containing the letter A.": {
+      "mode": "Classic",
+      "new": 40,
+      "aliases": 0,
+      "archive": 40
+    },
+    "Name a city, town or village with the letter A in its name.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter L in its name.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 0,
+      "archive": 30
+    },
+    "Name a first name with the letter Z in its name.": {
+      "mode": "Classic",
+      "new": 47,
+      "aliases": 0,
+      "archive": 47
+    },
+    "Name an English word containing the letter L.": {
+      "mode": "Classic",
+      "new": 51,
+      "aliases": 0,
+      "archive": 51
+    },
+    "Name a surname with the letter K in its name.": {
+      "mode": "Classic",
+      "new": 265,
+      "aliases": 0,
+      "archive": 265
+    },
+    "Name a girl’s first name beginning with A.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 4
+    },
+    "Name a city, town or village in the Netherlands with the letter H in its name.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English adjective containing the letter S.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "archive": 9
+    },
+    "Name an English verb containing the letter V.": {
+      "mode": "Classic",
+      "new": 10,
+      "aliases": 0,
+      "archive": 10
+    },
+    "Name an English noun containing the letter C.": {
+      "mode": "Classic",
+      "new": 22,
+      "aliases": 0,
+      "archive": 22
+    },
+    "Name a city, town or village whose name begins with P.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter D in its name.": {
+      "mode": "Classic",
+      "new": 10,
+      "aliases": 0,
+      "archive": 10
+    },
+    "Name a first name with the letter S in its name.": {
+      "mode": "Classic",
+      "new": 91,
+      "aliases": 0,
+      "archive": 91
+    },
+    "Name an English word containing the letter P.": {
+      "mode": "Classic",
+      "new": 37,
+      "aliases": 0,
+      "archive": 37
+    },
+    "Name a surname with the letter B in its name.": {
+      "mode": "Classic",
+      "new": 301,
+      "aliases": 0,
+      "archive": 301
+    },
+    "Name a girl’s first name ending in E.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name an English adjective containing the letter T.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 7
+    },
+    "Name an English verb beginning with D.": {
+      "mode": "Classic",
+      "new": 10,
+      "aliases": 0,
+      "archive": 10
+    },
+    "Name an English noun containing the letter H.": {
+      "mode": "Classic",
+      "new": 15,
+      "aliases": 0,
+      "archive": 15
+    },
+    "Name a city, town or village whose name ends in Y.": {
+      "mode": "Classic",
+      "new": 3200,
+      "aliases": 0,
+      "archive": 1600,
+      "category": 1600
+    },
+    "Name a boy’s first name with the letter B in its name.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "archive": 16
+    },
+    "Name a first name with the letter M in its name.": {
+      "mode": "Classic",
+      "new": 113,
+      "aliases": 0,
+      "archive": 113
+    },
+    "Name an English word containing the letter N.": {
+      "mode": "Classic",
+      "new": 74,
+      "aliases": 0,
+      "archive": 74
+    },
+    "Name a surname ending in T.": {
+      "mode": "Classic",
+      "new": 84,
+      "aliases": 0,
+      "archive": 84
+    },
+    "Name a girl’s first name with 5 letters.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name an English adjective containing the letter L.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a fictional character from a movie, TV series, book or video game.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name a plant.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 8
+    },
+    "Name a man-made object.": {
+      "mode": "Classic",
+      "new": 658,
+      "aliases": 0,
+      "archive": 658
+    },
+    "Name a movie whose title begins with A.": {
+      "mode": "Classic",
+      "new": 14,
+      "aliases": 0,
+      "category": 14
+    },
+    "Name a movie whose title begins with B.": {
+      "mode": "Classic",
+      "new": 14,
+      "aliases": 0,
+      "category": 14
+    },
+    "Name a movie whose title begins with C.": {
+      "mode": "Classic",
+      "new": 13,
+      "aliases": 0,
+      "category": 13
+    },
+    "Name a movie whose title begins with M.": {
+      "mode": "Classic",
+      "new": 33,
+      "aliases": 0,
+      "category": 33
+    },
+    "Name a movie whose title begins with S.": {
+      "mode": "Classic",
+      "new": 18,
+      "aliases": 0,
+      "category": 18
+    },
+    "Name a movie whose title begins with T.": {
+      "mode": "Classic",
+      "new": 24,
+      "aliases": 0,
+      "category": 24
+    },
+    "Name a song whose title begins with A.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 0,
+      "category": 9
+    },
+    "Name a song whose title begins with B.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "category": 6
+    },
+    "Name a song whose title begins with C.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "category": 4
+    },
+    "Name a song whose title begins with S.": {
+      "mode": "Classic",
+      "new": 20,
+      "aliases": 0,
+      "category": 20
+    },
+    "Name a song whose title begins with T.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "category": 16
+    },
+    "Name a video game whose title begins with A.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "archive": 2,
+      "category": 2
+    },
+    "Name a video game whose title begins with B.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "archive": 2
+    },
+    "Name a video game whose title begins with M.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "archive": 4,
+      "category": 3
+    },
+    "Name a video game whose title begins with S.": {
+      "mode": "Classic",
+      "new": 8,
+      "aliases": 0,
+      "archive": 5,
+      "category": 3
+    },
+    "Name a video game whose title begins with T.": {
+      "mode": "Classic",
+      "new": 16,
+      "aliases": 0,
+      "archive": 6,
+      "category": 10
+    },
+    "Name a board game whose title begins with C.": {
+      "mode": "Classic",
+      "new": 15,
+      "aliases": 0,
+      "category": 15
+    },
+    "Name a board game whose title begins with S.": {
+      "mode": "Classic",
+      "new": 22,
+      "aliases": 0,
+      "category": 22
+    },
+    "Name a board game whose title begins with T.": {
+      "mode": "Classic",
+      "new": 44,
+      "aliases": 0,
+      "category": 44
+    },
+    "Name a musical artist or band whose name begins with A.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "category": 4
+    },
+    "Name a musical artist or band whose name begins with B.": {
+      "mode": "Classic",
+      "new": 7,
+      "aliases": 0,
+      "category": 7
+    },
+    "Name a musical artist or band whose name begins with M.": {
+      "mode": "Classic",
+      "new": 4,
+      "aliases": 0,
+      "category": 4
+    },
+    "Name a musical artist or band whose name begins with S.": {
+      "mode": "Classic",
+      "new": 10,
+      "aliases": 0,
+      "category": 10
+    },
+    "Name a book whose title begins with A.": {
+      "mode": "Classic",
+      "new": 2,
+      "aliases": 0,
+      "category": 2
+    },
+    "Name a book whose title begins with S.": {
+      "mode": "Classic",
+      "new": 6,
+      "aliases": 0,
+      "category": 6
+    },
+    "Name a book whose title begins with T.": {
+      "mode": "Classic",
+      "new": 11,
+      "aliases": 0,
+      "category": 11
+    },
+    "Name a city, town or village in Norway.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name something you find in a bike shop.": {
+      "mode": "Classic",
+      "new": 89,
+      "aliases": 81,
+      "curated": 46,
+      "archive": 43
+    },
+    "Name something you can find in a museum.": {
+      "mode": "Classic",
+      "new": 32,
+      "aliases": 30,
+      "curated": 32
+    },
+    "Name something you can find in an office.": {
+      "mode": "Classic",
+      "new": 84,
+      "aliases": 73,
+      "curated": 47,
+      "archive": 37
+    },
+    "Name a piece of safety equipment.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 32,
+      "curated": 31
+    },
+    "Name something you can buy at a bakery.": {
+      "mode": "Classic",
+      "new": 125,
+      "aliases": 76,
+      "curated": 53,
+      "archive": 44,
+      "category": 28
+    },
+    "Name something you can find in a laundry room.": {
+      "mode": "Classic",
+      "new": 47,
+      "aliases": 50,
+      "curated": 34,
+      "archive": 13
+    },
+    "Name something you can find in a post office.": {
+      "mode": "Classic",
+      "new": 29,
+      "aliases": 23,
+      "curated": 29
+    },
+    "Name something you can find at a hairdresser.": {
+      "mode": "Classic",
+      "new": 68,
+      "aliases": 57,
+      "curated": 40,
+      "archive": 28
+    },
+    "Name something you can see at a funfair.": {
+      "mode": "Classic",
+      "new": 26,
+      "aliases": 25,
+      "curated": 26
+    },
+    "Name something you can find in a music shop.": {
+      "mode": "Classic",
+      "new": 40,
+      "aliases": 35,
+      "curated": 40
+    },
+    "Name something you can find in an art supply shop.": {
+      "mode": "Classic",
+      "new": 82,
+      "aliases": 79,
+      "curated": 44,
+      "archive": 38
+    },
+    "Name something you use when wrapping a gift.": {
+      "mode": "Classic",
+      "new": 32,
+      "aliases": 30,
+      "curated": 32
+    },
+    "Name a topping for oatmeal.": {
+      "mode": "Classic",
+      "new": 71,
+      "aliases": 67,
+      "curated": 42,
+      "archive": 29
+    },
+    "Name a filling for a dumpling.": {
+      "mode": "Classic",
+      "new": 44,
+      "aliases": 40,
+      "curated": 44
+    },
+    "Name a food you can grill.": {
+      "mode": "Classic",
+      "new": 67,
+      "aliases": 51,
+      "archive": 67
+    },
+    "Name something you can see on a building site.": {
+      "mode": "Classic",
+      "new": 67,
+      "aliases": 0,
+      "category": 67
+    },
+    "Name something you can find in a shoe shop.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 28,
+      "curated": 30
+    },
+    "Name a thing you can fold.": {
+      "mode": "Classic",
+      "new": 43,
+      "aliases": 35,
+      "curated": 43
+    },
+    "Name a type of boat or ship.": {
+      "mode": "Classic",
+      "new": 3,
+      "aliases": 0,
+      "category": 3
+    },
+    "Name a piece of sports equipment.": {
+      "mode": "Classic",
+      "new": 99,
+      "aliases": 87,
+      "archive": 99
+    },
+    "Name a type of toy.": {
+      "mode": "Classic",
+      "new": 103,
+      "aliases": 88,
+      "archive": 103
+    },
+    "Name something you find at a bus stop.": {
+      "mode": "Classic",
+      "new": 20,
+      "aliases": 19,
+      "curated": 20
+    },
+    "Name something you find in a bakery window.": {
+      "mode": "Classic",
+      "new": 31,
+      "aliases": 18,
+      "curated": 31
+    },
+    "Name something you find at a car wash.": {
+      "mode": "Classic",
+      "new": 30,
+      "aliases": 28,
+      "curated": 30
+    },
+    "Name something you find in an aquarium shop.": {
+      "mode": "Classic",
+      "new": 34,
+      "aliases": 29,
+      "curated": 34
+    },
+    "Name something you find in a pottery studio.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 23,
+      "curated": 21
+    },
+    "Name something you pack for a picnic.": {
+      "mode": "Classic",
+      "new": 9,
+      "aliases": 10,
+      "archive": 9
+    },
+    "Name something you find at a dance class.": {
+      "mode": "Classic",
+      "new": 20,
+      "aliases": 17,
+      "curated": 20
+    },
+    "Name something you find in a woodworking workshop.": {
+      "mode": "Classic",
+      "new": 39,
+      "aliases": 40,
+      "curated": 39
+    },
+    "Name something you find at a flower shop.": {
+      "mode": "Classic",
+      "new": 39,
+      "aliases": 35,
+      "curated": 39
+    },
+    "Name something you can find on a building site.": {
+      "mode": "Classic",
+      "new": 34,
+      "aliases": 30,
+      "curated": 34
+    },
+    "Name something you find on an ice rink.": {
+      "mode": "Classic",
+      "new": 21,
+      "aliases": 18,
+      "curated": 21
+    },
+    "Name something you find in a theatre backstage.": {
+      "mode": "Classic",
+      "new": 28,
+      "aliases": 21,
+      "curated": 28
+    },
+    "Name something you find at a skating park.": {
+      "mode": "Classic",
+      "new": 12,
+      "aliases": 11,
+      "curated": 12
+    },
+    "Name something that can be knitted.": {
+      "mode": "Classic",
+      "new": 34,
+      "aliases": 29,
+      "curated": 34
+    },
+    "Name something you can find in a train carriage.": {
+      "mode": "Classic",
+      "new": 32,
+      "aliases": 27,
+      "curated": 32
+    },
+    "Name a city, town or village in Russia.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a city, town or village in Vietnam.": {
+      "mode": "Classic",
+      "new": 1,
+      "aliases": 0,
+      "archive": 1
+    },
+    "Name a Gem Grab map, past or present.": {
+      "mode": "Brawl Stars",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a Brawl Ball map, past or present.": {
+      "mode": "Brawl Stars",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a Heist map, past or present.": {
+      "mode": "Brawl Stars",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a Knockout map, past or present.": {
+      "mode": "Brawl Stars",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a Hot Zone map, past or present.": {
+      "mode": "Brawl Stars",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a current or historical Brawl Stars game mode.": {
+      "mode": "Brawl Stars",
+      "new": 3,
+      "aliases": 0,
+      "archive": 3
+    },
+    "Name a Brawl Stars mode you enjoy playing.": {
+      "mode": "Brawl Stars",
+      "new": 46,
+      "aliases": 0,
+      "roster": 46
+    },
+    "Name a Brawl Stars mode you wish appeared more often.": {
+      "mode": "Brawl Stars",
+      "new": 46,
+      "aliases": 0,
+      "roster": 46
+    },
+    "Name a Brawl Stars mode you find challenging.": {
+      "mode": "Brawl Stars",
+      "new": 46,
+      "aliases": 0,
+      "roster": 46
+    },
+    "Name a Brawl Stars map, including past maps.": {
+      "mode": "Brawl Stars",
+      "new": 18,
+      "aliases": 0,
+      "archive": 18
+    },
+    "Name a card with Giant in its English name.": {
+      "mode": "Clash Royale",
+      "new": 1,
+      "aliases": 0,
+      "roster": 1
+    },
+    "Name a card with Spirit in its English name.": {
+      "mode": "Clash Royale",
+      "new": 1,
+      "aliases": 0,
+      "roster": 1
+    },
+    "Name a Clash Royale card with the letter A in its English name.": {
+      "mode": "Clash Royale",
+      "new": 1,
+      "aliases": 0,
+      "roster": 1
+    },
+    "Name a Clash Royale card with the letter R in its English name.": {
+      "mode": "Clash Royale",
+      "new": 1,
+      "aliases": 0,
+      "roster": 1
+    },
+    "Name a Clash Royale card with the letter S in its English name.": {
+      "mode": "Clash Royale",
+      "new": 1,
+      "aliases": 0,
+      "roster": 1
+    },
+    "Name a Clash Royale card with exactly 6 letters in its English name.": {
+      "mode": "Clash Royale",
+      "new": 1,
+      "aliases": 0,
+      "roster": 1
+    },
+    "Name a Clash Royale card whose English name contains a double letter.": {
+      "mode": "Clash Royale",
+      "new": 2,
+      "aliases": 0,
+      "roster": 2
+    }
+  },
+  "totals": {
+    "archive": 130785,
+    "category": 103515,
+    "aliases": 3226,
+    "curated": 1854,
+    "roster": 146
+  },
+  "questions": 471,
+  "examples": {
+    "Name an animal.": [
+      "african clawed frog",
+      "alaska fur seal",
+      "american green toad",
+      "american toad",
+      "atlantic bottlenose dolphin"
+    ],
+    "Name a food.": [
+      "aardbei-rabarber",
+      "abrikoos",
+      "Acras",
+      "Agiorgitiko",
+      "Aglianico"
+    ],
+    "Name a city.": [
+      "Aabenraa",
+      "Aajaltoûn",
+      "Aalen",
+      "Aalsmeer",
+      "Aalst"
+    ],
+    "Name a video game.": [
+      "Age of Empires II Definitive Edition",
+      "Albion Online",
+      "Back 4 Blood",
+      "Brawlhalla",
+      "Call of Duty Modern Warfare III"
+    ],
+    "Name a sport.": [
+      "korfbal",
+      "kaatsen",
+      "trefbal",
+      "kanopolo",
+      "goalball"
+    ],
+    "Name a mammal.": [
+      "alaska fur seal",
+      "atlantic bottlenose dolphin",
+      "atlantic walrus",
+      "australian sea lion",
+      "barbary ape"
+    ],
+    "Name a tool used for building or repairs.": [
+      "adjustable spanner",
+      "allen key",
+      "bitset",
+      "bolt cutters",
+      "bolts"
+    ],
+    "Name something you can find in a kitchen.": [
+      "meat thermometer",
+      "pot holder",
+      "cutlery tray",
+      "zester",
+      "egg timer"
+    ],
+    "Name a type of pizza topping.": [
+      "roasted red pepper",
+      "caramelized onions",
+      "pickled jalapenos",
+      "pecorino",
+      "gruyere"
+    ],
+    "Name a type of reptile.": [
+      "adder",
+      "blacksnake",
+      "coachwhip",
+      "dragon",
+      "gopher snake"
+    ],
+    "Name a type of insect.": [
+      "blue"
+    ],
+    "Name a type of ice cream flavor.": [
+      "butterscotch",
+      "gooseberry",
+      "redcurrant",
+      "cranberry",
+      "mulberry"
+    ],
+    "Name a type of school subject.": [
+      "arithmetic",
+      "algebra",
+      "geometry",
+      "calculus",
+      "earth science"
+    ],
+    "Name a type of garden tool.": [
+      "border spade",
+      "digging fork",
+      "hand fork",
+      "transplanting trowel",
+      "Dutch hoe"
+    ],
+    "Name a type of power tool.": [
+      "cordless drill",
+      "hammer drill",
+      "rotary hammer",
+      "impact wrench",
+      "electric screwdriver"
+    ],
+    "Name a type of room in a house.": [
+      "entrance hall",
+      "foyer",
+      "vestibule",
+      "mudroom",
+      "cloakroom"
+    ],
+    "Name a type of cleaning tool.": [
+      "flat mop",
+      "string mop",
+      "spray mop",
+      "dust mop",
+      "microfiber mop"
+    ],
+    "Name a type of personal hygiene product.": [
+      "fluoride toothpaste",
+      "sensitive toothpaste",
+      "electric toothbrush",
+      "floss pick",
+      "tongue scraper"
+    ],
+    "Name a type of cooking method.": [
+      "parboiling",
+      "slow cooking",
+      "sous vide cooking",
+      "barbecuing",
+      "pan frying"
+    ],
+    "Name a type of egg dish.": [
+      "soft boiled egg",
+      "hard boiled egg",
+      "sunny side up egg",
+      "over easy egg",
+      "baked egg"
+    ],
+    "Name a type of nonalcoholic drink.": [
+      "Apple juices",
+      "Apple juices from concentrate",
+      "Apricot and orange juices",
+      "Apricot juices from concentrate",
+      "Blood orange juices"
+    ],
+    "Name a type of coffee drink.": [
+      "espresso lungo",
+      "double espresso",
+      "triple espresso",
+      "caramel macchiato",
+      "dry cappuccino"
+    ],
+    "Name a type of sauce.": [
+      "aglio e olio",
+      "alla norma",
+      "amatriciana",
+      "arrabbiata",
+      "bolognese"
+    ],
+    "Name a type of candy.": [
+      "fruit pastilles",
+      "sour belts",
+      "sour worms",
+      "chocolate truffles",
+      "pralines"
+    ],
+    "Name a type of pasta sauce.": [
+      "marinara sauce",
+      "tomato basil sauce",
+      "arrabbiata sauce",
+      "puttanesca sauce",
+      "amatriciana sauce"
+    ],
+    "Name a type of fruit juice.": [
+      "cloudy apple juice",
+      "blood orange juice",
+      "mandarin juice",
+      "tangerine juice",
+      "pink grapefruit juice"
+    ],
+    "Name a type of sandwich spread.": [
+      "crunchy peanut butter",
+      "almond butter",
+      "cashew butter",
+      "hazelnut butter",
+      "pistachio spread"
+    ],
+    "Name a type of jam or preserve flavor.": [
+      "blackcurrant jam",
+      "redcurrant jam",
+      "blueberry jam",
+      "raspberry jam",
+      "blackberry jam"
+    ],
+    "Name a fast food chain.": [
+      "Qdoba",
+      "Moe's Southwest Grill",
+      "Chipotle",
+      "Baja Fresh",
+      "Pei Wei"
+    ],
+    "Name something in a bathroom.": [
+      "toilet roll holder",
+      "bath thermometer",
+      "shampoo bar"
+    ],
+    "Name something in a bedroom.": [
+      "clothes hamper",
+      "eye mask",
+      "reading light",
+      "bed slats",
+      "laundry bag"
+    ],
+    "Name something you take to school.": [
+      "geometry compass",
+      "set square",
+      "lead refills",
+      "USB flash drive",
+      "homework planner"
+    ],
+    "Name a social media platform.": [
+      "Vero",
+      "Minds",
+      "Gab",
+      "Truth Social",
+      "Diaspora"
+    ],
+    "Name something you see at a beach.": [
+      "swimming fins",
+      "beach wheelchair",
+      "beach cart"
+    ],
+    "Name a chocolate bar brand.": [
+      "Milky Way",
+      "Aero",
+      "Cadbury Dairy Milk",
+      "Galaxy",
+      "Reese's"
+    ],
+    "Name a soft drink brand.": [
+      "Sunkist",
+      "Tango",
+      "Ribena",
+      "Canada Dry",
+      "A&W Root Beer"
+    ],
+    "Name a multiplayer video game.": [
+      "Call of Duty Warzone",
+      "Call of Duty Black Ops II",
+      "Call of Duty Modern Warfare III",
+      "Rainbow Six Siege",
+      "Battlefield 4"
+    ],
+    "Name something you find in a supermarket.": [
+      "30-40% blended fat with vegetable and animal origins",
+      "30-40% fat lightly salted vegetable fat",
+      "30-40% fat unsalted vegetable fat",
+      "30-40% fat unsalted vegetable fat high in omega 3",
+      "30-40% fat unsalted vegetable fat with plant sterols esters"
+    ],
+    "Name something you can put on a pancake.": [
+      "golden syrup",
+      "agave syrup",
+      "molasses",
+      "white chocolate",
+      "dark chocolate"
+    ],
+    "Name something you find in a living room.": [
+      "loveseat",
+      "bookcase",
+      "display cabinet",
+      "sideboard",
+      "shelving unit"
+    ],
+    "Name an animal that lives in water.": [
+      "bottom-feeder",
+      "sea bass",
+      "parr",
+      "whitebait",
+      "brit"
+    ],
+    "Name a football club from the Netherlands.": [
+      "FC Den Bosch",
+      "Fortuna Sittard",
+      "SC Cambuur",
+      "Vitesse",
+      "Noordwijk"
+    ],
+    "Name a common sandwich filling.": [
+      "chicken salad",
+      "tuna salad",
+      "crab salad",
+      "shrimp salad",
+      "ham salad"
+    ],
+    "Name something you see at a birthday party.": [
+      "birthday banner",
+      "helium balloons",
+      "party horns",
+      "paper crowns",
+      "birthday candles"
+    ],
+    "Name a shoe brand.": [
+      "Topo Athletic",
+      "Inov-8",
+      "Hanwag",
+      "Vasque",
+      "Ara"
+    ],
+    "Name a character from Mario games.": [
+      "Dixie Kong",
+      "Cranky Kong",
+      "Funky Kong",
+      "Boo",
+      "Dry Bones"
+    ],
+    "Name a topping for fries.": [
+      "garlic mayonnaise",
+      "chili mayonnaise",
+      "sriracha mayonnaise",
+      "wasabi mayonnaise",
+      "lemon mayonnaise"
+    ],
+    "Name a type of shop.": [
+      "phone shop",
+      "perfume shop",
+      "sports shop",
+      "game store",
+      "optician"
+    ],
+    "Name a type of snack.": [
+      "aniseed balls",
+      "barley-sugar",
+      "bonbon",
+      "brandyball",
+      "butterscotch"
+    ],
+    "Name a type of pet accessory.": [
+      "pet collar",
+      "dog harness",
+      "cat harness",
+      "retractable leash",
+      "training leash"
+    ],
+    "Name a chip brand.": [
+      "Kettle Brand",
+      "McCoy's",
+      "KP Snacks",
+      "Pom-Bear",
+      "Chio"
+    ],
+    "Name a clothing brand.": [
+      "Carhartt WIP",
+      "Ben Davis",
+      "Stan Ray",
+      "The North Face",
+      "Mountain Equipment"
+    ],
+    "Name a supermarket chain.": [
+      "MCD",
+      "Jan Linders",
+      "Ekoplaza",
+      "Odin",
+      "Amazing Oriental"
+    ],
+    "Name something you find in a classroom.": [
+      "projector screen",
+      "class register",
+      "attendance list",
+      "periodic table",
+      "bookcase"
+    ],
+    "Name something you can put in a salad.": [
+      "butter lettuce",
+      "frisée",
+      "kale",
+      "red cabbage",
+      "white cabbage"
+    ],
+    "Name something you find in a garage.": [
+      "jack stand",
+      "breaker bar",
+      "drain pan",
+      "jumper cables",
+      "tyre pressure gauge"
+    ],
+    "Name a character from SpongeBob SquarePants.": [
+      "SpongeBob SquarePants",
+      "Squidward Tentacles",
+      "Sheldon J. Plankton",
+      "Karen Plankton",
+      "Gary the Snail"
+    ],
+    "Name something you can find on a desk.": [
+      "laptop stand",
+      "cable organizer",
+      "paperweight",
+      "document holder",
+      "rubber bands"
+    ],
+    "Name something you find in a fridge.": [
+      "quark",
+      "rice pudding",
+      "fish roe",
+      "tzatziki",
+      "pickled onions"
+    ],
+    "Name something you find in a freezer.": [
+      "fish fingers",
+      "frozen prawns",
+      "frozen mussels",
+      "frozen bread rolls",
+      "frozen kale"
+    ],
+    "Name something you wear in winter.": [
+      "thermal socks",
+      "long johns",
+      "puffer coat",
+      "duffle coat",
+      "trench coat"
+    ],
+    "Name something you take to a swimming pool.": [
+      "waterproof phone pouch",
+      "inflatable watermelon",
+      "inflatable avocado",
+      "inflatable donut",
+      "inflatable octopus"
+    ],
+    "Name something you find on a farm.": [
+      "tractor tire",
+      "hay bale",
+      "straw bale",
+      "silage bale",
+      "milking robot"
+    ],
+    "Name something you find at a football stadium.": [
+      "center circle",
+      "goal net",
+      "goalpost",
+      "crossbar",
+      "floodlight"
+    ],
+    "Name something you find in a gym.": [
+      "recumbent bike",
+      "bench press",
+      "flat bench",
+      "incline bench",
+      "decline bench"
+    ],
+    "Name something you find in a pencil case.": [
+      "graphite pencil",
+      "charcoal pencil",
+      "calligraphy pen",
+      "correction pen",
+      "pen refill"
+    ],
+    "Name something you find in a toolbox.": [
+      "adjustable spanner",
+      "crimping pliers",
+      "circlip pliers",
+      "centre punch",
+      "cold chisel"
+    ],
+    "Name something you find in a garden.": [
+      "raised garden bed",
+      "cloche",
+      "garden trellis",
+      "garden sprayer",
+      "leaf rake"
+    ],
+    "Name something you can put in a smoothie.": [
+      "persimmon",
+      "blackcurrant",
+      "redcurrant",
+      "gooseberry",
+      "cranberry"
+    ],
+    "Name something you can put in a burger.": [
+      "grilled pineapple",
+      "pickled jalapenos",
+      "crispy onions",
+      "smoked cheese",
+      "chutney"
+    ],
+    "Name something you can put in a taco.": [
+      "shredded beef",
+      "carne asada",
+      "al pastor",
+      "chorizo",
+      "grilled chicken"
+    ],
+    "Name a fruit that can be red.": [
+      "red apple",
+      "Red Delicious apple",
+      "Gala apple",
+      "Fuji apple",
+      "Pink Lady apple"
+    ],
+    "Name a Nintendo video game series.": [
+      "Paper Mario",
+      "Mario & Luigi",
+      "Mario Golf",
+      "Mario Tennis",
+      "Mario Strikers"
+    ],
+    "Name a type of shop you might find in a shopping mall.": [
+      "clothing shop",
+      "department store",
+      "grocery store",
+      "fishmonger",
+      "cheese shop"
+    ],
+    "Name something that needs batteries.": [
+      "TV remote",
+      "wireless mouse",
+      "wireless keyboard",
+      "wall clock",
+      "alarm clock"
+    ],
+    "Name something you can recycle.": [
+      "cardboard box",
+      "paper bag",
+      "magazine",
+      "office paper",
+      "envelope"
+    ],
+    "Name something you might give as a birthday present.": [
+      "card game",
+      "jigsaw puzzle",
+      "birthday card",
+      "comic book",
+      "coloring book"
+    ],
+    "Name something you can do at the beach.": [
+      "build a sandcastle",
+      "dig a hole",
+      "make sand sculptures",
+      "collect seashells",
+      "fly a kite"
+    ],
+    "Name something you can draw with.": [
+      "graphite pencil",
+      "mechanical pencil",
+      "charcoal pencil",
+      "charcoal stick",
+      "watercolor pencil"
+    ],
+    "Name something you can find at an airport.": [
+      "airport terminal",
+      "self-service kiosk",
+      "bag drop",
+      "security checkpoint",
+      "baggage scanner"
+    ],
+    "Name something you can find in a car.": [
+      "car key",
+      "key fob",
+      "owner's manual",
+      "insurance documents",
+      "parking ticket"
+    ],
+    "Name something you can find in a backpack.": [
+      "packing cube",
+      "portable charger",
+      "charging cable",
+      "travel adapter",
+      "thermos flask"
+    ],
+    "Name a football club.": [
+      "Achilles '29",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen"
+    ],
+    "Name a theme park.": [
+      "Drievliet",
+      "Julianatoren",
+      "Plaswijckpark",
+      "BillyBird Park Hemelrijk",
+      "Sprookjeswonderland"
+    ],
+    "Name a first name.": [
+      "Abde",
+      "Abdenego",
+      "Aday",
+      "Adu",
+      "Ager"
+    ],
+    "Name a boy’s first name.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Ancizar",
+      "Arbey"
+    ],
+    "Name a girl’s first name.": [
+      "Alcira",
+      "Alma Jazmin",
+      "Alma Mia",
+      "Alma Valentina",
+      "Carmenza"
+    ],
+    "Name a surname.": [
+      "Aafjes",
+      "Abajas",
+      "Abbel",
+      "Abeledo",
+      "Aberkane"
+    ],
+    "Name a first name beginning with A.": [
+      "Abde",
+      "Abdenego",
+      "Aday",
+      "Adu",
+      "Ager"
+    ],
+    "Name a first name beginning with C.": [
+      "Campo",
+      "Carmenza",
+      "Cassiano",
+      "Cebio",
+      "Cenk"
+    ],
+    "Name a first name beginning with E.": [
+      "Eba Bekir",
+      "Edilma",
+      "Efkan",
+      "Egoitz",
+      "Ekain"
+    ],
+    "Name a first name beginning with M.": [
+      "Maduka",
+      "Makarena",
+      "Mamor",
+      "Manel",
+      "Manfredas"
+    ],
+    "Name a first name beginning with S.": [
+      "Sahverdi",
+      "Salva",
+      "Sanoussy",
+      "Santiago Benjamin",
+      "Santiago Nicolas"
+    ],
+    "Name a surname beginning with B.": [
+      "Babadi",
+      "Babamoglu",
+      "Bacuna",
+      "Bajcetic",
+      "Bajselmani"
+    ],
+    "Name a surname beginning with C.": [
+      "Cabanes",
+      "Calatrava",
+      "Calavera",
+      "Calçada",
+      "Callejón"
+    ],
+    "Name a surname beginning with D.": [
+      "Daal",
+      "Dacosta González",
+      "Dadie",
+      "Daemen",
+      "Dahlhaus"
+    ],
+    "Name a surname beginning with H.": [
+      "Haakmat",
+      "Haddachi",
+      "Hadouir",
+      "Hagedoorn",
+      "Hagenauw"
+    ],
+    "Name a surname beginning with L.": [
+      "Labaka",
+      "Labyad",
+      "Lachkar",
+      "Ladan",
+      "Lafita"
+    ],
+    "Name a surname beginning with M.": [
+      "Maachi",
+      "Maatsen",
+      "Macazaga",
+      "Mac-Intosch",
+      "Magunagoitia"
+    ],
+    "Name a surname beginning with P.": [
+      "Pabai",
+      "Padt",
+      "Palancar",
+      "Palazón",
+      "Pallardó"
+    ],
+    "Name a surname beginning with R.": [
+      "Raatsie",
+      "Raca",
+      "Rafita",
+      "Rahajaän",
+      "Raihani"
+    ],
+    "Name a surname beginning with S.": [
+      "Saathof",
+      "Saballs",
+      "Saborit",
+      "Saddiki",
+      "Saibari"
+    ],
+    "Name a first name ending in A.": [
+      "Alcira",
+      "Aljoscha",
+      "Alma Mia",
+      "Alma Valentina",
+      "Almugera"
+    ],
+    "Name a first name ending in E.": [
+      "Abde",
+      "Aridane",
+      "Armiche",
+      "Ayoube",
+      "Ayoze"
+    ],
+    "Name a first name ending in N.": [
+      "Aihen",
+      "Albian",
+      "Alfon",
+      "Aliosman",
+      "Alma Jazmin"
+    ],
+    "Name a first name ending in R.": [
+      "Ager",
+      "Ancizar",
+      "Behar",
+      "Besar",
+      "Eba Bekir"
+    ],
+    "Name a first name ending in S.": [
+      "Barış",
+      "Charalampos",
+      "Dzenis",
+      "Eniss",
+      "Estanis"
+    ],
+    "Name a girl’s name ending in A.": [
+      "Alcira",
+      "Alma Mia",
+      "Alma Valentina",
+      "Carmenza",
+      "Colomba"
+    ],
+    "Name a girl’s name ending in E.": [
+      "Thiare"
+    ],
+    "Name a city, town or village.": [
+      "100. Yıl",
+      "1.0 de Maio",
+      "15 de Septiembre",
+      "18 de Diciembre",
+      "20 de Enero"
+    ],
+    "Name a city, town or village in Europe.": [
+      "2 Mai",
+      "Aalderink",
+      "Aareavaara",
+      "Aasleagh",
+      "Aawangen"
+    ],
+    "Name a city, town or village in the Netherlands.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Van Starkenborgh",
+      "Zuiderburen"
+    ],
+    "Name a city, town or village in Italy.": [
+      "Chiassa-Tregozzano",
+      "Paradiso degli Aranci",
+      "Spinaceto"
+    ],
+    "Name an English word.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "affianced"
+    ],
+    "Name an English noun.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "aggregations"
+    ],
+    "Name an English verb.": [
+      "actuated",
+      "affianced",
+      "assented",
+      "availing",
+      "averred"
+    ],
+    "Name an English adjective.": [
+      "astir",
+      "betrothal",
+      "commonest",
+      "crudest",
+      "def"
+    ],
+    "Name an English adverb.": [
+      "cogently",
+      "infinitesimally",
+      "soldierly",
+      "whereof"
+    ],
+    "Name an English word beginning with A.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "affianced"
+    ],
+    "Name an English word beginning with B.": [
+      "birches",
+      "blasphemies",
+      "blebs",
+      "bleeders",
+      "boyars"
+    ],
+    "Name an English word beginning with C.": [
+      "cavalrymen",
+      "cawing",
+      "chaffing",
+      "chattered",
+      "chirped"
+    ],
+    "Name an English word beginning with D.": [
+      "def",
+      "devotions",
+      "didn",
+      "disbelieved",
+      "disinfected"
+    ],
+    "Name an English word beginning with E.": [
+      "ejaculated",
+      "elapses",
+      "employe",
+      "entreated",
+      "epaulets"
+    ],
+    "Name an English word beginning with F.": [
+      "fetes",
+      "flicked",
+      "flogged",
+      "fo",
+      "foci"
+    ],
+    "Name an English word beginning with G.": [
+      "gaiters",
+      "gaped"
+    ],
+    "Name an English word beginning with H.": [
+      "handsomer",
+      "hummed"
+    ],
+    "Name an English word beginning with I.": [
+      "incendiaries",
+      "incongruities",
+      "indorsed",
+      "infinitesimally",
+      "inflammations"
+    ],
+    "Name an English word beginning with L.": [
+      "lances",
+      "liquefies",
+      "lisping",
+      "lounged"
+    ],
+    "Name an English word beginning with M.": [
+      "merriest",
+      "milliamperes",
+      "molars",
+      "monosyllables",
+      "muskets"
+    ],
+    "Name an English word beginning with P.": [
+      "partakes",
+      "peals",
+      "perishes",
+      "personages",
+      "perspired"
+    ],
+    "Name an English word beginning with R.": [
+      "raptures",
+      "rejoices",
+      "remonstrated",
+      "reoccupation",
+      "reposed"
+    ],
+    "Name an English word beginning with S.": [
+      "salicylates",
+      "salicylic",
+      "sheaths",
+      "signboards",
+      "sinews"
+    ],
+    "Name an English word beginning with T.": [
+      "theatricals",
+      "throbbed",
+      "thrombi",
+      "thrones",
+      "thunderclaps"
+    ],
+    "Name an English word beginning with W.": [
+      "waked",
+      "welled",
+      "wharves",
+      "whereof",
+      "whined"
+    ],
+    "Name an English word ending in D.": [
+      "affianced",
+      "assented",
+      "averred",
+      "chattered",
+      "chirped"
+    ],
+    "Name an English word ending in E.": [
+      "employe",
+      "princesse"
+    ],
+    "Name an English word ending in G.": [
+      "availing",
+      "cawing",
+      "chaffing",
+      "clasping",
+      "dismounting"
+    ],
+    "Name an English word ending in N.": [
+      "cavalrymen",
+      "coachmen",
+      "committeemen",
+      "didn",
+      "freedmen"
+    ],
+    "Name an English word ending in R.": [
+      "astir",
+      "handsomer",
+      "slighter",
+      "wielder"
+    ],
+    "Name an English word ending in S.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "aggregations"
+    ],
+    "Name an English word ending in T.": [
+      "commonest",
+      "crudest",
+      "dont",
+      "merriest",
+      "profoundest"
+    ],
+    "Name an English word ending in Y.": [
+      "cogently",
+      "infinitesimally"
+    ],
+    "Name an English word with 4 letters.": [
+      "didn",
+      "dont",
+      "foci"
+    ],
+    "Name an English word with 5 letters.": [
+      "astir",
+      "blebs",
+      "fetes",
+      "gaped",
+      "peals"
+    ],
+    "Name an English word with 6 letters.": [
+      "boyars",
+      "brutes",
+      "cawing",
+      "clefts",
+      "cloaks"
+    ],
+    "Name an English word with 7 letters.": [
+      "averred",
+      "birches",
+      "chirped",
+      "crudest",
+      "elapses"
+    ],
+    "Name an English word with 8 letters.": [
+      "abdomens",
+      "adenomas",
+      "assented",
+      "availing",
+      "bleeders"
+    ],
+    "Name an English word with 9 letters.": [
+      "abscesses",
+      "aerogenes",
+      "affianced",
+      "autocrats",
+      "chattered"
+    ],
+    "Name an English word with 10 letters.": [
+      "arterioles",
+      "cavalrymen",
+      "dismounted",
+      "disproving",
+      "ejaculated"
+    ],
+    "Name an English word containing LL.": [
+      "equalled",
+      "footfalls",
+      "infinitesimally",
+      "milliamperes",
+      "monosyllables"
+    ],
+    "Name an English word containing SS.": [
+      "abscesses",
+      "assented",
+      "dissensions",
+      "dissociated",
+      "princesse"
+    ],
+    "Name an English word containing TH.": [
+      "commonwealths",
+      "sheaths",
+      "theatricals",
+      "throbbed",
+      "thrombi"
+    ],
+    "Name an English word containing SH.": [
+      "perishes",
+      "sheaths",
+      "skirmishers",
+      "steamships"
+    ],
+    "Name an English word containing CH.": [
+      "birches",
+      "chaffing",
+      "chattered",
+      "chirped",
+      "coachmen"
+    ],
+    "Name an English word containing ING.": [
+      "availing",
+      "cawing",
+      "chaffing",
+      "clasping",
+      "dismounting"
+    ],
+    "Name a film or TV series.": [
+      "009-1: The End of the Beginning",
+      "009 Re: Cyborg",
+      "0.0 Mhz",
+      "021",
+      "06"
+    ],
+    "Name a sports team or club.": [
+      "Achilles '29",
+      "AFC",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys"
+    ],
+    "Name a football club or national football team.": [
+      "Achilles '29",
+      "AFC",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys"
+    ],
+    "Name a game, including board games and video games.": [
+      "007 James Bond: Goldfinger",
+      "007 James Bond: Live and Let Die",
+      "007 James Bond: The Man with the Golden Gun",
+      "007: Quantum of Solace",
+      "007 Racing"
+    ],
+    "Name a song, musical artist or band.": [
+      "005A1",
+      "007",
+      "015B",
+      "03 Greedo",
+      "07"
+    ],
+    "Name an actor, musician, band or sportsperson.": [
+      "015B",
+      "03 Greedo",
+      "10 Years",
+      "11:11",
+      "112"
+    ],
+    "Name a sportsperson or a sports team.": [
+      "1.FC Köln",
+      "1.FC Nuremberg",
+      "1.FC Slovacko",
+      "1.FC Union Berlin",
+      "1.FSV Mainz 05"
+    ],
+    "Name something you can eat or drink.": [
+      "2-3% fat Petit-Suisse",
+      "2-3% fat Petit-Suisse fruits flavoured fortified with calcium and vitamin D",
+      "2-3% fat Petit-Suisse with fruits",
+      "2-3% fat Petit-Suisse with fruits fortified with calcium and vitamin D",
+      "aalbes"
+    ],
+    "Name an object, tool or piece of equipment.": [
+      "action figure",
+      "activity cube",
+      "adjustable spanner",
+      "afkortzaag",
+      "agility ladder"
+    ],
+    "Name an animal or a plant.": [
+      "aalii",
+      "Abbott's Babbler",
+      "Abbott's Booby",
+      "Abd al-Kuri Sparrow",
+      "abelia"
+    ],
+    "Name an animal, a physical object or something edible.": [
+      "101 \"Whaler\" Fish Sandwich",
+      "1977 Coconut Angel Food Cake",
+      "1985 Chicken Pie with Biscuit Crust",
+      "1989 Chocolate Raspberry Almond Torte",
+      "2-3% fat Petit-Suisse"
+    ],
+    "Name a city, town or village in the Netherlands or Belgium.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Van Starkenborgh",
+      "Zuiderburen"
+    ],
+    "Name a city, town or municipality outside Europe.": [
+      "100 Mile House",
+      "108 Mile Ranch",
+      "10 de Abril",
+      "1.0 de Maio",
+      "10th Line Shore"
+    ],
+    "Name something you can eat or drink with the letter E in its name.": [
+      "2-3% fat Petit-Suisse",
+      "2-3% fat Petit-Suisse fruits flavoured fortified with calcium and vitamin D",
+      "2-3% fat Petit-Suisse with fruits",
+      "2-3% fat Petit-Suisse with fruits fortified with calcium and vitamin D",
+      "aalbes"
+    ],
+    "Name a football club with the letter A in its name.": [
+      "Achilles '29",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen"
+    ],
+    "Name a girl’s first name with the letter A in its name.": [
+      "Alcira",
+      "Alma Jazmin",
+      "Alma Mia",
+      "Alma Valentina",
+      "Carmenza"
+    ],
+    "Name a city, town or village in Belgium with the letter E in its name.": [
+      "La Houzée",
+      "Laid Prangeleux",
+      "Lakerberg",
+      "Laker Velden",
+      "La Lonhienne"
+    ],
+    "Name a city, town or village in the Netherlands with the letter O in its name.": [
+      "Nieuwoord",
+      "Van Starkenborgh"
+    ],
+    "Name a food whose name is one word.": [
+      "abrikoos",
+      "Acras",
+      "Agiorgitiko",
+      "Aglianico",
+      "Airén"
+    ],
+    "Name a movie with the letter I in its title.": [
+      "009-1: The End of the Beginning",
+      "10,000 Miles",
+      "10,000 Saints",
+      "10 000 timmar",
+      "100% cachemire"
+    ],
+    "Name an English adjective containing the letter R.": [
+      "astir",
+      "betrothal",
+      "crudest",
+      "handsomer",
+      "merriest"
+    ],
+    "Name a musical artist or band with the letter E in its name.": [
+      "10 Years",
+      "11 Acorn Lane",
+      "13-Side",
+      "18 Kilates",
+      "1986 Omega Tribe"
+    ],
+    "Name an object, tool or piece of equipment whose name is one word.": [
+      "afkortzaag",
+      "alhambra",
+      "amati",
+      "aquariumfilter",
+      "arrow"
+    ],
+    "Name an English verb containing the letter S.": [
+      "assented",
+      "clasping",
+      "convulsed",
+      "disbelieved",
+      "disinfected"
+    ],
+    "Name an English noun ending in S.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "aggregations"
+    ],
+    "Name a city, town or village whose name ends in O.": [
+      "1.0 de Maio",
+      "12 de Diciembre (Sombreretillo)",
+      "18 de Marzo",
+      "20 de Enero",
+      "20 de Noviembre (El Morro)"
+    ],
+    "Name a boy’s first name with the letter A in its name.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Ancizar",
+      "Arbey"
+    ],
+    "Name a first name with the letter J in its name.": [
+      "Aljoscha",
+      "Alma Jazmin",
+      "Arijon",
+      "Bautista Benjamin",
+      "Benjamin Alejandro"
+    ],
+    "Name a sports team or club with the letter A in its name.": [
+      "Achilles '29",
+      "AFC",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys"
+    ],
+    "Name an English word containing the letter I.": [
+      "affianced",
+      "aggregations",
+      "arterioles",
+      "astir",
+      "attainments"
+    ],
+    "Name a video game with the letter M in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "100 Classic Games",
+      "101-in-1 Sports Megamix",
+      "101-in-1 Sports Party Megamix",
+      "10 Minute Solution"
+    ],
+    "Name a surname with 6 letters.": [
+      "Aafjes",
+      "Abajas",
+      "Adasme",
+      "Aduriz",
+      "Afaker"
+    ],
+    "Name a sportsperson with the letter E in its name.": [
+      "Aa Bela Joaquim",
+      "Aadam Ismaeel Khamis",
+      "Aadolf Fredrik Svanstrm",
+      "Aafke Hament",
+      "Aage Albert Leidersdorff"
+    ],
+    "Name something you can eat or drink whose name is one word.": [
+      "aalbes",
+      "Abondance",
+      "abrikoos",
+      "Acras",
+      "Agiorgitiko"
+    ],
+    "Name a football club with the letter E in its name.": [
+      "Achilles '29",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen",
+      "AVV Alphen"
+    ],
+    "Name a girl’s first name with the letter R in its name.": [
+      "Alcira",
+      "Carmenza",
+      "Derly",
+      "Doralisa",
+      "Elcira"
+    ],
+    "Name a city, town or village in Belgium with the letter R in its name.": [
+      "Wolvenstraat",
+      "Wouwerdries",
+      "Wouweringen",
+      "Wulmersom",
+      "Wurfeld"
+    ],
+    "Name a footballer whose name consists of at least two words.": [
+      "Aarón Anselmino",
+      "Aaron Appindangoyé",
+      "Aarón Arredondo",
+      "Aaron Bastiaans",
+      "Aaron Bibout"
+    ],
+    "Name a city, town or village in the Netherlands with the letter I in its name.": [
+      "Nieuwoord",
+      "Zuiderburen"
+    ],
+    "Name a food with the letter A in its name.": [
+      "2-3% fat Petit-Suisse",
+      "2-3% fat Petit-Suisse fruits flavoured fortified with calcium and vitamin D",
+      "2-3% fat Petit-Suisse with fruits",
+      "2-3% fat Petit-Suisse with fruits fortified with calcium and vitamin D",
+      "aalbes"
+    ],
+    "Name a movie with the letter A in its title.": [
+      "10,000 Saints",
+      "10 000 timmar",
+      "1001 Gram",
+      "100 Bloody Acres",
+      "100% cachemire"
+    ],
+    "Name an English adjective containing the letter U.": [
+      "crudest",
+      "profoundest"
+    ],
+    "Name an object, tool or piece of equipment with the letter A in its name.": [
+      "action figure",
+      "activity cube",
+      "adjustable spanner",
+      "afkortzaag",
+      "agility ladder"
+    ],
+    "Name an English verb containing the letter F.": [
+      "affianced",
+      "befouled",
+      "chaffing",
+      "deafened",
+      "disinfected"
+    ],
+    "Name an English noun with 5 letters.": [
+      "blebs",
+      "fetes",
+      "peals",
+      "wisps"
+    ],
+    "Name a city, town or village whose name begins with G.": [
+      "Gaandrik",
+      "Gaa-oa",
+      "Gaarde",
+      "Gaataan",
+      "Gab"
+    ],
+    "Name a boy’s first name with the letter K in its name.": [
+      "Yerko"
+    ],
+    "Name an actor or actress whose name consists of at least two words.": [
+      "50 Cent",
+      "Aadukalam Naren",
+      "Aakomon Jones",
+      "Aaran Thomas",
+      "Aaron Abrams"
+    ],
+    "Name a first name with 4 letters.": [
+      "Abde",
+      "Aday",
+      "Ager",
+      "Andu",
+      "Barış"
+    ],
+    "Name a sports team or club with the letter R in its name.": [
+      "AGOVV Apeldoorn",
+      "ARC Alphen",
+      "DSO Zoetermeer",
+      "DWS Amsterdam",
+      "FC Amsterdam"
+    ],
+    "Name an English word containing the letter S.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "aggregations"
+    ],
+    "Name a video game with the letter E in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "1001 Touch Games",
+      "100 Classic Games",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Party Megamix Wii"
+    ],
+    "Name a surname with the letter G in its name.": [
+      "Aganzo",
+      "Agca",
+      "Aghehowa",
+      "Agirretxe",
+      "Agirrezabala"
+    ],
+    "Name a sportsperson with the letter A in its name.": [
+      "A. Aanantha Sambu Mayavo",
+      "A. Abdul Razzak",
+      "Aa Bela Joaquim",
+      "Aadam Ismaeel Khamis",
+      "Aadjijatmiko Finarsih H."
+    ],
+    "Name something you can eat or drink with the letter A in its name.": [
+      "2-3% fat Petit-Suisse",
+      "2-3% fat Petit-Suisse fruits flavoured fortified with calcium and vitamin D",
+      "2-3% fat Petit-Suisse with fruits",
+      "2-3% fat Petit-Suisse with fruits fortified with calcium and vitamin D",
+      "aalbes"
+    ],
+    "Name a football club with the letter R in its name.": [
+      "AGOVV Apeldoorn",
+      "ARC Alphen",
+      "DSO Zoetermeer",
+      "DWS Amsterdam",
+      "FC Amsterdam"
+    ],
+    "Name a girl’s first name with the letter I in its name.": [
+      "Alcira",
+      "Alma Jazmin",
+      "Alma Mia",
+      "Alma Valentina",
+      "Doralisa"
+    ],
+    "Name a city, town or village in the Netherlands with the letter K in its name.": [
+      "Van Starkenborgh"
+    ],
+    "Name a movie with the letter L in its title.": [
+      "10,000 Miles",
+      "100 Bloody Acres",
+      "100 Degrees Below Zero",
+      "100 Films and a Funeral",
+      "100 Girls"
+    ],
+    "Name an English adjective containing the letter G.": [
+      "slighter"
+    ],
+    "Name an object, tool or piece of equipment with the letter E in its name.": [
+      "action figure",
+      "activity cube",
+      "adjustable spanner",
+      "agility ladder",
+      "Allen wrench"
+    ],
+    "Name an English verb beginning with C.": [
+      "cawing",
+      "chaffing",
+      "chattered",
+      "chintz",
+      "chirped"
+    ],
+    "Name an English noun containing the letter P.": [
+      "atmospheres",
+      "blasphemies",
+      "commonplaces",
+      "employe",
+      "epaulets"
+    ],
+    "Name a city, town or village whose name is one word.": [
+      "Aach",
+      "Aadorf",
+      "Aadorferfeld",
+      "Aagtdorp",
+      "Aaïtanît"
+    ],
+    "Name a boy’s first name with the letter N in its name.": [
+      "Ancizar",
+      "Bautista Benjamin",
+      "Benjamin Ezequiel",
+      "Galvarino",
+      "Ian Benjamin"
+    ],
+    "Name a first name with the letter K in its name.": [
+      "Aly Kall",
+      "Arkaitz",
+      "Ba-Muaka",
+      "Berkan",
+      "Cenk"
+    ],
+    "Name a sports team or club with the letter E in its name.": [
+      "Achilles '29",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen",
+      "AVV Alphen"
+    ],
+    "Name an English word containing the letter E.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "affianced"
+    ],
+    "Name a video game with the letter A in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "1001 Touch Games",
+      "100 Classic Games",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Party Megamix Wii"
+    ],
+    "Name a surname ending in E.": [
+      "Aberkane",
+      "Abrante",
+      "Acolatse",
+      "Adasme",
+      "Agirretxe"
+    ],
+    "Name a sportsperson with the letter O in its name.": [
+      "A. Aanantha Sambu Mayavo",
+      "Aa Bela Joaquim",
+      "Aadjijatmiko Finarsih H.",
+      "Aadolf Fredrik Svanstrm",
+      "Aage Albert Leidersdorff"
+    ],
+    "Name a football club whose name consists of at least two words.": [
+      "Achilles '29",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen"
+    ],
+    "Name a girl’s first name with the letter N in its name.": [
+      "Alma Jazmin",
+      "Alma Valentina",
+      "Carmenza",
+      "Dương",
+      "Herminda"
+    ],
+    "Name a city, town or village in the Netherlands with the letter D in its name.": [
+      "Nieuwoord",
+      "Zuiderburen"
+    ],
+    "Name a movie with the letter O in its title.": [
+      "009-1: The End of the Beginning",
+      "009 Re: Cyborg",
+      "10,000 Hours",
+      "100 Bloody Acres",
+      "100 Degrees Below Zero"
+    ],
+    "Name an English adjective containing the letter D.": [
+      "crudest",
+      "def",
+      "handsomer",
+      "profoundest"
+    ],
+    "Name an object, tool or piece of equipment with the letter R in its name.": [
+      "action figure",
+      "adjustable spanner",
+      "afkortzaag",
+      "agility ladder",
+      "alhambra"
+    ],
+    "Name an English verb containing the letter D.": [
+      "actuated",
+      "affianced",
+      "assented",
+      "averred",
+      "befouled"
+    ],
+    "Name an English noun containing the letter M.": [
+      "abdomens",
+      "adenomas",
+      "atmospheres",
+      "attainments",
+      "blasphemies"
+    ],
+    "Name a city, town or village whose name ends in T.": [
+      "Aart",
+      "Abaucourt",
+      "Abcott",
+      "Abdet",
+      "Abeelbroekstraat"
+    ],
+    "Name a boy’s first name ending in N.": [
+      "Bautista Benjamin",
+      "Ian Benjamin",
+      "Lautaro Benjamin",
+      "Luciano Benjamin",
+      "Mateo Agustin"
+    ],
+    "Name a first name with 7 letters.": [
+      "Aingeru",
+      "Alamiro",
+      "Ancizar",
+      "Arianit",
+      "Aridane"
+    ],
+    "Name a sports team or club with the letter S in its name.": [
+      "Achilles '29",
+      "Alphense Boys",
+      "ASWH",
+      "BSC '68",
+      "Buitenpost"
+    ],
+    "Name an English word containing the letter B.": [
+      "abdomens",
+      "abscesses",
+      "birches",
+      "blasphemies",
+      "blebs"
+    ],
+    "Name a video game with the letter L in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "100 Classic Games",
+      "101-in-1 Explosive Megamix",
+      "10 Minute Solution",
+      "12Riven: The Psi-Climinal of Integral"
+    ],
+    "Name a surname with the letter E in its name.": [
+      "Aafjes",
+      "Abbel",
+      "Abeledo",
+      "Aberkane",
+      "Abrante"
+    ],
+    "Name a sportsperson whose name consists of at least two words.": [
+      "A. Aanantha Sambu Mayavo",
+      "A. Abdul Razzak",
+      "Aa Bela Joaquim",
+      "Aadam Ismaeel Khamis",
+      "Aadjijatmiko Finarsih H."
+    ],
+    "Name a football club with the letter N in its name.": [
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen",
+      "AVV Alphen",
+      "Buitenpost"
+    ],
+    "Name a girl’s first name ending in A.": [
+      "Alcira",
+      "Alma Mia",
+      "Alma Valentina",
+      "Carmenza",
+      "Colomba"
+    ],
+    "Name a city, town or village in the Netherlands with the letter S in its name.": [
+      "Van Starkenborgh"
+    ],
+    "Name a movie with the letter T in its title.": [
+      "009-1: The End of the Beginning",
+      "10,000 Saints",
+      "10 000 timmar",
+      "10.0 Earthquake",
+      "100 Feet"
+    ],
+    "Name an English adjective containing the letter A.": [
+      "astir",
+      "betrothal",
+      "handsomer",
+      "salicylic"
+    ],
+    "Name an English verb ending in D.": [
+      "actuated",
+      "affianced",
+      "assented",
+      "averred",
+      "befouled"
+    ],
+    "Name an English noun containing the letter L.": [
+      "arterioles",
+      "blasphemies",
+      "blebs",
+      "bleeders",
+      "cavalrymen"
+    ],
+    "Name a city, town or village with the letter Z in its name.": [
+      "3 de Marzo",
+      "Abadzechskaja",
+      "Abazo",
+      "Abdiçıkmaz",
+      "Ābdūzū"
+    ],
+    "Name a boy’s first name with the letter H in its name.": [
+      "Nhiên",
+      "Thiago Agustin",
+      "Thiago Benjamin",
+      "Thiago Ezequiel",
+      "Thiago Leonel"
+    ],
+    "Name a first name with the letter H in its name.": [
+      "Ahmed Waseem",
+      "Aihen",
+      "Aljoscha",
+      "Armiche",
+      "Aythami"
+    ],
+    "Name a sports team or club with the letter N in its name.": [
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen",
+      "AVV Alphen",
+      "Buitenpost"
+    ],
+    "Name an English word with 11 letters.": [
+      "atmospheres",
+      "attainments",
+      "blasphemies",
+      "conjectured",
+      "disbelieved"
+    ],
+    "Name a video game whose title consists of at least two words.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "1001 Touch Games",
+      "100 Classic Games",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Party Megamix Wii"
+    ],
+    "Name a surname ending in A.": [
+      "Abizanda",
+      "Agca",
+      "Aghehowa",
+      "Agirrezabala",
+      "Aguirregabiria"
+    ],
+    "Name a sportsperson with the letter R in its name.": [
+      "A. Abdul Razzak",
+      "Aadjijatmiko Finarsih H.",
+      "Aadolf Fredrik Svanstrm",
+      "Aage Albert Leidersdorff",
+      "Aage Avaldorff Meyer"
+    ],
+    "Name a girl’s first name with 7 letters.": [
+      "Colomba",
+      "Luzmira",
+      "Nayaret",
+      "Rubiela"
+    ],
+    "Name a city, town or village in the Netherlands with the letter N in its name.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Van Starkenborgh",
+      "Zuiderburen"
+    ],
+    "Name a movie with the letter E in its title.": [
+      "009-1: The End of the Beginning",
+      "009 Re: Cyborg",
+      "10,000 Miles",
+      "100 Bloody Acres",
+      "100% cachemire"
+    ],
+    "Name an English adjective containing the letter I.": [
+      "astir",
+      "merriest",
+      "princesse",
+      "salicylic",
+      "slighter"
+    ],
+    "Name an English verb containing the letter P.": [
+      "chirped",
+      "clasping",
+      "disproving",
+      "elapses",
+      "expends"
+    ],
+    "Name an English noun containing the letter Y.": [
+      "boyars",
+      "cavalrymen",
+      "employe",
+      "monosyllables",
+      "salicylates"
+    ],
+    "Name a city, town or village with the letter W in its name.": [
+      "Aardenweg",
+      "Aawangen",
+      "Łabławki",
+      "Abbey-Cwmhir",
+      "Abbotswood"
+    ],
+    "Name a boy’s first name ending in O.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Argemiro",
+      "Campo"
+    ],
+    "Name a first name with the letter C in its name.": [
+      "Alcira",
+      "Aljoscha",
+      "Ancizar",
+      "Andac",
+      "Armiche"
+    ],
+    "Name a sports team or club with the letter L in its name.": [
+      "Achilles '29",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen",
+      "AVV Alphen"
+    ],
+    "Name an English word containing the letter D.": [
+      "abdomens",
+      "adenomas",
+      "affianced",
+      "assented",
+      "averred"
+    ],
+    "Name a video game with the letter O in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "1001 Touch Games",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Sports Megamix",
+      "101-in-1 Sports Party Megamix"
+    ],
+    "Name a surname with the letter T in its name.": [
+      "Abrante",
+      "Achenteh",
+      "Acolatse",
+      "Aertssen",
+      "Agirretxe"
+    ],
+    "Name a sportsperson with the letter N in its name.": [
+      "A. Aanantha Sambu Mayavo",
+      "Aadjijatmiko Finarsih H.",
+      "Aadolf Fredrik Svanstrm",
+      "Aafke Hament",
+      "Aage Berntsen"
+    ],
+    "Name a girl’s first name with the letter S in its name.": [
+      "Doralisa",
+      "Fresia",
+      "Luz Milagros",
+      "Sofia Belen"
+    ],
+    "Name a city, town or village in the Netherlands with the letter A in its name.": [
+      "Van Starkenborgh"
+    ],
+    "Name a movie with the letter R in its title.": [
+      "009 Re: Cyborg",
+      "10,000 Hours",
+      "10 000 timmar",
+      "1001 Gram",
+      "100 Bloody Acres"
+    ],
+    "Name an English adjective containing the letter E.": [
+      "betrothal",
+      "commonest",
+      "crudest",
+      "def",
+      "handsomer"
+    ],
+    "Name an English verb beginning with R.": [
+      "reddened",
+      "rejoices",
+      "remonstrated",
+      "reposed",
+      "reproaches"
+    ],
+    "Name an English noun containing the letter B.": [
+      "abdomens",
+      "abscesses",
+      "birches",
+      "blasphemies",
+      "blebs"
+    ],
+    "Name a city, town or village whose name ends in R.": [
+      "Abba River",
+      "Abbey-Cwmhir",
+      "Abdulpur",
+      "Abdul Samadpur",
+      "Abdurrahmanlar"
+    ],
+    "Name a boy’s first name with the letter O in its name.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Argemiro",
+      "Campo"
+    ],
+    "Name a first name with the letter V in its name.": [
+      "Alma Valentina",
+      "Divaio",
+      "Galvarino",
+      "Güven",
+      "Kai-David"
+    ],
+    "Name a sports team or club with the letter I in its name.": [
+      "Achilles '29",
+      "Be Quick 1887",
+      "Buitenpost",
+      "FC Boshuizen",
+      "FC Lienden"
+    ],
+    "Name an English word containing the letter W.": [
+      "cawing",
+      "commonwealths",
+      "drowsing",
+      "furrows",
+      "sinews"
+    ],
+    "Name a video game with the letter R in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "101-in-1 Party Megamix Wii",
+      "101-in-1 Sports Megamix",
+      "101-in-1 Sports Party Megamix",
+      "11eyes: CrossOver"
+    ],
+    "Name a surname ending in R.": [
+      "Achahbar",
+      "Afaker",
+      "Albacar",
+      "Alcácer",
+      "Altheer"
+    ],
+    "Name a sportsperson with the letter I in its name.": [
+      "Aa Bela Joaquim",
+      "Aadam Ismaeel Khamis",
+      "Aadjijatmiko Finarsih H.",
+      "Aadolf Fredrik Svanstrm",
+      "Aage Albert Leidersdorff"
+    ],
+    "Name a girl’s first name with 8 letters.": [
+      "Carmenza",
+      "Doralisa",
+      "Herminda",
+      "Makarena",
+      "Nayareth"
+    ],
+    "Name a city, town or village in the Netherlands whose name ends in N.": [
+      "Zuiderburen"
+    ],
+    "Name a movie with the letter S in its title.": [
+      "10,000 Hours",
+      "10,000 Miles",
+      "10,000 Saints",
+      "100 Bloody Acres",
+      "100 Degrees Below Zero"
+    ],
+    "Name an English adjective with 8 letters.": [
+      "merriest",
+      "slighter"
+    ],
+    "Name an English verb with 7 letters.": [
+      "averred",
+      "chirped",
+      "elapses",
+      "expends",
+      "flecked"
+    ],
+    "Name an English noun beginning with C.": [
+      "cavalrymen",
+      "clefts",
+      "cloaks",
+      "coachmen",
+      "committeemen"
+    ],
+    "Name a city, town or village whose name ends in E.": [
+      "10th Line Shore",
+      "141 Mile House",
+      "150 Mile House",
+      "15 de Septiembre",
+      "17 de Octubre"
+    ],
+    "Name a boy’s first name with the letter R in its name.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Ancizar",
+      "Arbey"
+    ],
+    "Name a first name with the letter Y in its name.": [
+      "Aday",
+      "Alagy",
+      "Aly Kall",
+      "Arbey",
+      "Atilay"
+    ],
+    "Name a sports team or club with the letter T in its name.": [
+      "Buitenpost",
+      "DHC Delft",
+      "DSO Zoetermeer",
+      "DWS Amsterdam",
+      "FC Amsterdam"
+    ],
+    "Name an English word containing the letter F.": [
+      "affianced",
+      "chaffing",
+      "clefts",
+      "def",
+      "disinfected"
+    ],
+    "Name a video game with the letter T in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "101-in-1 Party Megamix Wii",
+      "101-in-1 Sports Megamix",
+      "101-in-1 Sports Party Megamix",
+      "10 Minute Solution"
+    ],
+    "Name a surname with 10 letters.": [
+      "Agrafiotis",
+      "Amatkarijo",
+      "Astiazaran",
+      "Aurtenetxe",
+      "Bajselmani"
+    ],
+    "Name a girl’s first name with the letter G in its name.": [
+      "Dương",
+      "Luz Milagros"
+    ],
+    "Name a city, town or village in the Netherlands whose name is one word.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Sengelsbroek",
+      "Separatiedijk",
+      "Seters"
+    ],
+    "Name a movie with the letter H in its title.": [
+      "009-1: The End of the Beginning",
+      "0.0 Mhz",
+      "10,000 Hours",
+      "100% cachemire",
+      "10.0 Earthquake"
+    ],
+    "Name an English adjective containing the letter P.": [
+      "princesse",
+      "profoundest"
+    ],
+    "Name an English verb containing the letter G.": [
+      "availing",
+      "bewitching",
+      "cawing",
+      "chaffing",
+      "clasping"
+    ],
+    "Name an English noun with 10 letters.": [
+      "arterioles",
+      "cavalrymen",
+      "nullifiers",
+      "obliterans",
+      "personages"
+    ],
+    "Name a city, town or village with the letter C in its name.": [
+      "108 Mile Ranch",
+      "12 de Diciembre (Sombreretillo)",
+      "17 de Octubre",
+      "18 de Diciembre",
+      "1 Decembrie"
+    ],
+    "Name a boy’s first name with 6 letters.": [
+      "Alirio",
+      "Leider",
+      "Neider",
+      "Norbey",
+      "Ocampo"
+    ],
+    "Name a first name with the letter O in its name.": [
+      "Abdenego",
+      "Alamiro",
+      "Alfon",
+      "Aliosman",
+      "Alirio"
+    ],
+    "Name a sports team or club whose name consists of at least two words.": [
+      "Achilles '29",
+      "AFC '34",
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "ARC Alphen"
+    ],
+    "Name an English word containing the letter V.": [
+      "availing",
+      "averred",
+      "cavalrymen",
+      "convulsed",
+      "devotions"
+    ],
+    "Name a video game with the letter S in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "100 Classic Games",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Sports Megamix",
+      "101-in-1 Sports Party Megamix"
+    ],
+    "Name a surname ending in S.": [
+      "Aafjes",
+      "Abajas",
+      "Agrafiotis",
+      "Aktas",
+      "Alblas"
+    ],
+    "Name a girl’s first name with the letter U in its name.": [
+      "Dương",
+      "Luz Milagros",
+      "Luzmira",
+      "Maria Luz",
+      "Rubiela"
+    ],
+    "Name a city, town or village in the Netherlands with the letter R in its name.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Van Starkenborgh",
+      "Zuiderburen"
+    ],
+    "Name a movie whose title consists of at least two words.": [
+      "009-1: The End of the Beginning",
+      "009 Re: Cyborg",
+      "0.0 Mhz",
+      "10,000 BC",
+      "10,000 Hours"
+    ],
+    "Name an English adjective containing the letter C.": [
+      "commonest",
+      "crudest",
+      "princesse",
+      "salicylic"
+    ],
+    "Name an English verb containing the letter L.": [
+      "availing",
+      "befouled",
+      "clasping",
+      "clattered",
+      "convulsed"
+    ],
+    "Name a city, town or village with the letter Y in its name.": [
+      "100. Yıl",
+      "Abadiye",
+      "Āb Bārīk-e ‘Olyā",
+      "Āb Barkheshū’īyeh",
+      "Abbaye d'Orval"
+    ],
+    "Name a boy’s first name with the letter I in its name.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Ancizar",
+      "Argemiro"
+    ],
+    "Name a first name with the letter P in its name.": [
+      "Campo",
+      "Charalampos",
+      "Hasip",
+      "Joselpho",
+      "Josep Lluís"
+    ],
+    "Name a sports team or club with the letter O in its name.": [
+      "AGOVV Apeldoorn",
+      "Alphense Boys",
+      "Buitenpost",
+      "De Zouaven",
+      "DSO Zoetermeer"
+    ],
+    "Name an English word containing the letter K.": [
+      "cloaks",
+      "flicked",
+      "muskets",
+      "partakes",
+      "puckered"
+    ],
+    "Name a video game with the letter I in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "100 Classic Games",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Party Megamix Wii",
+      "101-in-1 Sports Megamix"
+    ],
+    "Name a surname with the letter V in its name.": [
+      "Amevor",
+      "Bellvís",
+      "Boevink",
+      "Bonevacia",
+      "Bóveda"
+    ],
+    "Name a girl’s first name with the letter Y in its name.": [
+      "Derly",
+      "Nayaret",
+      "Nayareth",
+      "Yineth",
+      "Yolima"
+    ],
+    "Name a city, town or village in the Netherlands with the letter T in its name.": [
+      "Van Starkenborgh"
+    ],
+    "Name a movie with the letter N in its title.": [
+      "009-1: The End of the Beginning",
+      "10,000 Saints",
+      "100 Dinge",
+      "100 Films and a Funeral",
+      "100%: Julian Edelman"
+    ],
+    "Name an English adjective ending in E.": [
+      "princesse"
+    ],
+    "Name an English verb with 9 letters.": [
+      "affianced",
+      "betrothed",
+      "chattered",
+      "clattered",
+      "convulsed"
+    ],
+    "Name an English noun containing the letter G.": [
+      "aerogenes",
+      "aggregations",
+      "brigands",
+      "gaiters",
+      "incongruities"
+    ],
+    "Name a city, town or village with the letter J in its name.": [
+      "Abadzechskaja",
+      "Āb Anjīrak-e Kūh Panbeh",
+      "‘Abdol Tāj od Dīn",
+      "Abeijón",
+      "Abenuj"
+    ],
+    "Name a boy’s first name with the letter U in its name.": [
+      "Bautista Benjamin",
+      "Benjamin Ezequiel",
+      "Juan Cruz",
+      "Juan Gabriel",
+      "Juan Ignacio"
+    ],
+    "Name a first name with the letter I in its name.": [
+      "Aihen",
+      "Aingeru",
+      "Alamiro",
+      "Albian",
+      "Alcira"
+    ],
+    "Name an English word containing the letter H.": [
+      "atmospheres",
+      "birches",
+      "blasphemies",
+      "chaffing",
+      "chattered"
+    ],
+    "Name a video game with the letter N in its title.": [
+      "1000 Cooking Recipes from ELLE à table",
+      "101-in-1 Explosive Megamix",
+      "101-in-1 Party Megamix Wii",
+      "101-in-1 Sports Megamix",
+      "101-in-1 Sports Party Megamix"
+    ],
+    "Name a surname with the letter S in its name.": [
+      "Aafjes",
+      "Abajas",
+      "Absalem",
+      "Acolatse",
+      "Adasme"
+    ],
+    "Name a girl’s first name with the letter T in its name.": [
+      "Alma Valentina",
+      "Liceth",
+      "Nayaret",
+      "Nayareth",
+      "Thiare"
+    ],
+    "Name a city, town or village in the Netherlands with the letter U in its name.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Zuiderburen"
+    ],
+    "Name an English adjective containing the letter O.": [
+      "betrothal",
+      "commonest",
+      "handsomer",
+      "profoundest"
+    ],
+    "Name an English verb containing the letter E.": [
+      "actuated",
+      "affianced",
+      "assented",
+      "averred",
+      "befouled"
+    ],
+    "Name an English noun containing the letter T.": [
+      "aggregations",
+      "arterioles",
+      "atmospheres",
+      "attainments",
+      "autocrats"
+    ],
+    "Name a city, town or village with the letter V in its name.": [
+      "Abaeté dos Venâncios",
+      "Abainville",
+      "Abba River",
+      "Abbaye d'Orval",
+      "Abbey Village"
+    ],
+    "Name a boy’s first name with 7 letters.": [
+      "Alamiro",
+      "Ancizar",
+      "Gallego",
+      "Libardo",
+      "Milovan"
+    ],
+    "Name a first name with the letter T in its name.": [
+      "Alma Valentina",
+      "Anaitz",
+      "Antoñito",
+      "Arianit",
+      "Arkaitz"
+    ],
+    "Name an English word containing the letter T.": [
+      "aggregations",
+      "arterioles",
+      "assented",
+      "astir",
+      "atmospheres"
+    ],
+    "Name a surname with 5 letters.": [
+      "Abbel",
+      "Aguza",
+      "Akapo",
+      "Aksit",
+      "Aktas"
+    ],
+    "Name a girl’s first name with the letter E in its name.": [
+      "Alma Valentina",
+      "Carmenza",
+      "Derly",
+      "Edilma",
+      "Elcira"
+    ],
+    "Name a city, town or village in the Netherlands with the letter E in its name.": [
+      "Hunnerberg",
+      "Nieuwoord",
+      "Sappemeer Noord",
+      "Schaapbulten",
+      "Schaarsbergen"
+    ],
+    "Name an English adjective containing the letter N.": [
+      "commonest",
+      "handsomer",
+      "princesse",
+      "profoundest"
+    ],
+    "Name an English verb containing the letter O.": [
+      "befouled",
+      "betrothed",
+      "conjectured",
+      "convulsed",
+      "dismounted"
+    ],
+    "Name an English noun containing the letter E.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "aggregations"
+    ],
+    "Name a city, town or village whose name begins with L.": [
+      "Laab",
+      "Laabach",
+      "La Abertura",
+      "La Abundancia",
+      "La Aceitunilla"
+    ],
+    "Name a boy’s first name with 5 letters.": [
+      "Aliro",
+      "Arbey",
+      "Campo",
+      "Emiro",
+      "Nhiên"
+    ],
+    "Name a first name ending in O.": [
+      "Abdenego",
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Antoñito"
+    ],
+    "Name an English word containing the letter O.": [
+      "abdomens",
+      "adenomas",
+      "aerogenes",
+      "aggregations",
+      "arterioles"
+    ],
+    "Name a surname with the letter U in its name.": [
+      "Aboukhlal",
+      "Aduriz",
+      "Agougil",
+      "Agudín",
+      "Aguirregabiria"
+    ],
+    "Name a girl’s first name with the letter M in its name.": [
+      "Alma Jazmin",
+      "Alma Mia",
+      "Alma Valentina",
+      "Carmenza",
+      "Colomba"
+    ],
+    "Name a city, town or village in the Netherlands with the letter G in its name.": [
+      "Hunnerberg",
+      "Van Starkenborgh"
+    ],
+    "Name an English adjective containing the letter M.": [
+      "commonest",
+      "handsomer",
+      "merriest"
+    ],
+    "Name an English verb containing the letter U.": [
+      "actuated",
+      "befouled",
+      "conjectured",
+      "convulsed",
+      "dismounted"
+    ],
+    "Name an English noun containing the letter A.": [
+      "abdomens",
+      "abscesses",
+      "adenomas",
+      "aerogenes",
+      "aggregations"
+    ],
+    "Name a city, town or village with the letter A in its name.": [
+      "108 Mile Ranch",
+      "10 de Abril",
+      "1.0 de Maio",
+      "11 Arm",
+      "18 de Marzo"
+    ],
+    "Name a boy’s first name with the letter L in its name.": [
+      "Alamiro",
+      "Alirio",
+      "Aliro",
+      "Benjamin Ezequiel",
+      "Clodomiro"
+    ],
+    "Name a first name with the letter Z in its name.": [
+      "Alma Jazmin",
+      "Anaitz",
+      "Ancizar",
+      "Arkaitz",
+      "Ayoze"
+    ],
+    "Name an English word containing the letter L.": [
+      "arterioles",
+      "availing",
+      "blasphemies",
+      "blebs",
+      "bleeders"
+    ],
+    "Name a surname with the letter K in its name.": [
+      "Aberkane",
+      "Aboukhlal",
+      "Afaker",
+      "Agyakwa",
+      "Akapo"
+    ],
+    "Name a girl’s first name beginning with A.": [
+      "Alcira",
+      "Alma Jazmin",
+      "Alma Mia",
+      "Alma Valentina"
+    ],
+    "Name a city, town or village in the Netherlands with the letter H in its name.": [
+      "Hunnerberg",
+      "Van Starkenborgh"
+    ],
+    "Name an English adjective containing the letter S.": [
+      "astir",
+      "commonest",
+      "crudest",
+      "handsomer",
+      "merriest"
+    ],
+    "Name an English verb containing the letter V.": [
+      "availing",
+      "averred",
+      "convulsed",
+      "disbelieved",
+      "disproving"
+    ],
+    "Name an English noun containing the letter C.": [
+      "abscesses",
+      "autocrats",
+      "birches",
+      "cavalrymen",
+      "clefts"
+    ],
+    "Name a city, town or village whose name begins with P.": [
+      "Pääaho",
+      "Paajalankylä",
+      "Pääjärvenperä",
+      "Pääjärvi",
+      "Paakkila"
+    ],
+    "Name a boy’s first name with the letter D in its name.": [
+      "Clodomiro",
+      "Floridor",
+      "Leider",
+      "Libardo",
+      "Neider"
+    ],
+    "Name a first name with the letter S in its name.": [
+      "Ahmed Waseem",
+      "Aliosman",
+      "Aljoscha",
+      "Bambasé",
+      "Barış"
+    ],
+    "Name an English word containing the letter P.": [
+      "atmospheres",
+      "blasphemies",
+      "chirped",
+      "clasping",
+      "commonplaces"
+    ],
+    "Name a surname with the letter B in its name.": [
+      "Abajas",
+      "Abbel",
+      "Abeledo",
+      "Aberkane",
+      "Abizanda"
+    ],
+    "Name a girl’s first name ending in E.": [
+      "Thiare"
+    ],
+    "Name an English adjective containing the letter T.": [
+      "astir",
+      "betrothal",
+      "commonest",
+      "crudest",
+      "merriest"
+    ],
+    "Name an English verb beginning with D.": [
+      "deafened",
+      "didn",
+      "disbelieved",
+      "disinfected",
+      "dismounted"
+    ],
+    "Name an English noun containing the letter H.": [
+      "atmospheres",
+      "birches",
+      "blasphemies",
+      "coachmen",
+      "commonwealths"
+    ],
+    "Name a city, town or village whose name ends in Y.": [
+      "Abberley",
+      "Abbots Worthy",
+      "Abdiköy",
+      "Łabędy",
+      "Abels Bay"
+    ],
+    "Name a boy’s first name with the letter B in its name.": [
+      "Arbey",
+      "Bautista Benjamin",
+      "Benjamin Ezequiel",
+      "Ian Benjamin",
+      "Juan Gabriel"
+    ],
+    "Name a first name with the letter M in its name.": [
+      "Ahmed Waseem",
+      "Alamiro",
+      "Aliosman",
+      "Alma Jazmin",
+      "Alma Mia"
+    ],
+    "Name an English word containing the letter N.": [
+      "abdomens",
+      "adenomas",
+      "aerogenes",
+      "affianced",
+      "aggregations"
+    ],
+    "Name a surname ending in T.": [
+      "Aksit",
+      "Alhaft",
+      "Amagat",
+      "Amrabat",
+      "Bayazıt"
+    ],
+    "Name a girl’s first name with 5 letters.": [
+      "Derly",
+      "Dương"
+    ],
+    "Name an English adjective containing the letter L.": [
+      "betrothal",
+      "salicylic",
+      "slighter"
+    ],
+    "Name a fictional character from a movie, TV series, book or video game.": [
+      "E. Gadd",
+      "Spike"
+    ],
+    "Name a plant.": [
+      "burnet rose",
+      "cherokee rose",
+      "china rose",
+      "rosa glauca",
+      "rosa sericea"
+    ],
+    "Name a man-made object.": [
+      "action figure",
+      "activity cube",
+      "afkortzaag",
+      "agility ladder",
+      "air fryer"
+    ],
+    "Name a movie whose title begins with A.": [
+      "12 Angry Men",
+      "2001: A Space Odyssey",
+      "18 Again!",
+      "2001: A Space Travesty",
+      "3 A.M."
+    ],
+    "Name a movie whose title begins with B.": [
+      "3 Bad Men",
+      "2by4",
+      "800 balas",
+      "10,000 BC",
+      "16 Blocks"
+    ],
+    "Name a movie whose title begins with C.": [
+      "5 Card Stud",
+      "84 Charing Cross Road",
+      "36.15 code Père Noël",
+      "84C MoPic",
+      "1492: Conquest of Paradise"
+    ],
+    "Name a movie whose title begins with M.": [
+      "8 mile",
+      "45 Minutes from Hollywood",
+      "7 Men from Now",
+      "20 Million Miles to Earth",
+      "200 Motels"
+    ],
+    "Name a movie whose title begins with S.": [
+      "8 Seconds",
+      "10/65: Selbstverstümmelung",
+      "2 secondes",
+      "3 Strikes",
+      "11'09''01 - September 11"
+    ],
+    "Name a movie whose title begins with T.": [
+      "10 things i hate about you",
+      "49th Parallel",
+      "3:10 to Yuma",
+      "12 to the Moon",
+      "10 to Midnight"
+    ],
+    "Name a song whose title begins with A.": [
+      "9 AM In Dallas",
+      "3am",
+      "4 AM",
+      "992 Arguments",
+      "7 And 7 Is"
+    ],
+    "Name a song whose title begins with B.": [
+      "2 Become 1",
+      "'03 Bonnie & Clyde",
+      "44 Bulldog",
+      "4 - By The Beatles",
+      "10 Bands"
+    ],
+    "Name a song whose title begins with C.": [
+      "26 Cents",
+      "57 Channels (And Nothin' On)",
+      "16 Candles",
+      "(1-2-3-4-5-6-7) Count The Days"
+    ],
+    "Name a song whose title begins with S.": [
+      "1, 2, 3, 4 (Sumpin' New)",
+      "1st Of Tha Month",
+      "4 Seasons Of Loneliness",
+      "7 Summers",
+      "95.south"
+    ],
+    "Name a song whose title begins with T.": [
+      "7 Things",
+      "96 Tears",
+      "1 Thing",
+      "9 To 5",
+      "0 To 100 / The Catch Up"
+    ],
+    "Name a video game whose title begins with A.": [
+      "Age of Empires II Definitive Edition",
+      "Albion Online",
+      "100 All-Time Favorites",
+      "1701 A.D."
+    ],
+    "Name a video game whose title begins with B.": [
+      "Back 4 Blood",
+      "Brawlhalla"
+    ],
+    "Name a video game whose title begins with M.": [
+      "MapleStory",
+      "Mario Kart 8 Deluxe",
+      "Mordhau",
+      "Moving Out 2",
+      "20 minutes till dawn"
+    ],
+    "Name a video game whose title begins with S.": [
+      "Shell Shockers",
+      "Skribbl.io",
+      "Smite",
+      "Stick Fight The Game",
+      "Survivalcraft 2"
+    ],
+    "Name a video game whose title begins with T.": [
+      "The Crew Motorfest",
+      "The Division 2",
+      "The Finals",
+      "Tibia",
+      "Toontown Online"
+    ],
+    "Name a board game whose title begins with C.": [
+      "18Chesapeake",
+      "1754: Conquest – The French and Indian War",
+      "18CZ",
+      "1987 Channel Tunnel",
+      "1880: China"
+    ],
+    "Name a board game whose title begins with S.": [
+      "51st State: Master Set",
+      "30 Seconds",
+      "1906 San Francisco",
+      "7 Steps",
+      "1805: Sea of Glory"
+    ],
+    "Name a board game whose title begins with T.": [
+      "1960: The Making of the President",
+      "1846: The Race for the Midwest",
+      "1812: The Invasion of Canada",
+      "20th Century",
+      "12 Thieves"
+    ],
+    "Name a musical artist or band whose name begins with A.": [
+      "7apes",
+      "1A.m.",
+      "11 Acorn Lane",
+      "3 Are Legend"
+    ],
+    "Name a musical artist or band whose name begins with B.": [
+      "2 Brothers On The 4th Floor",
+      "8Ball & MJG",
+      "8Ball",
+      "600 Breezy",
+      "69 Boyz"
+    ],
+    "Name a musical artist or band whose name begins with M.": [
+      "2milly",
+      "2 Man Embassy",
+      "90 Miles",
+      "4Minute"
+    ],
+    "Name a musical artist or band whose name begins with S.": [
+      "5 Seconds of Summer",
+      "21 Savage",
+      "95 South",
+      "187 Strassenbande",
+      "2Scratch"
+    ],
+    "Name a book whose title begins with A.": [
+      "2001: A Space Odyssey",
+      "7: An Experimental Mutiny Against Excess"
+    ],
+    "Name a book whose title begins with S.": [
+      "1st to Die",
+      "2 States: The Story of My Marriage",
+      "100 Selected Poems",
+      "77 Shadow Street",
+      "44 Scotland Street"
+    ],
+    "Name a book whose title begins with T.": [
+      "4th of July",
+      "7th Heaven",
+      "10th Anniversary",
+      "11th Hour",
+      "12th of Never"
+    ],
+    "Name a city, town or village in Norway.": [
+      "Bø"
+    ],
+    "Name something you find in a bike shop.": [
+      "outer tire",
+      "tubeless valve",
+      "tire lever",
+      "mini pump",
+      "puncture repair kit"
+    ],
+    "Name something you can find in a museum.": [
+      "exhibit case",
+      "display plinth",
+      "information plaque",
+      "wall label",
+      "museum map"
+    ],
+    "Name something you can find in an office.": [
+      "standing desk",
+      "footrest",
+      "monitor arm",
+      "docking station",
+      "headset stand"
+    ],
+    "Name a piece of safety equipment.": [
+      "safety helmet",
+      "safety goggles",
+      "welding helmet",
+      "dust mask",
+      "ear plugs"
+    ],
+    "Name something you can buy at a bakery.": [
+      "white sandwich loaf",
+      "brown sandwich loaf",
+      "multigrain loaf",
+      "spelt bread",
+      "raisin bread"
+    ],
+    "Name something you can find in a laundry room.": [
+      "tumble dryer",
+      "clothes hamper",
+      "clothesline",
+      "clothespin",
+      "laundry net"
+    ],
+    "Name something you can find in a post office.": [
+      "postage stamp",
+      "stamp booklet",
+      "padded envelope",
+      "cardboard mailer",
+      "mailing tube"
+    ],
+    "Name something you can find at a hairdresser.": [
+      "cutting scissors",
+      "thinning scissors",
+      "hair clipper",
+      "clipper guard",
+      "neck duster"
+    ],
+    "Name something you can see at a funfair.": [
+      "swing boat",
+      "drop tower",
+      "ghost train",
+      "log flume",
+      "miniature train"
+    ],
+    "Name something you can find in a music shop.": [
+      "bass strings",
+      "violin strings",
+      "guitar capo",
+      "guitar tuner",
+      "guitar stand"
+    ],
+    "Name something you can find in an art supply shop.": [
+      "graphite pencil",
+      "charcoal pencil",
+      "charcoal stick",
+      "kneaded eraser",
+      "electric eraser"
+    ],
+    "Name something you use when wrapping a gift.": [
+      "gift box",
+      "satin ribbon",
+      "curling ribbon",
+      "velvet ribbon",
+      "twine"
+    ],
+    "Name a topping for oatmeal.": [
+      "banana slices",
+      "apple slices",
+      "grated apple",
+      "pear slices",
+      "fresh blueberries"
+    ],
+    "Name a filling for a dumpling.": [
+      "ground pork",
+      "ground beef",
+      "ground chicken",
+      "minced shrimp",
+      "chopped prawns"
+    ],
+    "Name a food you can grill.": [
+      "ribeye",
+      "flank steak",
+      "T-bone steak",
+      "sirloin steak",
+      "beef short ribs"
+    ],
+    "Name something you can see on a building site.": [
+      "bricks",
+      "cement",
+      "concrete mixer",
+      "ladder",
+      "scaffold"
+    ],
+    "Name something you can find in a shoe shop.": [
+      "shoe stretcher",
+      "insole",
+      "heel cushion",
+      "gel pad",
+      "arch support"
+    ],
+    "Name a thing you can fold.": [
+      "letter",
+      "magazine",
+      "paper napkin",
+      "cloth napkin",
+      "beach towel"
+    ],
+    "Name a type of boat or ship.": [
+      "rowing shell",
+      "submarine",
+      "hovercraft"
+    ],
+    "Name a piece of sports equipment.": [
+      "football",
+      "volleyball",
+      "handball",
+      "rugby ball",
+      "softball"
+    ],
+    "Name a type of toy.": [
+      "building blocks",
+      "Lego bricks",
+      "Duplo",
+      "wooden blocks",
+      "magnetic tiles"
+    ],
+    "Name something you find at a bus stop.": [
+      "bus shelter",
+      "bus stop pole",
+      "stop name sign",
+      "real-time departure display",
+      "trash bin"
+    ],
+    "Name something you find in a bakery window.": [
+      "whole wheat loaf",
+      "ciabatta",
+      "chocolate croissant",
+      "pain au chocolat",
+      "cinnamon roll"
+    ],
+    "Name something you find at a car wash.": [
+      "foam cannon",
+      "spray lance",
+      "high pressure hose",
+      "tire brush",
+      "wash mitt"
+    ],
+    "Name something you find in an aquarium shop.": [
+      "aquarium filter",
+      "aquarium thermometer",
+      "aquarium light",
+      "aquarium lid",
+      "aquarium stand"
+    ],
+    "Name something you find in a pottery studio.": [
+      "clay extruder",
+      "clay cutter",
+      "loop tool",
+      "wooden rib",
+      "metal rib"
+    ],
+    "Name something you pack for a picnic.": [
+      "reusable plates",
+      "cloth napkins",
+      "cheese knife",
+      "food containers",
+      "bread rolls"
+    ],
+    "Name something you find at a dance class.": [
+      "studio mirror",
+      "sprung floor",
+      "ballet slippers",
+      "jazz shoes",
+      "ballroom shoes"
+    ],
+    "Name something you find in a woodworking workshop.": [
+      "bench vise",
+      "wood clamp",
+      "corner clamp",
+      "quick grip clamp",
+      "wood chisel"
+    ],
+    "Name something you find at a flower shop.": [
+      "flower bouquet",
+      "flower stem",
+      "cut flowers",
+      "dried flowers",
+      "artificial flowers"
+    ],
+    "Name something you can find on a building site.": [
+      "scaffolding plank",
+      "scaffold pole",
+      "scaffold coupler",
+      "toe board",
+      "safety net"
+    ],
+    "Name something you find on an ice rink.": [
+      "ice skate",
+      "figure skate",
+      "hockey skate",
+      "speed skate",
+      "skate guard"
+    ],
+    "Name something you find in a theatre backstage.": [
+      "stage curtain",
+      "stage rope",
+      "scenery flat",
+      "costume rack",
+      "dressing room mirror"
+    ],
+    "Name something you find at a skating park.": [
+      "skateboard deck",
+      "skateboard wheel",
+      "skateboard bearing",
+      "mini ramp",
+      "stair set"
+    ],
+    "Name something that can be knitted.": [
+      "pullover",
+      "turtleneck",
+      "tank top",
+      "knitted dress",
+      "infinity scarf"
+    ],
+    "Name something you can find in a train carriage.": [
+      "folding table",
+      "tray table",
+      "overhead shelf",
+      "reading light",
+      "power outlet"
+    ],
+    "Name a city, town or village in Russia.": [
+      "Кипарисово-2"
+    ],
+    "Name a city, town or village in Vietnam.": [
+      "Đu"
+    ],
+    "Name a Gem Grab map, past or present.": [
+      "emotional detachment",
+      "don't leaf me",
+      "ravenous rapids"
+    ],
+    "Name a Brawl Ball map, past or present.": [
+      "human nature",
+      "passing through",
+      "front tackle"
+    ],
+    "Name a Heist map, past or present.": [
+      "printstream",
+      "fires across",
+      "on the lookout"
+    ],
+    "Name a Knockout map, past or present.": [
+      "sound waves",
+      "dry run",
+      "pincer movement"
+    ],
+    "Name a Hot Zone map, past or present.": [
+      "framework",
+      "sectioned",
+      "sunken harbor"
+    ],
+    "Name a current or historical Brawl Stars game mode.": [
+      "super hockey",
+      "light up the tree",
+      "instagib"
+    ],
+    "Name a Brawl Stars mode you enjoy playing.": [
+      "5 Player Void Boss",
+      "Basket Brawl 2v2",
+      "Bot Drop",
+      "Brawl Arena",
+      "Brawl Ball 2v2"
+    ],
+    "Name a Brawl Stars mode you wish appeared more often.": [
+      "5 Player Void Boss",
+      "Basket Brawl 2v2",
+      "Bot Drop",
+      "Brawl Arena",
+      "Brawl Ball 2v2"
+    ],
+    "Name a Brawl Stars mode you find challenging.": [
+      "5 Player Void Boss",
+      "Basket Brawl 2v2",
+      "Bot Drop",
+      "Brawl Arena",
+      "Brawl Ball 2v2"
+    ],
+    "Name a Brawl Stars map, including past maps.": [
+      "emotional detachment",
+      "don't leaf me",
+      "ravenous rapids",
+      "human nature",
+      "passing through"
+    ],
+    "Name a card with Giant in its English name.": [
+      "minion giant"
+    ],
+    "Name a card with Spirit in its English name.": [
+      "spirit empress"
+    ],
+    "Name a Clash Royale card with the letter A in its English name.": [
+      "sparky"
+    ],
+    "Name a Clash Royale card with the letter R in its English name.": [
+      "sparky"
+    ],
+    "Name a Clash Royale card with the letter S in its English name.": [
+      "sparky"
+    ],
+    "Name a Clash Royale card with exactly 6 letters in its English name.": [
+      "sparky"
+    ],
+    "Name a Clash Royale card whose English name contains a double letter.": [
+      "mini p.e.k.k.a",
+      "p.e.k.k.a"
+    ]
+  }
+}

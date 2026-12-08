@@ -1,0 +1,77 @@
+FRED'S MADNESS – UITBREIDING DEEL 1
+
+Installatie: pak de ZIP uit en kopieer de acht codebestanden naar de hoofdmap van
+je bestaande repository. Behoud alle overige bestanden, inclusief JSON-vragenbanken,
+launcher.js, gamepad-controls.js, mobile-controls.js, package.json en Krillion-hulpbestanden.
+Commit, push en deploy via Render. Maak eerst een backupbranch. Dit is een update,
+geen volledige zelfstandige website. Test eerst op een aparte branch.
+
+Basis: Freds_Madness_Naam_Update.zip (index.html, krillion.html, krillion-race.js),
+Freds_Madness_Multiplayer_Start_Fix.zip (server.js), en het oudere
+Freds_Madness_Admin_Controller_Gold_Cumulatief_2.zip (gunsim.html). De huidige live
+repository is niet opgehaald; eventuele tussenliggende GitHub-wijzigingen zijn niet inbegrepen.
+
+Status van de 50 ideeën (G = toegevoegd, D = gedeeltelijk, N = niet toegevoegd).
+1 G Vrienduitnodiging/accepteren met online lijst, servergeheugen.
+2 D Profiel, emoji-avatar, lokale XP/level, geen eigen geüploade foto of account.
+3 D Lokale dagelijkse, 7-daagse en algemene XP-ranglijsten, geen wereldwijde ranglijst.
+4 G Lokale badges op basis van gespeelde spellen.
+5 D Party met uitnodigingen en verzoek om samen naar spel te gaan; spelkamers nog apart joinen.
+6 N Spectator mode.
+7 D Club-profiel herstelt na disconnect tijdens dezelfde serverrun; geen wedstrijdreconnect.
+8 G Favorieten (launcher en tabvolgorde; visuele werking niet getest).
+9 N Ranked.
+10 N Killcam.
+11 G Weapon mastery: lokale kills per wapen/level.
+12 D Bestaande wapenskins behouden; geen nieuwe wapenskincollectie.
+13 N Map voting.
+14 G Bestaande crosshair-instellingen behouden (kleur, grootte en vorm); niet nieuw.
+15 G Bestaande body/headshot hitmarkers behouden; niet nieuw.
+16 G Inspect met I (eenvoudige viewmodel-animatie).
+17 G Offline Gun Game: volgende gun na kill; gewone loadoutbediening blijft mogelijk.
+18 D Offline custom kills-limiet, damage en zwaartekracht; geen online custom regels.
+19 G Damage-overzicht op offline eindscorebord, geen serverstatistiek.
+20 N Destructible maps.
+21 G Bestaande Daily Dive behouden, zeven vragen per categorie per dag.
+22 D Solo 3/5/7/10 vragen, bestaande categorieën; multiplayer blijft zeven.
+23 G Lokale antwoordgeschiedenis (exclusief 18+ en practice).
+24 D Aquarium als verzamellijst op basis van puntwaarde; geen 3D-aquarium.
+25 D Standaard/blauw/goud filter op Krillion-indicator; geen volledig nieuw garnalenmodel.
+26 N Team mode.
+27 N Elimination mode.
+28 G Lokale rarity-aantallen.
+29 N Stemmen voor nieuwe vraag.
+30 G Melding voor ontbrekend antwoord via tussenscorebord (niet in 18+).
+31 G Lokale motor-, turbo-, bandenupgrades en kleurkeuze.
+32 N Overvallen.
+33 N Zelf als politie spelen.
+34 N Multiplayer races.
+35 G Bestaande garage en nieuwe tuning-opslag behouden.
+36 D Dag-/nachtkleurcyclus van de lucht/mist; geen volledige dynamische verlichting.
+37 D Driftrecord en XP, geen online competitie.
+38 N Boss fights.
+39 G Offline rebirth: reset bij 50 kills, +15% munten per rebirth.
+40 N Nieuwe werelden.
+41 G Bestaande Gun Simulator-upgrades behouden, geen nieuwe upgrades.
+42 N Trading.
+43 N Missies.
+44 G Servermelding naar verbonden Club-clients.
+45 G Overzicht van alle actieve shooter/car/gun/krillion-kamers via admin.
+46 D Club-kick/ban (alleen Club-verbinding, niet gehele website, geen duurzame ban).
+47 N Teleport.
+48 D Event-aankondiging, geen geautomatiseerde game-events.
+49 D Adminlog voor Club-commands, in servergeheugen.
+50 D Offline Shooters-instellingen; geen universeel admin-kamerregelpaneel.
+
+Beperkingen: nieuwe Club-profielen, vrienden, parties, logs en meldingen worden in
+servergeheugen bewaard en verdwijnen bij een herstart. XP, mastery, aquarium,
+tuning en rebirth zijn lokaal en niet fraudebestendig. Geen live server- of browsertest.
+De bestaande Daily Dive, crosshair, hitmarkers, wapenskins en upgrades waren al aanwezig.
+Geen garantie dat oude bugs weg zijn. De server uit de beschikbare startfix heeft
+nog de bestaande beperking voor Shooter-admincommands in public matches; die is niet opgeheven.
+
+Uitgevoerde tests: Node syntaxcontrole van alle losse en inline JavaScript; mock
+servertest van profielidentiteit, vrienden, party, hostrechten, admin-auth, melding,
+rapportage, Club-ban en opnieuw verbinden met profiel; geïsoleerde XP/mastery/rarity-test.
+Gun Simulator: online killbeloning wordt toegekend aan de killer in plaats van alle spelers.
+Krillion: verwijzing naar e.data in de solo form-submit verwijderd; de admin message-handler blijft staan.

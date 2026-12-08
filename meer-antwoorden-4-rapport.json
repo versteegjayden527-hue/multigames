@@ -1,0 +1,295 @@
+{
+  "questions": 55,
+  "counts": {
+    "aliases": 1532,
+    "category": 86103,
+    "curated": 1242
+  },
+  "per_question": {
+    "Name a food.": {
+      "new": 90,
+      "aliases": 93,
+      "category": 90
+    },
+    "Name something you can find in a kitchen.": {
+      "new": 90,
+      "aliases": 86,
+      "curated": 46,
+      "category": 44
+    },
+    "Name a type of soup.": {
+      "new": 26,
+      "aliases": 34,
+      "curated": 26
+    },
+    "Name a type of footwear.": {
+      "new": 44,
+      "aliases": 45,
+      "curated": 44
+    },
+    "Name a type of vehicle.": {
+      "new": 1,
+      "aliases": 0,
+      "category": 1
+    },
+    "Name a type of kitchen appliance.": {
+      "new": 44,
+      "aliases": 41,
+      "curated": 44
+    },
+    "Name a type of garden tool.": {
+      "new": 24,
+      "aliases": 21,
+      "curated": 24
+    },
+    "Name a type of cleaning tool.": {
+      "new": 18,
+      "aliases": 18,
+      "curated": 18
+    },
+    "Name a type of camping equipment.": {
+      "new": 36,
+      "aliases": 31,
+      "curated": 36
+    },
+    "Name a type of nonalcoholic drink.": {
+      "new": 39,
+      "aliases": 39,
+      "curated": 39
+    },
+    "Name a type of pie.": {
+      "new": 25,
+      "aliases": 33,
+      "curated": 25
+    },
+    "Name a type of salad.": {
+      "new": 27,
+      "aliases": 34,
+      "curated": 27
+    },
+    "Name something you take to school.": {
+      "new": 43,
+      "aliases": 31,
+      "category": 43
+    },
+    "Name a type of pet accessory.": {
+      "new": 42,
+      "aliases": 37,
+      "curated": 42
+    },
+    "Name something you find in a classroom.": {
+      "new": 80,
+      "aliases": 64,
+      "curated": 37,
+      "category": 43
+    },
+    "Name something you find in a garage.": {
+      "new": 35,
+      "aliases": 35,
+      "curated": 35
+    },
+    "Name something you find in a freezer.": {
+      "new": 19,
+      "aliases": 18,
+      "curated": 19
+    },
+    "Name something you take to a swimming pool.": {
+      "new": 33,
+      "aliases": 33,
+      "curated": 33
+    },
+    "Name something you find at a train station.": {
+      "new": 27,
+      "aliases": 25,
+      "curated": 27
+    },
+    "Name something you find in a hospital.": {
+      "new": 32,
+      "aliases": 32,
+      "curated": 32
+    },
+    "Name something you find in a restaurant.": {
+      "new": 26,
+      "aliases": 23,
+      "curated": 26
+    },
+    "Name something you find in a hotel room.": {
+      "new": 24,
+      "aliases": 27,
+      "curated": 24
+    },
+    "Name something you find at a football stadium.": {
+      "new": 28,
+      "aliases": 24,
+      "curated": 28
+    },
+    "Name something you find in a gym.": {
+      "new": 34,
+      "aliases": 38,
+      "curated": 34
+    },
+    "Name something you find in a pencil case.": {
+      "new": 25,
+      "aliases": 21,
+      "curated": 25
+    },
+    "Name something you find in a garden.": {
+      "new": 55,
+      "aliases": 60,
+      "curated": 37,
+      "category": 18
+    },
+    "Name something you can find in a library.": {
+      "new": 34,
+      "aliases": 32,
+      "curated": 34
+    },
+    "Name something you can find at an airport.": {
+      "new": 20,
+      "aliases": 18,
+      "curated": 20
+    },
+    "Name something you can find in a backpack.": {
+      "new": 112,
+      "aliases": 37,
+      "category": 112
+    },
+    "Name a city, town or village.": {
+      "new": 3771,
+      "aliases": 0,
+      "category": 3771
+    },
+    "Name a film or TV series.": {
+      "new": 6000,
+      "aliases": 0,
+      "category": 6000
+    },
+    "Name a game, including board games and video games.": {
+      "new": 10603,
+      "aliases": 0,
+      "category": 10603
+    },
+    "Name a song, musical artist or band.": {
+      "new": 12000,
+      "aliases": 0,
+      "category": 12000
+    },
+    "Name an actor, musician, band or sportsperson.": {
+      "new": 18000,
+      "aliases": 0,
+      "category": 18000
+    },
+    "Name a sportsperson or a sports team.": {
+      "new": 6950,
+      "aliases": 0,
+      "category": 6950
+    },
+    "Name something you can eat or drink.": {
+      "new": 1161,
+      "aliases": 39,
+      "category": 1161
+    },
+    "Name an object, tool or piece of equipment.": {
+      "new": 2466,
+      "aliases": 0,
+      "category": 2466
+    },
+    "Name an animal or a plant.": {
+      "new": 9429,
+      "aliases": 0,
+      "category": 9429
+    },
+    "Name an animal, a physical object or something edible.": {
+      "new": 15332,
+      "aliases": 0,
+      "category": 15332
+    },
+    "Name something you find in a bike shop.": {
+      "new": 42,
+      "aliases": 40,
+      "curated": 42
+    },
+    "Name something you can find in an office.": {
+      "new": 28,
+      "aliases": 26,
+      "curated": 28
+    },
+    "Name a piece of safety equipment.": {
+      "new": 33,
+      "aliases": 33,
+      "curated": 33
+    },
+    "Name something a firefighter uses.": {
+      "new": 47,
+      "aliases": 47,
+      "curated": 47
+    },
+    "Name something you can find in a laundry room.": {
+      "new": 26,
+      "aliases": 25,
+      "curated": 26
+    },
+    "Name something you can find at a hairdresser.": {
+      "new": 26,
+      "aliases": 21,
+      "curated": 26
+    },
+    "Name something you can find in a swimming pool changing room.": {
+      "new": 26,
+      "aliases": 27,
+      "curated": 26
+    },
+    "Name something you can find in an art supply shop.": {
+      "new": 23,
+      "aliases": 25,
+      "curated": 23
+    },
+    "Name something used for making clothes.": {
+      "new": 55,
+      "aliases": 56,
+      "curated": 55
+    },
+    "Name a piece of sports equipment.": {
+      "new": 18,
+      "aliases": 0,
+      "category": 18
+    },
+    "Name something you find at a campsite.": {
+      "new": 51,
+      "aliases": 44,
+      "curated": 29,
+      "category": 22
+    },
+    "Name something you find at a bus stop.": {
+      "new": 21,
+      "aliases": 19,
+      "curated": 21
+    },
+    "Name something you find at a car wash.": {
+      "new": 26,
+      "aliases": 26,
+      "curated": 26
+    },
+    "Name something you find in an aquarium shop.": {
+      "new": 31,
+      "aliases": 28,
+      "curated": 31
+    },
+    "Name something you find in a woodworking workshop.": {
+      "new": 20,
+      "aliases": 23,
+      "curated": 20
+    },
+    "Name something you find at a flower shop.": {
+      "new": 27,
+      "aliases": 23,
+      "curated": 27
+    }
+  },
+  "sources": [
+    "https://www.allensswimwear.co.uk/blogs/training-and-technique/swim-training-equipment-guide",
+    "https://www.singer.com/collections/sewing-supplies",
+    "https://sewingwithease.com/sewing-resources/how-to-choose-sewing-tools/"
+  ],
+  "note": "Sources spot-check selected swimming and sewing items; most additions are matching pre-existing categories or curated examples, not individually web verified."
+}

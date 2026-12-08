@@ -1,0 +1,10 @@
+FRED'S MADNESS – CITY REALISM & STABILITY
+Basis: Freds_Madness_Autos_Villas_Referentie_Update.zip.
+
+INSTALLATIE: pak de ZIP uit en vervang index.html en fred-madness-models.js in de hoofdmap van je bestaande GitHub-repository. Laat alle andere bestanden staan. Deploy via Render. De oudere City Story-, kaart-, mobiele Pointer- en serverupdates moeten al geïnstalleerd zijn. De modelconfiguratie blijft leeg zoals in de referentie-update; als je zelf eerder GLB-modellen hebt ingesteld, bewaar je eigen fred-madness-models.js.
+
+NIEUW: gedeelde fijnere carrosseriegeometrie, subtiele kleurverschillen op carrosseriepanelen, raamstijlen, dakdetails, geanimeerde wielrotatie op basis van afgelegde afstand, meesturende voorwielen; extra geveldetails, gedeelde kledingtextuur, contactschaduwen bij voldoende FPS, stevigere voetenstand bij een vuistslag. Geen verandering aan de kaart-RNG, fysieke gebouwen of serverprotocol. Externe Sketchfab-modellen zijn niet inbegrepen.
+
+FIXES: cabinerestpositie opnieuw instellen bij autowissel, tankwielen niet heractiveren door schade, geen speler-1-driftbeloning bij speler 2, geen autowissel in de lucht/tijdens respawn, stuurstand reset bij instappen, toetsen en pending lokale vuistslag resetten bij focusverlies/menu, tweede camera respecteert gebouwbotsingen, framefout stopt spel in plaats van elke frame opnieuw te melden, geld en starterauto beveiligd bij het laden van oude opslag, gedeelde kledingtextuur niet verwijderen bij verlaten kamer.
+
+CONTROLES: 25 inline scripts en modelimportscript met node --check; 196 combinaties van autotypewisseling en schade, 8 wielbewegingstests (vooruit/achteruit, 20/30/60/120 updates per seconde), 4600 gesimuleerde animatieframes op 4 snelheden en 4 framerates, acceleratie/rem/stuurtests op vier framerates. De animatie- en voertuigtests gebruiken objectstubs, niet de echte renderer. Alle inline scripts buiten Madness zijn bytegelijk aan de basis. Geen nieuwe externe assets; geen volledige WebGL/live multiplayer/FPS-test mogelijk omdat Three.js niet lokaal beschikbaar is en de externe download niet bereikbaar was. Geen garantie dat alle bugs opgelost zijn.

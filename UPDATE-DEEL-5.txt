@@ -1,0 +1,25 @@
+FRED'S MADNESS – EXPANSION DEEL 5
+Cumulatieve code-update op Expansion Deel 4. Behoud alle bestaande vragenbanken, assets, package.json en overige repositorybestanden. Vervang de codebestanden uit deze ZIP (ook de nieuwe fred-bracket.cjs). UPDATE-*.txt zijn documentatie.
+
+AANGEPAKT – resterende voorstellen uit Deel 4
+11 Directe 1v1-uitnodiging: via Club > Vrienden of Party > Daag uit voor 1v1. De ontvanger accepteert in Vrienden/Party. Server maakt een private 1v1-kamer en deelt de code aan beide spelers. Spelers klikken zelf op Meedoen met code, eerste deelnemer is host. Ongebruikte lege kamer vervalt na vijf minuten; code is een gewone private kamercode, geen persoonlijk toegangsticket.
+19 BASIS Replay: tijdens een wedstrijd worden maximaal zes seconden aan lokale en ontvangen spelerposities bewaard. Laatste eliminatie waarbij een lokale speler betrokken is, kan vanuit het eindscherm worden herbekeken op een 2D bovenaanzicht. Geen volledige 3D-killcam, camerabeweging of video.
+25 BASIS Autoschade: cabine vervormt geleidelijk, banden verdwijnen visueel bij zware schade. Herstel bij reparatie. Lokale modellen, geen afzonderlijke onderdelenfysica of online weergave.
+26 Uitgebreid met onweer (lichte flits uitgeschakeld bij reduced motion of Performance Mode).
+28 Geheime schatten: vier locaties op de bestaande kaart, elk +150 lokale munten; eenmaal te verzamelen per browser. Geen aparte geheime ondergrondse wereld.
+33 Dungeon: aparte offline arena met eigen vloer, buitenmuren, pilaren en bijbehorende botsingscirkel voor pilaren; drie waves met een sterkere eindvijand, 500 bonusmunten bij voltooiing. Vanaf 15 kills via Missies. Stad en obstakels worden bij verlaten hersteld. Geen multiplayer dungeon of gevaarlijke vijandelijke aanval-AI.
+34 BASIS Weapon Fusion: offline upgrade van gekozen niet-gratis wapen met 5 eigen kogels, 5 kogels van een ander vrijgespeeld wapen en 100/200/300 munten. Max 3 levels, extra bossdamage en +15% verdiensten per level. Geen nieuw fusiewapenmodel of ruil van wapens; lokaal opgeslagen.
+38 BASIS Toernooien: single-elimination bracket van 2–16 deelnemers, vrije doorgang bij oneven aantallen, beide spelers bevestigen dezelfde winnaar en daarna gaat het bracket automatisch door. Matchstart en uitslagbevestiging zijn handmatig; geen geverifieerde automatische wedstrijduitslag of matchmaking. Servergeheugen, niet permanent.
+43 Freeze: admin kan een andere speler in dezelfde actieve private Shooters-match 5 seconden bevriezen of eerder vrijgeven. Server weigert positie-, damage- en utility-updates tijdens freeze, client stopt beweging/schieten. Reset bij rondewissel. Geen public/ranked of andere spellen.
+49 BASIS Event Mode: Club Admin > Serveroverzicht > private Shooters-lobby > Low Gravity/Double Damage/Normaal. Server past regel bij start van wedstrijd toe. Blijft gekozen tot admin Normaal kiest. Geen wereldwijde automatische events.
+
+TESTS
+- Alle externe JavaScript en inline HTML-scripts: node --check geslaagd.
+- Gesimuleerde serverhandlers met fake sockets en klok: 1v1 uitnodiging, geweigerde onbevoegde acceptatie, private 2-spelerskamer, event adminrechten, low gravity, freeze/unfreeze/timeout, 3-spelersbracket met byes en bevestiging: geslaagd.
+- Bracket-logica met 2–16 deelnemers, tegenstrijdige uitslagen en onbevoegde stemmen: geslaagd.
+- Bestaande Deel 4 mocktests: social, canvas landingstijden voor vijf rarities, Mystery/goud en lokale progressie geslaagd.
+- Vier Krillion-bestanden byte voor byte identiek aan Deel 4; geen vragenbanken gewijzigd.
+- Geen volledige echte browser/WebGL, mobiele of live multiplayer-test uitgevoerd. Dungeon, Fusion, replay, autoschade en UI-koppelingen zijn niet end-to-end geverifieerd. Eerst op testbranch gebruiken.
+
+NOG OPEN / BEPERKT
+Volledige 3D-replay/killcam, volledig automatische toernooimatchmaking, andere basisfuncties zoals destructible maps online en Random Loadout online, en oudere open punten uit Deel 3 (reconnect, trading, accountsysteem, volledig 3D-aquarium, spectator buiten wedstrijd). Deze zijn niet als af gemarkeerd. Eerdere beperkingen op public/ranked admincommands blijven behouden. De eerdere UPDATE-DEEL-4.txt geeft de oorspronkelijke status weer; bovenstaande is de aanvulling.

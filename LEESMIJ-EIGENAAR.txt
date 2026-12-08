@@ -1,0 +1,13 @@
+FRED'S MADNESS – Alleen eigenaar-admin
+
+Vervang index.html, server.js, fred-hub.js, gunsim.html en krillion.html in je bestaande repository. Laat alle andere bestanden en vragenbanken staan. Basis: Expansion Deel 7 + Mobiel Typen Fix + Admin Panel Update.
+
+1. Open je webservice in Render, ga naar Environment.
+2. Voeg de variabele FRED_OWNER_PASSWORD toe met een nieuw, uniek, willekeurig wachtwoord van minstens 16 tekens (liefst 24 of meer). Bewaar het zelf in een wachtwoordmanager. Zet het NOOIT in GitHub of een URL. De oude ADMIN_PASSWORD wordt niet meer gebruikt.
+3. Sla op en deploy de nieuwe server en client samen.
+4. Open je eigen website met #owner-login achter het adres. Log in met het nieuwe wachtwoord. Open een spel: de Admin-knop is nu zichtbaar.
+5. Bij uitloggen/verbindingsverlies of een nieuwe eigenaarlogin wordt de oude sessie ingetrokken. Bij herladen opnieuw inloggen.
+
+De inloglink is geen geheim of toegangscontrole; uitsluitend het nieuwe wachtwoord geeft serverrechten. De server staat één actieve eigenaar-sessie toe en beperkt inlogpogingen per verbindingsadres. Gewone spelers zien de adminknoppen niet. Krillion-toestemming voor een oefenpotje blijft een spelerskeuze, geen adminrecht.
+
+Beperkingen: client-side spelmechanieken kunnen niet volledig tegen een gemodificeerde browser worden beschermd. Dit is geen volledige anti-cheat. Live Render en fysieke telefoons zijn niet getest. De lokale tests gebruiken een gesimuleerde server en browserpaneel, niet een volledige online wedstrijd.

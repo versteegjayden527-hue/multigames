@@ -1,0 +1,12 @@
+FRED'S MADNESS — City Life Plus
+Cumulatief bovenop de City Life Update. Als City Life al is geïnstalleerd, vervang alleen index.html en fred-car-life.js. Anders upload alle tien code-/databestanden uit deze ZIP (niet dit leesmij-bestand). Laat andere bestanden staan.
+
+Nieuw:
+- Botsingen tussen auto's geven beperkte terugslag en snelheidsverlies, geen kunstmatige verticale lancering. Schansen en zwaartekracht zijn ongewijzigd. Ook splitscreen gebruikt de nieuwe botsingsregel.
+- Draaibare volgcamera met muis (pointer lock), aanraking op speelcanvas of rechter controllerstick. Camera keert terug achter de auto. Voor de eerste speler wordt de camera bij muren ingekort.
+- Koplampen, achterlichten, spiegels, bumpers, grille en kentekenplaatdetails. Voor eigen voertuigen verschillende cabinevormen. Distantiedetails worden beperkt voor prestaties; extra details niet zichtbaar op tank.
+- Dag/nacht: zon en omgevingslicht dimmen, nabijgelegen lantaarns verlichten de straat (uit in Performance Mode), voertuiglampen gloeien. Minimap toont wijknaam en speltijd. Vijf wanted-sterren blijven zichtbaar (tenzij politie uit).
+- VIP-chauffeur: vierde activiteit op bestaande J-locaties. Drie bestemmingen na vertrek, rem af op de markeringen. Maximaal 8 totale extra schadepunten, geen wanted level; bij overtreding mislukt de missie. Normale bestaande spelgeldbeloning bij voltooiing.
+- Uitstappen alleen bij lage snelheid. Autoschade blijft bij geparkeerde auto bewaard zolang de kaart geladen is. Voetgangers keren om bij vaste obstakels.
+
+Tests uitgevoerd: Node-tests voor 21 botsingscombinaties, 4 activiteitentypen en eenmalige voltooiing, VIP schade over meerdere momenten (ook na reparatie) en wanted, bank en politie uitschakelen. 17 JavaScript-syntaxcontroles. Server en kaartdata zijn byte-identiek aan City Life. Geen live of volledige 3D-browsertest: visuele kwaliteit, mobiele FPS, alle fysieke botsingen en online gameplay niet geverifieerd. NPC's, missies, voertuigschade en economie blijven lokaal; extra autovormgeving is lokaal, andere spelers zien bestaande voertuigmodellen. Geen originele GTA-assets of volledige GTA-kopie. Alle andere spellen en eerdere data zijn buiten deze wijziging gebleven.

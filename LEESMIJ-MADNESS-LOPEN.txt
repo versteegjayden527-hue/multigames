@@ -1,0 +1,7 @@
+MADNESS - Lopen en slaan
+Basis: Alles Bugfix 1v1v1 + Grote Map Schansen Update.
+Upload index.html, server.js, mobile-controls.js, fred-car-event.cjs en het NIEUWE fred-car-foot.cjs. Laat andere bestanden staan.
+WASD/pijlen of joystick = lopen. Muis/vegen = camera; Shift/Ren = rennen; Spatie/Spring = springen; F/Sla = slaan. Sla is zichtbaar wanneer je te voet bent. De server stuurt ook gemiste slagen naar anderen in de kamer.
+Normale loopsnelheid 3,4; rennen 6,6 spel-eenheden/s. Slagafstand 1,85 eenheden, cooldown 0,45 sec client / minimaal 0,42 sec server. De server bepaalt nabije slachtoffers uit recente posities. Geen volledige server-side kaart/hitboxvalidatie voor deze slagen.
+Tests: inline scripts en gewijzigde JS/CJS met node --check; werkelijke rig- en updatefuncties met gesimuleerde 3D-objecten; gesimuleerde server-events voor raken, missen, cooldown, bereik, richting, hoogte, auto, vertrek, lobby en oude posities. Geen echte 3D-render- of live multiplayer-test. Splitscreen speler 2 blijft zoals voorheen een bestuurder; de nieuwe loopfunctie is voor de hoofdspeler en online spelers.
+De grote map, schansen, easter eggs en zwaartekracht uit de voorgaande update zijn behouden. De nieuwste Krillion-bestanden en vragenbanken zijn niet opgenomen of aangepast.

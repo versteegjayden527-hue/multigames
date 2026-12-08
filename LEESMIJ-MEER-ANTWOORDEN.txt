@@ -1,0 +1,11 @@
+FRED'S MADNESS – Krillion Meer Antwoorden 2
+
+Installatie: vervang alleen krillion-dive-scores.js en krillion.html in je bestaande repository. Laat alle JSON-vragenbanken, antwoordshards en overige spellen staan. Deploy opnieuw en vernieuw de browser.
+
+Vergeleken met de vorige Specifieke Antwoorden-update op de beschikbare 150HP Compleet-basis: 236.300 extra antwoordmogelijkheden bij 471 vragen, plus 3.226 schrijfwijzen/aliassen. Classic: 236.118 bij 454 vragen; Brawl Stars: 174 bij 10; Clash Royale: 8 bij 7. De 18+-bank is niet gewijzigd. De eerdere uitbreiding is inbegrepen.
+
+Herkomst: 130.785 teruggehaalde antwoorden uit eerdere archieven met dezelfde vraag; 103.515 uit passende bestaande categorieën met gecontroleerde letter-/lengtevoorwaarden; 1.854 handmatig samengestelde specifieke aanvullingen; 146 uit bestaande spelrosters. Dit zijn toevoegingen per vraag, geen wereldwijd unieke woorden of volledig nieuw online geverifieerde feiten. Als een antwoord in jouw actuele JSON-bank of shards al bestaat, is het mogelijk geen extra unieke mogelijkheid. Alle antwoorden uit de oude bank behouden hun score; nieuwe canonieke antwoorden krijgen 30 punten. Het gouden antwoord blijft behouden.
+
+Tests: 1.132 vragen gecontroleerd op behoud van bestaande antwoorden/scores en een gouden antwoord; 236.300 toevoegingen op dubbele genormaliseerde antwoorden tegen beschikbare basis en shards; 186.473 letter-, lengte- en woordvoorwaarden; concrete Nederlandse zwembad-, fietsenwinkel-, kantoor- en boerderijantwoorden; positieve en negatieve tests van gedeelde solo- en servervalidatie; JavaScript-syntaxis. Geen live multiplayer of echte telefoontest. Niet alle antwoorden zijn individueel extern geverifieerd; niet iedere vraag kreeg toevoegingen. Een aantal oudere archiefshards ontbrak en is niet hergebruikt. De aantallen in more-report.json zijn ten opzichte van de beschikbare referentiebank.
+
+more-report.json is een overzicht, hoeft niet naar GitHub.

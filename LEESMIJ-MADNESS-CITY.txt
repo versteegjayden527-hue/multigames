@@ -1,0 +1,12 @@
+FRED'S MADNESS — City Life (GTA-geïnspireerde uitbreiding)
+Basis: Tuninggarage Update. Vervang de tien code-/databestanden uit deze ZIP in de bestaande repository. Het nieuwe verplichte bestand is fred-car-life.js. Laat alle overige bestanden (vragenbanken, overige spellen, servermodules, package.json) staan. Deploy via Render.
+
+Nieuw:
+- Twee activiteitenpunten (J): taxi, pakketbezorging, tijdrit. Rijd erheen, rem af en kies een activiteit. Gele marker/route, checkpoints en tijdslimiet. Spelgeld bij voltooiing. J op pc, contextknop op telefoon.
+- Twee banken (Bk), stort/opname van lokaal geld, twee zorgposten (+), een autodealer (D). Bezoek de markering en open J of contextknop. Bestaande B-shop blijft beschikbaar.
+- Minimap: klik om de grote kaart te openen, GPS via verbonden kruispunten. Bestaande Gunshops, Customs, bruggen en easter eggs blijven intact. Route is indicatief, laatste stukje kan afwijken.
+- Wanted-systeem 0–5 sterren: politie reageert op overtredingen, verlies sterren als politie je langere tijd niet ziet, bij 3+ helikopter, bij 4+ wegblokkades. Opgepakt na 6 s dichtbij politie terwijl je stilstaat, boete tot $150. Zonder politie blijft mogelijk.
+- Meer verkeer op horizontale en verticale wegen, voetgangers over grotere stad, geparkeerde auto blijft staan bij uitstappen.
+
+Getest: syntax van inline scripts en JS; werkelijke kaartgeometrie opnieuw gesimuleerd: 34 bruggen, 10 schansen, 4 Gunshops, 4 garages, 4000 botsingsproeven; 274 verbonden kruispunten voor grote auto, 7 nieuwe servicepunten bereikbaar. Jobregels (alle 3), tijdslimiet, eenmalige beloning, controle op voertuig en hoogte, wanted/ontsnapping/politie uit, banktransacties getest met Node.
+Niet getest: live Render, echte mobiele gameplay, volledige WebGL-browserwedstrijd. Nieuwe activiteiten, bank, verkeers-NPC's en politie zijn lokale gameplay, niet serverautoritatief; geen gedeelde online economie. Nieuwe activiteiten en minimap niet beschikbaar in lokale splitscreen. Geen volledige GTA-kopie: geen GTA-assets, verhaallijn, vliegtuigen, volledig begaanbare gebouwen of uitgebreide overvallen. Bestaande online spelerposities en acties behouden; servercode ongewijzigd.
