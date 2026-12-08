@@ -1,0 +1,7 @@
+FRED'S MADNESS – LIBERTY CITY (proefversie)
+
+Pak de ZIP uit. Vervang index.html en de vier bestaande North Coast-updatebestanden als die versie nog niet is geïnstalleerd. Voeg liberty.html en de COMPLETE map liberty/ toe in de hoofdmap van je GitHub-repository. Laat overige bestanden staan. Upload geen ZIP naar de repository; upload de uitgepakte bestanden met behoud van de mapstructuur. Render serveert de bestanden via de bestaande Express static-route.
+
+Start het autospel en kies LIBERTY CITY · Vrij rijden. Ook rechtstreeks bereikbaar via /liberty.html. WebGL 2 en hardwareversnelling zijn vereist. WASD/pijlen, spatie om te remmen, R herstellen, M achterom. Mobiele knoppen beschikbaar. Via Andere brug kun je naar de tweede startplek.
+
+Dit is een aparte singleplayer-rijmodus; politie, NPC's, missies, multiplayer en garages van de bestaande wereld zijn niet gekoppeld. De eerdere spelmodus blijft bestaan. De aangeleverde LCG3.glb is omgezet naar 46 geometriegebieden met alle 1.170.015 driehoeken; 2.160 afbeeldingen zijn verkleind naar texture-atlassen (JPEG, geen alpha). Botsingen en hoogte zijn afgeleid van de driehoeken; niet ieder traject is getest. Geen gegarandeerde FPS. WebGL 2 was in de testomgeving niet beschikbaar, dus daadwerkelijke grafische rendering is nog niet geverifieerd. Controleer of je toestemming hebt om het aangeleverde GTA-model en textures openbaar te hosten.
