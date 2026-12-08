@@ -1,0 +1,52 @@
+FRED'S MADNESS — GTA-geïnspireerde modellen en gevechten
+
+INSTALLATIE
+Vervang index.html en voeg fred-madness-models.js toe in dezelfde map op GitHub.
+Laat alle andere bestanden staan. Deploy vervolgens via Render.
+Deze patch is gebaseerd op Anatomische Personages en behoudt de overige spellen.
+
+DIRECT SPEELBAAR
+- Slaganimatie met voorbereiding, romp- en heuprotatie, dekking en terugtrekken.
+- Eigen aangepaste hoofd- en haarvormen, auto-carrosserieën en villa-uiterlijk.
+- Bestaande kaartbotsingen, auto-eigenschappen en missiecode behouden.
+
+OPTIONEEL: ECHTE 3D-MODELLEN
+De drie Sketchfab-collecties konden niet worden geopend of gedownload. Er zijn GEEN
+Sketchfab- of GTA-modelbestanden inbegrepen. De standaardmodellen zijn eigen code.
+Het optionele importsysteem is voorbereid maar niet met echte GLB-bestanden getest.
+
+1. Download een GLB via de officiële downloadfunctie van het individuele model.
+   Controleer dat de licentie publicatie in jouw openbare webgame/GitHub toestaat,
+   dat de uploader de rechten bezit en dat de vereiste credits worden vermeld.
+2. Gebruik een zelfstandig GLB-bestand (textures ingebed, geen externe bestanden of
+   Draco/KTX2-compressie). Plaats dit in models/ in dezelfde map als index.html.
+3. Stel de config bovenaan fred-madness-models.js in. Zie het voorbeeld bij player.
+   Vermeld bestandsnaam, maker, bron-URL en licentie. Gebruik yaw in radialen om
+   het model vooruit (+Z) te laten kijken. De credits worden zichtbaar in de game.
+   Mensmodellen vereisen een skelet en vijf animatieclips in hetzelfde bestand:
+   idle, walk, run, jump, punch. Geef de werkelijke clipnamen op. Bij ontbreken van
+   een clip of wapenhouding wordt het gewone model gebruikt. Een model kan bij
+   slaan dezelfde clip voor beide vuisten gebruiken; echte retargeting is niet
+   inbegrepen. Personagewissels en kledingkleuren gelden voor het eigen model.
+   Auto's: config.cars[0..5] (standaard, sport, muscle, SUV, supercar, truck).
+   De eerste vier geschikte woningen kunnen config.villa gebruiken. De gebouwen
+   blijven buitenmodellen, zonder begaanbaar interieur. De vaste botsingsvolumes
+   worden niet aangepast aan het geïmporteerde model. Auto's van online peers,
+   schade en tuningkleuren op geïmporteerde modellen vereisen verdere integratie.
+4. Het systeem laadt de officiële Three.js r128 loaders via jsDelivr alleen als
+   een model daadwerkelijk is ingesteld. Bij mislukken blijft het gewone model.
+   De bestandsgrootte is maximaal 12 MiB, 70.000 driehoeken en 35 meshes per GLB.
+   Advies voor mobiele performance: aanzienlijk kleiner, textures max. 1024px.
+
+COLLECTIES (uitsluitend referenties, geen hergebruik geverifieerd):
+https://sketchfab.com/harry736/collections/gta_characters-2f4197bfae614dc9a39d65d43b4db37a
+https://sketchfab.com/David_Holiday/collections/gta-5-cars-c8be24aa48a248b2a1964493ec789df6
+https://sketchfab.com/Rmen2033/collections/gta-villas-42384ddcd5d14106ac351f9921056690
+
+TESTS
+25 inline scriptblokken + nieuwe JS syntax gecontroleerd.
+4140 gesimuleerde bewegingsframes op 20/30/60/120 updates per seconde.
+200 woningen: oorspronkelijke RNG en botsingsregistratie identiek.
+Lege modelconfig: geen netwerk- of renderercalls door modelimport.
+Andere niet-lege inline scripts byte-identiek.
+Geen volledige 3D-browsertest, echte modelimporttest, FPS-meting of live multiplayer.
