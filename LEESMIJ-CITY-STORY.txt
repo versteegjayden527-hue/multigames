@@ -1,0 +1,25 @@
+FRED'S MADNESS – CITY STORY & PERFORMANCE
+
+Installatie: na de vorige Madness Rijden, Bergen & Stunts-update, vervang index.html,
+fred-car-life.js en fred-car-city-solids.json in je bestaande repository. Deploy opnieuw.
+Laat je overige codebestanden, servermodules, mobiele HUD en Krillion-vragenbanken staan.
+
+Nieuw:
+- 5 opeenvolgende lokale verhaalmissies met Mila en Noah, met afzonderlijke voortgang.
+- Koeriersklus te voet, fictieve buit-/vluchtroute en bestaande autoactiviteiten.
+- Telefoon via J of contextknop: contacten, voortgang, GPS naar servicepunten, optionele random pakketklus.
+- 2 woningen (koop en rustpunt, geen interieur), 4 kledingopties, 2 selecteerbare personages met eigen kleuren.
+- Fitness en visclub: eenvoudige timinguitdagingen, geen fysieke sportschool of watersimulatie.
+- Menselijkere low-poly vormen, gedeelde geometrieën, soepelere versnelling te voet.
+- Mobiele renderresolutie en aantal NPC's verlaagd; bestaande adaptieve resolutie blijft actief.
+- De grote stad, bestaande botsingsgeometrie, stunts, auto's, Gunshops, tuning, politie en NPC-reacties behouden.
+
+Controles: 5 hoofdstukken (inclusief verkeerde vervoersmodus en dubbele beloningen), aankopen,
+opslag, 2 timinguitdagingen, VIP-voorwaarden, 12 locaties verbonden via 271 kruispunten (gesimuleerde kaart),
+rij-/daksprongtest 20/30/60/120 updates per seconde, bestaande slag- en NPC-regeltests,
+alle inline JavaScript-syntax en de module-syntax. Alleen het Madness-script in index.html gewijzigd.
+
+Beperkingen: geen volledige GTA-replica. Geen nieuwe boten/motoren/vliegtuigen, echte interieurs,
+uitgebreide heists, radiosysteem, volledige sporten of gedeelde online verhaalprogressie.
+Verhaal, personages, kleding en economie zijn lokaal opgeslagen. Geen echte leeftijdsgebonden locaties toegevoegd.
+Volledige browserweergave (WebGL), werkelijke FPS, mobiele gameplay en live multiplayer niet getest.

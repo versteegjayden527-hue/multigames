@@ -1,0 +1,8 @@
+FRED'S MADNESS — Pointer & Input Bugfix
+
+Vervang de vier codebestanden uit deze ZIP in de hoofdmap van GitHub.
+index.html is gebaseerd op City Story & Performance en wijzigt alleen de versies van de twee bedieningsscripts. gunsim.html wijzigt alleen de versie van mobile-controls.js. Laat overige bestanden (inclusief server, stad, vragenbanken en opslag) staan. Deploy opnieuw en vernieuw de browser.
+
+Fix: ongeldige pointer capture kan de bediening niet meer onderbreken. Document-events dienen als fallback voor bewegen, loslaten en annuleren. Minimap is niet langer een aim-canvas. Inputs worden ook vrijgegeven bij menu, blur, pagehide en wijziging schermstand. Shooters HUD-editor heeft dezelfde veilige afhandeling.
+
+Test: originele fout gereproduceerd met een niet-actieve pointer in Chromium. Geforceerde InvalidStateError getest in de nieuwe code; camera, minimap, twee gelijktijdige rijpijlen, joystick, menu, blur, schieten en HUD slepen getest met afzonderlijke DOM-opstelling. JS-syntax gecontroleerd. Volledige WebGL-gameplay, echte telefoon en live multiplayer niet getest. Geen garantie dat alle overige bugs zijn verholpen.

@@ -67,7 +67,7 @@
   const extra = panel.querySelector('.fred-extra');
   let expanded=false;
   const mainCodes={shooter:['Fire','Space','Slide','KeyR','KeyZ','Cycle'],car:['KeyE','ShiftLeft','Space'],gun:['KeyF','Space','KeyZ','KeyQ']};
-  function more(open){expanded=!!open;extra.hidden=!expanded;const b=actions.querySelector('.fred-more');if(b){if(!b.classList.contains('fred-hud-button'))b.textContent=expanded?'Sluit':'Meer';b.setAttribute('aria-expanded',String(expanded));}if(!expanded){for(const b of extra.querySelectorAll('button')){for(const id of b._fredPointers||[])release(id);b._fredPointers?.clear();}}}
+  function more(open){expanded=!!open;extra.hidden=!expanded;const b=actions.querySelector('.fred-more');if(b){if(!b.classList.contains('fred-hud-button'))b.textContent=expanded?'Sluit':'Meer';b.setAttribute('aria-expanded',String(expanded));}if(!expanded){for(const b of extra.querySelectorAll('button')){for(const id of [...(b._fredPointers||[])])endButton(id);}}}
   const directActions={GunMissions:'gunMissions',CarTuning:'fredCarTuning',CarWeather:'fredCarWeather',CarStunt:'fredCarStunt',RangeKit:'rangeKit'};
   const buttons = {
     shooter: [['Schiet','Fire'],['Spring','Space'],['Hurken','KeyC'],['Glij','Slide'],['Herladen','KeyR'],['Richt','KeyZ'],['Wapen','Cycle'],['Hoofdwapen','Slot1'],['Pistool','Slot2'],['Melee','Slot3'],['Utility','Slot4'],['Slag','KeyQ'],['Utility','KeyE'],['Dash','KeyF'],['Loadout','RangeKit'],['Inspect','KeyI'],['Vlieg ↑','FlyUp','fly'],['Vlieg ↓','FlyDown','fly']],
@@ -78,6 +78,23 @@
     code,key:code.startsWith('Key')?code.slice(3).toLowerCase():code==='Space'?' ':code.startsWith('Digit')?code.slice(5):code,bubbles:true,cancelable:true
   }));
   let mode='', movePointer=null, lookPointer=null;
+  // Capture is optional: some browsers cancel or transfer a touch before a
+  // delegated pointerdown handler runs. Document-level events are the fallback.
+  function capturePointer(el,id){
+    try{if(el?.isConnected && !el.hasPointerCapture?.(id))el.setPointerCapture?.(id);}
+    catch(error){if(!['InvalidStateError','NotFoundError','NotSupportedError'].includes(error?.name))throw error;}
+  }
+  function releaseCapture(el,id){try{if(el?.hasPointerCapture?.(id))el.releasePointerCapture(id);}catch(error){if(!['InvalidStateError','NotFoundError','NotSupportedError'].includes(error?.name))throw error;}}
+  const controlsByPointer=new Map();
+  function beginButton(b,e,code){
+    if(controlsByPointer.has(e.pointerId)||!mode||activeMode()!==mode)return;
+    e.preventDefault();capturePointer(b,e.pointerId);
+    controlsByPointer.set(e.pointerId,b);b._fredPointers.add(e.pointerId);
+    if(b.dataset.direction)b.classList.add('fred-held');
+    press(e.pointerId,code);
+  }
+  function endButton(id){const b=controlsByPointer.get(id);if(!b)return;controlsByPointer.delete(id);b._fredPointers.delete(id);b.classList.toggle('fred-held',!!b.dataset.direction&&b._fredPointers.size>0);release(id);releaseCapture(b,id);}
+
   const mapping = { Slide:['ShiftLeft'] };
   const logical = {KeyW:'f',KeyS:'b',KeyA:'l',KeyD:'r',Space:'j',KeyC:'c',ShiftLeft:'s',KeyR:'reload',KeyZ:'scope',KeyQ:'quickMelee',KeyE:'quickUtility',KeyF:'ability'};
   const settings=()=>window.FRED_SHOOTER_SETTINGS?.();
@@ -92,14 +109,15 @@
     for(const key of keys){
       if(!owners.has(key)) owners.set(key,new Set());
       const set=owners.get(key);
-      if(!set.size) {
+      const first=!set.size;set.add(id);
+      if(first) {
         if(/^Slot[1-4]$/.test(key)) window.FRED_SHOOTER_MOBILE_SLOT?.(+key.slice(-1)-1);
         else if(key==='Fire') document.getElementById('shCanvas').dispatchEvent(new MouseEvent('mousedown',{button:0,bubbles:true}));
         else if(key==='Cycle') document.getElementById('shCanvas').dispatchEvent(new WheelEvent('wheel',{deltaY:1,bubbles:true,cancelable:true}));
         else if(key==='Admin') document.getElementById('bAdmin')?.click();
         else emitKey(key,true);
       }
-      set.add(id);
+      if(combos.get(id)!==keys)break;
     }
   }
   function releaseKey(id,key) {
@@ -154,9 +172,8 @@
           b.onclick=()=>{if(code==='CarEvents'){document.body.classList.toggle('fred-car-events');}else if(code==='GunWeapons'){document.body.classList.toggle('fred-gun-weapons');}else if(code==='Admin'){document.getElementById('bAdmin')?.click();}else document.getElementById(directActions[code])?.click();more(false);};
         }else b.onpointerdown=e=>{
           if(e.pointerType==='mouse'||b.hidden)return;
-          e.preventDefault();b.setPointerCapture(e.pointerId);b._fredPointers.add(e.pointerId);press(e.pointerId,code);
+          beginButton(b,e,code);
         };
-        b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{b._fredPointers.delete(e.pointerId);release(e.pointerId);};
         if(primary&&hud)hud.decorate(b,code);
         (primary?actions:extra).append(b);
       }
@@ -166,22 +183,22 @@
     if(gun){const native=document.getElementById('btns');if(native)native.style.display='none';}
     const adminFlags=gun?window.FRED_GUN_TOOLS:window.FRED_ADMIN?.[mode==='car'?'gta':'shooters'];
     const fly=!!adminFlags?.fly&&(mode!=='shooter'||window.FRED_SHOOTER_ADMIN_ENABLED?.('fly'));
-    for(const button of panel.querySelectorAll('[data-admin]')){if(!fly&&!button.hidden){for(const id of button._fredPointers||[])release(id);button._fredPointers?.clear();}button.hidden=!fly;}
+    for(const button of panel.querySelectorAll('[data-admin]')){if(!fly&&!button.hidden){for(const id of [...(button._fredPointers||[])])endButton(id);}button.hidden=!fly;}
     for(const b of panel.querySelectorAll('button[data-action]')){const code=b.dataset.action;if(code==='Admin')b.hidden=window.FRED_GUN_OWNER!==true;else if(code==='CarEvents')b.hidden=!!document.getElementById('fredCarRacePanel')?.hidden||!document.getElementById('fredCarRacePanel');else if(directActions[code]){const target=document.getElementById(directActions[code]);b.hidden=!target||target.hidden;} }
   }
   function resetStick(){
-    release('stick'); movePointer=null;knob.style.transform='';
+    const id=movePointer;movePointer=null;release('stick');knob.style.transform='';if(id!==null)releaseCapture(stick,id);
   }
   function clear(){
-    resetStick();lookPointer=null;
+    resetStick();resetLook();
+    for(const id of [...controlsByPointer.keys()])endButton(id);
     for(const id of [...combos.keys()]) release(id);
     for(const b of arrows.children){b._fredPointers.clear();b.classList.remove('fred-held');}
   }
   // Use player-one movement bindings even in split-screen, where physical arrows control player two.
   for(const [glyph,code,label] of [['↑','KeyW','Vooruit'],['←','KeyA','Links sturen'],['↓','KeyS','Achteruit'],['→','KeyD','Rechts sturen']]){
     const b=document.createElement('button');b.type='button';b.textContent=glyph;b.dataset.direction=code;b.setAttribute('aria-label',label);b.title=label;b._fredPointers=new Set();
-    b.onpointerdown=e=>{if(mode!=='car'||arrows.hidden||e.pointerType==='mouse')return;e.preventDefault();b.setPointerCapture(e.pointerId);b._fredPointers.add(e.pointerId);press(e.pointerId,code);b.classList.add('fred-held');};
-    b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{b._fredPointers.delete(e.pointerId);release(e.pointerId);b.classList.toggle('fred-held',b._fredPointers.size>0);};
+    b.onpointerdown=e=>{if(mode!=='car'||arrows.hidden||e.pointerType==='mouse')return;beginButton(b,e,code);};
     arrows.append(b);
   }
   function move(e){
@@ -192,35 +209,54 @@
     const dead=bounds.width*.13, next=[];
     if(x>dead)next.push('KeyD');if(x<-dead)next.push('KeyA');
     if(y>dead)next.push('KeyS');if(y<-dead)next.push('KeyW');
-    const desired=next.map(mapped),old=combos.get('stick')||[];
+    const desired=[...new Set(next.map(mapped))],old=combos.get('stick')||[];
+    combos.set('stick',desired);
     for(const key of old)if(!desired.includes(key))releaseKey('stick',key);
     for(const key of desired)if(!old.includes(key)){
-      if(!owners.has(key))owners.set(key,new Set());const set=owners.get(key);if(!set.size)emitKey(key,true);set.add('stick');
+      if(combos.get('stick')!==desired)break;
+      if(!owners.has(key))owners.set(key,new Set());const set=owners.get(key);const first=!set.size;set.add('stick');if(first)emitKey(key,true);
     }
-    combos.set('stick',desired);
   }
   stick.onpointerdown=e=>{
-    if(movePointer!==null||e.pointerType==='mouse')return;
-    e.preventDefault();movePointer=e.pointerId;stick.setPointerCapture(movePointer);move(e);
+    if(movePointer!==null||e.pointerType==='mouse'||!mode||activeMode()!==mode||stick.hidden)return;
+    e.preventDefault();movePointer=e.pointerId;capturePointer(stick,movePointer);move(e);
   };
-  stick.onpointermove=e=>{if(e.pointerId===movePointer)move(e);};
-  stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{if(e.pointerId===movePointer)resetStick();};
+  function resetLook(){const old=lookPointer;lookPointer=null;if(old)releaseCapture(old.target,old.id);}
   function onLookStart(e){
-    if(lookPointer||e.pointerType==='mouse'||!mode||!e.target.matches('canvas'))return;
-    e.preventDefault();e.target.setPointerCapture(e.pointerId);
-    lookPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+    if(lookPointer||e.pointerType==='mouse'||!mode||activeMode()!==mode)return;
+    // Only the actual game canvas, never a minimap or an interface canvas.
+    const canvas=mode==='car'?document.getElementById('game'):mode==='shooter'?document.getElementById('shCanvas'):document.querySelector('body>canvas');
+    if(e.target!==canvas||!canvas)return;
+    e.preventDefault();capturePointer(canvas,e.pointerId);
+    lookPointer={id:e.pointerId,x:e.clientX,y:e.clientY,target:canvas};
   }
   document.addEventListener('pointerdown',onLookStart);
   document.addEventListener('pointermove',e=>{
-    if(e.pointerId!==lookPointer?.id||!mode)return;
+    if(e.pointerId!==movePointer&&e.pointerId!==lookPointer?.id)return;
+    if(!mode||activeMode()!==mode){clear();return;}
+    if(e.pointerId===movePointer)move(e);
+    if(e.pointerId!==lookPointer?.id)return;
     window.dispatchEvent(new CustomEvent('fred-touch-look',{detail:{mode,dx:e.clientX-lookPointer.x,dy:e.clientY-lookPointer.y}}));
     lookPointer.x=e.clientX;lookPointer.y=e.clientY;
   });
-  const endLook=e=>{if(e.pointerId===lookPointer?.id)lookPointer=null;};
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,endLook,true);
+  const endPointer=e=>{
+    const id=e.pointerId;
+    if(e.type==='lostpointercapture'){
+      // A child element can lose implicit capture when it is transferred to
+      // its parent control; that must not cancel the parent control.
+      if(id===movePointer&&e.target===stick)resetStick();
+      if(id===lookPointer?.id&&e.target===lookPointer.target)resetLook();
+      if(controlsByPointer.get(id)===e.target)endButton(id);
+      return;
+    }
+    if(id===movePointer)resetStick();if(id===lookPointer?.id)resetLook();endButton(id);
+  };
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,endPointer,true);
+  window.addEventListener('pagehide',clear);
   document.getElementById('bar')?.addEventListener('click',()=>document.body.classList.remove('fred-gun-weapons'));
   panel.addEventListener('contextmenu',e=>e.preventDefault());
   window.addEventListener('blur',clear);
+  window.addEventListener('orientationchange',clear);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)clear();refresh();
   });
