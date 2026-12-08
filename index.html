@@ -703,84 +703,83 @@ const pedZ=()=>{let z;do{z=-300+Math.random()*600;}while(z>R1.z0-14&&z<R1.z1+14)
 function pedSpot(){for(let i=0;i<100;i++){const x=(Math.floor(Math.random()*15)-7)*40+(Math.random()<.5?-1:1)*5.9,z=pedZ();if(x>R2.x0-3&&x<R2.x1+3)continue;let ok=true;for(let d=-7;d<=7;d+=2){if(Array.from(nearbyCity(x,z+d,.5)).some(b=>(b.bottom||0)<1.9&&circleBoxHit(x,z+d,.45,b))){ok=false;break;}}if(ok)return {x,z};}return{x:5.9,z:-12};}
 
 // Shared low-poly human geometry; one articulated rig for local, remote and civilian actors.
-const humanGeo={head:new THREE.LatheGeometry([[0,-.5],[.20,-.49],[.34,-.40],[.42,-.18],[.47,.02],[.49,.17],[.42,.34],[.28,.46],[.16,.50],[0,.5]].map(p=>new THREE.Vector2(...p)),22),hair:new THREE.SphereGeometry(1,16,12),torso:new THREE.LatheGeometry([[0,-.5],[.30,-.5],[.39,-.38],[.45,-.12],[.48,.10],[.50,.27],[.44,.40],[.30,.48],[0,.5]].map(p=>new THREE.Vector2(...p)),16),limb:new THREE.CylinderGeometry(.38,.48,1,14),box:new THREE.BoxGeometry(1,1,1),round:new THREE.SphereGeometry(1,14,10)};
+// Shared anatomical meshes. Facial contours are part of the skull, not separate balls.
+function cityHeadMesh(variant){
+ const profile=[[0,.006],[.036,.010],[.066,.022],[.084,.042],[.101,.075],[.111,.111],[.113,.145],[.112,.178],[.114,.207],[.106,.237],[.085,.266],[.054,.286],[0,.297]];
+ const g=new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),32),p=g.attributes.position;
+ const gauss=(x,y,cx,cy,sx,sy)=>Math.exp(-(((x-cx)/sx)**2)-((y-cy)/sy)**2);
+ for(let i=0;i<p.count;i++){
+  let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const front=Math.max(0,z)/(Math.hypot(x,z)||1),f=front**4;
+  x*=1+(.05*variant-.045)*Math.exp(-(((y-.075)/.075)**2));
+  z*=1.08;z+=.008*Math.exp(-(((y-.13)/.13)**2));
+  z+=f*(.029*gauss(x,y,0,.135,.021,.036)+.012*gauss(x,y,0,.163,.016,.045)+.007*gauss(x,y,0,.058,.045,.02)-.012*(gauss(x,y,-.046,.18,.032,.018)+gauss(x,y,.046,.18,.032,.018))+.009*(gauss(x,y,-.066,.122,.035,.028)+gauss(x,y,.066,.122,.035,.028)));
+  p.setXYZ(i,x,y,z);
+ }
+ p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return g;
+}
+function cityHairMesh(style){
+ const g=new THREE.SphereGeometry(1,24,12),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),y=p.getY(i),z=p.getZ(i),theta=Math.acos(Math.max(-1,Math.min(1,y))),phi=Math.atan2(x,z),front=Math.max(0,Math.cos(phi));
+  const edge=(style===2?2.16:1.88)-front*(style===1?.79:.94),t=theta/Math.PI*edge,r=1+.025*Math.cos(phi*9)*Math.sin(t)**2;
+  p.setXYZ(i,Math.sin(phi)*Math.sin(t)*.119*r,.174+Math.cos(t)*(.132+(style===1?.017:0)),Math.cos(phi)*Math.sin(t)*.126*r-.004);
+ }
+ p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return g;
+}
+const humanGeo={heads:[0,1,2].map(cityHeadMesh),hair:[0,1,2].map(cityHairMesh),torso:new THREE.LatheGeometry([[0,-.5],[.37,-.5],[.43,-.38],[.40,-.12],[.45,.12],[.50,.30],[.43,.42],[.25,.5],[0,.5]].map(p=>new THREE.Vector2(...p)),16),limb:new THREE.CylinderGeometry(.48,.38,1,12),box:new THREE.BoxGeometry(1,1,1),round:new THREE.SphereGeometry(1,12,8),shoe:new THREE.SphereGeometry(1,12,8)};
+const citySharedHumanGeo=new Set([...humanGeo.heads,...humanGeo.hair,humanGeo.torso,humanGeo.limb,humanGeo.box,humanGeo.round,humanGeo.shoe]);
 function makeWalkingRig(T,color,detail=true){
- const opts=(detail&&typeof detail==='object')?detail:{detail:detail!==false};
- const detailed=opts.detail!==false;
+ const opts=(detail&&typeof detail==='object')?detail:{detail:detail!==false},detailed=opts.detail!==false;
  const build=opts.build??1,face=opts.face??0,hairStyle=opts.hairStyle??0;
- const root=new T.Group(),pelvis=new T.Group(),torso=new T.Group(),body=new T.Group();
- root.add(pelvis);pelvis.add(torso);torso.add(body);torso.position.y=.90;body.position.y=-.90;
- const cloth=new T.MeshStandardMaterial({color,roughness:.88,metalness:.03}),pants=new T.MeshStandardMaterial({color:0x293342,roughness:.92}),skin=new T.MeshStandardMaterial({color:0xe2b48c,roughness:.78}),shoe=new T.MeshStandardMaterial({color:0x25282c,roughness:.84}),hairMat=new T.MeshStandardMaterial({color:0x382a23,roughness:.96}),lipMat=new T.MeshStandardMaterial({color:0xc7877d,roughness:.88});
- const eyeWhite=mat(0xf8f8f6,.18),eyeDark=mat(0x2d221d,.25),browMat=hairMat;
+ const root=new T.Group(),pelvis=new T.Group(),torso=new T.Group(),body=new T.Group();root.add(pelvis);pelvis.add(torso);torso.add(body);torso.position.y=.90;body.position.y=-.90;
+ const cloth=new T.MeshStandardMaterial({color,roughness:.96}),pants=new T.MeshStandardMaterial({color:0x293342,roughness:.94}),skin=new T.MeshStandardMaterial({color:0xe2b48c,roughness:.88}),shoe=new T.MeshStandardMaterial({color:0x25282c,roughness:.9}),hairMat=new T.MeshStandardMaterial({color:0x382a23,roughness:.96}),lipMat=new T.MeshStandardMaterial({color:0xa96d62,roughness:.9});
+ const eyeWhite=mat(0xe5e2dc,.4),eyeDark=mat([0x483a28,0x354e53,0x524032][face%3],.38),trim=mat(0x45494e,.95),lining=mat(opts.police?0x233349:0xd9d8d1,.95),mouthMat=mat(0x57352e,.85);
  const mesh=(parent,shape,w,h,d,x,y,z,material)=>{const m=new T.Mesh(shape,material);m.scale.set(w,h,d);m.position.set(x,y,z);parent.add(m);return m;};
  const ell=(p,w,h,d,x,y,z,m)=>mesh(p,humanGeo.round,w/2,h/2,d/2,x,y,z,m);
  const limb=(p,w,h,d,x,y,z,m)=>mesh(p,humanGeo.limb,w,h,d,x,y,z,m);
  const box=(p,w,h,d,x,y,z,m)=>mesh(p,humanGeo.box,w,h,d,x,y,z,m);
  const joint=(p,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;};
- const bodyScale=.95+build*.07, shoulderW=.48+build*.035, hipW=.35+build*.025;
- mesh(body,humanGeo.torso,shoulderW,.57*bodyScale,.29,0,1.20,0,cloth);
- ell(body,.46,.23,.20,0,1.47,.025,cloth); // chest / upper shirt
- ell(body,.34,.19,.17,0,1.05,.015,cloth); // waist / abdomen
- ell(body,.39,.09,.16,0,1.62,.01,cloth);  // shoulders / collar base
- ell(pelvis,hipW,.26,.30,0,.92,0,pants);
- limb(body,.10,.17,.10,0,1.51,.01,skin); // neck
- const collar=ell(body,.18,.06,.13,0,1.55,.07,skin);
- collar.visible=detailed;
+ const shoulderW=.49+build*.035,hipW=.35+build*.025;
+ mesh(body,humanGeo.torso,shoulderW,.59,.30,0,1.20,0,cloth);
+ ell(pelvis,hipW,.23,.27,0,.92,0,pants);limb(body,.13,.16,.13,0,1.49,.002,skin);
+ // The neckline, front seam and cuffs sit on the garment instead of floating above it.
+ const garment=joint(body,0,0,0);garment.visible=detailed;
+ ell(garment,.15,.043,.125,0,1.478,.019,lining);
+ box(garment,.009,.42,.012,0,1.225,.143,trim);
+ for(const side of [-1,1]){const pocket=box(garment,.082,.009,.012,side*.12,1.13,.124,trim);pocket.rotation.z=side*.22;}
+ if(opts.police){box(garment,.035,.044,.014,-.115,1.36,.137,mat(0xbda260,.5));box(garment,.075,.025,.014,.11,1.36,.137,lining);}
  const headJoint=joint(body,0,1.54,0);
- const skull=mesh(headJoint,humanGeo.head,.236,.312,.244,0,.145,0,skin);
- const jaw=ell(headJoint,.20,.14,.17,0,.03,.035,skin);
- const chin=ell(headJoint,.14,.09,.10,0,-.025,.070,skin);
- const cheeks=ell(headJoint,.25,.16,.18,0,.105,.020,skin);
- const brow=ell(headJoint,.19,.055,.12,0,.205,.082,skin);
- const hairBack=ell(headJoint,.20,.15,.16,0,.21,-.06,hairMat);
- let hairTop;
- if(hairStyle===1){
-  hairTop=mesh(headJoint,humanGeo.hair,.122,.070,.126,0,.255,-.01,hairMat);
-  ell(headJoint,.22,.12,.18,0,.29,-.02,hairMat);
-  ell(headJoint,.12,.16,.08,-.08,.18,-.05,hairMat);
-  ell(headJoint,.12,.16,.08,.08,.18,-.05,hairMat);
- }else if(hairStyle===2){
-  hairTop=mesh(headJoint,humanGeo.hair,.118,.056,.122,0,.245,-.01,hairMat);
-  ell(headJoint,.18,.20,.08,0,.19,-.09,hairMat);
- }else{
-  hairTop=mesh(headJoint,humanGeo.hair,.120,.072,.124,0,.250,-.012,hairMat);
-  ell(headJoint,.21,.09,.17,0,.305,-.04,hairMat);
- }
- const faceParts=[];
- if(detailed){
-  for(const x of [-.118,.118]){
-   faceParts.push(ell(headJoint,.034,.070,.045,x,.13,-.002,skin)); // ears
-   faceParts.push(ell(headJoint,.042,.018,.015,x*.37,.168,.108,eyeWhite));
-   faceParts.push(ell(headJoint,.013,.013,.012,x*.37,.168,.120,eyeDark));
-   faceParts.push(box(headJoint,.050,.009,.010,x*.35,.194,.106,browMat));
-  }
-  const nose=ell(headJoint,.034,.067,.046,0,.135,.121,skin);
-  const nostrils=ell(headJoint,.026,.010,.016,0,.103,.138,mat(0xa36e58,.55));
-  const lips=ell(headJoint,.098,.021,.040,0,.078,.108,lipMat);
-  const mouth=ell(headJoint,.060,.010,.020,0,.058,.118,mat(0x5a3028,.5));
-  const philtrum=ell(headJoint,.018,.020,.012,0,.094,.122,skin);
-  faceParts.push(nose,nostrils,lips,mouth,philtrum);
- }
- const jacketL=ell(body,.12,.24,.12,-.20,1.32,.10,cloth),jacketR=ell(body,.12,.24,.12,.20,1.32,.10,cloth);
- const shirt=ell(body,.20,.26,.05,0,1.22,.145,mat(0xe8ebef,.08));
- jacketL.visible=jacketR.visible=shirt.visible=detailed;
- const hips=[],knees=[],ankles=[],shoulders=[],elbows=[],hands=[];
+ mesh(headJoint,humanGeo.heads[face%3],1,1,1,0,0,0,skin);mesh(headJoint,humanGeo.hair[hairStyle%3],1,1,1,0,0,0,hairMat);
+ const faceGroup=joint(headJoint,0,0,0),eyes=[],brows=[];faceGroup.visible=detailed;
  for(const side of [-1,1]){
-  const hip=joint(pelvis,side*.108,.90,0),knee=joint(hip,0,-.45,0),ankle=joint(knee,0,-.45,0);
-  limb(hip,.20,.50,.22,0,-.21,0,pants);
-  limb(knee,.15,.47,.17,0,-.22,0,pants);
-  ell(ankle,.18,.12,.33,0,-.02,.07,shoe);
-  const shoulder=joint(body,side*.266,1.43,0),elbow=joint(shoulder,0,-.31,0);
-  limb(shoulder,.19,.33,.19,0,-.14,0,cloth);
-  limb(elbow,.128,.275,.14,0,-.12,0,skin);
-  const wrist=joint(elbow,0,-.28,.01);
-  const hand=ell(wrist,.125,.10,.065,0,-.015,.02,skin);
-  const thumb=ell(wrist,.040,.028,.028,side*.045,-.005,.04,skin); thumb.rotation.z=side*.45;
-  hips.push(hip);knees.push(knee);ankles.push(ankle);shoulders.push(shoulder);elbows.push(elbow);hands.push(hand);
+  ell(headJoint,.035,.061,.041,side*.11,.133,-.006,skin);
+  const eye=joint(faceGroup,side*.044,.178,.105);ell(eye,.033,.014,.014,0,0,0,eyeWhite);ell(eye,.012,.012,.009,0,0,.006,eyeDark);eyes.push(eye);
+  const brow=ell(faceGroup,.039,.008,.009,side*.045,.198,.106,hairMat);brows.push(brow);
+ }
+ const lips=ell(faceGroup,.047,.012,.012,0,.065,.114,lipMat);
+ const mouth=ell(faceGroup,.039,.004,.008,0,.064,.120,mouthMat);
+ const hips=[],knees=[],ankles=[],shoulders=[],elbows=[],hands=[],wrists=[];
+ for(const side of [-1,1]){
+  const hip=joint(pelvis,side*.102,.90,0),knee=joint(hip,0,-.45,0),ankle=joint(knee,0,-.45,0);
+  limb(hip,.19,.48,.20,0,-.21,0,pants);limb(knee,.15,.47,.16,0,-.22,0,pants);
+  mesh(ankle,humanGeo.shoe,.082,.059,.145,0,-.02,.067,shoe);
+  const shoulder=joint(body,side*.241,1.43,0),elbow=joint(shoulder,0,-.31,0);
+  ell(shoulder,.18,.18,.19,0,-.025,0,cloth);limb(shoulder,.17,.30,.18,0,-.15,0,cloth);limb(elbow,.125,.275,.13,0,-.12,0,skin);
+  const wrist=joint(elbow,0,-.27,.005),hand=ell(wrist,.084,.15,.052,0,-.045,.009,skin);
+  const thumb=ell(wrist,.028,.065,.027,side*.033,-.027,.023,skin);thumb.rotation.z=side*.38;
+  hips.push(hip);knees.push(knee);ankles.push(ankle);shoulders.push(shoulder);elbows.push(elbow);hands.push(hand);wrists.push(wrist);
  }
  const held=new T.Group();elbows[1].add(held);held.position.set(0,-.30,.04);held.rotation.x=Math.PI/2;box(held,.13,.15,.46,0,.03,.19,shoe);box(held,.12,.19,.12,0,-.09,.05,shoe);held.visible=false;
  root.userData.humanoid=true;
- return {root,pelvis,torso,headJoint,hips,knees,ankles,shoulders,elbows,hands,held,cloth,skin,hairMat,pants,lipMat,armed:false,shot:1,phase:0,blend:0,punch:1,hit:1,runBlend:0,idle:Math.random(),face,faceParts};
+ return {root,pelvis,torso,headJoint,hips,knees,ankles,shoulders,elbows,hands,wrists,held,cloth,skin,hairMat,pants,lipMat,armed:false,shot:1,phase:0,blend:0,punch:1,hit:1,runBlend:0,idle:Math.random()*5,faceGroup,garment,eyes,brows,mouth,lips,mood:'calm',expression:0};
+}
+function cityHumanLOD(rig,distance,low){const close=distance<(low?8:17);rig.faceGroup.visible=close;rig.garment.visible=close;}
+function cityHumanFace(rig,dt){
+ if(!rig.faceGroup.visible)return;
+ const target=rig.mood==='fear'?1:rig.mood==='angry'?-1:0;rig.expression+=(target-rig.expression)*(1-Math.exp(-dt*9));
+ const e=rig.expression,blinkPhase=(rig.idle%4.7),blink=blinkPhase<.15?Math.sin(blinkPhase/.15*Math.PI):0;
+ for(let j=0;j<2;j++){rig.eyes[j].scale.y=Math.max(.08,(1-.92*blink)*(1+Math.max(0,e)*.25+Math.min(0,e)*.26));rig.brows[j].rotation.z=(j?1:-1)*e*.32;rig.brows[j].position.y=.198+e*.008;}
+ rig.mouth.scale.y=.002+Math.max(0,e)*.008;rig.lips.scale.y=.006+Math.max(0,e)*.004;
 }
 function startWalkPunch(rig){rig.punch=0;rig.punchSide=1-(rig.punchSide??0);}
 // Feet travel backwards at ground speed in stance; the swing lifts and reaches forward.
@@ -805,7 +804,7 @@ function stepWalkingRig(rig,dt,speed,ground=true){
  if(ground&&speed>.025)rig.phase=(rig.phase+speed*dt/stride)%1;
  const phase=rig.phase*Math.PI*2,gait=rig.blend,breath=Math.sin(rig.idle*2.1)*.014*(1-gait),idleSway=Math.sin(rig.idle*1.4)*.02*(1-gait);
  const hipY=.975+gait*(-.115-run*.035+Math.cos(phase*2)*.018)+breath*.35;
- rig.pelvis.position.y=hipY-.90;
+ rig.pelvis.position.y=hipY-.90;rig.pelvis.position.x=Math.sin(phase)*gait*.018;
  rig.punch=Math.min(1,rig.punch+dt/.46);rig.hit=Math.min(1,rig.hit+dt/.28);
  const punch=rig.punch<.24?0:rig.punch<.48?Math.sin((rig.punch-.24)/.24*Math.PI/2):Math.pow(Math.max(0,(1-rig.punch)/.52),1.2);
  const windup=rig.punch<.24?Math.sin(rig.punch/.24*Math.PI)*.62:0,side=rig.punchSide??1,other=1-side,sign=side?1:-1,recoil=Math.sin(rig.hit*Math.PI);
@@ -816,7 +815,7 @@ function stepWalkingRig(rig,dt,speed,ground=true){
   const hip=ground?leg.hip:(i===0?-.63:-.15),knee=ground?leg.knee:(i===0?1.05:.65);
   rig.hips[i].rotation.x=hip;rig.knees[i].rotation.x=knee;rig.ankles[i].rotation.x=-hip-knee+(ground?foot.toe:.13);
   rig.shoulders[i].rotation.set(ground?Math.cos(phase+i*Math.PI)*gait*(.38+run*.45)-breath*.5:-.45-breath*.3,0,i===0?-.09:.09);
-  rig.elbows[i].rotation.x=-.14-run*gait*.90-Math.max(0,breath*.8);
+  rig.elbows[i].rotation.x=-.14-run*gait*.90-Math.max(0,breath*.8);rig.wrists[i].rotation.x=-Math.cos(phase+i*Math.PI)*gait*.10;
  }
  rig.shoulders[side].rotation.x=rig.shoulders[side].rotation.x*(1-punch)-punch*1.53+windup;
  rig.shoulders[side].rotation.z=sign*(.10*(1-punch)-punch*.10);
@@ -824,6 +823,7 @@ function stepWalkingRig(rig,dt,speed,ground=true){
  rig.shoulders[other].rotation.x-=punch*.48+windup*.6;rig.elbows[other].rotation.x-=punch*.85+windup*.7;
  rig.held.visible=!!rig.armed;rig.shot=Math.min(1,rig.shot+dt/.22);
  if(rig.armed){rig.shoulders[1].rotation.set(-1.43-Math.sin(rig.shot*Math.PI)*.17,0,.02);rig.elbows[1].rotation.x=-.14;rig.shoulders[0].rotation.x=-.78;rig.elbows[0].rotation.x=-.5;}
+ cityHumanFace(rig,dt);
 }
 const walkRig=makeWalkingRig(THREE,0x2379cf,{detail:true,build:1.05,face:1,hairStyle:1}),player=walkRig.root;scene.add(player);walkRig.skin.color.setHex(0xd8ad87);walkRig.hairMat.color.setHex(0x2d201a);walkRig.pants.color.setHex(0x24303f);walkRig.cloth.color.setHex(0x2c82cf);
 player.position.set(0,0,-6);
@@ -952,14 +952,14 @@ function crowdTick(dt,center){
   if(p.mood==='calm'&&Math.abs(p.g.position[p.axis]-p.home)>8)p.dir=-Math.sign(p.g.position[p.axis]-p.home);
   p.g.rotation.y+=Math.atan2(Math.sin(heading-p.g.rotation.y),Math.cos(heading-p.g.rotation.y))*(1-Math.exp(-dt*12));p.g.rotation.z=p.recoil*.55;
   const speed=dt>0?Math.hypot(p.g.position.x-oldX,p.g.position.z-oldZ)/dt:0;
-  stepWalkingRig(p.rig,dt,speed);
+  p.rig.mood=p.mood;cityHumanLOD(p.rig,dist,cityLowGraphics||cityFrameAvg>1/35);stepWalkingRig(p.rig,dt,speed);
   if(p.mood==='angry'&&p.rig.punch>=1){for(let j=0;j<2;j++){p.rig.shoulders[j].rotation.x=-.60;p.rig.elbows[j].rotation.x=-1.05;}}
   if(p.mood==='fear'){for(let j=0;j<2;j++){p.rig.shoulders[j].rotation.x-=.18;p.rig.elbows[j].rotation.x-=.28;}}
  }
 }
 function policeOfficer(cop){
  if(cop.officer)return cop.officer;
- const rig=makeWalkingRig(THREE,0x243f72,{detail:true,build:1.08,face:2,hairStyle:0});rig.skin.color.setHex(0xc58f6c);rig.hairMat.color.setHex(0x1c1a19);rig.pants.color.setHex(0x1b2746);rig.root.visible=false;scene.add(rig.root);
+ const rig=makeWalkingRig(THREE,0x243f72,{detail:true,build:1.08,face:2,hairStyle:0,police:true});rig.skin.color.setHex(0xc58f6c);rig.hairMat.color.setHex(0x1c1a19);rig.pants.color.setHex(0x1b2746);rig.root.visible=false;scene.add(rig.root);
  const p={g:rig.root,rig,cop,down:0,fly:0,foot:false,wait:0};cop.officer=p;peds.push(p);return p;
 }
 function hideOfficer(cop){const p=cop.officer;if(p){p.g.visible=false;p.foot=false;p.down=0;p.wait=0;}}
@@ -974,7 +974,7 @@ function officerTick(cop,target,dt,playerOnFoot){
   if(len>.1)p.g.rotation.y=Math.atan2(d.x,d.z);
   const step=Math.min(Math.max(0,len-1.15),dt*3.1),old=p.g.position.clone();
   if(step>0){d.normalize();sweepCity(p.g.position,d.x*step,d.z*step,(q,prev)=>collidesWorld(q,.38,null,prev)||inWater(q)||Math.abs(groundHeightAt(q,0)-q.y)>.6);p.g.position.y=groundHeightAt(p.g.position,0);}
-  const moved=Math.hypot(p.g.position.x-old.x,p.g.position.z-old.z);stepWalkingRig(p.rig,dt,dt>0?moved/dt:0);
+  const moved=Math.hypot(p.g.position.x-old.x,p.g.position.z-old.z);p.rig.mood="angry";cityHumanLOD(p.rig,len,cityLowGraphics||cityFrameAvg>1/35);stepWalkingRig(p.rig,dt,dt>0?moved/dt:0);
   p.wait=moved<.005&&len>2?p.wait+dt:0;
   if(p.wait>4){hideOfficer(cop);cop.stuck=3;}
   return true;
@@ -1572,9 +1572,9 @@ function namePlate(T,name){const c=document.createElement('canvas');c.width=512;
 function peerModels(T,scene,car){
  const models=new Map();
  const draw=peers=>{
-  for(const [id,m] of models)if(!peers.has(id)){scene.remove(m);m.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});models.delete(id);}
+  for(const [id,m] of models)if(!peers.has(id)){scene.remove(m);m.traverse(o=>{if(o.geometry&&!citySharedHumanGeo.has(o.geometry))o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});models.delete(id);}
   for(const [id,p] of peers){let m=models.get(id);const driving=!!(car&&p.driving);
-   if(!m){m=new T.Group();const vehicle=new T.Group(),rig=makeWalkingRig(T,0xe34b50),human=rig.root;
+   if(!m){m=new T.Group();const seed=Array.from(String(id)).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);const vehicle=new T.Group(),rig=makeWalkingRig(T,[0x9b4544,0x3a6787,0x4c7357,0x6f587f][seed%4],{detail:true,build:.94+(seed%4)*.06,face:seed%3,hairStyle:(seed>>>2)%3}),human=rig.root;rig.skin.color.setHex([0xd7aa85,0xb87e59,0x79513b,0xefc4a0][(seed>>>3)%4]);rig.hairMat.color.setHex([0x2d211b,0x54402d,0x181818,0x8e6d44][(seed>>>5)%4]);
     const part=(g,w,h,d,x,y,z,color)=>{const a=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));a.position.set(x,y,z);g.add(a);return a;};
     part(vehicle,2,.75,4,0,0,0,0xe34b50);part(vehicle,1.55,.7,1.9,0,.68,-.1,0x263e55);
     for(const x of [-1,1])for(const z of [-1,1]){const w=new T.Mesh(new T.CylinderGeometry(.38,.38,.24,16),new T.MeshStandardMaterial({color:0x171717}));w.rotation.z=Math.PI/2;w.position.set(x*.98,-.28,z*1.25);vehicle.add(w);}
@@ -1590,7 +1590,7 @@ function peerModels(T,scene,car){
  draw.tick=dt=>{for(const m of models.values()){
   const u=m.userData,oldX=m.position.x,oldZ=m.position.z;
   m.position.lerp(u.target,1-Math.exp(-dt*18));m.rotation.y+=Math.atan2(Math.sin(u.yaw-m.rotation.y),Math.cos(u.yaw-m.rotation.y))*(1-Math.exp(-dt*18));
-  if(!u.driving){const moved=dt>0?Math.hypot(m.position.x-oldX,m.position.z-oldZ)/dt:0;u.animSpeed=(u.animSpeed||0)+((u.speed>.05?Math.min(8,moved):0)-(u.animSpeed||0))*(1-Math.exp(-dt*16));stepWalkingRig(u.rig,dt,u.animSpeed,u.ground);}
+  if(!u.driving){const moved=dt>0?Math.hypot(m.position.x-oldX,m.position.z-oldZ)/dt:0;u.animSpeed=(u.animSpeed||0)+((u.speed>.05?Math.min(8,moved):0)-(u.animSpeed||0))*(1-Math.exp(-dt*16));cityHumanLOD(u.rig,Math.hypot(m.position.x-player.position.x,m.position.z-player.position.z),cityLowGraphics||cityFrameAvg>1/35);stepWalkingRig(u.rig,dt,u.animSpeed,u.ground);}
  }};
  draw.punch=(id,yaw)=>{const m=models.get(id);if(m&&!m.userData.driving){m.rotation.y=yaw;m.userData.yaw=yaw;startWalkPunch(m.userData.rig);}};
  draw.shoot=(id,yaw)=>{const m=models.get(id);if(m&&!m.userData.driving){m.rotation.y=yaw;m.userData.yaw=yaw;m.userData.rig.armed=true;m.userData.rig.shot=0;}};
