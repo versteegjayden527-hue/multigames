@@ -1,0 +1,37 @@
+FRED'S MADNESS — AUTO'S EN VILLA'S (REFERENTIE-UPDATE)
+
+Installatie: vervang index.html op GitHub. Als de vorige GTA Model Update nog
+niet geïnstalleerd is, plaats ook fred-madness-models.js naast index.html.
+Deploy via Render. Laat alle andere bestanden staan.
+
+Nieuw:
+- Zes gedeelde carrosserie- en cabinevormen; verschillende verkeersauto's.
+- Musclecar met witte dubbele striping, pickup-laadbak en sportieve bumperlip.
+- Vier buitengevelstijlen, glazen puien, balkon, houtbekleding, zadeldaken,
+  decoratieve zwembadoppervlakken. Geen begaanbare interieurs of zwemfunctie.
+- Missiepersonage gebruikt het bestaande menselijke model, met idle-animatie.
+- Online voertuigen krijgen een gevormde carrosserie in plaats van blokken.
+- Vorige slaganimatie en GLB-importondersteuning blijven behouden.
+
+REFERENTIES EN BEPERKINGEN
+Het zijn eigen procedurele benaderingen, geen originele of exacte GTA-assets.
+De zoekindex toont 16 auto's en 14 villa's; de afzonderlijke afbeeldingen van
+Vapid Dominator GTX 720 en Bali Villa zijn als visuele referentie gebruikt.
+De personagecollectie en originele modelbestanden konden niet worden geopend.
+Er zijn geen Sketchfab-assets of texturen gedownload of in de ZIP opgenomen.
+Dominator referentie:
+https://sketchfab.com/3d-models/vapid-dominator-gtx-720-e19abdf7175f4d52ab17dda6402463dd
+Bali Villa referentie:
+https://sketchfab.com/3d-models/bali-villa-roman-villa-influence-b3583f43555c49ae9f46489332dd77bb
+Voor echte modellen: upload toegestane GLB-bestanden met licentie/bron/maker.
+Zie LEESMIJ-MODELLEN.txt voor de bestaande importmogelijkheden.
+
+TESTS
+- 200 aanroepen van de woninggenerator met renderstubs: dezelfde calls voor
+  botsingsregistratie en dezelfde seeded RNG als de voorgaande versie.
+- 140 voertuigstijlwissels met stubs: originele child-indices blijven behouden;
+  juiste geometry-selectie en zichtbaarheid van stijldetails.
+- 25 inline scripts: Node syntaxcontrole; uitsluitend Madness-script gewijzigd.
+Geen daadwerkelijke WebGL-rendering, FPS-meting, online gameplay of echte
+GLB-import getest. Nieuwe geveldetails zijn visueel en gebruiken de bestaande
+botsingsvolumes; exacte visuele aansluiting is niet geverifieerd.
