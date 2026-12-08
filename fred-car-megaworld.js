@@ -29,13 +29,50 @@ for(let i=cx*CHUNK;i<(cx+1)*CHUNK;i++)for(let j=cz*CHUNK;j<(cz+1)*CHUNK;j++){
  if(commerce){paving.push({x:x-14,z:z+3,w:28,d:12,kind:'parking'});paving.push({x:x-3,z:z+12,w:6,d:5,kind:'drive'});add('sign',x-2,bz+d/2+.14,5.5,.15,.65,ground+3.45,['#a13e31','#365e7b','#497455'][Math.floor(hash(i,j,13)*3)],false);}
  else{const gx=x+10.5,gz=z+1,ghs=[height(gx-2.9,gz-3.5),height(gx+2.9,gz-3.5),height(gx-2.9,gz+3.5),height(gx+2.9,gz+3.5)],gy=Math.max(...ghs)+.06;add('foundation',gx,gz,5.8,7,gy-Math.min(...ghs)+.1,Math.min(...ghs)-.1,'#a9a69a');paving.push({x:gx-2.9,z:gz+3.5,w:5.8,d:11.5,kind:'drive'});paving.push({x:x-2.8,z:bz+d/2,w:1.6,d:15-bz+z-d/2,kind:'drive'});add('garage',gx,gz,5.8,7,3.0,gy,color);add('garageDoor',gx,gz+3.57,4.9,.13,2.45,gy+.15,'#d7d4ca',false);roofs.push({x:gx,z:gz,w:6.2,d:7.4,y:gy+3,h:1,color:'#62564e'});add('mailbox',x+5,z+11,.35,.55,1.25,height(x+5,z+11),'#555d60');tree(x-11,z+9,.85+hash(i,j,14)*.3,true);}
  }
- return {roads,parts,solids,trees,roofs,ponds,lots,signals,paving};}
+ // Spatial index: every solid is filed in all overlapping 40-unit cells.
+ const solidCells=new Map();for(const b of solids){for(let i=Math.floor((b.x-b.w/2)/40);i<=Math.floor((b.x+b.w/2)/40);i++)for(let j=Math.floor((b.z-b.d/2)/40);j<=Math.floor((b.z+b.d/2)/40);j++){const k=i+','+j;if(!solidCells.has(k))solidCells.set(k,[]);solidCells.get(k).push(b);}}
+ return {roads,parts,solids,solidCells,trees,roofs,ponds,lots,signals,paving};}
 function chunk(cx,cz){const key=cx+','+cz;if(cache.has(key)){const v=cache.get(key);cache.delete(key);cache.set(key,v);return v;}const v=make(cx,cz);cache.set(key,v);if(cache.size>96)cache.delete(cache.keys().next().value);return v;}
 function chunksNear(x,z,r){const result=[];for(let i=Math.floor((x-r-40)/SIZE);i<=Math.floor((x+r+40)/SIZE);i++)for(let j=Math.floor((z-r-40)/SIZE);j<=Math.floor((z+r+40)/SIZE);j++){if(i*CHUNK>=-CORE&&j*CHUNK>=-CORE&&(i+1)*CHUNK<=CORE&&(j+1)*CHUNK<=CORE)continue;if(i*CHUNK>GRID||j*CHUNK>GRID||(i+1)*CHUNK< -GRID||(j+1)*CHUNK< -GRID)continue;result.push({i,j,data:chunk(i,j)});}return result;}
-function nearby(x,z,r=0){if(Math.max(Math.abs(x),Math.abs(z))+r<CORE*40-20)return [];const out=[];for(const {data} of chunksNear(x,z,r))for(const b of data.solids)if(Math.abs(x-b.x)<=r+b.w/2&&Math.abs(z-b.z)<=r+b.d/2)out.push(b);return out;}
+function nearby(x,z,r=0){if(Math.max(Math.abs(x),Math.abs(z))+r<CORE*40-20)return [];const out=[];const seen=new Set();for(const {data} of chunksNear(x,z,r))for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++)for(const b of data.solidCells.get(i+','+j)||[]){if(seen.has(b))continue;seen.add(b);if(Math.abs(x-b.x)<=r+b.w/2&&Math.abs(z-b.z)<=r+b.d/2)out.push(b);}return out;}
 function pondAt(x,z,m=0){if(Math.max(Math.abs(x),Math.abs(z))+m<CORE*40-20)return false;for(const {data} of chunksNear(x,z,m))for(const p of data.ponds)if(((x-p.x)/(p.rx+m))**2+((z-p.z)/(p.rz+m))**2<1)return true;return false;}
+// Decorative surfaces and facade fittings, generated only for rendered chunks.
+// Flat marks follow the terrain. Facade fittings stay on existing walls/roofs.
+function details(data){const boxes=[],flats=[],signs=[],foliage=[];
+ const box=(x,z,w,d,h,bottom,color)=>boxes.push({x,z,w,d,h,bottom,color});
+ const flat=(x,z,w,d,kind,lift=.075)=>flats.push({x,z,w,d,kind,lift});
+ for(const p of data.parts){const {x,z,w,d,h,bottom,kind}=p,i=Math.floor(x/40),j=Math.floor(z/40),r=hash(i,j,153);
+  if(kind==='house'||kind==='store'){
+   const front=z+d/2,back=z-d/2,trim=r>.5?'#eee5d3':'#d7c9b8',glass=r>.5?'#536e7c':'#38515e';
+   // fascia, corner boards, foundation trim and side/back windows
+   for(const a of [-1,1]){box(x+a*(w/2-.09),front+.025,.18,.12,h,bottom,trim);box(x+a*(w/2-.09),back-.025,.18,.12,h,bottom,trim);}
+   for(const face of [-1,1]){const xx=x+face*(w/2+.065);for(const off of [-d*.24,d*.24]){box(xx,z+off,.13,2.1,1.55,bottom+1.15,trim);box(xx+face*.075,z+off,.06,1.82,1.29,bottom+1.28,glass);box(xx+face*.11,z+off,.045,.075,1.29,bottom+1.28,trim);}}
+   if(kind==='house'){
+    for(const a of [-1,1]){box(x+a*4.5,front+.16,2.7,.16,.12,bottom+1.02,trim);box(x+a*4.5,front+.16,.085,.09,1.65,bottom+1.1,trim);}
+    box(x,front+.17,1.46,.13,.14,bottom+2.25,trim);box(x+.39,front+.19,.10,.10,.12,bottom+1.04,'#b69a63');
+    // Chimney sits inside roof footprint, safely above the original building collision.
+    if(r>.37)box(x+w*.28,z-d*.18,.7,.76,1.65,bottom+h+.12,r>.7?'#98694e':'#a88e78');
+   }else{
+    box(x,front+.17,w*.79,.28,.18,bottom+3.16,trim);box(x,front+.15,w*.79,.14,.12,bottom+.85,trim);
+    signs.push({x,z:front+.24,y:bottom+3.81,type:Math.floor(hash(i,j,154)*5)});
+   }
+  }else if(kind==='garageDoor'){for(let a=1;a<5;a++)box(x,z+.075,w,.045,.035,bottom+h*a/5,'#aaa9a1');box(x,z+.09,.24,.055,.08,bottom+.85,'#777d80');}
+ }
+ for(const l of data.lots){const {x,z,kind}=l,i=Math.floor(x/40),j=Math.floor(z/40),r=hash(i,j,162);
+  if(kind==='homes'){flat(x-14,z+8,4,6,'lawn');flat(x-9,z+11,4,2,'flower');flat(x+2,z+13,3,1.3,'walk');}
+  if(kind==='commerce'){for(let a=0;a<7;a++)flat(x-13+a*3.65,z+4,.12,6.6,'white',.087);flat(x-14,z+10,25.7,.13,'white',.09);}
+  if(kind==='park'){flat(x-13,z-1,26,2,'walk');flat(x-1,z-13,2,26,'walk');flat(x-9,z-9,6,6,'lawn');}
+  if(kind==='nature'&&r>.40){const desert=/Desert|Canyon/.test(district(x,z));for(let a=0;a<3;a++){const xx=x+(hash(i,j,170+a)-.5)*22,zz=z+(hash(i,j,180+a)-.5)*22;foliage.push({x:xx,z:zz,y:height(xx,zz),size:.23+hash(i,j,190+a)*.42,desert});}}
+ }
+ for(const p of data.roads){const {x,z,wideX,wideZ}=p,i=Math.round(x/40),j=Math.round(z/40);if(Math.abs(x+98.5)<32||Math.abs(z-61.5)<32)continue;const rural=/Hills|Desert|Canyon|Farms/.test(district(x,z));
+  if(!rural){for(const a of [-1,1]){flat(x+wideZ/2+1.4,z+a*12-7,1.65,14,'walk');flat(x-wideZ/2-3.05,z+a*12-7,1.65,14,'walk');flat(x+a*12-7,z+wideX/2+1.4,14,1.65,'walk');flat(x+a*12-7,z-wideX/2-3.05,14,1.65,'walk');}if(hash(i,j,200)>.55)flat(x-0.45,z+8.8,.9,.9,'drain',.067);}
+  else if(hash(i,j,201)>.45){flat(x+wideZ/2+.25,z+7,1,13,'gravel');flat(x-13,z-wideX/2-1.25,13,1,'gravel');}
+  if(signal(i,j)){for(let a=0;a<7;a++){const off=-wideZ/2+.7+a*(wideZ-1.4)/6;flat(x+off-.2,z+wideX/2+.35,.4,1.7,'white',.079);flat(x+off-.2,z-wideX/2-2.05,.4,1.7,'white',.079);}}
+ }
+ return {boxes,flats,signs,foliage};
+}
 // A* on the implicit outer grid, connecting to the existing validated core graph.
 function route(graph,a,b){const key=(i,j)=>i+','+j,parse=k=>k.split(',').map(Number),valid=(i,j)=>validNode(i,j)&&(outerNode(i,j)||graph.has(key(i,j)));function nearest(p){const i=Math.max(-GRID,Math.min(GRID,Math.round(p.x/40))),j=Math.max(-GRID,Math.min(GRID,Math.round(p.z/40)));for(let r=0;r<=10;r++)for(let dx=-r;dx<=r;dx++)for(let dz=-r;dz<=r;dz++)if(valid(i+dx,j+dz))return key(i+dx,j+dz);return null;}
 const start=nearest(a),end=nearest(b);if(!start||!end)return [];const [ei,ej]=parse(end),heap=[],g=new Map([[start,0]]),prev=new Map(),heur=(i,j)=>Math.abs(i-ei)+Math.abs(j-ej);function push(v){heap.push(v);for(let n=heap.length-1;n>0;){const p=(n-1)>>1;if(heap[p][0]<=v[0])break;heap[n]=heap[p];heap[p]=v;n=p;}}function pop(){const a=heap[0],v=heap.pop();if(heap.length){heap[0]=v;for(let i=0;;){let j=i*2+1;if(j>=heap.length)break;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[i][0]<=heap[j][0])break;[heap[i],heap[j]]=[heap[j],heap[i]];i=j;}}return a;}
 const [si,sj]=parse(start);push([heur(si,sj),0,start]);while(heap.length){const [,cost,k]=pop();if(cost!==g.get(k))continue;if(k===end){const out=[];for(let p=end;p;p=prev.get(p)){const [i,j]=parse(p);out.push({x:i*40,z:j*40});}return out.reverse();}const [i,j]=parse(k),outer=outerNode(i,j);for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+di,nj=j+dj,nk=key(ni,nj);if(!valid(ni,nj)||(!outer&&!outerNode(ni,nj)&&!graph.get(k)?.includes(nk)))continue;const c=cost+1;if(c>=(g.get(nk)??Infinity))continue;g.set(nk,c);prev.set(nk,k);push([c+heur(ni,nj)*1.001,c,nk]);}}return [];}
-return {CORE,GRID,LEN,LIMIT,CHUNK,SIZE,height,hash,district,outerNode,outerLot,signal,chunk,chunksNear,nearby,pondAt,route,cacheSize:()=>cache.size};});
+return {CORE,GRID,LEN,LIMIT,CHUNK,SIZE,height,hash,district,outerNode,outerLot,signal,chunk,chunksNear,nearby,pondAt,details,route,cacheSize:()=>cache.size};});
