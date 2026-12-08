@@ -1,0 +1,12 @@
+FRED’S MADNESS — MEGA STEDEN EN BERGEN
+
+Installeer bovenop de eerdere Tien Stadswijken & Bergen-update. Deze versie vergroot de Regions-wereld verder met tientallen extra stadskopieën, meer moderne variatie en een veel grotere bergzone ten noorden van het bos.
+
+Nieuw in deze versie:
+- extra zuidelijke metrobelt met veel meer steden naast elkaar
+- extra westelijke en oostelijke stadsuitbreidingen
+- grotere bergwereld met meerdere routes, dennen, rotsen en cabins
+- meer willekeurige spawnplekken
+- servergrenzen automatisch aangepast aan de grotere map
+
+Gecontroleerd: manifeststructuur, bin-groottes, server-syntax en nieuwe bounds. Geen volledige grafische WebGL-speeltest mogelijk in de testomgeving.

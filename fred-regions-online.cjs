@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto');
 // Separate namespace: does not change classic rooms, accounts or other games.
 module.exports=function installRegions(io,app,root=__dirname){
- const ns=io.of('/regions'),rooms=new Map(),cap=12;let spawnCount=5;try{const manifest=JSON.parse(fs.readFileSync(path.join(root,'regions','manifest.json'),'utf8'));if(Array.isArray(manifest.spawns)&&manifest.spawns.length)spawnCount=manifest.spawns.length;}catch(_){};
+ const ns=io.of('/regions'),rooms=new Map(),cap=12;let spawnCount=5,bounds={minX:-1000,maxX:1000,minZ:-1100,maxZ:2050,minY:-100,maxY:400};try{const manifest=JSON.parse(fs.readFileSync(path.join(root,'regions','manifest.json'),'utf8'));if(Array.isArray(manifest.spawns)&&manifest.spawns.length)spawnCount=manifest.spawns.length;if(manifest.bounds){bounds.minX=Number.isFinite(manifest.bounds.minX)?manifest.bounds.minX:bounds.minX;bounds.maxX=Number.isFinite(manifest.bounds.maxX)?manifest.bounds.maxX:bounds.maxX;bounds.minZ=Number.isFinite(manifest.bounds.minZ)?manifest.bounds.minZ:bounds.minZ;bounds.maxZ=Number.isFinite(manifest.bounds.maxZ)?manifest.bounds.maxZ:bounds.maxZ;}}catch(_){};
  const name=v=>typeof v==='string'?v.replace(/[<>\x00-\x1f]/g,'').trim().slice(0,18)||'Speler':'Speler';
  const cleanCode=v=>typeof v==='string'?v.trim().toUpperCase().slice(0,6):'';
  const safeAck=fn=>typeof fn==='function'?fn:()=>{};
@@ -19,7 +19,7 @@ module.exports=function installRegions(io,app,root=__dirname){
   s.on('leave',(_d,cb)=>{leave(s);safeAck(cb)({ok:true});});
   s.on('pose',d=>{const r=rooms.get(s.data.regionCode),p=r?.members.get(s.id),now=Date.now();if(!p||now-p.last<40||!d||typeof d!=='object')return;
    if(!['x','y','z','a','pitch','speed'].every(k=>typeof d[k]==='number'&&Number.isFinite(d[k])))return;
-   if(Math.abs(d.x)>1000||d.z< -1100||d.z>2050||d.y< -100||d.y>400||Math.abs(d.speed)>40||Math.abs(d.pitch)>1.6)return;
+   if(d.x<bounds.minX-120||d.x>bounds.maxX+120||d.z<bounds.minZ-120||d.z>bounds.maxZ+120||d.y<bounds.minY||d.y>bounds.maxY||Math.abs(d.speed)>40||Math.abs(d.pitch)>1.6)return;
    p.last=now;p.state={x:d.x,y:d.y,z:d.z,a:Math.atan2(Math.sin(d.a),Math.cos(d.a)),pitch:d.pitch,speed:d.speed,at:now};
   });
   s.on('disconnect',()=>leave(s));
