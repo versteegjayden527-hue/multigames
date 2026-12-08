@@ -1,0 +1,29 @@
+FRED'S MADNESS – REGIONS / PLAY HERSTEL
+
+De vorige kaartupdate bevatte regions.html en de map regions/. Als deze niet
+in de hoofdmap op GitHub staan, krijg je Cannot GET /regions.html.
+
+1. Upload deze ZIP naar je Codespace (niet rechtstreeks als ZIP naar GitHub).
+2. In de terminal, in /workspaces/multigames:
+   unzip -o Freds_Madness_Regions_Play_Fix.zip
+   python3 regions-play-fix.py
+3. Als 'Klaar' verschijnt:
+   git add index.html regions.html regions/
+   git commit -m "Fix stad en bos Play"
+   git push origin main
+4. Deploy latest commit in Render als auto-deploy uit staat.
+
+De ZIP bevat de volledige kaart zodat ook ontbrekende textures of kaartdelen
+worden hersteld. Ieder los bestand is kleiner dan 25 MB. Upload de ZIP, het
+installatiescript en index.html.voor-regions-fix.bak niet naar GitHub.
+
+Normale Play opent West City; via de bestemmingkeuze kun je naar Pine Ridge
+(bos), East City en de verbindingsweg. Klassiek en de online rooms behouden
+hun eigen game. De geïmporteerde kaart is voorlopig solo: politie, voetgangers,
+missies, wapens en online synchronisatie zijn niet naar deze aparte renderer
+geporteerd. De overige spellen worden niet aangepast.
+
+De installer controleert alle kaartdelen en wijzigt alleen de bekende Play-
+knop en zijn handler in je eigen index.html. Bij een afwijkende versie stopt
+hij zonder je index.html te wijzigen. Er is een lokale veiligheidskopie.
+Controleer of je de eerder aangeleverde 3D-modellen openbaar mag hosten.
