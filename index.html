@@ -420,22 +420,6 @@ function cityDrawSky(cam){citySky.position.copy(cam.position);}
 function citySkyLight(daylight){const warmth=Math.max(0,1-Math.abs(daylight-.48)*3);citySkyUniforms.day.value=daylight;citySkyUniforms.time.value=dayClock;citySkyUniforms.horizon.value.setRGB(.055+.56*daylight+.13*warmth,.075+.61*daylight,.13+.62*daylight-.035*warmth);citySkyUniforms.zenith.value.setRGB(.012+.20*daylight,.025+.39*daylight,.065+.61*daylight);citySky.visible=carWeather!=='fog';}
 
 const mats={grass:mat(0x598b4d),road:mat(0x343a42),side:mat(0xb6b3a7),line:mat(0xe8e3cb),glass:mat(0x6ca8bd,.35),dark:mat(0x20252b),skin:mat(0xe4b58e)};
-const npcTextureLoader=new THREE.TextureLoader();
-function npcTex(url){const t=npcTextureLoader.load(url);if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;else if('encoding' in t)t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t;}
-const npcTrevorTex={face:npcTex('npc/head_diff_000_f_whi.png'),hair:npcTex('npc/hair_diff_003_a_uni.png'),hands:npcTex('npc/hand_diff_000_a_whi.png'),feet:npcTex('npc/feet_diff_010_a_uni.png'),clothes:npcTex('npc/lowr_diff_000_d_uni.png')};
-function npcProfile(topColor,pantsColor,extra={}){return Object.assign({topColor,pantsColor,skinColor:0xe2b48c,shoeColor:0x2b2d30,hairColor:0x3a3026,faceStyle:'plain',hairStyle:'short',jacket:null,beard:false,bodyScale:1,headScale:1},extra);}
-const pedProfiles=[
- npcProfile(0xe7e4dd,0x425064,{faceStyle:'trevor',hairStyle:'balding',beard:true,shoeColor:0x4b4138,topOverlay:'white-tee',bodyScale:1.02}),
- npcProfile(0x867267,0x344055,{faceStyle:'trevor',hairStyle:'buzz',beard:true,jacket:'brown-jacket',shoeColor:0x2d221d}),
- npcProfile(0xb1b6bd,0x50628a,{faceStyle:'trevor',hairStyle:'receding',topOverlay:'dirty-tee',shoeColor:0x464138}),
- npcProfile(0x7d2f2f,0x31404f,{hairStyle:'short',jacket:'flannel-red',shoeColor:0x332f2d}),
- npcProfile(0x3d5d78,0x263348,{hairStyle:'cap',jacket:'denim',shoeColor:0x26282c}),
- npcProfile(0x597247,0x3b4148,{hairStyle:'messy',topOverlay:'work-shirt',shoeColor:0x302b24}),
- npcProfile(0x6c8bd2,0x2d3748,{hairStyle:'long',skinColor:0xd9aa86,topOverlay:'hoodie',shoeColor:0x242528,bodyScale:.97,headScale:.96}),
- npcProfile(0xb45b72,0x39435a,{hairStyle:'bun',skinColor:0xc88c64,topOverlay:'jacket-light',shoeColor:0x2c2624,bodyScale:.95,headScale:.95}),
- npcProfile(0x42a5a0,0x28364b,{hairStyle:'short',skinColor:0x8d5b3d,topOverlay:'worker-hi-vis',shoeColor:0x303234}),
- npcProfile(0xd7d0bc,0x4a4033,{hairStyle:'cap',skinColor:0x6a452f,jacket:'black-jacket',shoeColor:0x1c1d1f})
-];
 const extraCitySolids=[];let captureCityBoxes=true;
 function box(w,h,d,m,x,y,z,shadow=true){if(captureCityBoxes&&(h>.46||(h>.10&&y+h/2<=.34))&&w>=.25&&d>=.25)extraCitySolids.push({x,z,w,d,h:y+h/2,bottom:Math.max(0,y-h/2)});const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o;}
 const ROAD=9,BLOCK=40-ROAD,GRID=8,ROADLEN=40*GRID*2+40,WORLD_GRID=82,WORLD_LEN=FredMegaWorld.LEN,MAP_LIMIT=FredMegaWorld.LIMIT;
@@ -1050,58 +1034,20 @@ function pedSpot(){for(let i=0;i<100;i++){const x=(Math.floor(Math.random()*15)-
 
 // Articulated pedestrian rig. Distance-driven gait, rather than a timer-driven sliding pose.
 function makeWalkingRig(T,color){
- const profile=(typeof color==='object'&&color)?color:npcProfile(color,0x263348);
- const root=new T.Group(),torso=new T.Group();root.add(torso);root.scale.setScalar(profile.bodyScale||1);
- const cloth=new T.MeshStandardMaterial({color:profile.topColor??0x6c8bd2,roughness:.85,map:profile.faceStyle==='trevor'?npcTrevorTex.clothes:null});
- const pants=new T.MeshStandardMaterial({color:profile.pantsColor??0x263348,roughness:.92});
- const skin=new T.MeshStandardMaterial({color:profile.skinColor??0xe2b48c,roughness:.95,map:profile.faceStyle==='trevor'?npcTrevorTex.hands:null});
- const shoe=new T.MeshStandardMaterial({color:profile.shoeColor??0x151d27,roughness:.95,map:profile.faceStyle==='trevor'?npcTrevorTex.feet:null});
- const hairMat=new T.MeshStandardMaterial({color:profile.hairColor??0x302722,roughness:.92,map:profile.faceStyle==='trevor'?npcTrevorTex.hair:null,transparent:false});
- const headMat=profile.faceStyle==='trevor'?new T.MeshStandardMaterial({color:0xffffff,roughness:.9,map:npcTrevorTex.face}):skin;
+ const root=new T.Group(),torso=new T.Group();root.add(torso);
+ const cloth=new T.MeshStandardMaterial({color}),pants=new T.MeshStandardMaterial({color:0x263348}),skin=new T.MeshStandardMaterial({color:0xe2b48c}),shoe=new T.MeshStandardMaterial({color:0x151d27}),hairMat=new T.MeshStandardMaterial({color:0x302722});
  const box=(parent,w,h,d,x,y,z,material)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;};
  const joint=(parent,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g;};
- const torsoBody=box(torso,.68,.65,.38,0,1.15,0,cloth);box(torso,.57,.23,.36,0,.79,0,pants);
- const neck=box(torso,.13,.10,.12,0,1.47,0,skin);
- const head=new T.Mesh(new T.SphereGeometry(.26,18,14),headMat);head.position.set(0,1.72,0);head.castShadow=true;head.scale.setScalar(profile.headScale||1);torso.add(head);
- if(profile.faceStyle==='trevor'){
-  const faceCard=new T.Mesh(new T.PlaneGeometry(.36,.44),new T.MeshStandardMaterial({map:npcTrevorTex.face,transparent:false,roughness:.9}));
-  faceCard.position.set(0,1.72,.248);torso.add(faceCard);
- }
- const nose=box(torso,.07,.09,.07,0,1.68,.225,skin);nose.rotation.x=.2;
- for(const x of [-.09,.09])box(torso,.05,.03,.025,x,1.75,.245,new T.MeshStandardMaterial({color:0x202020,roughness:.9}));
- if(profile.beard){const beard=new T.Mesh(new T.BoxGeometry(.19,.08,.05),new T.MeshStandardMaterial({color:0x5a4638,roughness:.95}));beard.position.set(0,1.56,.22);torso.add(beard);}
- function addHair(style){
-  if(style==='balding'||style==='receding'){
-   const crown=new T.Mesh(new T.SphereGeometry(.255,14,10),hairMat);crown.scale.set(1,.36,1);crown.position.set(0,1.86,-.03);torso.add(crown);
-   const sides=box(torso,.45,.15,.34,0,1.80,-.02,hairMat);sides.scale.z=.92; if(style==='receding')box(torso,.18,.06,.18,0,1.88,-.02,hairMat);
-  }else if(style==='buzz'||style==='short'||style==='messy'){
-   const hair=new T.Mesh(new T.SphereGeometry(.265,12,8),hairMat);hair.scale.y=style==='buzz'?.28:style==='messy'?.58:.48;hair.position.set(0,1.87,-.025);torso.add(hair);if(style==='messy')for(const x of[-.12,.02,.15]){const tuft=box(torso,.08,.05,.08,x,1.99,.01,hairMat);tuft.rotation.z=x*.8;}
-  }else if(style==='cap'){
-   const cap=new T.Mesh(new T.SphereGeometry(.262,12,8),new T.MeshStandardMaterial({color:0x2a3347,roughness:.9}));cap.scale.y=.42;cap.position.set(0,1.86,-.02);torso.add(cap);const brim=box(torso,.20,.025,.12,0,1.82,.20,cap.material);brim.rotation.x=-.25;
-  }else if(style==='long'||style==='bun'){
-   const hair=new T.Mesh(new T.SphereGeometry(.27,14,10),hairMat);hair.scale.y=.52;hair.position.set(0,1.86,-.02);torso.add(hair);const back=box(torso,.24,.28,.10,0,1.67,-.13,hairMat);if(style==='bun'){const bun=new T.Mesh(new T.SphereGeometry(.08,10,8),hairMat);bun.position.set(0,1.87,-.22);torso.add(bun);} }
-  else {const hair=new T.Mesh(new T.SphereGeometry(.265,12,8),hairMat);hair.scale.y=.48;hair.position.set(0,1.87,-.025);torso.add(hair);} }
- addHair(profile.hairStyle);
- if(profile.topOverlay==='white-tee'){box(torso,.50,.18,.39,0,1.30,.015,new T.MeshStandardMaterial({color:0xf1efea,roughness:.92}));}
- if(profile.topOverlay==='dirty-tee'){box(torso,.50,.18,.39,0,1.30,.015,new T.MeshStandardMaterial({color:0xd1d0c7,roughness:.95}));box(torso,.20,.06,.04,0,1.16,.21,new T.MeshStandardMaterial({color:0xa7927c,roughness:.98}));}
- if(profile.topOverlay==='work-shirt'){for(const sx of[-.12,.12])box(torso,.11,.12,.02,sx,1.20,.205,new T.MeshStandardMaterial({color:0xc3c7ce,roughness:.8}));}
- if(profile.topOverlay==='hoodie'){const hood=box(torso,.24,.11,.13,0,1.53,-.11,new T.MeshStandardMaterial({color:profile.topColor,roughness:.95}));hood.rotation.x=.15;}
- if(profile.topOverlay==='jacket-light'){box(torso,.18,.48,.04,0,1.16,.20,new T.MeshStandardMaterial({color:0xf0e3d8,roughness:.88}));}
- if(profile.topOverlay==='worker-hi-vis'){box(torso,.54,.18,.04,0,1.18,.205,new T.MeshStandardMaterial({color:0xe2bf1b,roughness:.88}));for(const y of[1.10,1.25])box(torso,.52,.025,.045,0,y,.215,new T.MeshStandardMaterial({color:0xdfe5ef,roughness:.55}));}
- if(profile.jacket==='brown-jacket'||profile.jacket==='black-jacket'||profile.jacket==='denim'||profile.jacket==='flannel-red'){
-   const jc=profile.jacket==='brown-jacket'?0x5a4438:profile.jacket==='black-jacket'?0x1c1f24:profile.jacket==='denim'?0x3c5d7e:0x8f3636;
-   const jm=new T.MeshStandardMaterial({color:jc,roughness:.9});
-   box(torso,.74,.22,.42,0,1.28,0,jm);box(torso,.18,.44,.05,-.15,1.16,.205,jm);box(torso,.18,.44,.05,.15,1.16,.205,jm);
-   if(profile.jacket==='flannel-red'){for(const x of[-.14,0,.14])box(torso,.03,.54,.045,x,1.16,.212,new T.MeshStandardMaterial({color:0xe4d4d4,roughness:.7}));for(const y of[.98,1.10,1.22,1.34])box(torso,.68,.02,.045,0,y,.212,new T.MeshStandardMaterial({color:0xe4d4d4,roughness:.7}));}
-  }
-  for(const x of [-.085,.085])box(torso,.045,.045,.025,x,1.75,.243,new T.MeshStandardMaterial({color:0x161616,roughness:.9}));
+ box(torso,.68,.65,.38,0,1.15,0,cloth);box(torso,.57,.23,.36,0,.79,0,pants);
+ const head=new T.Mesh(new T.SphereGeometry(.26,16,12),skin);head.position.set(0,1.72,0);head.castShadow=true;torso.add(head);
+ const hair=new T.Mesh(new T.SphereGeometry(.265,12,8),hairMat);hair.scale.y=.48;hair.position.set(0,1.87,-.025);torso.add(hair);
+ for(const x of [-.085,.085])box(torso,.045,.045,.025,x,1.75,.243,shoe);
  const hips=[],knees=[],ankles=[],shoulders=[],elbows=[];
  for(const side of [-1,1]){
   const hip=joint(torso,side*.18,.78,0),knee=joint(hip,0,-.36,0),ankle=joint(knee,0,-.34,0);
   box(hip,.24,.36,.25,0,-.18,0,pants);box(knee,.22,.34,.23,0,-.17,0,pants);box(ankle,.25,.13,.36,0,-.015,.065,shoe);
   const shoulder=joint(torso,side*.44,1.43,0),elbow=joint(shoulder,0,-.30,0);
   box(shoulder,.22,.29,.24,0,-.145,0,cloth);box(elbow,.18,.26,.20,0,-.13,0,skin);box(elbow,.23,.20,.23,0,-.30,.025,skin);
-  if(profile.jacket){box(shoulder,.24,.31,.25,0,-.145,0,new T.MeshStandardMaterial({color:profile.jacket==='denim'?0x3c5d7e:profile.jacket==='flannel-red'?0x8f3636:profile.jacket==='brown-jacket'?0x5a4438:0x1c1f24,roughness:.92}));}
   hips.push(hip);knees.push(knee);ankles.push(ankle);shoulders.push(shoulder);elbows.push(elbow);
  }
  const held=new T.Group();elbows[1].add(held);held.position.set(0,-.30,.04);held.rotation.x=Math.PI/2;box(held,.13,.15,.46,0,.03,.19,shoe);box(held,.12,.19,.12,0,-.09,.05,shoe);held.visible=false;
@@ -1218,9 +1164,9 @@ function makePolice(){
 for(let i=0;i<4;i++)makePolice();
 // pedestrians
 const peds=[];
+const pedColors=[0xe7a63c,0x42a5a0,0xb45b72,0x6c8bd2,0xd7d0bc,0x68a64e];
 for(let i=0;i<26;i++){
- const profile=pedProfiles[i%pedProfiles.length];
- const rig=makeWalkingRig(THREE,profile),g=rig.root;scene.add(g);g.visible=false;g.scale.setScalar((profile.bodyScale||1)*(.95+(i%5)*.022));peds.push({g,rig,profile,phase:i*1.7,dir:1,down:0,home:0,axis:'z',speed:1.1});
+ const rig=makeWalkingRig(THREE,pedColors[i%pedColors.length]),g=rig.root;scene.add(g);g.visible=false;g.scale.setScalar(.91+(i%7)*.025);peds.push({g,rig,phase:i*1.7,dir:1,down:0,home:0,axis:'z',speed:1.1});
 }
 // Reuse a small pool of nearby pedestrians rather than spreading them over the entire map.
 let crowdTimer=0;
