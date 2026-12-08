@@ -1,0 +1,36 @@
+FRED'S MADNESS – STAD & BOS ONLINE / SNELLER LADEN
+
+Gebruik de bestaande Codespace /workspaces/multigames met de eerder
+geïnstalleerde Regions Play Fix. De 49 kaartdelen (.bin) en originele
+PNG-textures blijven behouden. Deze ZIP bevat alleen nieuwe/gewijzigde bestanden.
+
+1. Pak de ZIP uit en upload alle bestanden, inclusief de inhoud van regions/,
+   naar dezelfde mappen in je Codespace (bestaande bestanden vervangen).
+2. In de terminal:
+   python3 install-regions-multiplayer.py
+   Als er STOP staat: niet committen. Stuur de melding naar ChatGPT.
+3. Als er Klaar staat, voer uit:
+   git add index.html server.js fred-classic-lazy.js fred-regions-online.cjs regions.html regions/start.js regions/drive.js regions/physics.js regions/manifest.json regions/atlas0.webp regions/atlas1.webp regions/atlas2.webp regions/atlas3.webp
+   git commit -m "Stad bos multiplayer en sneller laden"
+   git push origin main
+4. Render: Deploy latest commit indien nodig. Daarna Ctrl+F5.
+   Klik Madness > PLAY > Room maken of Joinen (deel de kamercode).
+
+Nieuwe rooms: maximaal 12 spelers, privé/openbaar, andere auto's en namen,
+15 snapshots per seconde (streefwaarde), soepele interpolatie. Roomgegevens
+zijn tijdelijk. Bij verbreken verbinding: solo verder, opnieuw joinen via menu.
+Dit is multiplayer vrij rijden; geen gedeelde NPC's, missies, lopen of botsingen
+met andere spelers in de geïmporteerde kaart. Klassiek behoudt zijn eigen rooms.
+
+Performance: klassieke zware 3D-initialisatie uitgesteld tot de klassieke knop;
+kaart pas laden na spelkeuze; textures op aanvraag. WebP-textures zijn licht
+verliesgevend (zelfde resolutie, exact alfakanaal), PNG blijft als fallback.
+Binaire kaartdelen via HTTP gzip als de browser dat ondersteunt. Opnieuw laden
+kan browsercache gebruiken. De Render cold start en FPS hangen nog af van hosting,
+netwerk en hardware. Overige games en vraagbanken niet overschreven.
+
+Tests: installatie op de vorige originele en Play Fix versies, herinstallatie,
+JavaScript syntax, alle 49 kaartbuffers en 5 startlocaties, gzip byte-identiek,
+roomlogica met gesimuleerde sockets incl. limieten, isolatie en snapshots.
+Geen echte WebGL/Render/multiplayer end-to-end test: browsernavigatie hier geblokkeerd.
+Gebruik geen git push --force. Bij mergeconflict stop en stuur de foutmelding.
