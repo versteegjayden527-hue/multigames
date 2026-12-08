@@ -25,18 +25,22 @@ module.exports=function installRegions(io,app,root=__dirname){
   s.on('disconnect',()=>leave(s));
  });
  const timer=setInterval(()=>{const now=Date.now();for(const r of rooms.values()){const states=[];for(const [id,p] of r.members)if(p.state&&now-p.last<4000)states.push({id,name:p.name,...p.state});if(states.length)ns.to('region:'+r.code).volatile.emit('snapshot',states);}},67);timer.unref?.();
- // Compress the large existing triangle buffers in transit, no duplicate assets needed.
- // Install before express.static; clients that do not accept gzip use the original file.
- app.get(/^\/regions\/(-?\d+_-?\d+|global)\.bin$/, (req,res,next)=>{
-  if(!/\bgzip\b/i.test(req.headers['accept-encoding']||'')||!req.acceptsEncodings('gzip'))return next();
-  const file=path.join(root,'regions',req.params[0]+'.bin');
-  fs.stat(file,(err,st)=>{if(err||!st.isFile())return next();
-   const etag='W/"regions-gz-'+st.size+'-'+Math.floor(st.mtimeMs)+'"';
-   res.set({'Content-Type':'application/octet-stream','Content-Encoding':'gzip','Cache-Control':'public, max-age=86400','ETag':etag});res.vary('Accept-Encoding');
-   if(req.fresh)return res.status(304).end();if(req.method==='HEAD')return res.end();
-   const input=fs.createReadStream(file),gzip=zlib.createGzip({level:1});
-   res.on('close',()=>{input.destroy();gzip.destroy();});input.on('error',()=>res.destroy());gzip.on('error',()=>res.destroy());input.pipe(gzip).pipe(res);
-  });
+ // The map is a single independently compressed asset archive. Only requested ranges
+ // are streamed; the whole map is never loaded into server memory.
+ const packPath=path.join(root,'regions-map.pack'); let pack=null;
+ try {
+  const fd=fs.openSync(packPath,'r');try{const size=fs.fstatSync(fd).size,b=Buffer.alloc(4);if(fs.readSync(fd,b,0,4,0)!==4)throw Error('short header');const n=b.readUInt32LE(0);if(n<2||n>65536||n+4>size)throw Error('bad header');const h=Buffer.alloc(n);if(fs.readSync(fd,h,0,n,4)!==n)throw Error('short index');const meta=JSON.parse(h.toString('utf8'));if(meta.version!==1||!meta.files||!meta.hash)throw Error('bad index');for(const [k,v] of Object.entries(meta.files)){if(!/^[a-zA-Z0-9_.-]+$/.test(k)||!Number.isSafeInteger(v.o)||!Number.isSafeInteger(v.n)||!Number.isSafeInteger(v.raw)||v.o<0||v.n<1||v.raw<1||v.o+v.n>size-4-n)throw Error('bad asset '+k);}pack={base:4+n,files:meta.files,hash:meta.hash};}finally{fs.closeSync(fd);}
+ }catch(err){console.warn('Regions map pack unavailable:',err.message);}
+ const mime={'.bin':'application/octet-stream','.webp':'image/webp','.png':'image/png','.json':'application/json; charset=utf-8','.js':'application/javascript; charset=utf-8'};
+ app.get(/^\/regions\/([a-zA-Z0-9_.-]+)$/, (req,res,next)=>{
+  const key=req.params[0];if(!pack)return next();if(!Object.hasOwn(pack.files,key))return next();const a=pack.files[key];
+  const gz=a.gz&&req.acceptsEncodings('gzip');const etag='W/"regions-'+pack.hash+'-'+key+(gz?'-gz':'-raw')+'"';
+  res.set({'Content-Type':mime[path.extname(key)]||'application/octet-stream','Cache-Control':'public, max-age=3600','ETag':etag,'Content-Length':String(gz?a.n:a.raw)});
+  if(a.gz)res.vary('Accept-Encoding');if(gz)res.set('Content-Encoding','gzip');
+  if(req.fresh)return res.status(304).end();if(req.method==='HEAD')return res.end();
+  const stream=fs.createReadStream(packPath,{start:pack.base+a.o,end:pack.base+a.o+a.n-1});let decoded=null;
+  res.on('close',()=>{stream.destroy();decoded?.destroy();});stream.on('error',()=>res.destroy());
+  if(a.gz&&!gz){decoded=zlib.createGunzip();decoded.on('error',()=>res.destroy());stream.pipe(decoded).pipe(res);}else stream.pipe(res);
  });
  return {rooms,ns,close:()=>clearInterval(timer)};
 };
