@@ -9,7 +9,7 @@ try:
     m=json.loads((root/'regions/manifest.json').read_text()); assert len(m['spawns'])==5
     for k,v in m['tiles'].items(): assert (root/'regions'/f'{k}.bin').stat().st_size==v['n']*72, k
     for i in range(m['atlases']): assert (root/'regions'/f'atlas{i}.webp').stat().st_size>0
-    for p in ['regions.html','regions/start.js','regions/drive.js','regions/physics.js','fred-regions-online.cjs']: assert (root/p).stat().st_size>0,p
+    for p in ['regions.html','regions/map.png','regions/start.js','regions/drive.js','regions/physics.js','fred-regions-online.cjs']: assert (root/p).stat().st_size>0,p
 except (OSError,ValueError,AssertionError,KeyError) as e: stop(f'Kaart of updatebestanden ontbreken: {e}.')
 s=index.read_text(encoding='utf-8'); sv=server.read_text(encoding='utf-8')
 if 'FRED_REGIONS_MP_LAZY_V1' in s:

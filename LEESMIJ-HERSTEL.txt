@@ -1,0 +1,14 @@
+COMPLETE HERSTELUPDATE – STAD & BOS ONLINE
+Deze ZIP bevat alle 49 binaire kaartdelen (inclusief global), vier WebP-textures, kaartafbeelding en multiplayerbestanden. Oude PNG-textures hoeven niet te worden toegevoegd; eventuele bestaande PNG's blijven fallback.
+Upload de ZIP zelf naar de hoofdmap van Codespace, niet naar GitHub via de browser.
+Voer daar uit (stop bij iedere fout):
+  unzip -o Freds_Madness_Stad_Bos_Multiplayer_Compleet.zip
+  python3 install-regions-multiplayer.py
+Alleen als Klaar verschijnt:
+  git add index.html server.js fred-classic-lazy.js fred-regions-online.cjs regions.html
+  git add -f -- regions/*.bin regions/*.webp regions/manifest.json regions/map.png regions/start.js regions/drive.js regions/physics.js
+  git commit -m "Herstel complete stad en bos multiplayer"
+  git push origin main
+Gebruik geen git add . (ZIP en lokale veiligheidskopieën hoeven niet in Git).
+Render: deploy latest commit indien nodig; Ctrl+F5 in de browser.
+Andere spellen worden niet overschreven. Multiplayer is vrij rijden, niet gedeelde NPC's/missies. Live Render/gameplay niet getest.
