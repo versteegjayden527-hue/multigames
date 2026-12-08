@@ -703,67 +703,84 @@ const pedZ=()=>{let z;do{z=-300+Math.random()*600;}while(z>R1.z0-14&&z<R1.z1+14)
 function pedSpot(){for(let i=0;i<100;i++){const x=(Math.floor(Math.random()*15)-7)*40+(Math.random()<.5?-1:1)*5.9,z=pedZ();if(x>R2.x0-3&&x<R2.x1+3)continue;let ok=true;for(let d=-7;d<=7;d+=2){if(Array.from(nearbyCity(x,z+d,.5)).some(b=>(b.bottom||0)<1.9&&circleBoxHit(x,z+d,.45,b))){ok=false;break;}}if(ok)return {x,z};}return{x:5.9,z:-12};}
 
 // Shared low-poly human geometry; one articulated rig for local, remote and civilian actors.
-const humanGeo={head:new THREE.LatheGeometry([[0,-.5],[.23,-.49],[.39,-.35],[.46,-.08],[.48,.18],[.40,.39],[.21,.49],[0,.5]].map(p=>new THREE.Vector2(...p)),16),hair:new THREE.SphereGeometry(1,12,8),torso:new THREE.LatheGeometry([[0,-.5],[.39,-.5],[.43,-.30],[.46,.06],[.50,.28],[.43,.42],[.25,.5],[0,.5]].map(p=>new THREE.Vector2(...p)),12),limb:new THREE.CylinderGeometry(.40,.50,1,10),box:new THREE.BoxGeometry(1,1,1),round:new THREE.SphereGeometry(1,10,7)};
+const humanGeo={head:new THREE.LatheGeometry([[0,-.5],[.20,-.49],[.34,-.40],[.42,-.18],[.47,.02],[.49,.17],[.42,.34],[.28,.46],[.16,.50],[0,.5]].map(p=>new THREE.Vector2(...p)),22),hair:new THREE.SphereGeometry(1,16,12),torso:new THREE.LatheGeometry([[0,-.5],[.30,-.5],[.39,-.38],[.45,-.12],[.48,.10],[.50,.27],[.44,.40],[.30,.48],[0,.5]].map(p=>new THREE.Vector2(...p)),16),limb:new THREE.CylinderGeometry(.38,.48,1,14),box:new THREE.BoxGeometry(1,1,1),round:new THREE.SphereGeometry(1,14,10)};
 function makeWalkingRig(T,color,detail=true){
  const opts=(detail&&typeof detail==='object')?detail:{detail:detail!==false};
  const detailed=opts.detail!==false;
- const build=opts.build||1,face=opts.face||0,hairStyle=opts.hairStyle||0;
+ const build=opts.build??1,face=opts.face??0,hairStyle=opts.hairStyle??0;
  const root=new T.Group(),pelvis=new T.Group(),torso=new T.Group(),body=new T.Group();
  root.add(pelvis);pelvis.add(torso);torso.add(body);torso.position.y=.90;body.position.y=-.90;
- const cloth=new T.MeshStandardMaterial({color,roughness:.92,metalness:.02}),pants=new T.MeshStandardMaterial({color:0x293342,roughness:.94}),skin=new T.MeshStandardMaterial({color:0xe2b48c,roughness:.82}),shoe=new T.MeshStandardMaterial({color:0x25282c,roughness:.86}),hairMat=new T.MeshStandardMaterial({color:0x382a23,roughness:.98}),lipMat=new T.MeshStandardMaterial({color:0xc7877d,roughness:.9});
+ const cloth=new T.MeshStandardMaterial({color,roughness:.88,metalness:.03}),pants=new T.MeshStandardMaterial({color:0x293342,roughness:.92}),skin=new T.MeshStandardMaterial({color:0xe2b48c,roughness:.78}),shoe=new T.MeshStandardMaterial({color:0x25282c,roughness:.84}),hairMat=new T.MeshStandardMaterial({color:0x382a23,roughness:.96}),lipMat=new T.MeshStandardMaterial({color:0xc7877d,roughness:.88});
+ const eyeWhite=mat(0xf8f8f6,.18),eyeDark=mat(0x2d221d,.25),browMat=hairMat;
  const mesh=(parent,shape,w,h,d,x,y,z,material)=>{const m=new T.Mesh(shape,material);m.scale.set(w,h,d);m.position.set(x,y,z);parent.add(m);return m;};
  const ell=(p,w,h,d,x,y,z,m)=>mesh(p,humanGeo.round,w/2,h/2,d/2,x,y,z,m);
  const limb=(p,w,h,d,x,y,z,m)=>mesh(p,humanGeo.limb,w,h,d,x,y,z,m);
  const box=(p,w,h,d,x,y,z,m)=>mesh(p,humanGeo.box,w,h,d,x,y,z,m);
  const joint=(p,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;};
- const bodyScale=.96+build*.06, shoulderW=.50+build*.03, hipW=.37+build*.02;
- mesh(body,humanGeo.torso,shoulderW,.55*bodyScale,.28,0,1.20,0,cloth);
- ell(body,.44,.20,.22,0,1.42,.02,cloth); // chest
- ell(body,.31,.17,.18,0,.98,.01,cloth); // waist
- ell(pelvis,hipW,.25,.29,0,.92,0,pants);
- limb(body,.11,.16,.11,0,1.50,.015,skin); // neck
+ const bodyScale=.95+build*.07, shoulderW=.48+build*.035, hipW=.35+build*.025;
+ mesh(body,humanGeo.torso,shoulderW,.57*bodyScale,.29,0,1.20,0,cloth);
+ ell(body,.46,.23,.20,0,1.47,.025,cloth); // chest / upper shirt
+ ell(body,.34,.19,.17,0,1.05,.015,cloth); // waist / abdomen
+ ell(body,.39,.09,.16,0,1.62,.01,cloth);  // shoulders / collar base
+ ell(pelvis,hipW,.26,.30,0,.92,0,pants);
+ limb(body,.10,.17,.10,0,1.51,.01,skin); // neck
+ const collar=ell(body,.18,.06,.13,0,1.55,.07,skin);
+ collar.visible=detailed;
  const headJoint=joint(body,0,1.54,0);
- mesh(headJoint,humanGeo.head,.238,.305,.242,0,.145,0,skin);
- ell(headJoint,.22,.24,.18,0,.11,.02,skin); // jaw / cheeks
- ell(headJoint,.17,.10,.13,0,-.005,.06,skin); // chin
+ const skull=mesh(headJoint,humanGeo.head,.236,.312,.244,0,.145,0,skin);
+ const jaw=ell(headJoint,.20,.14,.17,0,.03,.035,skin);
+ const chin=ell(headJoint,.14,.09,.10,0,-.025,.070,skin);
+ const cheeks=ell(headJoint,.25,.16,.18,0,.105,.020,skin);
+ const brow=ell(headJoint,.19,.055,.12,0,.205,.082,skin);
+ const hairBack=ell(headJoint,.20,.15,.16,0,.21,-.06,hairMat);
+ let hairTop;
  if(hairStyle===1){
-  mesh(headJoint,humanGeo.hair,.122,.072,.126,0,.25,-.018,hairMat);
-  ell(headJoint,.20,.14,.18,0,.22,-.02,hairMat);
+  hairTop=mesh(headJoint,humanGeo.hair,.122,.070,.126,0,.255,-.01,hairMat);
+  ell(headJoint,.22,.12,.18,0,.29,-.02,hairMat);
+  ell(headJoint,.12,.16,.08,-.08,.18,-.05,hairMat);
+  ell(headJoint,.12,.16,.08,.08,.18,-.05,hairMat);
  }else if(hairStyle===2){
-  mesh(headJoint,humanGeo.hair,.118,.055,.120,0,.25,-.019,hairMat);
-  ell(headJoint,.16,.19,.07,0,.18,-.09,hairMat);
+  hairTop=mesh(headJoint,humanGeo.hair,.118,.056,.122,0,.245,-.01,hairMat);
+  ell(headJoint,.18,.20,.08,0,.19,-.09,hairMat);
  }else{
-  mesh(headJoint,humanGeo.hair,.120,.069,.122,0,.245,-.019,hairMat);
-  ell(headJoint,.19,.10,.17,0,.29,-.04,hairMat);
+  hairTop=mesh(headJoint,humanGeo.hair,.120,.072,.124,0,.250,-.012,hairMat);
+  ell(headJoint,.21,.09,.17,0,.305,-.04,hairMat);
  }
+ const faceParts=[];
  if(detailed){
   for(const x of [-.118,.118]){
-   ell(headJoint,.036,.073,.050,x,.13,-.003,skin); // ears
-   ell(headJoint,.022,.024,.020,x*.38,.171,.110,mat(0xffffff,.2)); // eyes white
-   ell(headJoint,.011,.012,.012,x*.38,.170,.121,mat(0x3b2a1f,.25)); // pupils
-   box(headJoint,.042,.008,.010,x*.36,.192,.107,hairMat); // brows
+   faceParts.push(ell(headJoint,.034,.070,.045,x,.13,-.002,skin)); // ears
+   faceParts.push(ell(headJoint,.042,.018,.015,x*.37,.168,.108,eyeWhite));
+   faceParts.push(ell(headJoint,.013,.013,.012,x*.37,.168,.120,eyeDark));
+   faceParts.push(box(headJoint,.050,.009,.010,x*.35,.194,.106,browMat));
   }
-  ell(headJoint,.030,.060,.046,0,.138,.120,skin); // nose
-  ell(headJoint,.092,.018,.038,0,.080,.108,lipMat); // lips
-  ell(headJoint,.055,.012,.020,0,.058,.116,mat(0x60342d,.45)); // mouth shadow
-  ell(headJoint,.11,.018,.05,0,.016,.106,skin); // jaw line
+  const nose=ell(headJoint,.034,.067,.046,0,.135,.121,skin);
+  const nostrils=ell(headJoint,.026,.010,.016,0,.103,.138,mat(0xa36e58,.55));
+  const lips=ell(headJoint,.098,.021,.040,0,.078,.108,lipMat);
+  const mouth=ell(headJoint,.060,.010,.020,0,.058,.118,mat(0x5a3028,.5));
+  const philtrum=ell(headJoint,.018,.020,.012,0,.094,.122,skin);
+  faceParts.push(nose,nostrils,lips,mouth,philtrum);
  }
+ const jacketL=ell(body,.12,.24,.12,-.20,1.32,.10,cloth),jacketR=ell(body,.12,.24,.12,.20,1.32,.10,cloth);
+ const shirt=ell(body,.20,.26,.05,0,1.22,.145,mat(0xe8ebef,.08));
+ jacketL.visible=jacketR.visible=shirt.visible=detailed;
  const hips=[],knees=[],ankles=[],shoulders=[],elbows=[],hands=[];
  for(const side of [-1,1]){
-  const hip=joint(pelvis,side*.106,.90,0),knee=joint(hip,0,-.45,0),ankle=joint(knee,0,-.45,0);
-  limb(hip,.20,.49,.22,0,-.21,0,pants);
+  const hip=joint(pelvis,side*.108,.90,0),knee=joint(hip,0,-.45,0),ankle=joint(knee,0,-.45,0);
+  limb(hip,.20,.50,.22,0,-.21,0,pants);
   limb(knee,.15,.47,.17,0,-.22,0,pants);
-  ell(ankle,.17,.12,.32,0,-.02,.065,shoe);
-  const shoulder=joint(body,side*.262,1.43,0),elbow=joint(shoulder,0,-.31,0);
-  limb(shoulder,.18,.33,.19,0,-.14,0,cloth);
-  limb(elbow,.128,.27,.14,0,-.12,0,skin);
-  const hand=ell(elbow,.118,.18,.10,0,-.31,.01,skin);
-  hand.rotation.z=side*.18;
+  ell(ankle,.18,.12,.33,0,-.02,.07,shoe);
+  const shoulder=joint(body,side*.266,1.43,0),elbow=joint(shoulder,0,-.31,0);
+  limb(shoulder,.19,.33,.19,0,-.14,0,cloth);
+  limb(elbow,.128,.275,.14,0,-.12,0,skin);
+  const wrist=joint(elbow,0,-.28,.01);
+  const hand=ell(wrist,.125,.10,.065,0,-.015,.02,skin);
+  const thumb=ell(wrist,.040,.028,.028,side*.045,-.005,.04,skin); thumb.rotation.z=side*.45;
   hips.push(hip);knees.push(knee);ankles.push(ankle);shoulders.push(shoulder);elbows.push(elbow);hands.push(hand);
  }
  const held=new T.Group();elbows[1].add(held);held.position.set(0,-.30,.04);held.rotation.x=Math.PI/2;box(held,.13,.15,.46,0,.03,.19,shoe);box(held,.12,.19,.12,0,-.09,.05,shoe);held.visible=false;
  root.userData.humanoid=true;
- return {root,pelvis,torso,headJoint,hips,knees,ankles,shoulders,elbows,hands,held,cloth,skin,hairMat,pants,lipMat,armed:false,shot:1,phase:0,blend:0,punch:1,hit:1,runBlend:0};
+ return {root,pelvis,torso,headJoint,hips,knees,ankles,shoulders,elbows,hands,held,cloth,skin,hairMat,pants,lipMat,armed:false,shot:1,phase:0,blend:0,punch:1,hit:1,runBlend:0,idle:Math.random(),face,faceParts};
 }
 function startWalkPunch(rig){rig.punch=0;rig.punchSide=1-(rig.punchSide??0);}
 // Feet travel backwards at ground speed in stance; the swing lifts and reaches forward.
@@ -780,25 +797,26 @@ function humanLegIK(z,y,hipY){
 }
 function stepWalkingRig(rig,dt,speed,ground=true){
  dt=Math.max(0,Math.min(.10,Number.isFinite(dt)?dt:0));speed=Math.max(0,Math.min(8,Number.isFinite(speed)?speed:0));
+ rig.idle=(rig.idle||0)+dt;
  const moving=ground?Math.min(1,speed/.9):0,runTarget=Math.max(0,Math.min(1,(speed-2.8)/3.8));
  rig.runBlend+=(runTarget-rig.runBlend)*(1-Math.exp(-dt*12));const run=rig.runBlend;
  rig.blend+=(moving-rig.blend)*(1-Math.exp(-dt*(moving?15:24)));if(!moving&&rig.blend<.012)rig.blend=0;
  const stride=1.48+run*.78,stance=.61-run*.14;
  if(ground&&speed>.025)rig.phase=(rig.phase+speed*dt/stride)%1;
- const phase=rig.phase*Math.PI*2,gait=rig.blend;
- const hipY=.975+gait*(-.115-run*.035+Math.cos(phase*2)*.018);
+ const phase=rig.phase*Math.PI*2,gait=rig.blend,breath=Math.sin(rig.idle*2.1)*.014*(1-gait),idleSway=Math.sin(rig.idle*1.4)*.02*(1-gait);
+ const hipY=.975+gait*(-.115-run*.035+Math.cos(phase*2)*.018)+breath*.35;
  rig.pelvis.position.y=hipY-.90;
  rig.punch=Math.min(1,rig.punch+dt/.46);rig.hit=Math.min(1,rig.hit+dt/.28);
  const punch=rig.punch<.24?0:rig.punch<.48?Math.sin((rig.punch-.24)/.24*Math.PI/2):Math.pow(Math.max(0,(1-rig.punch)/.52),1.2);
  const windup=rig.punch<.24?Math.sin(rig.punch/.24*Math.PI)*.62:0,side=rig.punchSide??1,other=1-side,sign=side?1:-1,recoil=Math.sin(rig.hit*Math.PI);
- rig.torso.rotation.set((ground?run*gait*.15:-.08)-recoil*.16,-Math.cos(phase)*gait*.105-sign*(punch*.42-windup*.32),Math.sin(phase)*gait*.035+recoil*.10);
- rig.headJoint.rotation.set(-run*gait*.09+recoil*.10,Math.cos(phase)*gait*.045,0);
+ rig.torso.rotation.set((ground?run*gait*.15:-.08)-recoil*.16+breath*1.2,-Math.cos(phase)*gait*.105-sign*(punch*.42-windup*.32)+idleSway*.35,Math.sin(phase)*gait*.035+recoil*.10+idleSway*.18);
+ rig.headJoint.rotation.set(-run*gait*.09+recoil*.10+breath*.5,Math.cos(phase)*gait*.045-idleSway*.3,0);
  for(let i=0;i<2;i++){
   const foot=humanFootCycle(rig.phase+i*.5,stride,stance,gait,run),leg=humanLegIK(foot.z,foot.y,hipY);
   const hip=ground?leg.hip:(i===0?-.63:-.15),knee=ground?leg.knee:(i===0?1.05:.65);
   rig.hips[i].rotation.x=hip;rig.knees[i].rotation.x=knee;rig.ankles[i].rotation.x=-hip-knee+(ground?foot.toe:.13);
-  rig.shoulders[i].rotation.set(ground?Math.cos(phase+i*Math.PI)*gait*(.38+run*.45):-.45,0,i===0?-.09:.09);
-  rig.elbows[i].rotation.x=-.14-run*gait*.90;
+  rig.shoulders[i].rotation.set(ground?Math.cos(phase+i*Math.PI)*gait*(.38+run*.45)-breath*.5:-.45-breath*.3,0,i===0?-.09:.09);
+  rig.elbows[i].rotation.x=-.14-run*gait*.90-Math.max(0,breath*.8);
  }
  rig.shoulders[side].rotation.x=rig.shoulders[side].rotation.x*(1-punch)-punch*1.53+windup;
  rig.shoulders[side].rotation.z=sign*(.10*(1-punch)-punch*.10);
@@ -807,7 +825,7 @@ function stepWalkingRig(rig,dt,speed,ground=true){
  rig.held.visible=!!rig.armed;rig.shot=Math.min(1,rig.shot+dt/.22);
  if(rig.armed){rig.shoulders[1].rotation.set(-1.43-Math.sin(rig.shot*Math.PI)*.17,0,.02);rig.elbows[1].rotation.x=-.14;rig.shoulders[0].rotation.x=-.78;rig.elbows[0].rotation.x=-.5;}
 }
-const walkRig=makeWalkingRig(THREE,0x2379cf,{detail:true,build:1.0,face:1,hairStyle:1}),player=walkRig.root;scene.add(player);walkRig.skin.color.setHex(0xd8ad87);walkRig.hairMat.color.setHex(0x2d201a);walkRig.pants.color.setHex(0x24303f);
+const walkRig=makeWalkingRig(THREE,0x2379cf,{detail:true,build:1.05,face:1,hairStyle:1}),player=walkRig.root;scene.add(player);walkRig.skin.color.setHex(0xd8ad87);walkRig.hairMat.color.setHex(0x2d201a);walkRig.pants.color.setHex(0x24303f);walkRig.cloth.color.setHex(0x2c82cf);
 player.position.set(0,0,-6);
 let yaw=0,vertical=0,carVertical=0,onGround=true,inCar=null,carSpeed=0,hits=0,clock=new THREE.Clock(),messageTimer=0;window.FRED_CAR_IS_DRIVING=()=>!!inCar;
 let carAirVy=0,carAirborne=false,carSpin=0,carFlightTimer=0,crashes=0;const launchV=new THREE.Vector3();let knockback=0;let policeGrace=0;let walkVel=new THREE.Vector3(),walkPush=new THREE.Vector3(),walkSpeed=0,walkFacing=0,walkJumpHeld=false;let carPunchSend=null,carPeerTick=null;let meleeCooldown=0,pendingPunch=0;const KNOCK_MAX=700;let split=false,type1=0,carSlip=0,boostE=100,launches=0,doomed=false,lastGh=0,deadT=0,smokeT=0,safeT=0,camShake=0,flash=0;const safeP={x:0,z:-6,ry:0,h:0};
@@ -888,7 +906,7 @@ for(let i=0;i<4;i++)makePolice();
 const peds=[];
 const pedColors=[0xe7a63c,0x42a5a0,0xb45b72,0x6c8bd2,0xd7d0bc,0x68a64e];
 for(let i=0;i<18;i++){
- const rig=makeWalkingRig(THREE,pedColors[i%pedColors.length],{detail:true,build:(i%3)*.25,hairStyle:i%3}),g=rig.root;scene.add(g);
+ const rig=makeWalkingRig(THREE,pedColors[i%pedColors.length],{detail:true,build:.9+(i%4)*.12,face:i%3,hairStyle:i%3}),g=rig.root;scene.add(g);
  rig.skin.color.setHex([0xe2b48c,0xbd845e,0x855b42,0xf0c6a5,0x6f4632][i%5]);
  rig.hairMat.color.setHex([0x302722,0x574032,0x211c1a,0x987044,0x121212][i%5]);
  rig.pants.color.setHex([0x293342,0x46515b,0x3c3934,0x50606f][i%4]);
@@ -941,7 +959,7 @@ function crowdTick(dt,center){
 }
 function policeOfficer(cop){
  if(cop.officer)return cop.officer;
- const rig=makeWalkingRig(THREE,0x243f72,{detail:true,build:1.0,hairStyle:0});rig.skin.color.setHex(0xc58f6c);rig.hairMat.color.setHex(0x1c1a19);rig.pants.color.setHex(0x1b2746);rig.root.visible=false;scene.add(rig.root);
+ const rig=makeWalkingRig(THREE,0x243f72,{detail:true,build:1.08,face:2,hairStyle:0});rig.skin.color.setHex(0xc58f6c);rig.hairMat.color.setHex(0x1c1a19);rig.pants.color.setHex(0x1b2746);rig.root.visible=false;scene.add(rig.root);
  const p={g:rig.root,rig,cop,down:0,fly:0,foot:false,wait:0};cop.officer=p;peds.push(p);return p;
 }
 function hideOfficer(cop){const p=cop.officer;if(p){p.g.visible=false;p.foot=false;p.down=0;p.wait=0;}}
