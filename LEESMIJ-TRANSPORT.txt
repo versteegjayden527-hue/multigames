@@ -1,0 +1,27 @@
+FRED'S MADNESS – CITY TRANSPORT & INTERACTION
+Basis: Freds_Madness_City_World_Expansion.zip. Cumulatieve patch voor Madness, geen complete website.
+
+INSTALLATIE
+Pak de ZIP uit. Vervang index.html. Voeg fred-city-transport.js toe in dezelfde hoofdmap.
+Voor wie de World Expansion nog niet heeft: vervang ook fred-car-life.js en voeg fred-city-world.js toe (beide bijgevoegd, ongewijzigd).
+Laat fred-car-city-solids.json, fred-madness-models.js en alle andere bestaande websitebestanden staan. Deploy opnieuw via Render.
+LEESMIJ, statusoverzicht en de drie tests zijn optioneel, niet vereist voor de website.
+
+NIEUW
+- J > Motoren, boten & vliegtuigen: zes aparte solo-voertuigactiviteiten in de bestaande stad. De game kiest een startpunt op een vrije weg of in open rivierwater. Je bestaande avatar/auto en missies worden tijdelijk gepauzeerd. Geen missiebeloningen of online synchronisatie in deze modus. E keert terug naar het vertrekpunt. Start wanneer je stilstaat, geen actieve klus of politie hebt en solo speelt.
+- WASD: gas, rem/achteruit en sturen. Spatie remt. R/V verhogen/verlagen hoogte (helikopter, vliegtuig). Vliegtuig: W vasthouden en R bij voldoende snelheid, vanaf een vrij wegtraject. Shift kantelt motor/scooter voor een wheelie-effect. Mobiel heeft aanvullende knoppen. De nieuwe voertuigen zijn procedureel gemaakte modellen, geen originele GTA-assets. De vaarroute is beperkt door bruggen en oevers; vlieggrenzen en bestaande gebouwen worden gecontroleerd. De vlucht is arcade, geen volledige aerodynamica.
+- K (Klim op mobiel): kijk in de looprichting naar een laag, breed obstakel en ga dichterbij. Alleen solo. Maximaal 1,65 m verschil in hoogte. De route wordt vooraf en tijdens de animatie op botsingen gecontroleerd. Smalle relingen, hoge muren en onveilige plekken worden geweigerd. Geen vrij klimmen op alle gebouwen.
+- Neergevallen burgers komen met een getimede opstaanpose weer overeind en lopen weg indien de locatie veilig is. Dit is geen fysieke ragdoll.
+- Banklocaties krijgen waar een vrije plek bestaat een zichtbaar geldautomaatmodel; open J bij de automaat of bankmarkering voor bestaande stortingen en opnames. Automaat is visueel, geen aparte solide collider.
+- De normale auto-, NPC-, missie- en netwerksystemen blijven behouden. De nieuwe activiteiten zijn geïsoleerd van de online modus. Er worden geen nieuwe assets via internet opgehaald. Er wordt één extra voertuigmodel tegelijk gebouwd.
+
+CONTROLES (Node, geen live WebGL)
+- 23.460 gesimuleerde bewegingsstappen voor alle zes voertuigen bij 20/30/60/120 updates per seconde; accelereren, sturen, stijgen/dalen, remmen.
+- 12 obstakel- en wereldgrenstests; 150 startlocatiecontroles met bestaande solid JSON en vereenvoudigde kaartgraaf/brughoogtes.
+- 101 get-up-poses; klimpad, hoogte, vrije doorgang, richting en blokkade getest op een gesimuleerd obstakel.
+- Alle eerdere test-world.cjs en regression.cjs tests geslaagd (21.060 verkeerslichtcontroles, 64 stopscenario's, 9.200 interieurbewegingen, 196 autowissel/schadecombinaties, 4.600 animatieframes, enz.).
+- 27 inline scriptblokken plus 3 externe scripts gecontroleerd met node --check. Alleen de Madness inline spelcode is gewijzigd. Andere spellen niet aangepast.
+- Tests gebruiken de bestaande fred-car-city-solids.json, die niet in deze patch hoeft te worden vervangen.
+
+BEPERKINGEN
+Geen volledige live WebGL/gameplay-test, mobiele touchtest, gemeten FPS of live multiplayer-test. Visuele kwaliteit, ATM-plaatsing in de volledige scene en werkelijke gameplay moeten nog in de browser worden gecontroleerd. Professionele menselijke modellen/texturen, echte ragdoll, volledig vliegveld, tunnels, SWAT, hulpdiensten, duiken, volledig online gesynchroniseerde NPC's en diverse andere voorstellen zijn niet af. Geen garantie op een volledig bug- of lagvrije game.
