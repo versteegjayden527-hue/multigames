@@ -1,0 +1,7 @@
+FRED’S MADNESS — TIEN STADSWIJKEN EN BERGEN
+
+Voor de eerder geïnstalleerde Verbonden Steden & Stunts-update. Pak deze ZIP uit in de hoofdmap van je GitHub-project (de map met regions.html). Vervang bestaande bestanden en laat alle oude kaartdelen, webp-atlassen, index.html en overige spellen staan. Herstart Render na de wijziging van fred-regions-online.cjs; alle spelers moeten dezelfde versie gebruiken.
+
+Nieuwe gebieden: tien verbonden stadsdelen gebaseerd op drie stukken uit de originele 3D-stadsmodellen, met gedraaide indeling en extra moderne gevels; 660 m nieuwe bergzone naast het bos met aansluitende weg. 26 geteste spawnlocaties. De wereld is vast voor multiplayer, startlocatie en lokale voetgangers variëren. De originele Trevor OBJ en DDS-textures zijn uit de aangeleverde RAR gehaald, met procedurele loopbeweging en kleur-/lichaamsvariaties. Voetgangers zijn lokaal, niet gesynchroniseerd met andere spelers.
+
+Controle: JavaScript-syntax, manifest/bin-groottes, 26 spawnlocaties, twee hoofdwegtrajecten en bergroute met geometrische botsingen getest. Chromium blokkeerde het openen van de lokale testpagina; geen volledige WebGL-speeltest of FPS-meting, geen live multiplayertest. De nieuwe wereld gebruikt hetzelfde bestaande autospel met de stuntschansen en camera. De losse Liberty City- en San Andreas-kaarten zijn niet samengevoegd. Controleer of je de aangeleverde 3D-modellen en textures openbaar mag hosten.
