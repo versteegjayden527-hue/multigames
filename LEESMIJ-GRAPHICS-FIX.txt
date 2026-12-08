@@ -1,0 +1,10 @@
+FRED'S MADNESS – CITY GRAPHICS & CAMERA FIX
+Basis: City Life Plus. Alleen index.html is gewijzigd; de 9 overige code-/databestanden zijn ongewijzigd meegeleverd voor cumulatieve installatie.
+
+Fout: nearbyCity retourneert een Set, geen Array. cityCameraSafe doorloopt de Set nu direct; de camera houdt rekening met gebouwen en blijft achter de speler/auto.
+
+Graphics: grotere procedurele asfalt-, stoep- en geveltexturen; grondtextuur; afgeronde carrosserie en cabine; velgen; variatie in boomkruinen; dynamische lucht, zon, wolken; verbeterde lokale schaduwen; twee koplampbundels op desktop. Performance Mode gebruikt lichtere textures, geen extra boomkruinen, velgen of koplampbundels en geen wolken. De mapindeling en server-colliders zijn ongewijzigd. De procedurele detailrandomizer gebruikt een aparte seed.
+
+Installatie: als City Life Plus al online staat, vervang alleen index.html. Anders vervang de 10 code-/databestanden uit deze ZIP (leesmij niet nodig). Deploy via Render; daarna Ctrl+F5 of herlaad de pagina op telefoon.
+
+Controles: 1000 cameraproeven met de bestaande stadsobstakels, aparte muur/geen muur/boven dak/korte afstand-tests, 8 texturen in 2 kwaliteitsmodi via echte Canvas 2D in Chromium met materiaalstubs, vergelijking RNG-eindstand, 21 botsingscombinaties en vier activiteitentypen uit City Life Plus, JavaScript-syntax, ZIP-integriteit. WebGL-context was niet beschikbaar in de testbrowser. De volledige 3D-rendering, FPS en live multiplayer zijn dus niet geverifieerd. De graphics blijven procedureel, niet fotorealistisch of op het detailniveau van GTA.
