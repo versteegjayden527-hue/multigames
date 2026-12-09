@@ -13,14 +13,13 @@ module.exports=function installRegions(io,app,root=__dirname){
  function join(s,r,n,ack){if(!r)return ack({ok:false,error:'Room niet gevonden.'});if(r.members.size>=cap&&!r.members.has(s.id))return ack({ok:false,error:'Room is vol.'});leave(s);rooms.set(r.code,r);if(!r.members.size)r.host=s.id;r.members.set(s.id,{name:name(n),state:null,last:0});s.data.regionCode=r.code;s.join('region:'+r.code);ack({ok:true,...info(r),members:members(r),id:s.id});publish(r);}
  ns.on('connection',s=>{
   let lastAction=0;function allowed(ack){const now=Date.now();if(now-lastAction<350){ack({ok:false,error:'Probeer het over een moment opnieuw.'});return false;}lastAction=now;return true;}
-  s.on('clock',(_d,cb)=>safeAck(cb)({ok:true,at:Date.now()}));
-  s.on('create',(d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;d=d&&typeof d==='object'?d:{};if(rooms.size>=250)return ack({ok:false,error:'Roomlimiet bereikt.'});let code;do{code=crypto.randomBytes(3).toString('hex').toUpperCase();}while(rooms.has(code));const r={code,visibility:d.visibility==='public'?'public':'private',spawn:Number.isInteger(d.spawn)&&d.spawn>=0&&d.spawn<34?d.spawn:1,host:s.id,members:new Map()};join(s,r,d.name,ack);});
+  s.on('create',(d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;d=d&&typeof d==='object'?d:{};if(rooms.size>=250)return ack({ok:false,error:'Roomlimiet bereikt.'});let code;do{code=crypto.randomBytes(3).toString('hex').toUpperCase();}while(rooms.has(code));const r={code,visibility:d.visibility==='public'?'public':'private',spawn:Number.isInteger(d.spawn)&&d.spawn>=0&&d.spawn<9?d.spawn:1,host:s.id,members:new Map()};join(s,r,d.name,ack);});
   s.on('join',(d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;d=d&&typeof d==='object'?d:{};join(s,rooms.get(cleanCode(d.code)),d.name,ack);});
   s.on('list',(_d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;ack({ok:true,rooms:[...rooms.values()].filter(r=>r.visibility==='public'&&r.members.size<cap).slice(0,50).map(info)});});
   s.on('leave',(_d,cb)=>{leave(s);safeAck(cb)({ok:true});});
   s.on('pose',d=>{const r=rooms.get(s.data.regionCode),p=r?.members.get(s.id),now=Date.now();if(!p||now-p.last<40||!d||typeof d!=='object')return;
    if(!['x','y','z','a','pitch','speed'].every(k=>typeof d[k]==='number'&&Number.isFinite(d[k])))return;
-   if(d.x< -39201||d.x>26001||d.z< -15001||d.z>19001||d.y< -100||d.y>1100||Math.abs(d.speed)>40||Math.abs(d.pitch)>1.6)return;
+   if(Math.abs(d.x)>1000||d.z< -750||d.z>1600||d.y< -100||d.y>400||Math.abs(d.speed)>40||Math.abs(d.pitch)>1.6)return;
    p.last=now;p.state={x:d.x,y:d.y,z:d.z,a:Math.atan2(Math.sin(d.a),Math.cos(d.a)),pitch:d.pitch,speed:d.speed,at:now};
   });
   s.on('disconnect',()=>leave(s));
@@ -30,7 +29,7 @@ module.exports=function installRegions(io,app,root=__dirname){
  // are streamed; the whole map is never loaded into server memory.
  const packPath=path.join(root,'regions-map.pack'); let pack=null;
  try {
-  const fd=fs.openSync(packPath,'r');try{const size=fs.fstatSync(fd).size,b=Buffer.alloc(4);if(fs.readSync(fd,b,0,4,0)!==4)throw Error('short header');const n=b.readUInt32LE(0);if(n<2||n>1048576||n+4>size)throw Error('bad header');const h=Buffer.alloc(n);if(fs.readSync(fd,h,0,n,4)!==n)throw Error('short index');const meta=JSON.parse(h.toString('utf8'));if(meta.version!==1||!meta.files||!meta.hash)throw Error('bad index');for(const [k,v] of Object.entries(meta.files)){if(!/^[a-zA-Z0-9_.-]+$/.test(k)||!Number.isSafeInteger(v.o)||!Number.isSafeInteger(v.n)||!Number.isSafeInteger(v.raw)||v.o<0||v.n<1||v.raw<1||v.o+v.n>size-4-n)throw Error('bad asset '+k);}pack={base:4+n,files:meta.files,hash:meta.hash};}finally{fs.closeSync(fd);}
+  const fd=fs.openSync(packPath,'r');try{const size=fs.fstatSync(fd).size,b=Buffer.alloc(4);if(fs.readSync(fd,b,0,4,0)!==4)throw Error('short header');const n=b.readUInt32LE(0);if(n<2||n>65536||n+4>size)throw Error('bad header');const h=Buffer.alloc(n);if(fs.readSync(fd,h,0,n,4)!==n)throw Error('short index');const meta=JSON.parse(h.toString('utf8'));if(meta.version!==1||!meta.files||!meta.hash)throw Error('bad index');for(const [k,v] of Object.entries(meta.files)){if(!/^[a-zA-Z0-9_.-]+$/.test(k)||!Number.isSafeInteger(v.o)||!Number.isSafeInteger(v.n)||!Number.isSafeInteger(v.raw)||v.o<0||v.n<1||v.raw<1||v.o+v.n>size-4-n)throw Error('bad asset '+k);}pack={base:4+n,files:meta.files,hash:meta.hash};}finally{fs.closeSync(fd);}
  }catch(err){console.warn('Regions map pack unavailable:',err.message);}
  const mime={'.bin':'application/octet-stream','.webp':'image/webp','.png':'image/png','.json':'application/json; charset=utf-8','.js':'application/javascript; charset=utf-8'};
  app.get(/^\/regions\/([a-zA-Z0-9_.-]+)$/, (req,res,next)=>{
