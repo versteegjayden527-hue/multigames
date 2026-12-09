@@ -13,13 +13,14 @@ module.exports=function installRegions(io,app,root=__dirname){
  function join(s,r,n,ack){if(!r)return ack({ok:false,error:'Room niet gevonden.'});if(r.members.size>=cap&&!r.members.has(s.id))return ack({ok:false,error:'Room is vol.'});leave(s);rooms.set(r.code,r);if(!r.members.size)r.host=s.id;r.members.set(s.id,{name:name(n),state:null,last:0});s.data.regionCode=r.code;s.join('region:'+r.code);ack({ok:true,...info(r),members:members(r),id:s.id});publish(r);}
  ns.on('connection',s=>{
   let lastAction=0;function allowed(ack){const now=Date.now();if(now-lastAction<350){ack({ok:false,error:'Probeer het over een moment opnieuw.'});return false;}lastAction=now;return true;}
-  s.on('create',(d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;d=d&&typeof d==='object'?d:{};if(rooms.size>=250)return ack({ok:false,error:'Roomlimiet bereikt.'});let code;do{code=crypto.randomBytes(3).toString('hex').toUpperCase();}while(rooms.has(code));const r={code,visibility:d.visibility==='public'?'public':'private',spawn:Number.isInteger(d.spawn)&&d.spawn>=0&&d.spawn<13?d.spawn:1,host:s.id,members:new Map()};join(s,r,d.name,ack);});
+  s.on('clock',(_d,cb)=>safeAck(cb)({ok:true,at:Date.now()}));
+  s.on('create',(d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;d=d&&typeof d==='object'?d:{};if(rooms.size>=250)return ack({ok:false,error:'Roomlimiet bereikt.'});let code;do{code=crypto.randomBytes(3).toString('hex').toUpperCase();}while(rooms.has(code));const r={code,visibility:d.visibility==='public'?'public':'private',spawn:Number.isInteger(d.spawn)&&d.spawn>=0&&d.spawn<34?d.spawn:1,host:s.id,members:new Map()};join(s,r,d.name,ack);});
   s.on('join',(d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;d=d&&typeof d==='object'?d:{};join(s,rooms.get(cleanCode(d.code)),d.name,ack);});
   s.on('list',(_d,cb)=>{const ack=safeAck(cb);if(!allowed(ack))return;ack({ok:true,rooms:[...rooms.values()].filter(r=>r.visibility==='public'&&r.members.size<cap).slice(0,50).map(info)});});
   s.on('leave',(_d,cb)=>{leave(s);safeAck(cb)({ok:true});});
   s.on('pose',d=>{const r=rooms.get(s.data.regionCode),p=r?.members.get(s.id),now=Date.now();if(!p||now-p.last<40||!d||typeof d!=='object')return;
    if(!['x','y','z','a','pitch','speed'].every(k=>typeof d[k]==='number'&&Number.isFinite(d[k])))return;
-   if(d.x< -10501||d.x>11501||d.z< -2201||d.z>8801||d.y< -100||d.y>400||Math.abs(d.speed)>40||Math.abs(d.pitch)>1.6)return;
+   if(d.x< -39201||d.x>26001||d.z< -15001||d.z>19001||d.y< -100||d.y>1100||Math.abs(d.speed)>40||Math.abs(d.pitch)>1.6)return;
    p.last=now;p.state={x:d.x,y:d.y,z:d.z,a:Math.atan2(Math.sin(d.a),Math.cos(d.a)),pitch:d.pitch,speed:d.speed,at:now};
   });
   s.on('disconnect',()=>leave(s));
