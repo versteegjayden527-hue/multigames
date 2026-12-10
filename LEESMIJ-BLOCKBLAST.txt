@@ -115,3 +115,17 @@ UPDATE – INSTELLINGEN, TOETSEN EN SNELLE MUURVAL
   en 20/30/60/120 FPS opnieuw geslaagd. 2000 patronen en 4500 muurposities
   tussen client en server vergeleken; Socket.IO-mocktests geslaagd.
   Geen echte visuele WebGL-, mobiele of live Render-test uitgevoerd.
+
+UPDATE – 2 SECONDEN EN HARDE VLOER
+- De vorige muurwachttijd van 2,8 s is nu vervangen door 2,0 s vanaf
+  de achterrand, gevolgd door dezelfde snelle val van 0,25 s. Client
+  en server gebruiken dezelfde timing. De snelheid blijft 4,2 eenheden/s.
+- De vloer vangt levende spelers en bots op na alle muur- en spelerbotsingen,
+  ook na een clutch of wanneer een bewegende muur hen omlaag duwt.
+  Een diepe val buiten het platform blijft fataal; geen onzichtbare vloer.
+- Terugduiken aan de achterrand blijft vereist. Alle instellingen blijven.
+- Nieuwe cacheversie in blockdash.html. Vervang HTML, JS en party-CJS.
+
+Tests: Node-syntax, 20/30/60/120 FPS, vloerpenetratie en bots,
+normaal afvallen, clutch met/zonder duik, 120 s gameplay, 2000 patronen,
+4500 muurposities en mock Socket.IO geslaagd. Geen echte WebGL/Render-test.
