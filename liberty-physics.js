@@ -17,5 +17,21 @@
  return !!(p0&&p1&&segmentDist(x,z,p0[0],p0[1],p1[0],p1[1])<r2);}
  function wall(tiles,x,z,y,r=.92){for(const tile of tiles)if(candidates(tile,x,z,r,t=>{if(tile.flags[t]!==2)return false;const d=tile.data,i=t*18,lo=Math.min(d[i+1],d[i+7],d[i+13]),hi=Math.max(d[i+1],d[i+7],d[i+13]);if(hi<y+.3||lo>y+1.4)return false;return [.32,.8,1.32].some(h=>wallSlice(d,i,x,z,y+h,r*r));}))return true;return false;}
  function pose(tiles,x,z,y,a){const h=floor(tiles,x,z,y);if(h===null)return null;for(const l of [-1.25,0,1.25]){const xx=x+Math.sin(a)*l,zz=z+Math.cos(a)*l,hh=floor(tiles,xx,zz,h,.8,1.1);if(hh===null||wall(tiles,xx,zz,hh,.91))return null;}return h;}
- return {index,floor,wall,pose,heightOn};
+ // A vehicle is supported by its wheel footprint, not just its center. Low curbs
+ // can be climbed, but vertical walls without a supporting top still block it.
+ function vehiclePose(tiles,x,z,y,a){
+  const sin=Math.sin(a),cos=Math.cos(a);let h=-Infinity,n=0;
+  for(const l of [-1.22,0,1.22])for(const w of [-.65,.65]){
+   const xx=x+sin*l+cos*w,zz=z+cos*l-sin*w,hh=floor(tiles,xx,zz,y,.76,1.28);
+   if(hh!==null){h=Math.max(h,hh);n++;}
+  }
+  const c=floor(tiles,x,z,y,.76,1.28);if(c===null||n<4)return null;
+  h=Math.max(c,h);if(h-c>.78)return null;
+  for(const l of [-1.48,0,1.48])if(wall(tiles,x+sin*l,z+cos*l,h,.87))return null;
+  return h;
+ }
+ function personPose(tiles,x,z,y){const h=floor(tiles,x,z,y,.42,.8);return h===null||wall(tiles,x,z,h,.28)?null:h;}
+ function carContains(car,x,z,r=.3){const dx=x-car.x,dz=z-car.z,s=Math.sin(car.a),c=Math.cos(car.a);return Math.abs(dx*c-dz*s)<.89+r&&Math.abs(dx*s+dz*c)<1.98+r;}
+ function carsOverlap(a,b){if(Math.abs(a.y-b.y)>1.5)return false;const axes=[a.a,b.a,a.a+Math.PI/2,b.a+Math.PI/2];for(const q of axes){const x=Math.sin(q),z=Math.cos(q),d=Math.abs((a.x-b.x)*x+(a.z-b.z)*z);const extent=c=>1.94*Math.abs(Math.cos(c.a-q))+.89*Math.abs(Math.sin(c.a-q));if(d>=extent(a)+extent(b))return false;}return true;}
+ return {index,floor,wall,pose,vehiclePose,personPose,carContains,carsOverlap,heightOn};
 });
