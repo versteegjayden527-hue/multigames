@@ -1,28 +1,45 @@
-BLOCKBLAST • Duiken en obstakels
+FRED'S MADNESS – BLOCKBLAST PRO TRICKS (2026-12-10)
+Installatie: pak de ZIP uit en vervang blockdash.html, blockdash.js en
+blockdash-party.cjs in de hoofdmap van GitHub. Render: deploy latest commit.
+Geen extra afhankelijkheden of installatiecommando's. Andere spellen niet wijzigen.
 
-Pak de ZIP uit en vervang blockdash.html, blockdash.js en blockdash-party.cjs in de hoofdmap van je bestaande Fred’s Madness-project met de Blockblast-serverintegratie. Deploy daarna op Render. De drie spelbestanden gebruiken de bestaande Three.js- en Socket.IO-routes.
+Toetsen: WASD/pijlen, spatie (springen, daarna duiken).
+F Punch (tijdens duik: Super Punch), Q Slide, E Shield, R Power Jump, T Slap,
+B Bouncing Ball, V Rewind, G Boost, I Invisibility, X Spin, C Shutdown.
+Op mobiel wisselt Emotes 1/3 tussen de 11 abilities; maximaal vier tegelijk zichtbaar.
+Cooldowns zijn eigen afgestelde waarden, niet de originele gamewaarden.
 
-Beweging in deze versie
-Spring met Spatie of de springknop op het scherm. Druk tijdens de sprong opnieuw voor één duik. De startsnelheid is 7,10 speleenheden per seconde, tegenover 5,45 bij rennen. Op het hoogste punt heeft een vrije duik maximaal 0,32 seconde aangedreven beweging met geleidelijk snelheidsverlies. De duikfase eindigt eerder bij een landing of botsing. Een landing tijdens de duik geeft 0,16 seconde herstel. Dit zijn instellingen van Fred's Madness. Scopely beschrijft de invoer en het extra horizontale momentum zonder een exacte basissnelheid te publiceren in de geraadpleegde uitleg.
+Oefenen: kies in het menu een obstakel en start BLOCKBLAST (respawn).
+Alle 25 patronen of één herhaald patroon, waaronder dubbele/driedubbel dikke
+muren, driedubbel hoge blokken, spikes, zwevende blokken, balken, breekbare blokken.
+Jump Back/S-Pro: laat een muur je richting achterrand duwen; spring op het juiste
+moment terug, richt naar het veld en duik. Niet iedere timing is veilig.
+Underblock: duik richting veld vlak onder een vallende muur. Bij een geslaagde
+passage krijg je eenmaal een kleine opwaartse herstelimpuls; geen onbeperkte redding.
+Side/edge clutch: richt terug naar het platform, spring binnen het herstelvenster.
+Spike jump: druk springen vlak voor contact met de bovenkant/zijrand van spikes.
+Shield voorkomt de spike-impuls en beschermt tegen aanvallen. Ball: spring op het
+moment van het neerkomen voor de hoge bounce. Ball breekt ook gebarsten blokken.
+Rewind: terug naar een recente veilige grondpositie (1–2,5 s); als die niet bestaat,
+geen teleport of cooldown. Boost: tijdelijk sneller. Shutdown: nabijgelegen spelers
+kunnen tijdelijk geen abilities gebruiken. Spin: rondom knockback. Power Jump reset
+andere cooldowns bij landing. De oorspronkelijke 5 abilities zijn behouden.
 
-Oefenen in Blockblast
-Kies een patroon en druk op Oefenen. Elke volgende golf herhaalt het gekozen patroon. Met Alle golven wisselen de patronen weer.
-• Lage blokken: neem afstand en spring vóór de voorzijde. Je voeten moeten bij het passeren boven de bovenkant zitten. Op een bewegend blok kun je meerijden en opnieuw afzetten.
-• Onder de balk: spring over een lage balk. Duik of gebruik Slide (Q) om laag door de opening onder een hoge balk te gaan.
-• Breekduik: richt op het amberkleurige deel met de donkere scheur en duik ertegenaan. Ook Slide kan dit deel breken. Een dichte bovenlaag blijft staan.
-• Randclutch: laat de muur je tot de achterrand duwen. Richt terug naar het veld zodra je net buiten de rand bent, spring en duik terug. Voor de zijclutch ga je schuin langs de linker- of rechterkant en richt je naar binnen. Je krijgt één herstelpoging per uitstap.
-• Powerclutch: gebruik Power Jump (R) binnen bereik van de rand en stuur terug naar het platform. Slide kan na je terugkeer extra horizontale afstand geven.
-• Spike-jump: mik op de bovenkant van het blok met punten. Druk kort voor het landen op springen voor een hogere afzet.
-• Duikstoot: druk vroeg tijdens een snelle duik op Punch (F). Shield (E) beschermt tijdelijk tegen knockback; Slap (T) duwt een speler in de buurt weg.
+Bronnen voor onderzoek (geen originele assets of code overgenomen):
+https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9572-examples-of-abilities/
+https://www.stumbleguys.com/news/bug-fixes-stumble-update-0-79-5
+https://www.stumbleguys.com/news/the-speed-of-stumbling
+https://www.stumbleguys.com/news/update79
+https://www.stumbleguys.com/news/update100
+https://www.youtube.com/watch?v=7Qf_X43_kg4 (Jump Back/S-Pro; titel/beschrijving)
+https://www.youtube.com/watch?v=k6DZEZMTYsM (Side clutch; titel/beschrijving)
+https://www.reddit.com/r/StumbleGuys/comments/1g5w4ad/ (underblock)
+https://www.reddit.com/r/StumbleGuys/comments/1n33x4f/ (ball/double block/spikes)
+https://www.reddit.com/r/StumbleGuys/comments/1vr5tiq/ (three-block clutch)
+Twee aangeleverde schermopnames: visuele referentie voor camera, blokken, arena en HUD.
+Update Duik en Jump Back
+Spring en druk in de lucht nogmaals op springen. Een vroege duik behoudt een deel van de stijging, een duik tijdens het dalen remt de val kort. De gewone duik start op 7,1 speleenheden per seconde en heeft maximaal 0,32 seconde aandrijving. Bij de landing gaat de houding via een korte buikschuif terug naar rennen. Dit zijn instellingen van Blockblast.
 
-Andere beschreven trucs in Stumble Guys
-• Four-block: verder achter de rand uitwijken, terugspringen en Slide gebruiken. De community beschrijft dit voor de Legendary-varianten.
-• Underpipe en underglitch: gespecialiseerde routes via de onderzijde van een buis of formatie, met een zeer laat ingezette duik of terugkeer.
-• Underblocks met Rewind, Shield, Spatula, Invisibility of Power Jump: de speler activeert de betreffende ability onder het obstakel. De uitkomst hangt af van formatie, versie en ability. Deze varianten zijn geen geteste oefeningen in Blockblast.
-• Scopely beschrijft afzonderlijk een Bouncing Ball-sprong over een dubbele muur, het vasthouden van momentum tijdens een duikstoot en een reparatie van ongewenst over twee blokrijen springen met Punch.
-De namen en varianten van communitytrucs veranderen. Er is geen volledige lijst geverifieerd.
+Voor Jump Back kies je Triple-thick wall in Oefenen. Laat de muur je tot net voorbij de achterrand duwen, richt terug het veld op, spring en duik zodra de voorkant van de muur wegzakt. De dikte van de muur bepaalt wanneer hij over de lip begint te zakken. Een sprong tegen een rechtopstaande muur midden op het veld blijft geblokkeerd.
 
-Bronnen
-Speluitleg springen en duiken: https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
-Officiële correcties voor clutches, Punch en dubbele blokken: https://www.stumbleguys.com/id/news/bug-fixes-stumble-update-0-79-5
-Communityoverzicht van clutches en underblocks: https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
+Gecontroleerd bij 20, 30, 60 en 120 frames per seconde, met een gewone en driedubbel dikke muur, randherstel, underblock, spike-jump en de botsingen aan de voorkant. Daarnaast getest in Chromium met WebGL, touch-emulatie en twee clients in één lokale party.
