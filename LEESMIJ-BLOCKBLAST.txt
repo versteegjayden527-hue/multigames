@@ -129,3 +129,10 @@ UPDATE – 2 SECONDEN EN HARDE VLOER
 Tests: Node-syntax, 20/30/60/120 FPS, vloerpenetratie en bots,
 normaal afvallen, clutch met/zonder duik, 120 s gameplay, 2000 patronen,
 4500 muurposities en mock Socket.IO geslaagd. Geen echte WebGL/Render-test.
+
+UPDATE H – PLATFORM COLLISION REBUILD
+Vervang blockdash.html, blockdash.js en blockdash-party.cjs samen. Deploy opnieuw op Render en laad de pagina hard opnieuw (Ctrl+F5). De HTML gebruikt een nieuwe JS-cacheversie: soliddeckfinal20261210h.
+- Fysieke platformrand volgt nu de buitenste zichtbare afmetingen (18.35 x 26.35), inclusief afgeronde hoeken. De terugduikgrens en de server-timing zijn hierop afgestemd; de wachttijd blijft exact 2.0 s, gevolgd door 0.25 s val.
+- Vloercontrole voor en na iedere physics-substep, dus ook bij vroegtijdig verlaten van de contactsfunctie en ongeldige valstatus boven het platform. Een echte val van buitenaf kan niet onder het platform doorgaan of diep onder de vloer terugkeren.
+- Lasers elimineren naar de buitenkant; de visuele avatarpose krijgt een afzonderlijke correctie als de getransformeerde lichaamsdelen onder de zichtbare vloer komen. Ook geinterpoleerde multiplayerposes worden boven het platform begrensd.
+- Tests: JavaScript syntax, regressies op 20/30/60/120 FPS, 120 s gesimuleerd spel, 16000 deterministische ongunstige physics-situaties, rim, ongeldige valstatus, laser, buitenval, clutch, avatarhoogteberekening, 2000 gedeelde patronen en 4500 muurposities in een nagebootste Socket.IO-server. Geen echte WebGL/Render-test uitgevoerd.
