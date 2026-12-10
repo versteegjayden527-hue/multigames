@@ -48,3 +48,19 @@ TESTS
   en bescherming tegen dubbel raken.
 - Geen echte WebGL/telefoon/live Render-test: Three.js runtime ontbreekt in
   de testcontainer. Menu en animaties zijn niet visueel in browser gevalideerd.
+
+UPDATE – SPELERHITBOXES EN CLUTCHFLOER
+- Spelers en bots hebben botsing aan de zijkant en een landingsoppervlak
+  boven hun hoofd (1,60 eenheid staand; lager bij duik/slide/ball).
+- Op een hoofd blijven staan, meebewegen en opnieuw springen werkt met de
+  plaatselijke physics; in parties worden de geïnterpoleerde netwerkposities
+  gebruikt. Verwijderde, afgevallen en verouderde spelers blokkeren niet.
+- Vloercontact controleert ook de hoogte vóór beweging van een zakkende muur.
+  Na een clutch is er een kleine terugkeertolerantie; geen onzichtbare vloer
+  buiten de arena en geen redding van een diepe onherstelbare val.
+- Oude emotes, lasers, spikes, patronen en botinstellingen behouden.
+- Tests (Node/VM met Three.js-stub): landen op hoofd, erop blijven staan,
+  meebewegen, eraf springen, zijbotsing, verwijderen bot, grondherstel,
+  diepe val, liggende speler, remote speler, zakkende muur; 20/30/60/120 FPS.
+  Eerdere regressietests en Socket.IO-mocktests geslaagd, inclusief
+  collidable-vlaggen. Geen live WebGL of echte Render-party getest.
