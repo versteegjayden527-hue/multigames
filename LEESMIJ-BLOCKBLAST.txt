@@ -1,45 +1,50 @@
-FRED'S MADNESS – BLOCKBLAST: BOTS & SMOOTH DIVE
+FRED'S MADNESS – BLOCKBLAST: LASERS, SPIKES, EMOTES & SLIDE
 
 INSTALLATIE
-Pak de ZIP uit. Vervang blockdash.html, blockdash.js en blockdash-party.cjs
-in de bestaande GitHub-repository. Laat alle andere spellen en server.js staan.
-Deploy daarna de commit op Render (de servermodule is ook gewijzigd).
-De bestaande installatie moet /vendor/three.min.js en Socket.IO aanbieden.
+Pak de ZIP uit en vervang blockdash.html, blockdash.js en blockdash-party.cjs
+in de bestaande GitHub-repository. Laat server.js en de andere games staan.
+Deploy daarna op Render. Deze update vereist de bestaande /vendor/three.min.js
+route en Socket.IO. Zowel de client als de server moeten worden bijgewerkt.
 
-BOTS
-- Kies 0 t/m 24 bots in het startmenu. 0 betekent echt geen bots.
-- In Classic zonder bots speel je door totdat je zelf afvalt.
-- In de respawnmodus kun je zonder bots trucs oefenen.
-- Tijdens het spelen kun je het aantal aanpassen bovenin het scherm.
-- De partyhost bepaalt het gedeelde aantal bots. Gasten nemen dezelfde
-  instelling over. De host simuleert bots en stuurt hun poses via de server.
-  Als de host vertrekt, neemt de volgende speler de hostrol over.
-- De partybot-logica gebruikt servercontroles voor punches. Partybots breken
-  geen gedeelde muren zelfstandig, om verschillende parcoursen te vermijden.
+WIJZIGINGEN
+- Beide groene zijlasers hebben nu contactdetectie op de zichtbare hoogte.
+  Contact elimineert, tenzij de tijdelijke shield actief is (afgestelde keuze).
+- Spikes reageren op contact met de bovenkant/zijrand. Een getimede sprong
+  dicht bij het midden geeft een hoge bounce; anders volgt knockback/stumble.
+- Na de duik volgt ca. 0,23 seconde grondglide, met afnemende snelheid.
+- Slide/Kick heeft een aparte voeten-vooruit-animatie, ca. 0,48 seconde
+  aandrijving. Slide -> punch en duik -> low superpunch zijn mogelijk.
+- Punch heeft een korte actieve hitperiode, correcte voorwaartse doelkeuze
+  en servercontrole tegen dubbel raken. Hoge/lage superpunch blijven bestaan.
+- Blauwe startinterface met eigen 3D-poppetje, gele PLAY/CLASSIC-knop,
+  emote-loadout, instellingen, bots (0-24), oefenmodus en party.
+- Vier emotes te kiezen; ook tijdens het spelen. Keuze wordt lokaal bewaard.
+- 15 unieke benaderde muurprofielen uit herkenbare vormen in de opnames:
+  losse blokken, lage/hoge muren, openingen, breekbare blokken, spikes, groene
+  balken en dikke blokgroepen. Willekeurige dieptevariatie en spiegeling
+  verwijderd. Blokken houden dezelfde snelheid (4,2) en golfinterval (4,6 s).
+  Moeilijkheid groeit met complexere profielen. Deze profielen zijn handmatig
+  gereconstrueerd, niet de officiële volledige set; L-vormen met meerdere
+  dieptelagen en exacte oorspronkelijke volgorde zijn nog niet gereconstrueerd.
 
-ANIMATIES EN GRAPHICS
-- Nieuw afgerond model met vloeiendere lichaamsvormen, cap, handen en schoenen.
-- Duik heeft een aparte animatiefase: voorover, horizontaal, armen vooruit,
-  benen achteruit, vervolgens geleidelijk overeind komen bij de landing.
-- De horizontale houding blijft tijdens de duik in de lucht zichtbaar nadat
-  de aandrijving stopt. De duik blijft .36 s aangedreven.
-- Clutches, wallhops en het verlaten van een underblock gebruiken dezelfde
-  vloeiende pose-overgangen. Geen extra pop-up of instant teleport bij clutch.
-- Standaardmuur: diepte van 1.45 naar 1.05 (ongeveer 28% dunner).
-  Extra dikke obstakels blijven herkenbaar, maar zijn ook dunner. De visuele
-  geometrie en de servercollisions zijn beide aangepast.
-- Constante blokgolf: 4.6 s; constante snelheid: 4.2 units per seconde.
-- Eigen procedurele graphics en benadering van de video, geen originele
-  Stumble Guys-modelbestanden, animaties of exacte engineparameters.
+BRONNEN
+- Zeven aangeleverde clips en eerder aangeleverde blauwe lobbyfoto.
+- https://www.stumbleguys.com/news/update71
+- https://www.stumbleguys.com/news/update100
+- https://stumbleguys.fandom.com/wiki/Block_Dash_Classic (zoekresultaat)
+- https://www.reddit.com/r/StumbleGuys/comments/1knrv12/
+- https://www.reddit.com/r/StumbleGuys/comments/1n33x4f/
+De precieze originele enginewaarden, alle trucs en de complete originele
+patroondatabase zijn niet openbaar geverifieerd. De update is een benadering.
 
 TESTS
-- JavaScript syntax van beide scripts gecontroleerd.
-- Gesimuleerde gameplay: springen, duiken en herstel bij 20/30/60/120 FPS,
-  punches, clutch, 120 s gameplay, vloeiende terugkeer uit de duik.
-- Solo: 0, 1, 7, 12, 24 bots; aantal aanpassen tijdens spelen; nul bots eindigt
-  niet automatisch; emotes zonder tegenstanders.
-- Server met nagebootste Socket.IO: host en gast, 0 bots, host-only wijzigingen,
-  gedeelde botposes, punch tegen bot en van bot tegen speler, hostoverdracht.
-- 2000 patroonindelingen client/server vergeleken.
-- Niet getest: echte WebGL-weergave en live multiplayer op Render of mobiele
-  apparaten; de visuele overeenkomst is daarom niet pixel-perfect bevestigd.
+- Node syntaxcontrole op beide scripts.
+- Simulatie 20/30/60/120 FPS: jump/dive, terugkeer rechtop, randclutch, punch.
+- 120 s gameplay; 0/1/7/12/24 bots en live wijzigingen.
+- Linker/rechter lasercontact; shield; spikecontact en getimede spike-jump.
+- Grondglide, low superpunch, slide/punch en juiste punch-doelkeuze.
+- Mock Socket.IO: 2000 patroonindelingen client/server, normale punch,
+  cooldown, late join, hostrechten, bots, hostwisseling, actieve hitwindow
+  en bescherming tegen dubbel raken.
+- Geen echte WebGL/telefoon/live Render-test: Three.js runtime ontbreekt in
+  de testcontainer. Menu en animaties zijn niet visueel in browser gevalideerd.
