@@ -235,7 +235,7 @@ body.split #message{left:25%}body.split #wanted{right:calc(50% + 18px)}body.spli
   <button class="tabbtn" data-tab="gunsim">🔫 Gun Simulator</button>
   <button class="tabbtn" data-tab="krillion">🦐 Krillion</button>
 <button class="tabbtn" data-tab="launcher" hidden>Home</button><button id="fredHome" type="button">← Spellen</button><span id="fredCurrent"></span><button type="button" id="fredAdminOpen" hidden aria-label="Admin Commands" style="margin-left:auto;white-space:nowrap;padding:6px 9px">🔐 Admin (V)</button><button type="button" id="shSettingsOpen" hidden aria-label="Shooter-instellingen">⚙ Settings</button></header>
-<section id="launcher" class="pane"><main class="launchMain"><p class="launchEyebrow">FRED'S MADNESS</p><h1>Alle spellen</h1><p>Kies een spel en begin met spelen.</p><input id="launchSearch" type="search" placeholder="Zoek een spel…" aria-label="Zoek een spel" autocomplete="off"><div id="launchGrid"></div><p id="launchEmpty" hidden>Geen spellen gevonden.</p></main></section>
+<section id="launcher" class="pane"><main class="launchMain"><p class="launchEyebrow">FRED'S MADNESS</p><h1>Alle spellen</h1><p>Kies een spel en begin met spelen.</p><input id="launchSearch" type="search" placeholder="Zoek een spel…" aria-label="Zoek een spel" autocomplete="off"><div id="launchGrid"></div><a id="blockDashLink" href="./blockdash.html" style="display:block;padding:18px;margin:12px 0;border-radius:14px;background:linear-gradient(120deg,#6624b9,#bd197d);color:white;text-decoration:none;font-weight:bold">Block Dash Classic · 3D survival →</a><p id="launchEmpty" hidden>Geen spellen gevonden.</p></main></section>
 <section id="gta" class="pane active"><canvas id="game"></canvas><div id="shopOverlay"><div class="shop-overlay-inner"><div class="shop-overlay-top"><div><h1>🛒 Fred's Auto Shop</h1><p>Open/sluit de shop met <span class="shop-key">B</span>. Je geld en auto's blijven opgeslagen.</p></div><div><span class="shop-cash">💰 $<span id="shopCash">0</span></span> <button class="shop-close" id="shopClose">Sluiten (B)</button></div></div><div id="carShopGrid" class="car-shop-grid"></div><div class="shop-note">Missies geven $500 en gevonden munten $25. Zwaardere auto's vliegen minder snel weg bij botsingen.</div></div></div></section>
 <section id="dice" class="pane">
  <div class="dice-layout">
@@ -1912,8 +1912,5 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  new MutationObserver(()=>{if(window.fredPlayerName)syncAll();}).observe(document.body,{childList:true,subtree:true});
 })();
 </script><script src="shooter-mobile-hud.js"></script><script src="mobile-controls.js?v=3"></script><script src="launcher.js"></script><script src="fred-progress.js"></script><script src="fred-hub.js"></script><script src="fred-arcade-data.js"></script><script src="fred-arcade.js"></script><script src="fred-mobile-menu.js"></script>
-<script>
-(()=>{const grid=document.getElementById('launchGrid');if(!grid)return;const a=document.createElement('a');a.href='./blockrush.html';a.className='launchTile';a.dataset.search='block rush block dash blockblast stumble guys overleven platformer';a.style.textDecoration='none';const icon=document.createElement('span');icon.className='launchIcon';icon.textContent='🧱';a.append(icon,document.createTextNode('Block Rush'));grid.append(a);})();
-</script>
 </body>
 </html>
