@@ -65,7 +65,6 @@ require('./krillion-extra.cjs').register(app);
 // Do not serve backend implementation or dependency manifests as public files.
 app.use((req,res,next)=>{let pathname;try{pathname=decodeURIComponent(req.path);}catch{return res.sendStatus(400);}if(/(?:^|\/)(?:server\.js|package(?:-lock)?\.json)$/i.test(pathname)||/\.cjs$/i.test(pathname))return res.sendStatus(404);next();});
 require("./fred-regions-online.cjs")(io,app,__dirname);
-require("./fred-blockrush.cjs")(io);
 app.use(express.static(__dirname, { extensions: ["html"] }));
 app.get("/health", (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 
@@ -429,6 +428,7 @@ app.get('/api/krillion-records',(_req,res)=>res.json(Object.values(krillRecords)
 require("./fred-arcade.cjs")(io);
 const krillRooms=require("./krillion-race")(io,{validAdmin:validKrillAdmin,isLocked:code=>lockedRoom("krillion",code),onRemoved:code=>unlockRemovedRoom("krillion",code),onFinished(mode,rows){for(const row of rows){const key=mode+'|'+row.name.toLowerCase();if(!Object.hasOwn(krillRecords,key)||row.points>krillRecords[key].points)krillRecords[key]={...row,mode};}const entries=Object.entries(krillRecords).sort((a,b)=>b[1].points-a[1].points).slice(0,500);for(const key of Object.keys(krillRecords))delete krillRecords[key];Object.assign(krillRecords,Object.fromEntries(entries));store.set('krillionRecords',krillRecords);}});
 require("./fred-social.cjs")(io,{store,createDuel(){if(rooms.size>=1000)return null;const c=code();const r={code:c,visibility:'private',hostId:null,ranked:false,mapVotes:new Map(),started:false,settings:{teamSize:1,map:'duel',diff:'normal',limit:15},players:new Map()};rooms.set(c,r);setTimeout(()=>{if(rooms.get(c)===r&&!r.players.size){rooms.delete(c);unlockRemovedRoom("shooters",c);}},300000).unref();return c;},resetRoom(c){const r=rooms.get(c);if(!r?.started||r.visibility!=='private'||r.ranked)return false;abortShooterStart(r,'Admin heeft de wedstrijd teruggezet naar de lobby.');return true;},setEvent(c,value){const r=rooms.get(c);if(!r||r.started||r.visibility!=='private'||!['normal','lowGravity','doubleDamage'].includes(value))return false;r.eventMode=value;sendRoomUpdate(r);return true;},validAdmin:validKrillAdmin,isLocked:lockedRoom,setLocked(game,code,value){if(roomLocks.size>=2000&&!roomLocks.has(game+":"+code)&&value)return false;const key=game+":"+code;if(value)roomLocks.add(key);else roomLocks.delete(key);return true;},roomList:()=>[...[...rooms.values()].map(r=>({code:r.code,game:"shooters",players:r.players.size,started:r.started})),...[...sideRooms.values()].map(r=>({code:r.code,game:r.mode,players:r.members.size,started:r.started})),...krillRooms()]});
+require("./blockdash-party.cjs")(io);
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Fred's Madness multiplayer server draait op poort ${PORT}`);
 });
