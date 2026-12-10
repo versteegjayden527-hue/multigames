@@ -1,51 +1,59 @@
-FRED'S MADNESS – BLOCKBLAST PRO TRICKS (2026-12-10)
-Installatie: pak de ZIP uit en vervang blockdash.html, blockdash.js en
-blockdash-party.cjs in de hoofdmap van GitHub. Render: deploy latest commit.
-Geen extra afhankelijkheden of installatiecommando's. Andere spellen niet wijzigen.
+FRED'S MADNESS — BLOCKBLAST VIDEO UPDATE — 10 december 2026
 
-Toetsen: WASD/pijlen, spatie (springen, daarna duiken).
-F Punch (tijdens duik: Super Punch), Q Slide, E Shield, R Power Jump, T Slap,
-B Bouncing Ball, V Rewind, G Boost, I Invisibility, X Spin, C Shutdown.
-Op mobiel wisselt Emotes 1/3 tussen de 11 abilities; maximaal vier tegelijk zichtbaar.
-Cooldowns zijn eigen afgestelde waarden, niet de originele gamewaarden.
+INSTALLATIE (alleen de Blockblast-patch; andere spellen blijven intact)
+1. Pak de ZIP uit.
+2. Vervang blockdash.html, blockdash.js en blockdash-party.cjs in de hoofdmap van je GitHub-repository.
+3. Commit de drie bestanden en deploy de laatste commit in Render.
+De bestaande server moet /vendor/three.min.js en Socket.IO beschikbaar maken en
+require('./blockdash-party.cjs')(io) uitvoeren, zoals in de eerder geleverde Party Fix.
+Geen nieuwe afhankelijkheden. Geen videobestanden in de patch.
 
-Oefenen: kies in het menu een obstakel en start BLOCKBLAST (respawn).
-Alle 25 patronen of één herhaald patroon, waaronder dubbele/driedubbel dikke
-muren, driedubbel hoge blokken, spikes, zwevende blokken, balken, breekbare blokken.
-Jump Back/S-Pro: laat een muur je richting achterrand duwen; spring op het juiste
-moment terug, richt naar het veld en duik. Niet iedere timing is veilig.
-Underblock: duik richting veld vlak onder een vallende muur. Bij een geslaagde
-passage krijg je eenmaal een kleine opwaartse herstelimpuls; geen onbeperkte redding.
-Side/edge clutch: richt terug naar het platform, spring binnen het herstelvenster.
-Spike jump: druk springen vlak voor contact met de bovenkant/zijrand van spikes.
-Shield voorkomt de spike-impuls en beschermt tegen aanvallen. Ball: spring op het
-moment van het neerkomen voor de hoge bounce. Ball breekt ook gebarsten blokken.
-Rewind: terug naar een recente veilige grondpositie (1–2,5 s); als die niet bestaat,
-geen teleport of cooldown. Boost: tijdelijk sneller. Shutdown: nabijgelegen spelers
-kunnen tijdelijk geen abilities gebruiken. Spin: rondom knockback. Power Jump reset
-andere cooldowns bij landing. De oorspronkelijke 5 abilities zijn behouden.
+REFERENTIES — zeven opnames, 4 min 18 sec in totaal, steekproeven en detailframes
+18.54.29 — verschillende punchmomenten, terugkomen langs rand, rode en paarse arena.
+18.54.32 — blokken aan achterrand, vallen, breken en fragmenten bij gele muren.
+18.54.36 — underblocktutorial; spring achter de muur op het juiste moment en herhaal tijdens het zakken.
+18.54.38 — wallhoptutorial; spring bij ongeveer vier tegels afstand, daarna aan de muur.
+18.54.42 — low en high superpunch; afgestelde hoogte van de knockback is verschillend.
+18.54.46 — gevechten met punch en blokken; hoogteverschillen en doorgangen.
+18.57.12 — Block Dash Classic: donkerblauwe tegels met paarse lijnen, roze rand,
+groene zijrails, skyline, blauw/geel/roze blokken, aftellen, achtervolgcamera.
+Deze opnames bevatten ook gemonteerde beelden, slowmotion en verschillende varianten.
+De waarden hieronder zijn afstellingen van Fred's Madness, geen exacte originele enginegegevens.
 
-Bronnen voor onderzoek (geen originele assets of code overgenomen):
-https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9572-examples-of-abilities/
+PHYSICS / TIJD
+- Gewone snelheid 5,45 eenheden/s; beginsnelheid sprong 8,85; zwaartekracht 21.
+- Gewone sprong ongeveer 0,84 s, maximale hoogte ongeveer 1,86 speleenheden.
+- Duik heeft een aandrijfvenster van 0,36 s en startsnelheid 7,10 eenheden/s;
+  behoudt een deel van de verticale snelheid. Eenmaal per sprong.
+- Muren 4,2 eenheden/s, elke 4,6 s een nieuwe golf. Geen versnelling.
+- Wand wordt bij z=18,6 opgeruimd (ongeveer 8 s na spawn; ca. 1,33 s na de
+  passage van het middelpunt over de achterrand). De visuele val begint eerder,
+  afhankelijk van de dikte. Niet uit de opnames exact gemeten.
+- 27 handgemaakte patronen (selecteerbaar per oefening), in vier moeilijkheidsfasen.
+- Wallhop, edge clutch, jump back en underblock: beperkte herstelvensters.
+  Geen automatische melding na een clutch, geen oneindige sprongen.
+- Normal punch, lage en hoge superpunch, lokale/online validatie van afstand,
+  kijkrichting, hoogte, muurblokkade en cooldown; knockback is afgesteld.
+- 12 bots in Classic; één oefenbot in Respawn; party blijft Respawn.
+- Draaibare camera met muis of aanraken; camera-reset; camerarelative WASD/joystick.
+- Zelfgemaakte 3D-geometrie, neonvloer, skyline, spike-blokken, gebarsten blokken,
+  breekfragmenten, cap, shirt, duik-/loopanimatie en punch-icoon. Geen originele game-assets.
+
+CONTROLES
+WASD/pijlen/joystick, spatie of omhoogknop voor springen/duiken; F Punch, Q Slide,
+E Shield, R Power Jump, T Slap, B Ball, V Rewind, G Boost, I Invis, X Spin, C Shutdown.
+
+GETEST
+- JavaScript syntaxcheck van client en server.
+- Gesimuleerde gameplay (Node, met vervangende DOM/Three-objecten): sprong en duik
+  bij 20/30/60/120 fps; randherstel, normale en hoge punch; 120 s oefenloop.
+- 2000 patroonindices gelijk tussen client en server; mock Socket.IO: join,
+  punch, cooldown en late join. Geen echte online deployment of live WebGL-test.
+- De echte Three.js dependency is niet beschikbaar in deze testomgeving.
+  Daardoor zijn graphics, mobiele GPU, echte latency en exacte uitvoerbaarheid van
+  alle geavanceerde trucs nog niet visueel/in een live potje gecontroleerd.
+
+AANVULLENDE BRONNEN
+https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/210-examples-of-abilities/
 https://www.stumbleguys.com/news/bug-fixes-stumble-update-0-79-5
-https://www.stumbleguys.com/news/the-speed-of-stumbling
-https://www.stumbleguys.com/news/update79
-https://www.stumbleguys.com/news/update100
-https://www.youtube.com/watch?v=7Qf_X43_kg4 (Jump Back/S-Pro; titel/beschrijving)
-https://www.youtube.com/watch?v=k6DZEZMTYsM (Side clutch; titel/beschrijving)
-https://www.reddit.com/r/StumbleGuys/comments/1g5w4ad/ (underblock)
-https://www.reddit.com/r/StumbleGuys/comments/1n33x4f/ (ball/double block/spikes)
-https://www.reddit.com/r/StumbleGuys/comments/1vr5tiq/ (three-block clutch)
-Twee aangeleverde schermopnames: visuele referentie voor camera, blokken, arena en HUD.
-Update Duik en Jump Back
-Spring en druk in de lucht nogmaals op springen. Een vroege duik behoudt een deel van de stijging, een duik tijdens het dalen remt de val kort. De gewone duik start op 7,1 speleenheden per seconde en heeft maximaal 0,32 seconde aandrijving. Bij de landing gaat de houding via een korte buikschuif terug naar rennen. Dit zijn instellingen van Blockblast.
-
-Voor Jump Back kies je Triple-thick wall in Oefenen. Laat de muur je tot net voorbij de achterrand duwen, richt terug het veld op, spring en duik zodra de voorkant van de muur wegzakt. De dikte van de muur bepaalt wanneer hij over de lip begint te zakken. Een sprong tegen een rechtopstaande muur midden op het veld blijft geblokkeerd.
-
-Gecontroleerd bij 20, 30, 60 en 120 frames per seconde, met een gewone en driedubbel dikke muur, randherstel, underblock, spike-jump en de botsingen aan de voorkant. Daarnaast getest in Chromium met WebGL, touch-emulatie en twee clients in één lokale party.
-
-Beeldkwaliteit-update
-De vloerranden hebben amber markeringen en breekbare blokken hebben duidelijkere
-scheuren. De schaduw volgt het oppervlak onder het poppetje tijdens de sprong.
-De lobby en actieknoppen zijn aangepast voor kleinere schermen.
-Getest in Chromium met gesimuleerde aanraakbediening en twee lokale spelers.
+https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
