@@ -1,0 +1,11 @@
+{ frames: 27600, compared: 6100, abilities: 11, patterns: 25 }
+underblock 20 117
+underblock 30 115
+underblock 60 115
+underblock 120 115
+online: shutdown, cooldown block, shield, ball contact and no repeat, spin OK
+triple timings 20 1
+triple timings 30 1
+triple timings 60 1
+triple timings 120 1
+side spike passed, triple outcomes 4

@@ -1,29 +1,49 @@
-FRED'S MADNESS – BLOCKBLAST: CAMERA, GRAPHICS & CLUTCH FIX
+FRED'S MADNESS – BLOCKBLAST PRO TRICKS (2026-12-10)
+Installatie: pak de ZIP uit en vervang blockdash.html, blockdash.js en
+blockdash-party.cjs in de hoofdmap van GitHub. Render: deploy latest commit.
+Geen extra afhankelijkheden of installatiecommando's. Andere spellen niet wijzigen.
 
-INSTALLATIE
-Vervang blockdash.html, blockdash.js en blockdash-party.cjs tegelijk in de bestaande GitHub-repository. De bestaande Block Dash-serverintegratie moet al geïnstalleerd zijn. Render opnieuw deployen. Alle drie vervangen, anders verschillen online de snelheid en timing van blokken.
+Toetsen: WASD/pijlen, spatie (springen, daarna duiken).
+F Punch (tijdens duik: Super Punch), Q Slide, E Shield, R Power Jump, T Slap,
+B Bouncing Ball, V Rewind, G Boost, I Invisibility, X Spin, C Shutdown.
+Op mobiel wisselt Emotes 1/3 tussen de 11 abilities; maximaal vier tegelijk zichtbaar.
+Cooldowns zijn eigen afgestelde waarden, niet de originele gamewaarden.
 
-Wijzigingen
-- Duik van 10,4 naar 7,65 spel-eenheden/s; kortere duik en minder snelle Slide.
-- Blokken versnellen minder agressief; maximum 6,4 in plaats van 8. Blokken zakken weg voorbij de achterrand. Server en client gebruiken dezelfde planning en geometrie.
-- Echte randherstelperiode: na een stap of duw over de rand kan je nog sturen, bij juiste timing terug springen en vervolgens duiken. Alleen binnen 1,25 eenheid van het veld en boven -1,42 hoogte, eenmaal per uitstap totdat je landt. Geen onzichtbare vloer. Bij een vroege duik na de clutch behoud je je opwaartse snelheid zodat je niet direct onder het veld blijft vallen.
-- Herwerkte camera: 43 graden verticaal gezichtsveld in landschap, dichter achter het personage; cameravolgbeweging langs de zijrand; apart portretkader.
-- Eigen procedurele neonvloer, afgeronde platformrand, dubbele groene rails, neonachtige skyline, magenta hemel en sterren. Grijs personage met oogdetails, oren en witte schoenranden. HUD en ronde mobiele knoppen geïnspireerd op de twee schermopnames.
-- 18 obstakelpatronen; gekleurde blokken, gebarsten blokken, lage/hoge balken, spikes en dichte muren. Eerdere abilities behouden, Super Punch blijft momentum behouden en de knockback is minder extreem.
-- Renderresolutie past zich beperkt aan bij aanhoudend lage framerate. Geen nieuwe externe modellen of textures nodig.
+Oefenen: kies in het menu een obstakel en start BLOCKBLAST (respawn).
+Alle 25 patronen of één herhaald patroon, waaronder dubbele/driedubbel dikke
+muren, driedubbel hoge blokken, spikes, zwevende blokken, balken, breekbare blokken.
+Jump Back/S-Pro: laat een muur je richting achterrand duwen; spring op het juiste
+moment terug, richt naar het veld en duik. Niet iedere timing is veilig.
+Underblock: duik richting veld vlak onder een vallende muur. Bij een geslaagde
+passage krijg je eenmaal een kleine opwaartse herstelimpuls; geen onbeperkte redding.
+Side/edge clutch: richt terug naar het platform, spring binnen het herstelvenster.
+Spike jump: druk springen vlak voor contact met de bovenkant/zijrand van spikes.
+Shield voorkomt de spike-impuls en beschermt tegen aanvallen. Ball: spring op het
+moment van het neerkomen voor de hoge bounce. Ball breekt ook gebarsten blokken.
+Rewind: terug naar een recente veilige grondpositie (1–2,5 s); als die niet bestaat,
+geen teleport of cooldown. Boost: tijdelijk sneller. Shutdown: nabijgelegen spelers
+kunnen tijdelijk geen abilities gebruiken. Spin: rondom knockback. Power Jump reset
+andere cooldowns bij landing. De oorspronkelijke 5 abilities zijn behouden.
 
-OEFENEN
-Kies Blockblast / Respawn om te oefenen. Richt bij de achterrand terug naar het veld (W); spring zodra je kort buiten/onder de lip bent; duik daarna als dat nodig is om terug te komen. Aan de zijrand stuur je met A/D naar binnen. Te laat of te ver van de rand betekent alsnog afvallen. Op blokken kun je landen en opnieuw springen. Gebruik Spatie of de mobiele springknop; F Punch, Q Slide, E Shield, R Power Jump, T Slap.
+Bronnen voor onderzoek (geen originele assets of code overgenomen):
+https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9572-examples-of-abilities/
+https://www.stumbleguys.com/news/bug-fixes-stumble-update-0-79-5
+https://www.stumbleguys.com/news/the-speed-of-stumbling
+https://www.stumbleguys.com/news/update79
+https://www.stumbleguys.com/news/update100
+https://www.youtube.com/watch?v=7Qf_X43_kg4 (Jump Back/S-Pro; titel/beschrijving)
+https://www.youtube.com/watch?v=k6DZEZMTYsM (Side clutch; titel/beschrijving)
+https://www.reddit.com/r/StumbleGuys/comments/1g5w4ad/ (underblock)
+https://www.reddit.com/r/StumbleGuys/comments/1n33x4f/ (ball/double block/spikes)
+https://www.reddit.com/r/StumbleGuys/comments/1vr5tiq/ (three-block clutch)
+Twee aangeleverde schermopnames: visuele referentie voor camera, blokken, arena en HUD.
 
-TESTS
-- 30.169 gesimuleerde gameplayframes, waaronder 125 seconden oefenmodus per framerate (20, 30, 60, 120).
-- 12 combinaties van framerate en muursnelheid, met honderden sprong/duik-timingvarianten per combinatie. In elk van de 12 combinaties waren succesvolle terugkomsten na een duw van een echte gesimuleerde bewegende muur mogelijk.
-- Gerichte tests: links/rechts/achterrand, geen herhaalde redding in de lucht, te laat = vallen, bloklanding en transport, gebarsten blok, hoge en lage balk, spike-jump, shield, super punch en cooldown.
-- 240 gesimuleerde late-join tijdstippen, 5.115 blokdeelvergelijkingen tussen client en server.
-- Gesimuleerde server-events: room join, super punch, cooldown en shield.
-- JavaScript-syntaxis en unieke HTML-element-ID's gecontroleerd.
-
-BEPERKINGEN
-Tests zijn uitgevoerd met echte spelcode en gesimuleerde 3D-objecten; er was geen beschikbare echte Three.js-renderer in deze testomgeving. Volledige WebGL-weergave, live Render FPS en echte multiplayer zijn niet geverifieerd. De opnames zijn visueel bestudeerd, maar het originele spel gebruikt niet-openbare physics en assets: de timing, vormgeving en camera zijn benaderingen, geen exacte reproductie. Niet elk Stumble Guys-trucje is bewezen. Alleen de drie Block Dash-bestanden zijn gewijzigd.
-
-Referenties: de twee ScreenRecording_12-10-2026 09-19-01_1 opnames; Stumble Guys Help Center: How do game physics work?; officiële 0.79.5 patchnotes over clutching.
+Tests: zie test-results.txt. Node-simulatie met een vereenvoudigde renderer/DOM,
+geen echte WebGL-rendering of live Render-wedstrijd. Underblock: gecontroleerde
+startposities vlak onder de achterrand; triple-thick: echte bewegende muur in een
+gecontroleerde simulatie. De triple-timing is nog zeer nauw. Serverevents getest
+met een gesimuleerde transportlaag. De client beheert nog de eigen bewegingen,
+waaronder Rewind; dit is geen volledig server-authoritatieve anti-cheat.
+Niet alle originele abilities, emotevarianten of communitytrucs zijn geïmplementeerd.
+De graphics zijn eigen procedurele art; geen originele Stumble Guys-assets.
+Exacte visuele overeenkomst en oorspronkelijke physicswaarden zijn niet geverifieerd.
