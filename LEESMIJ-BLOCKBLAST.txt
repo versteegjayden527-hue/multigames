@@ -1,15 +1,29 @@
-BLOCKBLAST — Abilities & Tricks
-Vervang blockdash.html, blockdash.js en blockdash-party.cjs in de hoofdmap van GitHub. Laat Render opnieuw deployen. Geen installatiescript. Server moet de bestaande require("./blockdash-party.cjs")(io) bevatten (uit Party Fix).
+FRED'S MADNESS – BLOCKBLAST: CAMERA, GRAPHICS & CLUTCH FIX
 
-WASD / joystick: bewegen; spatie / springknop: springen, opnieuw in de lucht: duiken.
-F Punch (7s), Q Slide (9s), E Shield (12s), R Power Jump (10s), T Slap (8s). Mobiele knoppen rechts.
-Super Punch: spring, duik richting iemand en druk tijdens de snelle duik op Punch; tref de speler in de smalle hoek. Normale punch stopt je beweging. Shield blokkeert treffers. Power Jump reset overige cooldowns bij landing.
-Trucjes: land op blokken en spring opnieuw; duik of slide door gebarsten lage blokken; spring over lage balken, duik onder hoge; druk kort voor landing op een spike opnieuw op springen; stuur naar het platform en spring net na een kleine val langs de rand (eenmaal per sprong). Dikkere muren en nieuwe spike-patronen.
+INSTALLATIE
+Vervang blockdash.html, blockdash.js en blockdash-party.cjs tegelijk in de bestaande GitHub-repository. De bestaande Block Dash-serverintegratie moet al geïnstalleerd zijn. Render opnieuw deployen. Alle drie vervangen, anders verschillen online de snelheid en timing van blokken.
 
-Bronnen: https://www.reddit.com/r/StumbleGuys/comments/1shppmu/update_0975_punch_mechanics_restored/ (Official SG; verschil tussen dive en gewone punch)
-https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9572-examples-of-abilities/
-https://www.stumbleguys.com/pt/news/ability-balance-changes-
-https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+Wijzigingen
+- Duik van 10,4 naar 7,65 spel-eenheden/s; kortere duik en minder snelle Slide.
+- Blokken versnellen minder agressief; maximum 6,4 in plaats van 8. Blokken zakken weg voorbij de achterrand. Server en client gebruiken dezelfde planning en geometrie.
+- Echte randherstelperiode: na een stap of duw over de rand kan je nog sturen, bij juiste timing terug springen en vervolgens duiken. Alleen binnen 1,25 eenheid van het veld en boven -1,42 hoogte, eenmaal per uitstap totdat je landt. Geen onzichtbare vloer. Bij een vroege duik na de clutch behoud je je opwaartse snelheid zodat je niet direct onder het veld blijft vallen.
+- Herwerkte camera: 43 graden verticaal gezichtsveld in landschap, dichter achter het personage; cameravolgbeweging langs de zijrand; apart portretkader.
+- Eigen procedurele neonvloer, afgeronde platformrand, dubbele groene rails, neonachtige skyline, magenta hemel en sterren. Grijs personage met oogdetails, oren en witte schoenranden. HUD en ronde mobiele knoppen geïnspireerd op de twee schermopnames.
+- 18 obstakelpatronen; gekleurde blokken, gebarsten blokken, lage/hoge balken, spikes en dichte muren. Eerdere abilities behouden, Super Punch blijft momentum behouden en de knockback is minder extreem.
+- Renderresolutie past zich beperkt aan bij aanhoudend lage framerate. Geen nieuwe externe modellen of textures nodig.
 
-Cooldowns, krachten en timingvensters zijn eigen tuning voor Fred's Madness, niet de originele spelwaarden. Dit is geen exacte replica van alle Stumble Guys-trucs.
-Tests: vier gesimuleerde framerates, 29.900 frames; tien gerichte ability/clutch-tests; acht server-scenario's met gesimuleerde sockets; syntax; ZIP-integriteit. Geen live WebGL of Render multiplayer getest. Server valideert hitafstand, hoek, cooldown, shield, muren en room; beweging wordt nog client-side gerapporteerd.
+OEFENEN
+Kies Blockblast / Respawn om te oefenen. Richt bij de achterrand terug naar het veld (W); spring zodra je kort buiten/onder de lip bent; duik daarna als dat nodig is om terug te komen. Aan de zijrand stuur je met A/D naar binnen. Te laat of te ver van de rand betekent alsnog afvallen. Op blokken kun je landen en opnieuw springen. Gebruik Spatie of de mobiele springknop; F Punch, Q Slide, E Shield, R Power Jump, T Slap.
+
+TESTS
+- 30.169 gesimuleerde gameplayframes, waaronder 125 seconden oefenmodus per framerate (20, 30, 60, 120).
+- 12 combinaties van framerate en muursnelheid, met honderden sprong/duik-timingvarianten per combinatie. In elk van de 12 combinaties waren succesvolle terugkomsten na een duw van een echte gesimuleerde bewegende muur mogelijk.
+- Gerichte tests: links/rechts/achterrand, geen herhaalde redding in de lucht, te laat = vallen, bloklanding en transport, gebarsten blok, hoge en lage balk, spike-jump, shield, super punch en cooldown.
+- 240 gesimuleerde late-join tijdstippen, 5.115 blokdeelvergelijkingen tussen client en server.
+- Gesimuleerde server-events: room join, super punch, cooldown en shield.
+- JavaScript-syntaxis en unieke HTML-element-ID's gecontroleerd.
+
+BEPERKINGEN
+Tests zijn uitgevoerd met echte spelcode en gesimuleerde 3D-objecten; er was geen beschikbare echte Three.js-renderer in deze testomgeving. Volledige WebGL-weergave, live Render FPS en echte multiplayer zijn niet geverifieerd. De opnames zijn visueel bestudeerd, maar het originele spel gebruikt niet-openbare physics en assets: de timing, vormgeving en camera zijn benaderingen, geen exacte reproductie. Niet elk Stumble Guys-trucje is bewezen. Alleen de drie Block Dash-bestanden zijn gewijzigd.
+
+Referenties: de twee ScreenRecording_12-10-2026 09-19-01_1 opnames; Stumble Guys Help Center: How do game physics work?; officiële 0.79.5 patchnotes over clutching.
