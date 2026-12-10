@@ -91,3 +91,27 @@ UPDATE – LANGERE MUREN, DIVE-CLUTCH EN GRONDGLIDE
   glijden zonder input, herstel naar staande houding, muurdespawn, eerdere
   bots/spikes/lasers/punch/playerhitboxes en 120 s gameplay. Socket.IO-mock
   en 2000 patroonvergelijkingen geslaagd. Geen echte WebGL of live party.
+
+UPDATE – INSTELLINGEN, TOETSEN EN SNELLE MUURVAL
+- Instellingen openen vanuit het startmenu of tijdens solo/party via de
+  knop linksboven. Het spel loopt door wanneer instellingen geopend zijn.
+- Alle vier bewegingen, springen/duiken en elf emotes zijn afzonderlijk
+  instelbaar. Klik op een actie en druk op een toets. Dubbele toewijzingen
+  worden geweigerd. Escape annuleert de keuze of sluit het venster.
+  De standaardbeweging gebruikt WASD en pijltjes; een nieuwe toewijzing
+  vervangt de standaardtoetsen van die actie. De vier gekozen emotes
+  blijven bepaald door het Emotes-menu. De touchbediening blijft bestaan.
+- Toetsen en cameragevoeligheid (50–200%) worden lokaal opgeslagen.
+  Standaard herstellen zet alle toetsen en gevoeligheid terug.
+- De muren blijven vanaf de achterrand (z=13,02, gemeten met het
+  muurcentrum) exact 2,8 s op hoogte. Daarna begint direct een snelle
+  neerwaartse beweging van 0,25 s; vervolgens worden ze verwijderd.
+  Horizontale snelheid en golfinterval ongewijzigd. Client en server
+  gebruiken dezelfde timing. De duur van de snelle val is gekozen voor
+  een vloeiende maar vrijwel onmiddellijke verdwijning.
+- Node syntaxcontrole, toetsen wijzigen, conflictcontrole, opgeslagen
+  waarden, toetsinvoer, camera en reset getest met DOM/Three.js-stubs.
+  Vorige tests voor bots, clutches, lasers, spikes, emotes, 120 s gameplay
+  en 20/30/60/120 FPS opnieuw geslaagd. 2000 patronen en 4500 muurposities
+  tussen client en server vergeleken; Socket.IO-mocktests geslaagd.
+  Geen echte visuele WebGL-, mobiele of live Render-test uitgevoerd.
