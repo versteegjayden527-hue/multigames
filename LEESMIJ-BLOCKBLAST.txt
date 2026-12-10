@@ -1,0 +1,15 @@
+BLOCKBLAST — Abilities & Tricks
+Vervang blockdash.html, blockdash.js en blockdash-party.cjs in de hoofdmap van GitHub. Laat Render opnieuw deployen. Geen installatiescript. Server moet de bestaande require("./blockdash-party.cjs")(io) bevatten (uit Party Fix).
+
+WASD / joystick: bewegen; spatie / springknop: springen, opnieuw in de lucht: duiken.
+F Punch (7s), Q Slide (9s), E Shield (12s), R Power Jump (10s), T Slap (8s). Mobiele knoppen rechts.
+Super Punch: spring, duik richting iemand en druk tijdens de snelle duik op Punch; tref de speler in de smalle hoek. Normale punch stopt je beweging. Shield blokkeert treffers. Power Jump reset overige cooldowns bij landing.
+Trucjes: land op blokken en spring opnieuw; duik of slide door gebarsten lage blokken; spring over lage balken, duik onder hoge; druk kort voor landing op een spike opnieuw op springen; stuur naar het platform en spring net na een kleine val langs de rand (eenmaal per sprong). Dikkere muren en nieuwe spike-patronen.
+
+Bronnen: https://www.reddit.com/r/StumbleGuys/comments/1shppmu/update_0975_punch_mechanics_restored/ (Official SG; verschil tussen dive en gewone punch)
+https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9572-examples-of-abilities/
+https://www.stumbleguys.com/pt/news/ability-balance-changes-
+https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+
+Cooldowns, krachten en timingvensters zijn eigen tuning voor Fred's Madness, niet de originele spelwaarden. Dit is geen exacte replica van alle Stumble Guys-trucs.
+Tests: vier gesimuleerde framerates, 29.900 frames; tien gerichte ability/clutch-tests; acht server-scenario's met gesimuleerde sockets; syntax; ZIP-integriteit. Geen live WebGL of Render multiplayer getest. Server valideert hitafstand, hoek, cooldown, shield, muren en room; beweging wordt nog client-side gerapporteerd.
