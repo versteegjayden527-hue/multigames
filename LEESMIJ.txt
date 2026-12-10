@@ -1,6 +1,13 @@
-FRED'S MADNESS – Mobiele bediening compleet
-Combineert Mobiele Bediening Update en Shooters Mobiele HUD met vier nieuwe rijpijlen voor Madness.
-Upload index.html, mobile-controls.js, fred-mobile-menu.js en shooter-mobile-hud.js in de bestaande GitHub-map. Behoud alle overige bestanden (inclusief server.js en vragenbanken). Deploy opnieuw via Render.
-Madness: ↑ vooruit, ↓ achteruit, ← links, → rechts. Meerdere knoppen kunnen tegelijk ingedrukt worden; loslaten, menu openen of wisselen van spel geeft de inputs vrij. Te voet wordt de joystick gebruikt. Boost, rem/drift en in/uitstappen blijven beschikbaar. Extra functies onder Meer.
-Shooters: Settings > Mobiele knoppen: sleep, grootte, dekking, zichtbaarheid en afzonderlijke layouts voor beide schermstanden. Opslag op het apparaat via localStorage. Wissen van browserdata verwijdert de instellingen; bij geblokkeerde opslag blijven wijzigingen alleen deze sessie actief.
-Tests: node --check voor de drie JS-bestanden en inline scripts van index.html. Geïsoleerde Chromium-UI-test op 320x568, 390x844, 667x375, 844x390: geen overlap pijlen/actieknoppen; gelijktijdige invoer, loslaten en menu openen; joystick te voet; Shooters-HUD en terugladen van formaat met gesimuleerde opslag. Browsernavigatie naar test-URL geblokkeerd; echte telefoon, volledige 3D-gameplay en live multiplayer niet getest.
+FRED'S MADNESS · HIGHWAY 1
+
+Directe GitHub-update voor de bestaande City/Bos-versie met regions-map.pack.
+1. Pak deze ene ZIP uit.
+2. Open je bestaande GitHub-project (de map met index.html) en kies Add file → Upload files.
+3. Upload regions.html, regions-map.pack en fred-regions-online.cjs samen. Vervang de drie versies die er al staan; verwijder niets anders. Upload de ZIP of deze LEESMIJ niet.
+4. Commit op de branch die Render gebruikt. Als automatische deploy uitstaat, start de deploy op Render zoals gebruikelijk.
+
+Geen terminal nodig. Het pakket is gebaseerd op Gebouwen Fix; die versie gebruikt server.js om de bestanden in regions-map.pack te lezen. Heb je nog een oudere versie zonder regions-map.pack, installeer eerst de City/Bos-basis. Shooters, Krillion en de klassieke wereld worden door dit pakket niet vervangen.
+
+Kies in Madness 'Highway 1' om bij West City in te stappen met de neus naar East City. De doorgaande weg heeft vier rijstroken, afritten, bordjes en een bijgewerkte minimap. West City en East City zijn ook als eigen startplek beschikbaar. Voor samen rijden: kies 'Multiplayer Party', maak een kamer en deel de code.
+
+Los van de bestaande stadsmodellen: nieuw ontworpen bermbomen, lage beplanting en een doorlopende rijbaan. Hoge muren blijven botsen, lage randen kun je nemen. De camera trekt dichterbij als een muur in de weg zit. Als een noodzakelijk kaartbestand niet kan laden, blijft het menu bereikbaar en kun je opnieuw proberen.
