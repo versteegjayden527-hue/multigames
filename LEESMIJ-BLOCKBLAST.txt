@@ -1,59 +1,45 @@
-FRED'S MADNESS — BLOCKBLAST VIDEO UPDATE — 10 december 2026
+FRED'S MADNESS – BLOCKBLAST: BOTS & SMOOTH DIVE
 
-INSTALLATIE (alleen de Blockblast-patch; andere spellen blijven intact)
-1. Pak de ZIP uit.
-2. Vervang blockdash.html, blockdash.js en blockdash-party.cjs in de hoofdmap van je GitHub-repository.
-3. Commit de drie bestanden en deploy de laatste commit in Render.
-De bestaande server moet /vendor/three.min.js en Socket.IO beschikbaar maken en
-require('./blockdash-party.cjs')(io) uitvoeren, zoals in de eerder geleverde Party Fix.
-Geen nieuwe afhankelijkheden. Geen videobestanden in de patch.
+INSTALLATIE
+Pak de ZIP uit. Vervang blockdash.html, blockdash.js en blockdash-party.cjs
+in de bestaande GitHub-repository. Laat alle andere spellen en server.js staan.
+Deploy daarna de commit op Render (de servermodule is ook gewijzigd).
+De bestaande installatie moet /vendor/three.min.js en Socket.IO aanbieden.
 
-REFERENTIES — zeven opnames, 4 min 18 sec in totaal, steekproeven en detailframes
-18.54.29 — verschillende punchmomenten, terugkomen langs rand, rode en paarse arena.
-18.54.32 — blokken aan achterrand, vallen, breken en fragmenten bij gele muren.
-18.54.36 — underblocktutorial; spring achter de muur op het juiste moment en herhaal tijdens het zakken.
-18.54.38 — wallhoptutorial; spring bij ongeveer vier tegels afstand, daarna aan de muur.
-18.54.42 — low en high superpunch; afgestelde hoogte van de knockback is verschillend.
-18.54.46 — gevechten met punch en blokken; hoogteverschillen en doorgangen.
-18.57.12 — Block Dash Classic: donkerblauwe tegels met paarse lijnen, roze rand,
-groene zijrails, skyline, blauw/geel/roze blokken, aftellen, achtervolgcamera.
-Deze opnames bevatten ook gemonteerde beelden, slowmotion en verschillende varianten.
-De waarden hieronder zijn afstellingen van Fred's Madness, geen exacte originele enginegegevens.
+BOTS
+- Kies 0 t/m 24 bots in het startmenu. 0 betekent echt geen bots.
+- In Classic zonder bots speel je door totdat je zelf afvalt.
+- In de respawnmodus kun je zonder bots trucs oefenen.
+- Tijdens het spelen kun je het aantal aanpassen bovenin het scherm.
+- De partyhost bepaalt het gedeelde aantal bots. Gasten nemen dezelfde
+  instelling over. De host simuleert bots en stuurt hun poses via de server.
+  Als de host vertrekt, neemt de volgende speler de hostrol over.
+- De partybot-logica gebruikt servercontroles voor punches. Partybots breken
+  geen gedeelde muren zelfstandig, om verschillende parcoursen te vermijden.
 
-PHYSICS / TIJD
-- Gewone snelheid 5,45 eenheden/s; beginsnelheid sprong 8,85; zwaartekracht 21.
-- Gewone sprong ongeveer 0,84 s, maximale hoogte ongeveer 1,86 speleenheden.
-- Duik heeft een aandrijfvenster van 0,36 s en startsnelheid 7,10 eenheden/s;
-  behoudt een deel van de verticale snelheid. Eenmaal per sprong.
-- Muren 4,2 eenheden/s, elke 4,6 s een nieuwe golf. Geen versnelling.
-- Wand wordt bij z=18,6 opgeruimd (ongeveer 8 s na spawn; ca. 1,33 s na de
-  passage van het middelpunt over de achterrand). De visuele val begint eerder,
-  afhankelijk van de dikte. Niet uit de opnames exact gemeten.
-- 27 handgemaakte patronen (selecteerbaar per oefening), in vier moeilijkheidsfasen.
-- Wallhop, edge clutch, jump back en underblock: beperkte herstelvensters.
-  Geen automatische melding na een clutch, geen oneindige sprongen.
-- Normal punch, lage en hoge superpunch, lokale/online validatie van afstand,
-  kijkrichting, hoogte, muurblokkade en cooldown; knockback is afgesteld.
-- 12 bots in Classic; één oefenbot in Respawn; party blijft Respawn.
-- Draaibare camera met muis of aanraken; camera-reset; camerarelative WASD/joystick.
-- Zelfgemaakte 3D-geometrie, neonvloer, skyline, spike-blokken, gebarsten blokken,
-  breekfragmenten, cap, shirt, duik-/loopanimatie en punch-icoon. Geen originele game-assets.
+ANIMATIES EN GRAPHICS
+- Nieuw afgerond model met vloeiendere lichaamsvormen, cap, handen en schoenen.
+- Duik heeft een aparte animatiefase: voorover, horizontaal, armen vooruit,
+  benen achteruit, vervolgens geleidelijk overeind komen bij de landing.
+- De horizontale houding blijft tijdens de duik in de lucht zichtbaar nadat
+  de aandrijving stopt. De duik blijft .36 s aangedreven.
+- Clutches, wallhops en het verlaten van een underblock gebruiken dezelfde
+  vloeiende pose-overgangen. Geen extra pop-up of instant teleport bij clutch.
+- Standaardmuur: diepte van 1.45 naar 1.05 (ongeveer 28% dunner).
+  Extra dikke obstakels blijven herkenbaar, maar zijn ook dunner. De visuele
+  geometrie en de servercollisions zijn beide aangepast.
+- Constante blokgolf: 4.6 s; constante snelheid: 4.2 units per seconde.
+- Eigen procedurele graphics en benadering van de video, geen originele
+  Stumble Guys-modelbestanden, animaties of exacte engineparameters.
 
-CONTROLES
-WASD/pijlen/joystick, spatie of omhoogknop voor springen/duiken; F Punch, Q Slide,
-E Shield, R Power Jump, T Slap, B Ball, V Rewind, G Boost, I Invis, X Spin, C Shutdown.
-
-GETEST
-- JavaScript syntaxcheck van client en server.
-- Gesimuleerde gameplay (Node, met vervangende DOM/Three-objecten): sprong en duik
-  bij 20/30/60/120 fps; randherstel, normale en hoge punch; 120 s oefenloop.
-- 2000 patroonindices gelijk tussen client en server; mock Socket.IO: join,
-  punch, cooldown en late join. Geen echte online deployment of live WebGL-test.
-- De echte Three.js dependency is niet beschikbaar in deze testomgeving.
-  Daardoor zijn graphics, mobiele GPU, echte latency en exacte uitvoerbaarheid van
-  alle geavanceerde trucs nog niet visueel/in een live potje gecontroleerd.
-
-AANVULLENDE BRONNEN
-https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/210-examples-of-abilities/
-https://www.stumbleguys.com/news/bug-fixes-stumble-update-0-79-5
-https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
+TESTS
+- JavaScript syntax van beide scripts gecontroleerd.
+- Gesimuleerde gameplay: springen, duiken en herstel bij 20/30/60/120 FPS,
+  punches, clutch, 120 s gameplay, vloeiende terugkeer uit de duik.
+- Solo: 0, 1, 7, 12, 24 bots; aantal aanpassen tijdens spelen; nul bots eindigt
+  niet automatisch; emotes zonder tegenstanders.
+- Server met nagebootste Socket.IO: host en gast, 0 bots, host-only wijzigingen,
+  gedeelde botposes, punch tegen bot en van bot tegen speler, hostoverdracht.
+- 2000 patroonindelingen client/server vergeleken.
+- Niet getest: echte WebGL-weergave en live multiplayer op Render of mobiele
+  apparaten; de visuele overeenkomst is daarom niet pixel-perfect bevestigd.
