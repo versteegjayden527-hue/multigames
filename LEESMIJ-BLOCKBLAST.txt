@@ -1,4 +1,4 @@
-FRED'S MADNESS – BLOCKBLAST: LASERS, SPIKES, EMOTES & SLIDE
+FRED'S MADNESS – BLOCKBLAST: LANGERE MUREN & DIVE-CLUTCH
 
 INSTALLATIE
 Pak de ZIP uit en vervang blockdash.html, blockdash.js en blockdash-party.cjs
@@ -11,7 +11,7 @@ WIJZIGINGEN
   Contact elimineert, tenzij de tijdelijke shield actief is (afgestelde keuze).
 - Spikes reageren op contact met de bovenkant/zijrand. Een getimede sprong
   dicht bij het midden geeft een hoge bounce; anders volgt knockback/stumble.
-- Na de duik volgt ca. 0,23 seconde grondglide, met afnemende snelheid.
+- Na de duik volgt ca. 0,38 seconde grondglide, met afnemende snelheid.
 - Slide/Kick heeft een aparte voeten-vooruit-animatie, ca. 0,48 seconde
   aandrijving. Slide -> punch en duik -> low superpunch zijn mogelijk.
 - Punch heeft een korte actieve hitperiode, correcte voorwaartse doelkeuze
@@ -64,3 +64,30 @@ UPDATE – SPELERHITBOXES EN CLUTCHFLOER
   diepe val, liggende speler, remote speler, zakkende muur; 20/30/60/120 FPS.
   Eerdere regressietests en Socket.IO-mocktests geslaagd, inclusief
   collidable-vlaggen. Geen live WebGL of echte Render-party getest.
+
+UPDATE – LANGERE MUREN, DIVE-CLUTCH EN GRONDGLIDE
+- De muren bewegen nog altijd 4,2 eenheden/s met een golfinterval van 4,6 s.
+  Ze blijven langer achter de achterrand op hoogte, zakken daarna geleidelijk
+  en worden verwijderd bij z > 24,8 in plaats van z > 18,6.
+  Dat is circa 2,8 s in plaats van 1,3 s na de achterrand voor het muurcentrum.
+  Client en server gebruiken dezelfde functie.
+- Na de achterrand geldt een duikvereiste voor terugkeer op het veld: een
+  gewone sprong kan de clutch voorbereiden, maar pas een gerichte duik terug
+  naar het veld geeft toegang. Geen extra onzichtbare vloer. Rewind kan niet
+  worden gebruikt om die achterrandregel te omzeilen. Dit is een expliciete
+  spelregel, niet een bevestigde eigenschap van de originele engine.
+- Aandrijving van de duik blijft 0,36 s. De liggende houding en resterende
+  horizontale snelheid houden aan tot de landing. Grondglide ca. 0,38 s
+  (voorheen 0,23), lagere wrijving, gevolgd door ca. 0,18 s herstel.
+  Armen strekken voorwaarts; lichaam blijft laag en voeten volgen.
+  Botsing met een dichte muur stopt het glijden, geen kunstmatige herstart.
+  Low superpunch tijdens de grondglide blijft mogelijk.
+- Referentie opnieuw bekeken: Google Search - Stumble Guys 2026-12-10
+  18-57-12.mp4, met name 12,5-15 s en 22,5-25 s; ook meerdere WhatsApp-clips.
+  De animatie en tijdwaarden zijn een handmatige afstelling, geen exacte
+  meting van de originele engine.
+- Tests geslaagd: duikvereiste op 20/30/60/120 FPS, terugkeer na sprong+duik,
+  sprong zonder duik valt af, echte gesimuleerde bewegende muur, langer
+  glijden zonder input, herstel naar staande houding, muurdespawn, eerdere
+  bots/spikes/lasers/punch/playerhitboxes en 120 s gameplay. Socket.IO-mock
+  en 2000 patroonvergelijkingen geslaagd. Geen echte WebGL of live party.
