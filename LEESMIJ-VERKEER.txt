@@ -1,0 +1,28 @@
+FRED'S MADNESS – Liberty City: hellingen, verkeer en bestuurders
+
+Update voor de bestaande Liberty City Multiplayer-versie. Pak de ZIP uit en
+vervang alleen regions.html, liberty-drive.js en liberty-physics.js in de
+root van je GitHub-repository. Commit en deploy op Render. Ctrl+F5 na deploy.
+De bestaande Liberty City kaartpakketten, multiplayerbestanden en andere
+spellen blijven ongewijzigd. De multiplayer-update moet al geïnstalleerd zijn.
+
+- Voertuigen kunnen van verhoogde randen afrijden. Zwaartekracht en een
+  verticale landingscontrole vangen de auto op een lager oppervlak op.
+  Bij een val onder het speelgebied wordt de laatste veilige plek hersteld.
+- Steilere berijdbare hellingen, stoepranden en solide hoge muren.
+- Verkeer verschijnt op herkende wegtexturen, met vrije rijruimte in de
+  lengte en breedte, en afstand tot andere voertuigen en spelers.
+- Voetgangers verschijnen op herkende stoeptexturen naast een weg, niet op
+  rijbanen; verhoogde brugoppervlakken worden extra gefilterd.
+- Bestuurders in AI-auto's en bezette spelersauto's, doorschijnende ramen.
+  Een geparkeerde spelersauto is leeg als de speler uitstapt.
+- Verkeer wacht op andere auto's in plaats van direct om te draaien.
+
+Tests: Node-syntaxis, originele kaartdata (1.170.015 driehoeken), beide
+startlocaties (50m vrij), stoeprand/hoge muur, synthetische steile helling en
+3m afrijrand met landing, weg/stoep en verhoogde brug, runtime met nagebootste
+WebGL (rijden, NPC's, verkeer, uitstappen, acties, schade, herstel), bestaande
+roomserver-simulatie. Geen echte grafische browser- of Render-test.
+De specifieke plek uit de screenshot is niet gelokaliseerd. Weg/stoepdetectie
+is textuurgebaseerd, geen officiële verkeersroutekaart; niet alle plekken zijn
+gecontroleerd. AI-verkeer en NPC's blijven lokaal per client, zoals voorheen.
