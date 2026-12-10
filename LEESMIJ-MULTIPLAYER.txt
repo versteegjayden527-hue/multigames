@@ -1,36 +1,31 @@
-FRED'S MADNESS – STAD & BOS ONLINE / SNELLER LADEN
+FRED'S MADNESS – LIBERTY CITY MULTIPLAYER
 
-Gebruik de bestaande Codespace /workspaces/multigames met de eerder
-geïnstalleerde Regions Play Fix. De 49 kaartdelen (.bin) en originele
-PNG-textures blijven behouden. Deze ZIP bevat alleen nieuwe/gewijzigde bestanden.
+Vervang / voeg toe in dezelfde GitHub-hoofdmap als server.js:
+  regions.html
+  liberty-drive.js
+  liberty-physics.js (ongewijzigd uit Open World Gameplay)
+  liberty-online.js (nieuw)
+  fred-regions-online.cjs (behoudt /regions en installeert /liberty)
+  fred-liberty-online.cjs (nieuw)
 
-1. Pak de ZIP uit en upload alle bestanden, inclusief de inhoud van regions/,
-   naar dezelfde mappen in je Codespace (bestaande bestanden vervangen).
-2. In de terminal:
-   python3 install-regions-multiplayer.py
-   Als er STOP staat: niet committen. Stuur de melding naar ChatGPT.
-3. Als er Klaar staat, voer uit:
-   git add index.html server.js fred-classic-lazy.js fred-regions-online.cjs regions.html regions/start.js regions/drive.js regions/physics.js regions/manifest.json regions/atlas0.webp regions/atlas1.webp regions/atlas2.webp regions/atlas3.webp
-   git commit -m "Stad bos multiplayer en sneller laden"
-   git push origin main
-4. Render: Deploy latest commit indien nodig. Daarna Ctrl+F5.
-   Klik Madness > PLAY > Room maken of Joinen (deel de kamercode).
+De grote kaartpakketten, manifest en kaartafbeelding uit Liberty City Hersteld
+moeten al aanwezig zijn. Laat ze staan. Laat server.js en alle andere games staan.
+De bestaande server moet de functie fred-regions-online.cjs al aanroepen, zoals
+in de eerdere Fred's Madness-versies. Render opnieuw deployen na de commit.
+De online modus werkt niet via alleen een lokaal HTML-bestand of GitHub Pages.
 
-Nieuwe rooms: maximaal 12 spelers, privé/openbaar, andere auto's en namen,
-15 snapshots per seconde (streefwaarde), soepele interpolatie. Roomgegevens
-zijn tijdelijk. Bij verbreken verbinding: solo verder, opnieuw joinen via menu.
-Dit is multiplayer vrij rijden; geen gedeelde NPC's, missies, lopen of botsingen
-met andere spelers in de geïmporteerde kaart. Klassiek behoudt zijn eigen rooms.
+Gebruik: open GTA / Liberty City, klik Multiplayer. Kies een naam, openbare of
+privéroom en eventueel PvP, klik Room maken. Deel de zes tekens van de roomcode;
+vrienden vullen die in en kiezen Join. Maximaal 8 spelers per room. De roomhost
+kan vertrekken zonder de room te sluiten zolang andere spelers aanwezig zijn.
+Slaan/schieten zijn in PvP-rooms mogelijk tegen andere spelers te voet; in alle
+rooms blijven de animaties zichtbaar. Auto's en positie worden ca. 15x/sec
+verstuurd, beweging wordt lokaal geïnterpoleerd. Auto's blijven zichtbaar als
+hun eigenaar uitstapt. NPC's en AI-verkeer zijn lokaal per browser (niet gedeeld).
 
-Performance: klassieke zware 3D-initialisatie uitgesteld tot de klassieke knop;
-kaart pas laden na spelkeuze; textures op aanvraag. WebP-textures zijn licht
-verliesgevend (zelfde resolutie, exact alfakanaal), PNG blijft als fallback.
-Binaire kaartdelen via HTTP gzip als de browser dat ondersteunt. Opnieuw laden
-kan browsercache gebruiken. De Render cold start en FPS hangen nog af van hosting,
-netwerk en hardware. Overige games en vraagbanken niet overschreven.
-
-Tests: installatie op de vorige originele en Play Fix versies, herinstallatie,
-JavaScript syntax, alle 49 kaartbuffers en 5 startlocaties, gzip byte-identiek,
-roomlogica met gesimuleerde sockets incl. limieten, isolatie en snapshots.
-Geen echte WebGL/Render/multiplayer end-to-end test: browsernavigatie hier geblokkeerd.
-Gebruik geen git push --force. Bij mergeconflict stop en stuur de foutmelding.
+Getest: JavaScript-syntax, originele kaartdata en 16 startplaatsen, bestaande
+solo-runtime met gesimuleerde WebGL, roomisolatie, openbaar/privé, hostwissel,
+pose- en actiesynchronisatie, PvP bereik/cooldown, clientinterpolatie, disconnect.
+De test gebruikt nagebootste Socket.IO-clients; geen echte Render-verbinding of
+visuele WebGL-rendering gecontroleerd. De server valideert bereik en cooldown;
+kaartbotsing en zichtlijnen worden aan clientzijde berekend (geen anti-cheatgarantie).

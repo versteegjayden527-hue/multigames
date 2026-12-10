@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto');
 // Separate namespace: does not change classic rooms, accounts or other games.
 module.exports=function installRegions(io,app,root=__dirname){
+ const liberty=require('./fred-liberty-online.cjs')(io);
  const ns=io.of('/regions'),rooms=new Map(),cap=12;
  const name=v=>typeof v==='string'?v.replace(/[<>\x00-\x1f]/g,'').trim().slice(0,18)||'Speler':'Speler';
  const cleanCode=v=>typeof v==='string'?v.trim().toUpperCase().slice(0,6):'';
@@ -42,5 +43,5 @@ module.exports=function installRegions(io,app,root=__dirname){
   res.on('close',()=>{stream.destroy();decoded?.destroy();});stream.on('error',()=>res.destroy());
   if(a.gz&&!gz){decoded=zlib.createGunzip();decoded.on('error',()=>res.destroy());stream.pipe(decoded).pipe(res);}else stream.pipe(res);
  });
- return {rooms,ns,close:()=>clearInterval(timer)};
+ return {rooms,ns,close:()=>{clearInterval(timer);liberty.close();}};
 };
