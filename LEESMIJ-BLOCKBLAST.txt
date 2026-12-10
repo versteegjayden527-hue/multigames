@@ -43,3 +43,9 @@ Spring en druk in de lucht nogmaals op springen. Een vroege duik behoudt een dee
 Voor Jump Back kies je Triple-thick wall in Oefenen. Laat de muur je tot net voorbij de achterrand duwen, richt terug het veld op, spring en duik zodra de voorkant van de muur wegzakt. De dikte van de muur bepaalt wanneer hij over de lip begint te zakken. Een sprong tegen een rechtopstaande muur midden op het veld blijft geblokkeerd.
 
 Gecontroleerd bij 20, 30, 60 en 120 frames per seconde, met een gewone en driedubbel dikke muur, randherstel, underblock, spike-jump en de botsingen aan de voorkant. Daarnaast getest in Chromium met WebGL, touch-emulatie en twee clients in één lokale party.
+
+Beeldkwaliteit-update
+De vloerranden hebben amber markeringen en breekbare blokken hebben duidelijkere
+scheuren. De schaduw volgt het oppervlak onder het poppetje tijdens de sprong.
+De lobby en actieknoppen zijn aangepast voor kleinere schermen.
+Getest in Chromium met gesimuleerde aanraakbediening en twee lokale spelers.
