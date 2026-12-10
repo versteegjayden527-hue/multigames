@@ -1912,5 +1912,8 @@ document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
  new MutationObserver(()=>{if(window.fredPlayerName)syncAll();}).observe(document.body,{childList:true,subtree:true});
 })();
 </script><script src="shooter-mobile-hud.js"></script><script src="mobile-controls.js?v=3"></script><script src="launcher.js"></script><script src="fred-progress.js"></script><script src="fred-hub.js"></script><script src="fred-arcade-data.js"></script><script src="fred-arcade.js"></script><script src="fred-mobile-menu.js"></script>
+<script>
+(()=>{const grid=document.getElementById('launchGrid');if(!grid)return;const a=document.createElement('a');a.href='./blockrush.html';a.className='launchTile';a.dataset.search='block rush block dash blockblast stumble guys overleven platformer';a.style.textDecoration='none';const icon=document.createElement('span');icon.className='launchIcon';icon.textContent='🧱';a.append(icon,document.createTextNode('Block Rush'));grid.append(a);})();
+</script>
 </body>
 </html>

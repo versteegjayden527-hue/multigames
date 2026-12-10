@@ -1,0 +1,16 @@
+FRED'S MADNESS · BLOCK RUSH
+
+Upload (geen terminal)
+1. Pak de ZIP uit. Open op GitHub de bestaande Fred's Madness-repo, in de map met index.html en server.js.
+2. Upload de 8 spelbestanden samen. Vervang index.html en server.js en voeg de zes nieuwe Block Rush-bestanden toe. Upload de ZIP of deze LEESMIJ niet. Laat de andere bestanden, waaronder het Highway 1-kaartpakket en de Krillion-vragenbanken, gewoon staan.
+3. Commit op je Render-branch. Na de deploy staat Block Rush bij Alle spellen. Direct openen kan via /blockrush.html.
+
+Deze ZIP is gemaakt voor dezelfde Fred's Madness-basis als Gebouwen Fix en Highway 1. Deze update verandert in index.html alleen het nieuwe kaartje in de launcher en in server.js alleen de start van de Block Rush-ruimte. Als je in de tussentijd een nieuwere index.html of server.js hebt gekregen, overschrijf dat nieuwere bestand niet een-op-een: neem het toegevoegde Block Rush-script en de enkele extra serverregel over in die versie.
+
+Spelen
+- Desktop: WASD of pijlen, spatie om te springen, Shift of twee keer spatie om te duiken.
+- Telefoon: joystick, Spring en Duik.
+- Je kunt over lage blokken springen en al duikend door geel gebarsten blokken. Rode blokken met punten zijn gevaarlijk. Loop je van het platform af, dan val je.
+- Speel solo tegen bots, of maak een privé- of openbare kamer voor 2 tot 8 spelers. De host start en kan na afloop opnieuw in dezelfde kamer spelen. De laatste speler wint. Als meerdere spelers het maximale aantal seconden halen, beslist de score of is het gelijkspel.
+
+De arena, het poppetje en de animaties zijn origineel voor Fred's Madness. Er zijn geen assets van Stumble Guys hergebruikt.
