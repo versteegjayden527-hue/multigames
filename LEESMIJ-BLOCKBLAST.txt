@@ -1,138 +1,76 @@
-FRED'S MADNESS – BLOCKBLAST: LANGERE MUREN & DIVE-CLUTCH
+FRED'S MADNESS  •  BLOCKBLAST
+Neon Clutch
 
-INSTALLATIE
-Pak de ZIP uit en vervang blockdash.html, blockdash.js en blockdash-party.cjs
-in de bestaande GitHub-repository. Laat server.js en de andere games staan.
-Deploy daarna op Render. Deze update vereist de bestaande /vendor/three.min.js
-route en Socket.IO. Zowel de client als de server moeten worden bijgewerkt.
+INSTALLEREN
 
-WIJZIGINGEN
-- Beide groene zijlasers hebben nu contactdetectie op de zichtbare hoogte.
-  Contact elimineert, tenzij de tijdelijke shield actief is (afgestelde keuze).
-- Spikes reageren op contact met de bovenkant/zijrand. Een getimede sprong
-  dicht bij het midden geeft een hoge bounce; anders volgt knockback/stumble.
-- Na de duik volgt ca. 0,38 seconde grondglide, met afnemende snelheid.
-- Slide/Kick heeft een aparte voeten-vooruit-animatie, ca. 0,48 seconde
-  aandrijving. Slide -> punch en duik -> low superpunch zijn mogelijk.
-- Punch heeft een korte actieve hitperiode, correcte voorwaartse doelkeuze
-  en servercontrole tegen dubbel raken. Hoge/lage superpunch blijven bestaan.
-- Blauwe startinterface met eigen 3D-poppetje, gele PLAY/CLASSIC-knop,
-  emote-loadout, instellingen, bots (0-24), oefenmodus en party.
-- Vier emotes te kiezen; ook tijdens het spelen. Keuze wordt lokaal bewaard.
-- 15 unieke benaderde muurprofielen uit herkenbare vormen in de opnames:
-  losse blokken, lage/hoge muren, openingen, breekbare blokken, spikes, groene
-  balken en dikke blokgroepen. Willekeurige dieptevariatie en spiegeling
-  verwijderd. Blokken houden dezelfde snelheid (4,2) en golfinterval (4,6 s).
-  Moeilijkheid groeit met complexere profielen. Deze profielen zijn handmatig
-  gereconstrueerd, niet de officiële volledige set; L-vormen met meerdere
-  dieptelagen en exacte oorspronkelijke volgorde zijn nog niet gereconstrueerd.
+Deze update hoort bij je bestaande Fred's Madness-project met Blockblast.
+Pak de ZIP uit. Zet deze vier bestanden samen in de hoofdmap van je repository.
 
-BRONNEN
-- Zeven aangeleverde clips en eerder aangeleverde blauwe lobbyfoto.
-- https://www.stumbleguys.com/news/update71
-- https://www.stumbleguys.com/news/update100
-- https://stumbleguys.fandom.com/wiki/Block_Dash_Classic (zoekresultaat)
-- https://www.reddit.com/r/StumbleGuys/comments/1knrv12/
-- https://www.reddit.com/r/StumbleGuys/comments/1n33x4f/
-De precieze originele enginewaarden, alle trucs en de complete originele
-patroondatabase zijn niet openbaar geverifieerd. De update is een benadering.
+  blockdash.html        vervangt de spelpagina
+  blockdash.js          vervangt het spel
+  blockdash-party.cjs   vervangt de multiplayercode
+  blockdash-course.js   nieuw, nodig voor solo en multiplayer
 
-TESTS
-- Node syntaxcontrole op beide scripts.
-- Simulatie 20/30/60/120 FPS: jump/dive, terugkeer rechtop, randclutch, punch.
-- 120 s gameplay; 0/1/7/12/24 bots en live wijzigingen.
-- Linker/rechter lasercontact; shield; spikecontact en getimede spike-jump.
-- Grondglide, low superpunch, slide/punch en juiste punch-doelkeuze.
-- Mock Socket.IO: 2000 patroonindelingen client/server, normale punch,
-  cooldown, late join, hostrechten, bots, hostwisseling, actieve hitwindow
-  en bescherming tegen dubbel raken.
-- Geen echte WebGL/telefoon/live Render-test: Three.js runtime ontbreekt in
-  de testcontainer. Menu en animaties zijn niet visueel in browser gevalideerd.
+Laat de andere spellen en server.js staan. Commit de vier bestanden tegelijk
+en laat Render opnieuw deployen. Herlaad daarna de pagina bij alle spelers.
+De game gebruikt je bestaande /vendor/three.min.js en Socket.IO. Dubbelklikken
+op de uitgepakte html start geen server.
 
-UPDATE – SPELERHITBOXES EN CLUTCHFLOER
-- Spelers en bots hebben botsing aan de zijkant en een landingsoppervlak
-  boven hun hoofd (1,60 eenheid staand; lager bij duik/slide/ball).
-- Op een hoofd blijven staan, meebewegen en opnieuw springen werkt met de
-  plaatselijke physics; in parties worden de geïnterpoleerde netwerkposities
-  gebruikt. Verwijderde, afgevallen en verouderde spelers blokkeren niet.
-- Vloercontact controleert ook de hoogte vóór beweging van een zakkende muur.
-  Na een clutch is er een kleine terugkeertolerantie; geen onzichtbare vloer
-  buiten de arena en geen redding van een diepe onherstelbare val.
-- Oude emotes, lasers, spikes, patronen en botinstellingen behouden.
-- Tests (Node/VM met Three.js-stub): landen op hoofd, erop blijven staan,
-  meebewegen, eraf springen, zijbotsing, verwijderen bot, grondherstel,
-  diepe val, liggende speler, remote speler, zakkende muur; 20/30/60/120 FPS.
-  Eerdere regressietests en Socket.IO-mocktests geslaagd, inclusief
-  collidable-vlaggen. Geen live WebGL of echte Render-party getest.
+SPELEN
 
-UPDATE – LANGERE MUREN, DIVE-CLUTCH EN GRONDGLIDE
-- De muren bewegen nog altijd 4,2 eenheden/s met een golfinterval van 4,6 s.
-  Ze blijven langer achter de achterrand op hoogte, zakken daarna geleidelijk
-  en worden verwijderd bij z > 24,8 in plaats van z > 18,6.
-  Dat is circa 2,8 s in plaats van 1,3 s na de achterrand voor het muurcentrum.
-  Client en server gebruiken dezelfde functie.
-- Na de achterrand geldt een duikvereiste voor terugkeer op het veld: een
-  gewone sprong kan de clutch voorbereiden, maar pas een gerichte duik terug
-  naar het veld geeft toegang. Geen extra onzichtbare vloer. Rewind kan niet
-  worden gebruikt om die achterrandregel te omzeilen. Dit is een expliciete
-  spelregel, niet een bevestigde eigenschap van de originele engine.
-- Aandrijving van de duik blijft 0,36 s. De liggende houding en resterende
-  horizontale snelheid houden aan tot de landing. Grondglide ca. 0,38 s
-  (voorheen 0,23), lagere wrijving, gevolgd door ca. 0,18 s herstel.
-  Armen strekken voorwaarts; lichaam blijft laag en voeten volgen.
-  Botsing met een dichte muur stopt het glijden, geen kunstmatige herstart.
-  Low superpunch tijdens de grondglide blijft mogelijk.
-- Referentie opnieuw bekeken: Google Search - Stumble Guys 2026-12-10
-  18-57-12.mp4, met name 12,5-15 s en 22,5-25 s; ook meerdere WhatsApp-clips.
-  De animatie en tijdwaarden zijn een handmatige afstelling, geen exacte
-  meting van de originele engine.
-- Tests geslaagd: duikvereiste op 20/30/60/120 FPS, terugkeer na sprong+duik,
-  sprong zonder duik valt af, echte gesimuleerde bewegende muur, langer
-  glijden zonder input, herstel naar staande houding, muurdespawn, eerdere
-  bots/spikes/lasers/punch/playerhitboxes en 120 s gameplay. Socket.IO-mock
-  en 2000 patroonvergelijkingen geslaagd. Geen echte WebGL of live party.
+Beweeg met WASD, de pijltjes of de joystick. Sleep over het speelveld om de
+camera te draaien. Bij Instellingen kun je je toetsen en gevoeligheid wijzigen.
 
-UPDATE – INSTELLINGEN, TOETSEN EN SNELLE MUURVAL
-- Instellingen openen vanuit het startmenu of tijdens solo/party via de
-  knop linksboven. Het spel loopt door wanneer instellingen geopend zijn.
-- Alle vier bewegingen, springen/duiken en elf emotes zijn afzonderlijk
-  instelbaar. Klik op een actie en druk op een toets. Dubbele toewijzingen
-  worden geweigerd. Escape annuleert de keuze of sluit het venster.
-  De standaardbeweging gebruikt WASD en pijltjes; een nieuwe toewijzing
-  vervangt de standaardtoetsen van die actie. De vier gekozen emotes
-  blijven bepaald door het Emotes-menu. De touchbediening blijft bestaan.
-- Toetsen en cameragevoeligheid (50–200%) worden lokaal opgeslagen.
-  Standaard herstellen zet alle toetsen en gevoeligheid terug.
-- De muren blijven vanaf de achterrand (z=13,02, gemeten met het
-  muurcentrum) exact 2,8 s op hoogte. Daarna begint direct een snelle
-  neerwaartse beweging van 0,25 s; vervolgens worden ze verwijderd.
-  Horizontale snelheid en golfinterval ongewijzigd. Client en server
-  gebruiken dezelfde timing. De duur van de snelle val is gekozen voor
-  een vloeiende maar vrijwel onmiddellijke verdwijning.
-- Node syntaxcontrole, toetsen wijzigen, conflictcontrole, opgeslagen
-  waarden, toetsinvoer, camera en reset getest met DOM/Three.js-stubs.
-  Vorige tests voor bots, clutches, lasers, spikes, emotes, 120 s gameplay
-  en 20/30/60/120 FPS opnieuw geslaagd. 2000 patronen en 4500 muurposities
-  tussen client en server vergeleken; Socket.IO-mocktests geslaagd.
-  Geen echte visuele WebGL-, mobiele of live Render-test uitgevoerd.
+Druk op Spatie of de springknop. Druk in de lucht nog eens om te duiken.
+Een snelle tweede tik geeft een lage duik. Wacht voor meer hoogte tot je
+bijna op het hoogste punt bent. Na de landing glijd je kort door.
+De donkere scheuren markeren breekbare blokken. Dichte blokken houden je tegen.
 
-UPDATE – 2 SECONDEN EN HARDE VLOER
-- De vorige muurwachttijd van 2,8 s is nu vervangen door 2,0 s vanaf
-  de achterrand, gevolgd door dezelfde snelle val van 0,25 s. Client
-  en server gebruiken dezelfde timing. De snelheid blijft 4,2 eenheden/s.
-- De vloer vangt levende spelers en bots op na alle muur- en spelerbotsingen,
-  ook na een clutch of wanneer een bewegende muur hen omlaag duwt.
-  Een diepe val buiten het platform blijft fataal; geen onzichtbare vloer.
-- Terugduiken aan de achterrand blijft vereist. Alle instellingen blijven.
-- Nieuwe cacheversie in blockdash.html. Vervang HTML, JS en party-CJS.
+Kies 0 bots, kies een truc bovenaan de lijst en druk op Oefenen.
+Bij een mislukte poging kom je terug terwijl de muren blijven bewegen.
 
-Tests: Node-syntax, 20/30/60/120 FPS, vloerpenetratie en bots,
-normaal afvallen, clutch met/zonder duik, 120 s gameplay, 2000 patronen,
-4500 muurposities en mock Socket.IO geslaagd. Geen echte WebGL/Render-test.
+  Randclutch
+  Laat de muur je achteruit duwen. Richt naar het midden van het veld
+  en tik net buiten de achterrand op springen. Houd de richting vast.
+  Je duikt terug zodra je onder het blok past. Wie te diep valt, mist.
 
-UPDATE H – PLATFORM COLLISION REBUILD
-Vervang blockdash.html, blockdash.js en blockdash-party.cjs samen. Deploy opnieuw op Render en laad de pagina hard opnieuw (Ctrl+F5). De HTML gebruikt een nieuwe JS-cacheversie: soliddeckfinal20261210h.
-- Fysieke platformrand volgt nu de buitenste zichtbare afmetingen (18.35 x 26.35), inclusief afgeronde hoeken. De terugduikgrens en de server-timing zijn hierop afgestemd; de wachttijd blijft exact 2.0 s, gevolgd door 0.25 s val.
-- Vloercontrole voor en na iedere physics-substep, dus ook bij vroegtijdig verlaten van de contactsfunctie en ongeldige valstatus boven het platform. Een echte val van buitenaf kan niet onder het platform doorgaan of diep onder de vloer terugkeren.
-- Lasers elimineren naar de buitenkant; de visuele avatarpose krijgt een afzonderlijke correctie als de getransformeerde lichaamsdelen onder de zichtbare vloer komen. Ook geinterpoleerde multiplayerposes worden boven het platform begrensd.
-- Tests: JavaScript syntax, regressies op 20/30/60/120 FPS, 120 s gesimuleerd spel, 16000 deterministische ongunstige physics-situaties, rim, ongeldige valstatus, laser, buitenval, clutch, avatarhoogteberekening, 2000 gedeelde patronen en 4500 muurposities in een nagebootste Socket.IO-server. Geen echte WebGL/Render-test uitgevoerd.
+  Wallhop
+  Neem een aanloop. Spring richting muur en tik bij de bovenrand van
+  de tweede laag nog een keer. Duik door de barst in de bovenste rij.
+
+  Lage duik
+  Druk kort na je sprong opnieuw om het onderste blok te breken.
+  Onder een hoge balk kun je ook Slide gebruiken.
+
+  Spike-sprong
+  Mik op het midden van een blok met punten. Tik vlak voor het contact
+  op springen om extra hoog te stuiteren. Een zijlaser kan je uitschakelen.
+
+EMOTES
+
+Je kiest vier van de elf emotes via Emotes. Je keuze blijft lokaal bewaard.
+De standaardknoppen zijn F voor Punch, Q voor Slide, E voor Shield en R
+voor Power Jump. Op je telefoon tik je op de gekleurde pictogrammen.
+
+Gebruik Punch tijdens een snelle duik, direct na de landing of tijdens Slide
+voor een lage stoot. Gebruik Punch in een snelle sprong voor een hoge stoot.
+Shield duwt spelers om je heen weg. Spin en Shutdown werken ook rondom je.
+Power Jump laadt je andere emotes op zodra je weer landt.
+
+PARCOURS EN PARTY
+
+Alle patronen bevat 40 eigen formaties met in totaal 100 muurrijen.
+Later volgen de groepen elkaar sneller op. De blokken zelf blijven met
+4,2 speleenheden per seconde bewegen. Elke rij blijft na het passeren van
+de achterrand nog 2 seconden op hoogte en zakt dan in 0,25 seconde weg.
+
+Laat bij Multiplayer de partycode leeg om een kamer te maken. Deel de code
+op het scherm met je vrienden. De host bepaalt het aantal bots.
+In een party speelt iedereen dezelfde reeks met respawns.
+
+De beelden en timings zijn voor deze game uitgewerkt aan de hand van je
+opnames en de officiële uitleg over beweging en abilities. De parcoursen,
+modellen en precieze spelwaarden zijn eigen ontwerpen.
+
+https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/221-how-do-game-physics-work/
+https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/210-examples-of-abilities/
