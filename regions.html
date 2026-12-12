@@ -1,4 +1,133 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Fred's Madness – Liberty City</title><style>
-*{box-sizing:border-box}body{margin:0;background:#172b3b;color:white;font:15px system-ui,sans-serif;overflow:hidden;touch-action:none}canvas{width:100vw;height:100dvh;display:block}#hud{position:absolute;top:12px;left:12px;background:#10202cdd;border:1px solid #ffffff42;border-radius:12px;padding:12px;max-width:calc(100vw - 24px)}button,a{color:white;background:#243e52;border:1px solid #ffffff45;border-radius:8px;padding:10px;font:inherit;text-decoration:none;cursor:pointer;touch-action:none}button:active{background:#527f9a}#stats{margin:7px 0;color:#a8e7ff}#status{font-size:12px;color:#ddd}#controls{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;pointer-events:none}#controls div{display:flex;gap:8px;align-items:end}#controls button{pointer-events:auto;font-size:23px;width:62px;height:62px;background:#142b40b9;user-select:none}#controls button:active{background:#698ca8}#map{position:absolute;right:12px;top:12px;width:132px;height:132px;border-radius:9px;border:1px solid #ffffff55;opacity:.85;pointer-events:none;object-fit:contain;background:#24445a}#help{font-size:12px;color:#d0dbe1;margin:7px 0 0}@media(max-width:620px){#map{width:80px;height:80px;top:auto;bottom:100px}#hud{font-size:12px}#controls button{width:56px;height:56px}}
-@media(pointer:fine) and (min-width:850px){#controls{display:none}}
-#game{touch-action:none;outline:none}#actions{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}#actions button{padding:7px 9px}#actions button:disabled{opacity:.42;cursor:default}#hud{z-index:2}#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;color:white;text-shadow:0 1px 3px black;font:bold 24px system-ui}#crosshair[hidden]{display:none}html,body{user-select:none;overscroll-behavior:none}#help{max-width:530px}@media(max-width:620px){#hud{padding:7px;font-size:11px;max-width:calc(100vw - 20px)}#hud button,#hud a{padding:5px;font-size:11px}#help{display:none}#map{display:none}#controls button{width:50px;height:50px}#controls{left:8px;right:8px;bottom:12px}} #partyPanel{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:5;width:min(410px,94vw);max-height:85dvh;overflow:auto;background:#102433f5;border:1px solid #718a9f;border-radius:14px;padding:18px;touch-action:pan-y}#partyPanel[hidden],.remoteName[hidden]{display:none}#partyPanel input,#partyPanel select{font:inherit;background:#20384a;color:white;border:1px solid #718a9f;border-radius:7px;padding:9px;min-width:0}#partyPanel label{display:block;margin:10px 0}#partyPanel .line{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#partyPanel button{padding:9px}#partyList button{display:block;width:100%;margin:4px 0;text-align:left}#partyNotice,#partyRoster{font-size:13px;color:#b8d5e7}#partyLabels{position:absolute;inset:0;pointer-events:none;z-index:1}.remoteName{position:absolute;transform:translate(-50%,-100%);background:#102433cf;color:white;padding:3px 7px;border-radius:5px;font-weight:bold;font-size:12px;white-space:nowrap}#partyHP{color:#92efbd;font-weight:bold}</style></head><body><canvas id="game" tabindex="0"></canvas><div id="crosshair" hidden>+</div><img id="map" src="liberty-map.png" alt="Liberty City overzicht"><div id="hud"><strong>LIBERTY CITY · Open World</strong><div id="stats">Kaart laden…</div><div style="display:flex;gap:5px;flex-wrap:wrap"><a href="index.html">← Fred's Madness</a><button id="reset">Auto herstellen</button><button id="switch">Andere brug</button><button id="partyOpen">Multiplayer</button> <span id="partyHP"></span><a href="highway.html">Oude Highway / Party</a></div><div id="help">WASD / pijlen · Spatie rem · E in/uit auto · F slaan · G / klik schieten · R herstellen · M achterom</div><div id="actions"><button id="enter">E · Uitstappen</button><button data-key="KeyF" id="punch">F · Slaan</button><button data-key="KeyG" id="shoot">G · Schieten</button></div><div id="status" role="status">Geometrie voorbereiden…</div></div><div id="controls"><div><button data-key="ArrowLeft" aria-label="Links">◀</button><button data-key="ArrowRight" aria-label="Rechts">▶</button></div><div><button data-key="Space" aria-label="Rem">■</button><button data-key="ArrowDown" aria-label="Achteruit">▼</button><button data-key="ArrowUp" aria-label="Gas">▲</button></div></div><div id="partyLabels"></div><section id="partyPanel" hidden aria-label="Liberty City multiplayer"><div class="line" style="justify-content:space-between"><strong>Liberty City · Multiplayer</strong><button id="partyClose">Sluiten</button></div><div id="partyRoster"></div><label>Naam <input id="partyName" maxlength="20" placeholder="Speler"></label><div class="line"><select id="partyVisibility" aria-label="Roomtype"><option value="private">Privéroom</option><option value="public">Openbare room</option></select><button id="partyCreate">Room maken</button></div><label><input id="partyPvP" type="checkbox"> PvP toestaan (slaan en schieten op spelers)</label><div class="line"><input id="partyCode" maxlength="6" placeholder="Roomcode" size="10"><button id="partyJoin">Join</button></div><div class="line"><button id="partyRefresh">Openbare rooms zoeken</button><button id="partyLeave">Room verlaten</button></div><div id="partyList"></div><p id="partyNotice" role="status">Kies een room.</p></section><script src="/socket.io/socket.io.js"></script><script src="liberty-online.js?v=mp1"></script><script src="liberty-physics.js?v=traffic3"></script><script src="liberty-drive.js?v=traffic3"></script></body></html>
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Fred's Madness – Liberty City</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--panel:rgba(13,25,38,.88);--amber:#ffd278;--line:1px solid #e6f4ff4a;--bottom:max(15px,env(safe-area-inset-bottom));--left:max(16px,env(safe-area-inset-left));--right:max(16px,env(safe-area-inset-right))}
+body{margin:0;background:#172b3b;color:white;font:14px system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;outline:none}
+[hidden]{display:none!important}
+button,a{color:white;background:#20364b;border:var(--line);border-radius:11px;padding:10px 13px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+button:active,a:hover,button:hover{background:#38576d}
+button[aria-pressed=true],button[aria-expanded=true]{background:var(--amber);color:#182534}
+#hud{position:absolute;z-index:2;left:var(--left);top:max(14px,env(safe-area-inset-top));max-width:calc(100vw - var(--left) - var(--right));pointer-events:none}
+#hud button,#hud a,#options{pointer-events:auto}
+#topbar,#options,#readout,#help{border:var(--line);background:var(--panel);border-radius:14px;box-shadow:0 3px 14px #0002}
+#topbar{display:flex;align-items:center;padding:5px;gap:4px;width:fit-content}
+#topbar strong{font-weight:850;font-style:italic;letter-spacing:-.4px;margin:0 9px;color:var(--amber);white-space:nowrap}
+#topbar button{font-size:13px;padding:8px 11px}
+#partyHP:empty{display:none}
+#partyHP{margin:0 6px}
+#readout{width:fit-content;max-width:100%;margin-top:7px;padding:8px 12px;font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums}
+#stats{font-weight:650}
+#status{color:#c3d5e0}
+#options{position:absolute;top:calc(100% + 6px);display:grid;gap:5px;padding:8px;max-height:62dvh;overflow:auto;touch-action:pan-y}
+#options>*{text-align:left}
+#map{position:absolute;right:var(--right);top:16px;width:120px;height:120px;border-radius:14px;border:2px solid #e8f4ff9a;opacity:.9;pointer-events:none;background:#24445a;object-fit:contain}
+#help{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;padding:9px 16px;font-size:13px;color:#e5f0f8;pointer-events:none}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;width:20px;height:20px;filter:drop-shadow(0 1px 1.5px #000) drop-shadow(0 0 1px #000)}
+#crosshair::before,#crosshair::after{content:"";position:absolute;background:white}
+#crosshair::before{height:2px;width:6px;left:0;top:9px;box-shadow:14px 0 white}
+#crosshair::after{width:2px;height:6px;top:0;left:9px;box-shadow:0 14px white}
+#crosshair i{position:absolute;top:8px;left:8px;width:4px;height:4px;background:var(--amber);border-radius:50%}
+#controls,#footActions{display:none}
+#partyPanel{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:5;width:min(410px,94vw);max-height:85dvh;overflow:auto;background:#102433fa;border:1px solid #718a9f;border-radius:14px;padding:18px;touch-action:pan-y}
+#partyPanel input,#partyPanel select{font:inherit;background:#20384a;color:white;border:1px solid #718a9f;border-radius:7px;padding:9px;min-width:0;user-select:text}
+#partyPanel label{display:block;margin:10px 0}
+#partyPanel .line{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#partyPanel button{padding:9px}
+#partyList button{display:block;width:100%;margin:4px 0;text-align:left}
+#partyNotice,#partyRoster{font-size:13px;color:#b8d5e7}
+#partyLabels{position:absolute;inset:0;pointer-events:none;z-index:1}
+.remoteName{position:absolute;transform:translate(-50%,-100%);background:#102433cf;color:white;padding:3px 7px;border-radius:5px;font-weight:bold;font-size:12px;white-space:nowrap}
+#partyHP{color:#92efbd;font-weight:bold}
+body:has(#partyPanel:not([hidden])) :is(#controls,#footActions,#crosshair){visibility:hidden}
+@media(any-pointer:coarse),(max-width:849px){
+  :root{--b:clamp(44px,min(14vw,13.2dvh),64px);--gap:6px;--left:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right))}
+  #map,#help{display:none}
+  #hud{top:max(8px,env(safe-area-inset-top))}
+  #topbar strong{font-size:13px;margin:0 6px}
+  #readout{margin-top:4px;padding:5px 9px;font-size:11px;max-width:360px}
+  #topbar{padding:3px;flex-wrap:wrap;border-radius:12px}
+  #topbar button{font-size:12px;padding:9px;border-radius:9px}
+  #controls{position:absolute;inset:auto var(--right) var(--bottom) var(--left);display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+  #controls div{display:flex;gap:var(--gap);align-items:end}
+  #controls button,#footActions button{width:var(--b);height:var(--b);background:var(--panel);border-radius:35%;font-size:21px;padding:0;pointer-events:auto;box-shadow:0 2px 6px #0003}
+  #controls button:active,#footActions button:active,#footActions button[aria-pressed=true]{background:var(--amber);color:#122031}
+  #footActions{position:absolute;bottom:var(--bottom);right:var(--right);display:grid;grid-template-columns:repeat(2,var(--b));gap:var(--gap)}
+  #footActions button{font-size:clamp(10px,2.1vw,12px);border-radius:35%;letter-spacing:-.25px}
+  #footActions #shoot{color:#101d2a;background:#ffca66}
+  #footActions #shoot:active{background:#ffe5a9}
+  #left,#right{font-size:0!important}
+  #left::before,#right::before{content:"";display:inline-block;border-block:9px solid transparent;border-left:15px solid white;margin-left:4px}
+  #left::before{transform:rotate(180deg);margin:0 4px 0 0}
+  .walking #controls{display:grid;grid-template-columns:repeat(3,var(--b));gap:var(--gap);right:auto}
+  .walking #controls div{display:contents}
+  .walking #forward{grid-area:1/2}
+  .walking #reverse{grid-area:2/2}
+  .walking #left{grid-area:2/1}
+  .walking #right{grid-area:2/3}
+  #jump,#sprint{font-size:clamp(10px,2.1vw,12px)!important}
+}
+@media(max-width:470px){
+  #topbar strong{display:none}
+  #readout{max-width:calc(100vw - 22px)}
+  :root{--b:clamp(42px,13.7vw,58px)}
+}
+@media(max-height:460px){
+  #readout{padding:4px 9px;max-width:66vw}
+  #status{font-size:10px}
+  #hud #options{top:0;left:0;max-height:88dvh}
+}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="crosshair" hidden><i></i></div>
+<img id="map" src="liberty-map.png" alt="Stadskaart">
+<div id="hud">
+  <div id="topbar">
+    <strong>LIBERTY CITY</strong>
+    <button id="enter">Uitstappen</button>
+    <button id="partyOpen">Multiplayer</button>
+    <span id="partyHP"></span>
+    <button id="menu" aria-expanded="false" aria-controls="options">Menu</button>
+  </div>
+  <div id="readout"><div id="stats">Kaart laden…</div><div id="status" role="status">Stad voorbereiden…</div></div>
+  <div id="options" hidden>
+    <button id="reset">Auto herstellen</button>
+    <button id="switch">Andere brug</button>
+    <a href="highway.html">Highway / Party</a>
+    <a href="index.html">← Fred's Madness</a>
+    <button id="closeOptions">Sluiten</button>
+  </div>
+</div>
+<div id="help"></div>
+<div id="controls">
+  <div>
+    <button id="left" data-key="ArrowLeft" aria-label="Links">◀︎</button>
+    <button id="right" data-key="ArrowRight" aria-label="Rechts">▶︎</button>
+  </div>
+  <div>
+    <button id="brake" data-key="Space" aria-label="Rem">■</button>
+    <button id="reverse" data-key="ArrowDown" aria-label="Achteruit">▼</button>
+    <button id="forward" data-key="ArrowUp" aria-label="Gas">▲</button>
+  </div>
+</div>
+<div id="footActions" hidden>
+  <button id="aim" aria-pressed="false">Mik</button>
+  <button id="shoot" data-key="KeyG">Schiet</button>
+  <button id="punch" data-key="KeyF">Sla</button>
+  <button id="jump" data-key="Space">Spring</button>
+  <button id="crouch" aria-pressed="false" data-key="KeyC">Hurk</button>
+  <button id="sprint" data-key="ShiftLeft">Ren</button>
+</div>
+<div id="partyLabels"></div>
+<section id="partyPanel" hidden aria-label="Liberty City multiplayer"><div class="line" style="justify-content:space-between"><strong>Liberty City · Multiplayer</strong><button id="partyClose">Sluiten</button></div><div id="partyRoster"></div><label>Naam <input id="partyName" maxlength="20" placeholder="Speler"></label><div class="line"><select id="partyVisibility" aria-label="Roomtype"><option value="private">Privéroom</option><option value="public">Openbare room</option></select><button id="partyCreate">Room maken</button></div><label><input id="partyPvP" type="checkbox"> PvP toestaan (slaan en schieten op spelers)</label><div class="line"><input id="partyCode" maxlength="6" placeholder="Roomcode" size="10"><button id="partyJoin">Join</button></div><div class="line"><button id="partyRefresh">Openbare rooms zoeken</button><button id="partyLeave">Room verlaten</button></div><div id="partyList"></div><p id="partyNotice" role="status">Kies een room.</p></section><script src="/socket.io/socket.io.js"></script>
+<script src="liberty-online.js?v=city2"></script>
+<script src="liberty-physics.js?v=city2"></script>
+<script src="liberty-drive.js?v=city2"></script>
+</body></html>

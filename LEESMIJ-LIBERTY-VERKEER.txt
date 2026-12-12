@@ -1,0 +1,48 @@
+Fred’s Madness · Liberty City
+
+Installeren op je bestaande site
+Pak de ZIP uit en zet de zes onderstaande bestanden samen in de hoofdmap van
+je GitHub-project, naast server.js. Kies bij bestaande bestanden voor vervangen.
+
+  regions.html
+  liberty-drive.js
+  liberty-physics.js
+  liberty-streets.json
+  liberty-online.js
+  fred-liberty-online.cjs
+
+liberty-streets.json is nieuw. Daarin staan de gecontroleerde startplaatsen en
+de verwijzingen naar de onderdelen van straatobjecten in je stadsmodel.
+De update gebruikt de bestaande liberty-map-0.bin, liberty-map-1.bin,
+liberty-manifest.json en liberty-map.png van Liberty City Hersteld. Voor online
+spelen gebruikt de server je bestaande koppeling via fred-regions-online.cjs.
+Deploy de nieuwe commit op Render en herlaad de pagina met Ctrl+F5.
+
+Besturing
+E stapt in of uit als je auto stilstaat. WASD of de pijltjes besturen je auto.
+Spatie remt, M kijkt achterom en R herstelt je auto. In het menu kun je ook
+naar de andere brug wisselen.
+
+Te voet spring je met spatie. Druk C om te hurken of weer op te staan.
+Je kunt ook Ctrl ingedrukt houden. Shift laat je rennen. Houd de rechter-
+muisknop vast en beweeg de muis om te mikken. A en D bewegen dan zijwaarts.
+Schiet met de linkermuisknop of G. F is slaan. Met I en K kijk je omhoog
+en omlaag. Esc stopt het mikken.
+
+Op je telefoon tik je op Uitstappen en daarna op Mik. Sleep over het vrije
+deel van het scherm om rond te kijken. Tik nogmaals op Mik om uit te zoomen.
+Met de pijlen loop je. Houd Ren ingedrukt om sneller te bewegen. Spring, Hurk,
+Sla en Schiet hebben elk een eigen knop.
+
+Verkeer en straatobjecten
+Het startgebied krijgt al verkeer voordat je begint te rijden. Onderweg worden
+nieuwe auto's en voetgangers buiten beeld klaargezet en verschijnen ze in de
+verte. Als een gebied traag laadt, remt je auto voor de laadgrens af.
+Bij een aanrijding met voldoende snelheid kun je lantaarns, kleine paaltjes,
+prullenbakken, hekdelen en losse glaspanelen kapotrijden. Grote gebouwen en
+dragende brugdelen blijven staan. Kapotte onderdelen blijven weg als je een
+gebied opnieuw inrijdt. Een paginavernieuwing herstelt de stad.
+
+In een kamer zien spelers elkaars bewegingen, inclusief springen, hurken en
+mikken. Het gewone verkeer, de voetgangers en beschadigde straatobjecten
+worden per speler berekend.
