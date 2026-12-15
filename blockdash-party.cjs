@@ -20,15 +20,8 @@ module.exports = function (io) {
     return Course.active((now - r.start) / 1000);
   }
   function clear(r, a, b, now) {
-    for (const w of active(r, now)) for (const [i, q] of w.parts.entries()) {
-      if (r.broken.has(w.id + ':' + i)) continue;
-      for (let j = 1; j < 5; j++) {
-        let t = j / 5,
-          x = a.x + (b.x - a.x) * t,
-          z = a.z + (b.z - a.z) * t,
-          y = a.y + (b.y - a.y) * t + .7;
-        if (Math.abs(x - q.x) < q.half && Math.abs(z - w.z) < q.depth && y > q.bottom + w.y && y < q.h + w.y) return false;
-      }
+    for (const w of active(r, now)) for (const [i,q] of w.parts.entries()) {
+      if (!r.broken.has(w.id + ':' + i) && Course.blocksStrike(a,b,q,w.z,w.y)) return false;
     }
     return true;
   }
@@ -278,12 +271,13 @@ module.exports = function (io) {
           last: now,
           hit: false,
           superPunch: kind === 'punch' && q.superPunch === true && a.dive && !a.ground &&
-            a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .038),
+            a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .028),
           highPunch: a.y > .48 && !a.glide && !a.slide
         };
       }
       let hit = false;
       const superPunch = strike.superPunch;
+      if (kind !== 'invis') invisUntil = 0;
       if (kind === 'ball') {
         ballUntil = now + 2800;
         ballHits.clear();

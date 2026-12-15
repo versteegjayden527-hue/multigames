@@ -1,0 +1,68 @@
+FRED'S MADNESS · BLOCK DASH · EMOTES EN TRUCS
+Versie in Instellingen: classic-tricks-6
+
+Installeren op je bestaande GitHub-project (multigames):
+1. Pak de ZIP uit. Vervang samen deze vier bestanden in de hoofdmap:
+   blockdash.html, blockdash.js, blockdash-course.js, blockdash-party.cjs
+   Upload niet de ZIP zelf. Laat andere spelbestanden en index.html staan.
+2. Open je bestaande server.js. Zorg dat deze regel één keer aanwezig is,
+   direct boven server.listen(...), met dezelfde io als de andere spellen:
+     require("./blockdash-party.cjs")(io);
+   Staat de regel er al? Laat server.js ongewijzigd.
+   Werk je in Codespaces? Je kunt in plaats daarvan blockdash-install.cjs
+   ook uitpakken en in de hoofdmap uitvoeren: node blockdash-install.cjs
+   Dat voegt zo nodig die ene regel toe. Het commit of deployt niets.
+3. Commit de vier bestanden samen. Deploy die commit op Render en laad Block
+   Dash opnieuw op beide apparaten. Gebruik de Render-link, niet GitHub Pages
+   of een los HTML-bestand: online spelen heeft de Node-server nodig.
+
+Samen spelen vanuit Alle spellen → Block Dash:
+- Met je vriend: laat de code leeg, klik Privéparty en houd het spel open.
+  Stuur de 6 tekens of tik tijdens het spel op Kopieer uitnodiging.
+  Je vriend vult de code in (de link vult hem al in) en klikt Privéparty.
+- Zonder code: kies allebei Open multiplayer. Dit zoekt een vrije openbare
+  kamer. Andere spelers kunnen daarin meedoen; je privéparty blijft apart.
+- In beide online modi ga je na een val meteen terug naar dezelfde ronde.
+  De golven en timer blijven lopen. Classic zonder party blijft solo.
+
+Nieuw in deze versie
+- Na Punch of een andere gewone aanval kan een echte afzet weer direct
+  je gekozen richting pakken. Spring achteruit, draai naar het veld en
+  tik opnieuw om terug te duiken. Een aanval tijdens een lopende duik
+  haalt je niet stil uit die duik. Je krijgt geen tweede luchtsprong.
+- Slide/Kick: houd je korte aanloop en tik daarna op springen als je
+  nog steun hebt. Kort te vroeg drukken wordt opgevangen. Je kunt met
+  de lage slide gebarsten blokken breken, niet door solide muren heen.
+- De normale Punch is een beetje ruimer. Superpunch heeft iets meer
+  speling, maar vraagt nog steeds een vroege duik, vaart en een bijna
+  rechte lijn. Een losse sprong of late duik maakt geen Superpunch.
+  Ook dunne obstakels blokkeren een treffer, in solo én online.
+- Ball: spring vlak voor een echte landing voor een hogere stuiter.
+  Rewind kan vlak buiten de rand terug naar een recente veilige plek;
+  niet diep onder de vloer, in een laser of na uitschakeling.
+  Een volgende ability verbreekt Invisibility.
+- De bestaande stekelsprong, hoeken langs het uiteinde van de laser,
+  moeilijke underblock en stille wallhop blijven. Geen nieuwe
+  parcours: dezelfde 7 Classic-patronen, zonder Legendary/Remastered.
+
+Referenties en grenzen
+- Officiële uitleg over sprong, duik, vaart en botsingen:
+  https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+- Officiële Super Punch-tip en het verschil tussen grond-, sprong-
+  en duikpunch volgens de 0.97.5-aankondiging:
+  https://www.stumbleguys.com/tip/super-punch-tips
+  https://www.reddit.com/r/StumbleGuys/comments/1shppmu/update_0975_punch_mechanics_restored/
+- Officiële Kick/Punch-balans en voorbeelden van abilities:
+  https://www.stumbleguys.com/news/ability-balance-changes-
+  https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9572-examples-of-abilities/
+- Patchnotes over hogere muren met Ball, Rewind en Invisibility:
+  https://www.stumbleguys.com/id/news/update96
+  https://www.stumbleguys.com/news/console-release-notes
+  https://live.web.stumbleguys.com/news/update78
+- Classic-beelden: eigen opname van 10 december; JP is OP, 00:58
+  en 01:18, https://youtu.be/kupTUeDd0GY?t=58.
+  Timing en afstanden zijn voor deze browsergame afgesteld; geen
+  overgenomen officiële enginewaarden. Geen trucs uit andere modi.
+
+Getest in Chromium op desktop- en telefoonformaat tegen een lokale
+Socket.IO-server met Fred's netwerkcontrole. Render is niet gewijzigd.

@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-party-5';
+  const CLIENT_BUILD = 'classic-tricks-6';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -884,6 +884,7 @@
       jumpBase: null,
       groundGlide: 0,
       edgePush: 0,
+      emoteJump: 0,
       facePush: 0,
       waitedForWall:false,
       levelTime: 0,
@@ -1316,8 +1317,31 @@
     a.pendingRelease=a.wallRelease=0;
     return true;
   }
+  function bounceSurface(a) {
+    let y = onDeck(a) ? 0 : -Infinity;
+    for (const w of walls) for (const b of w.blocks) {
+      const top = b.h + w.group.position.y;
+      if (!b.broken && !b.spike && a.y >= top &&
+          solidOverlap(a, b, w.group.position.z)) y = Math.max(y, top);
+    }
+    return y;
+  }
   function jumpActor(a) {
-    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0 || a.edgeDive > 0) return;
+    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.edgeDive > 0) return;
+    let slideExit = false;
+    if (a.slide > 0) {
+      // Jump-cancel only with real support, the usual coyote time, or a fresh
+      // unused dive from an actual jump. It cannot grant an extra air jump.
+      if (!(a.ground || a.coyote > 0 || (a.jumpBase != null && !a.usedDive && a.y > .10))) return;
+      if (a.slide > Course.timing.slide[2] - .17) {
+        a.emoteJump = .185;
+        return;
+      }
+      a.slide = a.emoteJump = 0;
+      if (a.attack?.kind === 'slide') a.attack = null;
+      a.tucked = false;
+      slideExit = true;
+    }
     const edge = outside(a),
       ix = a.inputX || 0,
       iz = a.inputZ || 0;
@@ -1384,6 +1408,14 @@
         a.jumpBuffer = .16;
         return;
       }
+      if (a.attack || slideExit) {
+        if (a.attack) a.attack.moveReleased = true;
+        const tap = Math.hypot(ix, iz);
+        if (tap > .20 && ix * a.vx + iz * a.vz < MOVE_SPEED * .70 * tap) {
+          a.vx = ix * MOVE_SPEED * .70;
+          a.vz = iz * MOVE_SPEED * .70;
+        }
+      }
       leaveBlockVelocity(a, ix, iz);
       a.jumpBuffer = a.coyote = a.groundGlide = a.diveStop = a.dive = 0;
       a.tucked = a.ground = a.usedDive = a.diveAir = false;
@@ -1394,7 +1426,13 @@
       if (a === p) puff(a, 3);
       return;
     }
-    if (a.ball > 0 && a.vy < 0 && a.y >= 0 && a.y < .85) return;
+    if (a.ball > 0 && a.vy < 0) {
+      // A late tap charges the next physical bounce. Not a mid-air jump.
+      const surface = bounceSurface(a);
+      if (Number.isFinite(surface) && a.y >= surface &&
+          a.y - surface <= -a.vy * .10 + .5 * GRAVITY * .10 * .10) a.jumpBuffer = .11;
+      return;
+    }
     if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .9))) {
       a.jumpBuffer = .092;
       return;
@@ -1444,14 +1482,7 @@
   const punchInfo = Course.contact;
   function clearShot(a, b) {
     for (const w of walls) for (const q of w.blocks) {
-      if (q.broken) continue;
-      for (let i = 1; i < 5; i++) {
-        const t = i / 5,
-          x = a.x + (b.x - a.x) * t,
-          z = a.z + (b.z - a.z) * t,
-          y = a.y + (b.y - a.y) * t + .7;
-        if (Math.abs(x - q.x) < q.half && Math.abs(z - w.group.position.z) < q.depth && y > q.bottom + w.group.position.y && y < q.h + w.group.position.y) return false;
-      }
+      if (!q.broken && Course.blocksStrike(a,b,q,w.group.position.z,w.group.position.y)) return false;
     }
     return true;
   }
@@ -1460,7 +1491,7 @@
     a.attack = null;
     a.edgeDive = 0;
     a.underWall = null;
-    a.jumpBuffer = a.coyote = 0;
+    a.jumpBuffer = a.coyote = a.emoteJump = 0;
     a.vx = dx * force;
     a.vz = dz * force;
     a.vy = up;
@@ -1520,20 +1551,28 @@
   }
   function performAbility(a, kind) {
     if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.impulse > .15 || a.disabled > 0 || a.cd[kind] > 0 || a.attack && !(kind === 'punch' && a.attack.kind === 'slide' && a.attack.t < .37)) return false;
-    const superPunch = kind === 'punch' && !a.ground && a.diveAir && a.dive > 0 &&
-      !a.clutch && Course.superWindow(a.diveAge, Math.hypot(a.vx, a.vz));
+    const divingPunch = kind === 'punch' && !a.ground && a.diveAir && a.dive > 0;
+    const superPunch = divingPunch && !a.clutch &&
+      Course.superWindow(a.diveAge, Math.hypot(a.vx, a.vz));
     const highPunch = superPunch && a.y > .48;
     if (kind === 'punch' || kind === 'slap') a.dir = inputDirection(a);
     if (a.edgeDive > 0 || a.underWall || a.ball > 0 && kind !== 'shield') return false;
+    if (kind === 'ball' && (a.y < EDGE_DEPTH || outside(a) > EDGE_REACH ||
+        outside(a) > 0 && !inward(a,a.inputX,a.inputZ))) return false;
     a.cd[kind] = ABILITIES[kind];
     if (['ball', 'rewind', 'boost', 'invis'].includes(kind)) {
       if (kind === 'rewind') {
-        if (a.rearReturn || a.z > 13.175) {
+        if (outside(a) > 1.15 || a.y < -.45 || a.clutch || a.stumble > .12) {
           a.cd[kind] = 0;
           return false;
         }
         const hist = a.history || [];
-        const old = hist.find(q => q.safe && time - q.t >= 1.0 && time - q.t <= 2.5 && walls.every(w => w.blocks.every(b => b.broken || Math.abs(q.x - b.x) > b.half + .5 || Math.abs(q.z - w.group.position.z) > b.depth + .5 || q.y >= b.h + w.group.position.y)));
+        const old = hist.slice().reverse().find(q => q.safe && time - q.t >= 1.0 && time - q.t <= 2.5 &&
+          !laserContact(q, q.x, q.y, q.z, BODY_HEIGHT) &&
+          walls.every(w => w.blocks.every(b => b.broken || Math.abs(q.x - b.x) > b.half + BODY_RADIUS ||
+            Math.abs(q.z - w.group.position.z) > b.depth + BODY_RADIUS ||
+            q.y >= b.h + w.group.position.y || q.y + BODY_HEIGHT <= b.bottom + w.group.position.y)) &&
+          playerColliders(a).every(b => Math.hypot(q.x-b.x,q.z-b.z) > 1.05));
         if (!old) {
           a.cd[kind] = 0;
           return false;
@@ -1563,11 +1602,19 @@
           powerLanding: false,
           stumble: 0,
           underWall: null,
-          underGrace: 0
+          underGrace: 0,
+          jumpBase: null,
+          jumpBuffer: 0,
+          emoteJump: 0,
+          coyote: 0,
+          levelTime: 0,
+          wallRelease: 0,
+          pendingRelease: 0,
+          waitedForWall: false
         });
       }
       if (kind === 'ball') {
-        a.dive = a.groundGlide = a.diveStop = 0;
+        a.dive = a.groundGlide = a.diveStop = a.jumpBuffer = a.emoteJump = 0;
         a.tucked = a.diveAir = false;
         a.ballHits = new Set();
         a.ball = 2.8;
@@ -1640,9 +1687,11 @@
       a.attack = makeAttack(kind);
     } else {
       a.attack = makeAttack(kind, superPunch, highPunch);
-      if (kind === 'punch' && !superPunch) {
-        a.vx = a.vz = 0;
-      } else if (!superPunch) {
+      if (kind === 'punch') {
+        // Even a regular Punch during a dive must keep its momentum. The
+        // narrow Superpunch timing still determines the stronger knockback.
+        if (!divingPunch) a.vx = a.vz = 0;
+      } else if (a.levelTime <= 0 && !a.clutch) {
         a.vx *= .65;
         a.vz *= .65;
       }
@@ -1667,6 +1716,7 @@
     };
   }
   function emoteFX(a, kind) {
+    if (kind !== 'invis') a.invis = 0;
     a.badge = .82;
     a.icon.material.map = badgeMaps[kind] || punchIcon;
     if (['spin', 'shutdown', 'shield', 'power', 'rewind', 'boost', 'ball', 'invis'].includes(kind)) pulse(a, kind);
@@ -2062,13 +2112,13 @@
     }
   }
   const abilityHint = {
-    punch: 'Tijdens je duik of sprong extra krachtig',
-    slide: 'Glijd laag en laat je tegenstander struikelen',
+    punch: 'Duik en tik vroeg, recht op je doel, voor een Superpunch',
+    slide: 'Glijd laag; tik daarna op springen als je steun hebt',
     shield: 'Duw spelers weg en bescherm jezelf',
     power: 'Spring hoog en laad bij de landing je andere emotes op',
     slap: 'Snelle tik in een brede boog',
-    ball: 'Stuiter door gebarsten blokken',
-    rewind: 'Terug naar een veilige plek',
+    ball: 'Tik vlak vóór het landen om hoger te stuiteren',
+    rewind: 'Vlak bij de rand terug naar je laatste veilige stap',
     boost: 'Ren tijdelijk sneller',
     invis: 'Verdwijn uit het zicht van anderen',
     spin: 'Duw iedereen om je heen weg',
@@ -2563,8 +2613,8 @@
     }
   }
   function stepActorContacts(a, ix, iz, dt, frac, frameDt) {
-    const grounded = a.ground,
-      oldY = a.y,
+    let grounded = a.ground;
+    const oldY = a.y,
       oldX = a.x,
       oldZ = a.z;
     const n = Math.max(1, Math.hypot(ix, iz));
@@ -2573,7 +2623,7 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
       if (iz > -.50 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
       else if (a.jumpBase!=null && a.y>.015) {
@@ -2590,6 +2640,11 @@
         a.edgeDive = 0;
         if (a === p && coach.active) coach.tap = null;
       }
+    }
+    if (a.emoteJump > 0 && a.slide <= Course.timing.slide[2] - .17) {
+      a.emoteJump = 0;
+      if (a.ground || a.coyote > 0 || (a.jumpBase != null && !a.usedDive && a.y > .10)) jumpActor(a);
+      grounded = a.ground;
     }
     let diving = a.dive > 0 || a.diveAir && !grounded || a.slide > 0 || a.groundGlide > 0;
     if (a.diveAir && !grounded) a.diveAge = Math.min(1, (a.diveAge || 0) + dt);
@@ -2610,7 +2665,10 @@
       }
       return;
     }
-    if (!diving && a.recover <= 0 && a.impulse <= 0 && !(a.attack && !a.attack.superPunch)) {
+    const strike = a.attack;
+    const poseLock = strike && !strike.moveReleased && !strike.superPunch &&
+      strike.duration - strike.t < (strike.kind === 'punch' ? .15 : .13);
+    if (!diving && a.recover <= 0 && a.impulse <= 0 && !poseLock) {
       const speed = a.stumble > 0 ? 2.1 : a.ball > 0 ? 7.2 : a.boost > 0 ? 7.6 : MOVE_SPEED,
         // Preserve the established air steering and vertical jump curve.
         // On the ground accelerate smoothly; release has a short, firm stop.

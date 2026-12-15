@@ -8,7 +8,7 @@
   'use strict';
   // Classic only; layouts transcribed left-to-right from Jay's Classic recording.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-party-5', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-tricks-6', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -98,20 +98,37 @@
   // early, directed contact, not a buff for every jump or slide.
   const superContactEnd=.135;
   function superWindow(age,speed,tolerance=0) {
-    return speed >= 6.7 && age >= Math.max(0,.035-tolerance) && age <= .155+tolerance;
+    return speed >= 6.7 && age >= Math.max(0,.025-tolerance) && age <= .170+tolerance;
   }
   function contact(a,b,kind='punch',superPunch=false) {
     const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),dy=Math.abs(a.y-b.y);
     if(b.fall||a.fall||b.y< -1.65||d<.001)return false;
     if(kind==='spin'||kind==='shutdown'||kind==='shield')return d<=(kind==='spin'?1.85:kind==='shield'?1.6:2.4)&&dy<1.1;
-    const reach=kind==='slap'?1.65:kind==='slide'?1.6:superPunch?1.52:1.58;
-    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?17:29;
+    const reach=kind==='slap'?1.65:kind==='slide'?1.6:superPunch?1.55:1.65;
+    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?20:32;
     return d<=reach&&dy<(kind==='slide'?.65:superPunch?.76:1.05)&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
+  }
+  // Exact segment vs solid volume. Four sample points could miss a
+  // thin high rail entirely, particularly at the end of punch reach.
+  function blocksStrike(a,b,q,wz,wy) {
+    let enter=.015, exit=.985;
+    function axis(from,to,lo,hi) {
+      const delta=to-from;
+      if(Math.abs(delta)<1e-8) return from>lo && from<hi;
+      let low=(lo-from)/delta, high=(hi-from)/delta;
+      if(low>high) [low,high]=[high,low];
+      enter=Math.max(enter,low); exit=Math.min(exit,high);
+      return enter<exit;
+    }
+    const e=.006;
+    return axis(a.z,b.z,wz-q.depth+e,wz+q.depth-e) &&
+      axis(a.x,b.x,q.x-q.half+e,q.x+q.half-e) &&
+      axis(a.y+.7,b.y+.7,wy+q.bottom+e,wy+q.h-e);
   }
   function impact(a,b,kind,superPunch=false,high=false) {
     const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
     const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[14.5,high?7.2:3.4,.72]:[9.5,4.7,.46];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,impact,superWindow,superContactEnd,speed,life,rear,holdPastRear,fallTime};
+  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,speed,life,rear,holdPastRear,fallTime};
 });
