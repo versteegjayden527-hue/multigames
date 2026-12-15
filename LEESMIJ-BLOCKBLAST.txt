@@ -1,19 +1,41 @@
-FRED'S MADNESS · BLOCKBLAST – KORTERE UITLOOP
-Versie in Instellingen: classic-video-2
+FRED'S MADNESS · BLOCKBLAST CLASSIC
+Versie in Instellingen: classic-video-3
 
-Pak de ZIP uit en vervang alle vier Blockblast-bestanden tegelijk in je
-bestaande GitHub-hoofdmap: blockdash.html, blockdash.js, blockdash-course.js
-en blockdash-party.cjs. Laat server.js en index.html staan. Deploy op Render
-en vernieuw Blockblast op beide apparaten.
+Pak de ZIP uit en vervang alle vier bestanden samen in je bestaande GitHub-
+hoofdmap: blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs.
+Laat index.html en server.js staan. Deploy op Render en laad Blockblast opnieuw
+op beide apparaten.
 
-In de opgenomen Classic-wedstrijd zag ik de eerste blauwe en gele muur
-ongeveer 0,7 seconde na het passeren van de voorste muurzijde zakken.
-De timing in deze update: ongeveer 0,59 s vlak vanaf het midden van de muur
-over de rand (voorheen 0,95), dan een snelle val van 0,17 s. Dit benadert
-de opname; het is geen bevestigde officiële enginewaarde.
+Klassieke golven
+De vijf rijen uit je opname blijven als opening. Later verschijnen de gouden
+stekelmuur en de combinatie van drie opstapjes en een volle muur uit Classic-
+gameplay. De moeilijke golven volgen elkaar korter op, maar de blokken rijden
+op dezelfde snelheid en zakken bij de achterrand zoals in de vorige update.
+De volgorde en intervallen na de opening zijn lokaal afgestemd, niet de
+volledige officiële volgorde. Er zijn geen patronen uit Remastered of Legendary.
 
-Een muur die onder je is gezakt blokkeert de normale terugduik niet meer.
-Een gerichte tik tijdens het zakken wordt alleen kort onthouden als de muur
-je echt over de rand heeft geduwd en je nog naar het veld stuurt. Geen
-automatische redding en geen wijziging aan de gewone sprong, rijpatronen
-of snelheid van muren op het veld.
+Sprong, duik en punch
+Sta je tegen een blok: stuur van de wand weg, spring en tik in de lucht
+nogmaals om te duiken. De gewone sprong heeft dezelfde hoogte en zwaartekracht.
+De duik houdt iets meer rekening met je aanloop, heeft minder overdreven zweven
+bij een vroege/topduik en glijdt kort na de landing. De normale terugduik bij
+een wegzakkende muur behoudt de vorige afstelling.
+
+Voor een Superpunch: duik, druk vroeg in de duik op Punch, en raak iemand
+dichtbij recht voor je. Bij gewone Punch stopt je beweging, bij de goed
+getimede duikpunch behoud je vaart. Een gewone sprong of slide maakt Punch
+niet automatisch sterker. De precieze hitvensters zijn afgesteld voor deze
+browsergame; Scopely publiceert hier geen exacte waarden voor.
+
+Referenties:
+- Officiële fysica: https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+- Officiële Super Punch-tip: https://www.stumbleguys.com/tip/super-punch-tips
+- Officiële punchhoek: https://www.stumbleguys.com/news/ability-balance-changes-
+- Classic-beelden: https://youtu.be/kupTUeDd0GY?t=58 (stekels); zelfde video
+  01:18–01:22 (opstapjes en volle muur). De bestaande opening komt uit je
+  eigen 26,7-secondenvideo van 10 december.
+
+Lokale controles: wand achteruitspringen en duiken, ongewijzigde gewone sprong,
+progressie en posities van de blokken, timing en raakrichting van Punch,
+gewone Punch in een echte lokale tweespeler-Party, servercontroles voor
+Superpunch. Geen test op je live Render-site.

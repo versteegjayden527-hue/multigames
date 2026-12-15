@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-video-2';
+  const CLIENT_BUILD = 'classic-video-3';
   if (!Course) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -869,6 +869,7 @@
       wasGround: true,
       diveStop: 0,
       diveAir: false,
+      diveAge: 0,
       diveVisual: 0,
       diveBlend: 0,
       diveGravity: GRAVITY,
@@ -1043,8 +1044,9 @@
   const MOVE_SPEED = 5.45,
     // Timed against the side-on dive in the supplied clip (13.47 to 14.34).
     // Durations are seconds; a deck tile spans two world units.
-    DIVE_SPEED = 10.6,
-    DIVE_TIME = .62,
+    DIVE_SPEED = 10.1,
+    DIVE_TIME = .56,
+    WALL_RETURN_SPEED = 10.6,
     DIVE_EXTENSION = .036,
     GROUND_GLIDE_TIME = .14,
     GLIDE_RISE_TIME = .115,
@@ -1128,6 +1130,7 @@
     a.support = a.playerSupport = null;
     a.coyote = a.jumpBuffer = 0;
     a.diveAir = true;
+    a.diveAge = 0;
     a.usedDive = a.tucked = true;
     a.groundGlide = a.slide = a.diveStop = a.diveVisual = 0;
     a.diveGravity = GRAVITY;
@@ -1147,13 +1150,16 @@
         const skim = clamp(1.95 - 4.55 * height, -2.95, 1.95);
         const vertical = clamp(a.vy * .6, -3.2, 1.05);
         // Keep a shallow, continuous arc. A late dive never reverses a fall.
-        const gravity = 9.55 + 2.7 * Math.max(0, vertical) - 2.85 * Math.min(0, vertical);
+        const gravity = 10.45 + 2.7 * Math.max(0, vertical) - 2.85 * Math.min(0, vertical);
         a.diveGravity = gravity + (GRAVITY - gravity) * low;
         a.vy = vertical + (skim - vertical) * low;
       }
     }
     const baseSpeed = returning ? 8.15 : specialArc ? 7.65 : DIVE_SPEED;
-    const speed = baseSpeed + clamp((forward - MOVE_SPEED) * .34, 0, .7);
+    // Retain a little of the incoming run in the actual dive direction.
+    const carry = specialArc ? clamp((forward - MOVE_SPEED) * .34, 0, .7)
+      : clamp((forward - MOVE_SPEED) * .29, -.36, .51);
+    const speed = baseSpeed + carry;
     a.vx = fx * speed;
     a.vz = fz * speed;
     if (a.z > Course.rear && fz < -.18) a.rearReturn = a.rearDiveReturn = true;
@@ -1219,7 +1225,7 @@
       // The descending wall has carried the player farther than a free edge
       // slip. Use the existing normal dive speed, with just enough lift to
       // reach the lip from this distance. Only a timed inward input gets it.
-      const speed = DIVE_SPEED;
+      const speed = WALL_RETURN_SPEED;
       a.vx = Math.sin(a.dir) * speed;
       a.vz = Math.cos(a.dir) * speed;
       const travel = clamp((a.z - Course.rear + .08) / Math.max(1, -a.vz * .91), .13, .43);
@@ -1254,6 +1260,26 @@
     return wall.blocks.every(b => b.broken || b.cracked ||
       Math.abs(a.x - b.x) >= b.half + BODY_RADIUS ||
       a.y >= b.h + floor || a.y + .66 <= b.bottom + floor);
+  }
+  function leaveBlockVelocity(a, ix, iz) {
+    // Use the nearby face, not an arbitrary burst. A walk-away jump must
+    // outrun a moving block so contact doesn't erase the horizontal takeoff.
+    if (!a.ground || a.support || Math.abs(iz) < .64) return;
+    const sign = Math.sign(iz);
+    for (const w of walls) {
+      const dz = a.z - w.group.position.z;
+      if (sign * dz <= 0) continue;
+      for (const b of w.blocks) {
+        const bottom = b.bottom + w.group.position.y, top = b.h + w.group.position.y;
+        if (b.broken || b.bar || a.y >= top - .015 || a.y + BODY_HEIGHT <= bottom ||
+            Math.abs(a.x - b.x) > b.half + BODY_RADIUS ||
+            Math.abs(dz) > b.depth + BODY_RADIUS + .12) continue;
+        const outward = sign > 0 ? Math.max(Course.speed + .56, MOVE_SPEED * Math.abs(iz)) : MOVE_SPEED * Math.abs(iz);
+        a.vz = sign * Math.max(outward, a.vz * sign);
+        a.vx += (ix * MOVE_SPEED - a.vx) * .55;
+        return;
+      }
+    }
   }
   function jumpActor(a) {
     if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0 || a.edgeDive > 0) return;
@@ -1311,6 +1337,7 @@
         a.jumpBuffer = .16;
         return;
       }
+      leaveBlockVelocity(a, ix, iz);
       a.jumpBuffer = a.coyote = a.groundGlide = a.diveStop = a.dive = 0;
       a.tucked = a.ground = a.usedDive = a.diveAir = false;
       a.support = a.playerSupport = null;
@@ -1445,7 +1472,8 @@
   }
   function performAbility(a, kind) {
     if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.impulse > .15 || a.disabled > 0 || a.cd[kind] > 0 || a.attack && !(kind === 'punch' && a.attack.kind === 'slide' && a.attack.t < .37)) return false;
-    const superPunch = kind === 'punch' && ((a.diveAir || a.groundGlide > 0 || a.slide > 0) && Math.hypot(a.vx, a.vz) > 3.6 || !a.ground && Math.abs(a.vy) > 1.4 && Math.hypot(a.vx, a.vz) > 3.2);
+    const superPunch = kind === 'punch' && !a.ground && a.diveAir && a.dive > 0 &&
+      !a.clutch && Course.superWindow(a.diveAge, Math.hypot(a.vx, a.vz));
     const highPunch = superPunch && a.y > .48;
     if (kind === 'punch' || kind === 'slap') a.dir = inputDirection(a);
     if (a.edgeDive > 0 || a.underWall || a.ball > 0 && kind !== 'shield') return false;
@@ -1564,7 +1592,9 @@
       a.attack = makeAttack(kind);
     } else {
       a.attack = makeAttack(kind, superPunch, highPunch);
-      if (!superPunch) {
+      if (kind === 'punch' && !superPunch) {
+        a.vx = a.vz = 0;
+      } else if (!superPunch) {
         a.vx *= .65;
         a.vz *= .65;
       }
@@ -1617,7 +1647,8 @@
     const at = a.attack;
     if (!at) return;
     const kind = at.kind,
-      [open, close, duration] = Course.timing[kind];
+      [open, normalClose, duration] = Course.timing[kind];
+    const close = at.superPunch ? Course.superContactEnd : normalClose;
     const start = duration - at.t;
     at.t -= dt;
     if (!at.hit && duration - at.t >= open && start < close) {
@@ -1657,6 +1688,7 @@
       z: p.z,
       dir: p.dir,
       dive: p.dive > 0,
+      diveAge: p.diveAge,
       prone: p.diveAir || p.tucked,
       glide: p.groundGlide > 0,
       slide: p.slide > 0,
@@ -2449,6 +2481,7 @@
       }
     }
     let diving = a.dive > 0 || a.diveAir && !grounded || a.slide > 0 || a.groundGlide > 0;
+    if (a.diveAir && !grounded) a.diveAge = Math.min(1, (a.diveAge || 0) + dt);
     a.dive = Math.max(0, a.dive - dt);
     if (a.fall) {
       a.vy -= GRAVITY * dt;
@@ -2497,7 +2530,7 @@
       a.vz *= drag;
     }
     if (input > .08 && a.impulse <= 0) {
-      const d = diving ? Math.atan2(a.vx, a.vz) : Math.atan2(ix, iz);
+      const d = diving && Math.hypot(a.vx, a.vz) > .05 ? Math.atan2(a.vx, a.vz) : Math.atan2(ix, iz);
       a.dir += Math.atan2(Math.sin(d - a.dir), Math.cos(d - a.dir)) * (1 - Math.exp(-dt * 22));
       a.dir = Math.atan2(Math.sin(a.dir), Math.cos(a.dir));
     }

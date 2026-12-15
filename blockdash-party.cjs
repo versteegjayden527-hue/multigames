@@ -222,7 +222,10 @@ module.exports = function (io) {
         glide: p.glide === true,
         slide: p.slide === true,
         speed,
-        comboAt: speed > 3 && (p.dive || p.slide || p.glide || !p.ground) ? now : old.comboAt,
+        diveAt: p.dive === true && !p.ground
+          ? (old.dive && old.diveAt ? old.diveAt :
+            now - (Number.isFinite(p.diveAge) ? Math.min(.09,Math.max(0,p.diveAge)) * 1000 : 0))
+          : 0,
         stamp: now,
         shield: shieldUntil,
         disabled: old.disabled || 0,
@@ -256,7 +259,9 @@ module.exports = function (io) {
       if (!a || a.fall || now - a.stamp > 350 || a.y < -1.65 || now < (a.disabled || 0)) return;
       if (repeat) {
         const window = Course.timing[kind];
-        if (!window || !strike || strike.kind !== kind || strike.hit || now - strike.start > (window[1] - window[0]) * 1000 + 55 || now - strike.last < 30) return;
+        if (!window || !strike || strike.kind !== kind || strike.hit ||
+            now - strike.start > ((strike.superPunch ? Course.superContactEnd : window[1]) - window[0]) * 1000 + (strike.superPunch ? 18 : 55) ||
+            now - strike.last < 30) return;
         strike.last = now;
       } else {
         if (now < (cool[kind] || 0)) return;
@@ -266,7 +271,8 @@ module.exports = function (io) {
           start: now,
           last: now,
           hit: false,
-          superPunch: kind === 'punch' && q.superPunch === true && ((a.prone || a.dive || a.glide || a.slide || !a.ground) && a.speed > 2.8 || now - (a.comboAt || 0) < 200),
+          superPunch: kind === 'punch' && q.superPunch === true && a.dive && !a.ground &&
+            a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .038),
           highPunch: a.y > .48 && !a.glide && !a.slide
         };
       }
