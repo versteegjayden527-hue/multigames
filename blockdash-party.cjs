@@ -1,6 +1,9 @@
 'use strict';
 
 module.exports = function (io) {
+  const key = Symbol.for('fred.blockblast.party');
+  if (io[key]) return;
+  io[key] = true;
   const rooms = new Map(),
     crypto = require('crypto'),
     Course = require('./blockdash-course.js'),
@@ -64,12 +67,12 @@ module.exports = function (io) {
     }
     s.on('bd:leave', leave);
     s.on('disconnect', leave);
-    s.on('bd:join', (code, config, ack) => {
-      if (typeof config === 'function') ack = config;
+    s.on('bd:join', (config, ack) => {
       if (typeof ack !== 'function') return;
       if (!config || config.build !== Course.build) return ack({
         ok:false, error:'Andere Blockblast-versie. Vernieuw de pagina en gebruik dezelfde update.'
       });
+      let {code} = config;
       const n = config.bots;
       if (typeof code !== 'string' || !/^[A-Z0-9]{0,6}$/.test(code)) return ack({
         ok: false,
@@ -137,9 +140,9 @@ module.exports = function (io) {
         broken: [...r.broken.keys()]
       });
     });
-    s.on('bd:botCount', n => {
-      if (!room || room.host !== s.id) return;
-      room.botCount = botCount(n);
+    s.on('bd:botCount', q => {
+      if (!room || room.host !== s.id || !Number.isInteger(q?.bots)) return;
+      room.botCount = botCount(q.bots);
       for (const [id, b] of room.bots) if (b.index >= room.botCount) {
         room.bots.delete(id);
         room.botCooldown.delete(id);
@@ -149,8 +152,8 @@ module.exports = function (io) {
         botCount: room.botCount
       });
     });
-    s.on('bd:botPoses', rows => {
-      const now = Date.now();
+    s.on('bd:botPoses', q => {
+      const now = Date.now(), rows=q?.rows;
       if (!room || room.host !== s.id || !Array.isArray(rows) || rows.length !== room.botCount || now - (room.botStamp || 0) < 35) return;
       room.botStamp = now;
       for (let i = 0; i < rows.length; i++) {
@@ -197,7 +200,7 @@ module.exports = function (io) {
         old = room.players.get(s.id),
         x = clamp(p.x, 20),
         z = clamp(p.z, 27),
-        speed = Math.min(24, Math.hypot(x - old.x, z - old.z) / Math.max(.015, (now - old.stamp) / 1000));
+        speed = Math.min(24, Math.hypot(x - old.x, z - old.z) / Math.max(.035, (now - old.stamp) / 1000));
       if (powerAt && now - powerAt < 4500) {
         if (p.ground === false && p.y > old.y + .03) powerAir = true;
         if (powerAir && p.ground === true && now - powerAt > 300 && p.y <= old.y + .1) {
@@ -222,8 +225,10 @@ module.exports = function (io) {
         glide: p.glide === true,
         slide: p.slide === true,
         speed,
-        diveStart: p.dive ? (old.dive ? old.diveStart : now) : 0,
-        diveSpeed: p.dive ? Math.max(speed,old.dive ? old.diveSpeed||0 : 0) : 0,
+        diveAt: p.dive === true && !p.ground
+          ? (old.dive && old.diveAt ? old.diveAt :
+            now - (Number.isFinite(p.diveAge) ? Math.min(.09,Math.max(0,p.diveAge)) * 1000 : 0))
+          : 0,
         stamp: now,
         shield: shieldUntil,
         disabled: old.disabled || 0,
@@ -257,7 +262,9 @@ module.exports = function (io) {
       if (!a || a.fall || now - a.stamp > 350 || a.y < -1.65 || now < (a.disabled || 0)) return;
       if (repeat) {
         const window = Course.timing[kind];
-        if (!window || !strike || strike.kind !== kind || strike.hit || now - strike.start > (window[1] - window[0]) * 1000 + 55 || now - strike.last < 30) return;
+        if (!window || !strike || strike.kind !== kind || strike.hit ||
+            now - strike.start > ((strike.superPunch ? Course.superContactEnd : window[1]) - window[0]) * 1000 + (strike.superPunch ? 18 : 55) ||
+            now - strike.last < 30) return;
         strike.last = now;
       } else {
         if (now < (cool[kind] || 0)) return;
@@ -267,9 +274,8 @@ module.exports = function (io) {
           start: now,
           last: now,
           hit: false,
-          superPunch: kind==='punch' && q.superPunch===true && a.diveStart>0 &&
-            a.diveSpeed>=6 && Number.isFinite(q.punchAge) &&
-            Math.abs((now-a.diveStart)/1000-Math.max(.083,Math.min(.16,q.punchAge))-.105)<.085,
+          superPunch: kind === 'punch' && q.superPunch === true && a.dive && !a.ground &&
+            a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .038),
           highPunch: a.y > .48 && !a.glide && !a.slide
         };
       }
@@ -287,13 +293,12 @@ module.exports = function (io) {
         const nearby = targets(room).filter(b => b !== a && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && clear(room, a, b, now)).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
         for (const b of nearby) {
           hit = true;
-          if (superPunch) strike.superPunch = Course.preciseHit(a,b);
           if (kind === 'shutdown') {
             b.disabled = now + 2500;
             if (b.bot) io.to(room.host).emit('bd:botDisabled', {
               index: b.index
             });else io.to(b.id).emit('bd:disabled', 2500);
-          } else impact(room, b, Course.impact(a, b, kind, strike.superPunch, strike.highPunch));
+          } else impact(room, b, Course.impact(a, b, kind, superPunch, strike.highPunch));
           if (!radial) break;
         }
       }
@@ -301,7 +306,7 @@ module.exports = function (io) {
       if (!repeat || hit) io.to('bd:' + room.code).emit('bd:abilityFx', {
         id: s.id,
         kind,
-        superPunch: strike.superPunch,
+        superPunch,
         highPunch: strike.highPunch,
         hit,
         retry: repeat

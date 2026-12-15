@@ -8,18 +8,24 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-precision-2';
-  if (!Course) {
+  const CLIENT_BUILD = 'classic-party-4';
+  if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
   }
   const T = THREE,
     s = new T.Scene();
   s.background = new T.Color(0x160c33);
-  const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180),
-    r = new T.WebGLRenderer({
-      antialias: true
-    });
+  const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180);
+  let r;
+  try {
+    r = new T.WebGLRenderer({antialias:true});
+  } catch (error) {
+    $('status').textContent = 'Deze browser kon 3D niet starten (WebGL). Open de game in Safari of Chrome met 3D-ondersteuning.';
+    for (const id of ['play','practice','party']) $(id).disabled=true;
+    console.error('Blockblast 3D:', error);
+    return;
+  }
   r.outputEncoding = T.sRGBEncoding;
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   r.setSize(innerWidth, innerHeight);
@@ -894,6 +900,7 @@
       wasGround: true,
       diveStop: 0,
       diveAir: false,
+      diveAge: 0,
       diveVisual: 0,
       diveBlend: 0,
       diveGravity: GRAVITY,
@@ -902,6 +909,8 @@
       groundGlide: 0,
       edgePush: 0,
       facePush: 0,
+      wallRelease: 0,
+      pendingRelease: 0,
       ball: 0,
       boost: 0,
       invis: 0,
@@ -912,7 +921,7 @@
       underWall: null,
       ballHit: false
     });
-    a.underLock = a.cornerWait = a.badge = a.trail = 0;
+    a.edgeDive = a.badge = a.trail = 0;
     a.g.position.set(x, 0, z);
     a.g.rotation.set(0, a.dir, 0);
     a.body.rotation.set(0, 0, 0);
@@ -984,12 +993,12 @@
     $('liveBotCount').blur();
     const n = normalizeCount($('liveBotCount').value);
     if (party) {
-      if (partyHost) sock.emit('bd:botCount', n);else $('liveBotCount').value = String(botCount);
+      if (partyHost) sock.emit('bd:botCount', {bots:n});else $('liveBotCount').value = String(botCount);
     } else applyBotCount(n);
   };
   $('botCount').onchange = () => {
     const n = normalizeCount($('botCount').value);
-    if (party && partyHost) sock.emit('bd:botCount', n);else if (!party) botCount = n;
+    if (party && partyHost) sock.emit('bd:botCount', {bots:n});else if (!party) botCount = n;
   };
   let coach = {};
   function reportEdge(text) {
@@ -1000,17 +1009,15 @@
   function edgeGuide() {
     if (coach.until > time) return coach.result;
     if (p.underWall || p.clutch) return 'Blijf naar het veld sturen';
-
+    if (p.edgeDive > 0) return 'Duik klaar · houd richting vast';
     if (p.fall || p.y < EDGE_DEPTH) return 'Te laat';
     if (p.z > Course.rear && !p.support && !p.playerSupport) {
       if (p.usedDive) return 'Duik al gebruikt';
-      if (p.coyote > 0) return 'Spring nu of laat je vallen';
-      if (p.jumpBase != null && faceAtLip(p)) return 'Wacht tot de muur zakt';
-      if (faceAtLip(p) && !underWindow(p)) return p.y < -1.10 ? 'Te laat' : 'Wacht tot je zakt';
-
+      if (faceAtLip(p) && !underWindow(p)) return p.y < -1.40 ? 'Te laat' : 'Wacht tot je zakt';
+      if (p.y > .1 && !canQueueUnder(p)) return 'Wacht tot je zakt';
       return 'Duik nu · ' + Math.round((coach.elapsed || 0) * 1000) + ' ms';
     }
-    return 'Spring bij de rand en duik terug zodra de muur zakt';
+    return 'Laat je achteruit duwen · stuur naar het veld en tik bij “Duik nu”';
   }
   function nearRimDrill() {
     return false;
@@ -1068,8 +1075,9 @@
   const MOVE_SPEED = 5.45,
     // Timed against the side-on dive in the supplied clip (13.47 to 14.34).
     // Durations are seconds; a deck tile spans two world units.
-    DIVE_SPEED = 10.6,
-    DIVE_TIME = .62,
+    DIVE_SPEED = 10.1,
+    DIVE_TIME = .56,
+    WALL_RETURN_SPEED = 10.6,
     DIVE_EXTENSION = .036,
     GROUND_GLIDE_TIME = .14,
     GLIDE_RISE_TIME = .115,
@@ -1153,11 +1161,11 @@
     a.support = a.playerSupport = null;
     a.coyote = a.jumpBuffer = 0;
     a.diveAir = true;
+    a.diveAge = 0;
     a.usedDive = a.tucked = true;
     a.groundGlide = a.slide = a.diveStop = a.diveVisual = 0;
     a.diveGravity = GRAVITY;
     const specialArc = returning || a.wallHopped || a.powerLanding || a.ball > 0;
-    a.precisionDive = !specialArc;
     a.dive = specialArc ? .34 : DIVE_TIME;
     if (!returning) {
       if (specialArc) {
@@ -1173,14 +1181,16 @@
         const skim = clamp(1.95 - 4.55 * height, -2.95, 1.95);
         const vertical = clamp(a.vy * .6, -3.2, 1.05);
         // Keep a shallow, continuous arc. A late dive never reverses a fall.
-        const gravity = 9.55 + 2.7 * Math.max(0, vertical) - 2.85 * Math.min(0, vertical);
+        const gravity = 10.45 + 2.7 * Math.max(0, vertical) - 2.85 * Math.min(0, vertical);
         a.diveGravity = gravity + (GRAVITY - gravity) * low;
         a.vy = vertical + (skim - vertical) * low;
       }
     }
-    const baseSpeed = returning ? 8.15 : specialArc ? 7.65 :
-      DIVE_SPEED - .75 * (1-clamp(forward/MOVE_SPEED,0,1));
-    const speed = baseSpeed + clamp((forward - MOVE_SPEED) * .34, 0, .7);
+    const baseSpeed = returning ? 8.15 : specialArc ? 7.65 : DIVE_SPEED;
+    // Retain a little of the incoming run in the actual dive direction.
+    const carry = specialArc ? clamp((forward - MOVE_SPEED) * .34, 0, .7)
+      : clamp((forward - MOVE_SPEED) * .29, -.36, .51);
+    const speed = baseSpeed + carry;
     a.vx = fx * speed;
     a.vz = fz * speed;
     if (a.z > Course.rear && fz < -.18) a.rearReturn = a.rearDiveReturn = true;
@@ -1188,11 +1198,12 @@
   }
   function faceAtLip(a) {
     return walls.find(w => {
-      const z = w.group.position.z;
-      return z > 11.65 && z <= a.z && w.blocks.some(b => !b.broken &&
-        (w.group.position.y >= -.02 ? b.bottom === 0 :
-          b.h + w.group.position.y > (a.y ?? 0) && b.bottom + w.group.position.y < (a.y ?? 0) + .66) &&
-        Math.abs(a.x - b.x) < b.half + BODY_RADIUS && a.z - z <= b.depth + BODY_RADIUS + .31);
+      const {z, y} = w.group.position;
+      // Do not mistake a sinking collider that's already below the player
+      // for an overhead obstacle. Any remaining solid upper tier still counts.
+      return z > 11.65 && z <= a.z && w.blocks.some(b => !b.broken && !b.cracked && !b.bar &&
+        b.h + y > a.y + .035 && Math.abs(a.x - b.x) < b.half + BODY_RADIUS &&
+        a.z - z <= b.depth + BODY_RADIUS + .18);
     });
   }
   // Only a moving face can carry a jumper this far off the back.
@@ -1200,29 +1211,59 @@
   function pushedAtRear(a) {
     return a.facePush > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 && faceAtLip(a);
   }
-  // Sample the clearance at the tap, never predict a future underblock.
+  // A short input lead, measured in seconds to full prone clearance.
   function underWindow(a) {
-    return a.jumpBase == null && a.vy < 0 && a.y >= -1.10 && a.y <= -.73 &&
-      a.facePush > 0 && !a.underLock && a.z > Course.rear;
+    const lead = .035;
+    return a.vy < -2.6 && a.y >= -1.14 &&
+      a.y + lead * a.vy - .5 * GRAVITY * lead * lead <= -.73;
+  }
+  function canQueueUnder(a) {
+    return a.inputZ <= -.86 && underWindow(a) && outside(a) <= 3.15 && pushedAtRear(a);
+  }
+  function releasedAtRear(a, edge) {
+    // Restore the ordinary input window when a retreating face stopped
+    // pushing you. No auto-rescue or extra reach for walking off the edge.
+    return a.wallRelease > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 &&
+      edge <= 3.90 && a.inputZ <= -.80 && !faceAtLip(a);
   }
   function inReach(a, edge) {
-    return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH || edge <= 4.12 && pushedAtRear(a));
+    return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH ||
+      edge <= 3.15 && pushedAtRear(a) || releasedAtRear(a, edge));
   }
   function tryEdgeDive(a) {
     const wall = faceAtLip(a);
-    if (wall && (wall.group.position.y < -.02 || !underWindow(a) || a.inputZ > -.90 || Math.abs(a.inputX) > .29)) {
-      if (a.y < -.10) a.underLock = .095;
-      if (a === p && trainingEdge()) coach.miss = a.inputZ > -.9 || Math.abs(a.inputX) > .29 ? 'Richt recht vooruit' : a.y < -1.10 ? 'Te laat' : 'Te vroeg';
+    const released = !wall && releasedAtRear(a, outside(a));
+    if (wall && !canQueueUnder(a)) {
+      if (a === p && trainingEdge()) coach.miss = a.inputZ > -.86 ? 'Richt meer naar het veld' : a.y < -1.14 ? 'Te laat' : 'Te vroeg';
       return;
     }
     if (a === p && trainingEdge() && coach.active && coach.tap == null)
       coach.tap = Math.round(coach.elapsed * 1000);
+    // Buffer only the player's directed input. The entire prone body must pass below
+    // a solid block before the return stroke starts.
+    if (wall && a.y > -.73) {
+      a.edgeDive = .052;
+      a.jumpBuffer = 0;
+      return;
+    }
     a.clutch = 1;
-    a.recover = a.stumble = a.impulse = a.cornerWait = 0;
+    a.recover = a.stumble = a.impulse = a.edgeDive = 0;
     beginDive(a, true);
     a.underWall = wall || null;
     a.underGrace = wall ? .46 : 0;
     a.vy = wall ? -.25 : Math.max(4.4, Math.sqrt(Math.max(0, -2 * GRAVITY * a.y)) + 1.15);
+    if (released) {
+      // The descending wall has carried the player farther than a free edge
+      // slip. Use the existing normal dive speed, with just enough lift to
+      // reach the lip from this distance. Only a timed inward input gets it.
+      const speed = WALL_RETURN_SPEED;
+      a.vx = Math.sin(a.dir) * speed;
+      a.vz = Math.cos(a.dir) * speed;
+      const travel = clamp((a.z - Course.rear + .08) / Math.max(1, -a.vz * .91), .13, .43);
+      a.dive = Math.max(a.dive, travel + .04);
+      a.vy = Math.min(7.7, Math.max(a.vy, (.14 - a.y + .5 * GRAVITY * travel * travel) / travel + .25));
+      a.wallRelease = 0;
+    }
   }
   function hopSurface(a) {
     return walls.some(w => w.blocks.some(b => {
@@ -1251,12 +1292,45 @@
       Math.abs(a.x - b.x) >= b.half + BODY_RADIUS ||
       a.y >= b.h + floor || a.y + .66 <= b.bottom + floor);
   }
+  function leaveBlockVelocity(a, ix, iz) {
+    // Use the nearby face, not an arbitrary burst. A walk-away jump must
+    // outrun a moving block so contact doesn't erase the horizontal takeoff.
+    if (!a.ground || a.support || Math.abs(iz) < .64) return;
+    const sign = Math.sign(iz);
+    for (const w of walls) {
+      const dz = a.z - w.group.position.z;
+      if (sign * dz <= 0) continue;
+      for (const b of w.blocks) {
+        const bottom = b.bottom + w.group.position.y, top = b.h + w.group.position.y;
+        if (b.broken || b.bar || a.y >= top - .015 || a.y + BODY_HEIGHT <= bottom ||
+            Math.abs(a.x - b.x) > b.half + BODY_RADIUS ||
+            Math.abs(dz) > b.depth + BODY_RADIUS + .12) continue;
+        const outward = sign > 0 ? Math.max(Course.speed + .56, MOVE_SPEED * Math.abs(iz)) : MOVE_SPEED * Math.abs(iz);
+        a.vz = sign * Math.max(outward, a.vz * sign);
+        a.vx += (ix * MOVE_SPEED - a.vx) * .55;
+        return;
+      }
+    }
+  }
   function jumpActor(a) {
-    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0) return;
+    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0 || a.edgeDive > 0) return;
     const edge = outside(a),
       ix = a.inputX || 0,
       iz = a.inputZ || 0;
     if (a.z > Course.rear) a.rearReturn = true;
+    if (edge > 0 && !a.support && !a.playerSupport && !a.usedDive && !a.clutch && a.y >= EDGE_DEPTH) {
+      if (releasedAtRear(a, edge)) {
+        tryEdgeDive(a);
+        return;
+      }
+      const droppingWall = a.wallRelease > 0 && edge <= 3.90 && iz <= -.80 && faceAtLip(a);
+      if (droppingWall && droppingWall.group.position.y < 0) {
+        // Keep only an explicit tap made during the drop. When the solid
+        // face clears, consume it once if the player is still aiming inward.
+        a.pendingRelease = .085;
+        return;
+      }
+    }
     if (edge > 0 && a.z > Course.rear && !a.support && !a.playerSupport &&
         !a.usedDive && !a.clutch && iz < -.62 && edge <= EDGE_REACH &&
         rimRoute(a, faceAtLip(a))) {
@@ -1267,35 +1341,23 @@
       } else beginDive(a);
       return;
     }
-    const rearJump = a.rearReturn && a.coyote > 0 && !a.usedDive &&
-      !a.clutch && a.jumpBase == null && a.z > Course.rear;
-    if (edge > 0 && !a.support && !a.playerSupport && !rearJump && !a.ground) {
-      if (a.y <= .1) {
-        if (!a.clutch && !a.usedDive && inReach(a, edge) && inward(a, ix, iz)) tryEdgeDive(a);
-        return;
-      }
-      if (!a.usedDive && !a.clutch && iz < -.12 && pushedAtRear(a)) {
-        // Only anticipate a turn within a short strafe of a real gap.
-        if (Math.abs(ix) > .5 && a.y > .35 &&
-            !faceAtLip({x:a.x + Math.sign(ix)*.49,z:a.z,y:a.y})) {
-          a.cornerWait = .12;
-          a.cornerSign = Math.sign(ix);
-        }
-        return;
-      }
-      if (a.rearReturn && !a.usedDive && a.jumpBase != null && a.facePush > 0 &&
-          iz < -.6 && !faceAtLip(a) && edge < 3.5) {
-        beginDive(a, true);
-        a.vy = 2.48;
-        if (a === p && coach.active) coach.tap = Math.round(coach.elapsed*1000);
-        return;
-      }
+    if (edge > 0 && !a.support && !a.playerSupport && a.y > .1 &&
+        iz < -.12 && !a.usedDive && !a.clutch && pushedAtRear(a)) {
+      // An early tap aimed straight at a solid face would consume the only dive.
+      // Let the player tap again on descent. Keep sideways escape dives available.
+      if (canQueueUnder(a)) tryEdgeDive(a);
+      else if (Math.abs(ix) > .55) beginDive(a);
+      return;
+    }
+    if (edge > 0 && !a.support && !a.playerSupport && a.y <= .1) {
+      if (!a.clutch && !a.usedDive && inReach(a, edge) && inward(a, ix, iz)) tryEdgeDive(a);
+      return;
     }
     if (a.recover > 0) {
       a.jumpBuffer = .105;
       return;
     }
-    if (a.ground || rearJump || a.coyote > 0 && !a.rearReturn) {
+    if (a.ground || a.coyote > 0 && !a.rearReturn) {
       // A deliberate second tap can chain the next jump after the short landing skid.
       if (a.tucked && a.diveStop > 0 && lowClearance(a)) {
         // Keep a queued jump until there is room to stand, without renewing it.
@@ -1306,16 +1368,11 @@
         a.jumpBuffer = .16;
         return;
       }
+      leaveBlockVelocity(a, ix, iz);
       a.jumpBuffer = a.coyote = a.groundGlide = a.diveStop = a.dive = 0;
       a.tucked = a.ground = a.usedDive = a.diveAir = false;
       a.support = a.playerSupport = null;
       a.jumpBase = a.y;
-      // Start moving away at take-off, even when the wall reset z speed.
-      if (iz > .35 && walls.some(w=>w.blocks.some(b=>!b.broken &&
-          Math.abs(a.x-b.x)<b.half+BODY_RADIUS && a.z>w.group.position.z &&
-          a.z-w.group.position.z < b.depth+BODY_RADIUS+.12 &&
-          a.y < b.h+w.group.position.y && a.y+BODY_HEIGHT>b.bottom+w.group.position.y)))
-        a.vz=Math.max(a.vz,MOVE_SPEED*iz);
       a.vy = a.ball > 0 ? 12.4 : 9.35;
       if (a === p) puff(a, 3);
       return;
@@ -1384,7 +1441,7 @@
   function knock(a, dx, dz, force, up, stun) {
     if (a.shield > 0 || a.fall) return false;
     a.attack = null;
-    a.cornerWait = 0;
+    a.edgeDive = 0;
     a.underWall = null;
     a.jumpBuffer = a.coyote = 0;
     a.vx = dx * force;
@@ -1446,12 +1503,11 @@
   }
   function performAbility(a, kind) {
     if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.impulse > .15 || a.disabled > 0 || a.cd[kind] > 0 || a.attack && !(kind === 'punch' && a.attack.kind === 'slide' && a.attack.t < .37)) return false;
-    const speed=Math.hypot(a.vx,a.vz), aim=inputDirection(a);
-    const superPunch = kind==='punch' && a.precisionDive && a.diveAir && !a.ground &&
-      Course.divePunch(DIVE_TIME-a.dive,speed,(a.vx*Math.sin(aim)+a.vz*Math.cos(aim))/(speed||1));
+    const superPunch = kind === 'punch' && !a.ground && a.diveAir && a.dive > 0 &&
+      !a.clutch && Course.superWindow(a.diveAge, Math.hypot(a.vx, a.vz));
     const highPunch = superPunch && a.y > .48;
     if (kind === 'punch' || kind === 'slap') a.dir = inputDirection(a);
-    if (a.underWall || a.ball > 0 && kind !== 'shield') return false;
+    if (a.edgeDive > 0 || a.underWall || a.ball > 0 && kind !== 'shield') return false;
     a.cd[kind] = ABILITIES[kind];
     if (['ball', 'rewind', 'boost', 'invis'].includes(kind)) {
       if (kind === 'rewind') {
@@ -1567,8 +1623,8 @@
       a.attack = makeAttack(kind);
     } else {
       a.attack = makeAttack(kind, superPunch, highPunch);
-      if (kind === "punch") {
-        if (!a.diveAir) a.vx = a.vz = 0;
+      if (kind === 'punch' && !superPunch) {
+        a.vx = a.vz = 0;
       } else if (!superPunch) {
         a.vx *= .65;
         a.vz *= .65;
@@ -1608,13 +1664,13 @@
     for (const b of candidates) {
       at.hit = true;
       if (kind === 'shutdown') b.disabled = 2.5;else {
-        const q = Course.impact(a, b, kind, superPunch && Course.preciseHit(a,b), highPunch);
+        const q = Course.impact(a, b, kind, superPunch, highPunch);
         knock(b, q.dx, q.dz, q.force, q.up, q.stun);
         puff(b, 6, .82);
       }
       if (!['spin', 'shutdown', 'shield'].includes(kind)) break;
     }
-    
+    if (at.hit && a === p && superPunch) notice(highPunch ? 'High punch!' : 'Low punch!');
   }
   function updateAbilities(a, dt) {
     for (const k of Object.keys(ABILITIES)) a.cd[k] = Math.max(0, (a.cd[k] || 0) - dt);
@@ -1622,7 +1678,8 @@
     const at = a.attack;
     if (!at) return;
     const kind = at.kind,
-      [open, close, duration] = Course.timing[kind];
+      [open, normalClose, duration] = Course.timing[kind];
+    const close = at.superPunch ? Course.superContactEnd : normalClose;
     const start = duration - at.t;
     at.t -= dt;
     if (!at.hit && duration - at.t >= open && start < close) {
@@ -1634,7 +1691,6 @@
           sock.emit('bd:ability', {
             kind,
             superPunch: at.superPunch,
-            punchAge: duration-at.t,
             highPunch: at.highPunch,
             retry
           });
@@ -1663,6 +1719,7 @@
       z: p.z,
       dir: p.dir,
       dive: p.dive > 0,
+      diveAge: p.diveAge,
       prone: p.diveAir || p.tucked,
       glide: p.groundGlide > 0,
       slide: p.slide > 0,
@@ -1671,8 +1728,15 @@
     });
   }
   const sock = typeof io === 'function' ? io() : null;
+  let partyTicket = 0, partyConnecting = false;
+  function cancelPartyJoin() {
+    partyTicket++;
+    partyConnecting = false;
+    $('party').disabled = false;
+  }
   function solo(m) {
-    if (sock) sock.emit('bd:leave');
+    cancelPartyJoin();
+    if (sock?.connected) sock.emit('bd:leave');
     party = null;
     partyHost = false;
     partyOwner = null;
@@ -1688,19 +1752,47 @@
     drill = Number($('drill').value);
     solo('practice');
   };
-  $('party').onclick = () => {
-    if (!sock?.connected) {
-      $('status').textContent = 'Server niet verbonden';
+  $('party').onclick = async () => {
+    if (partyConnecting) return;
+    if (!sock) {
+      $('status').textContent = 'Socket.IO ontbreekt. Open Blockblast op je Render-site, niet als los HTML-bestand.';
       return;
     }
-    sock.timeout(4500).emit('bd:join', $('room').value.trim().toUpperCase(),
-      {bots: normalizeCount($('botCount').value), build: CLIENT_BUILD}, (err, res) => {
+    const code = $('room').value.trim().toUpperCase().replace(/\s+/g,'');
+    if (code && !/^[A-Z0-9]{6}$/.test(code)) {
+      $('status').textContent = 'Vul de kamercode van zes tekens in, of maak een kamer met een leeg veld.';
+      return;
+    }
+    const ticket = ++partyTicket;
+    partyConnecting = true;
+    $('party').disabled = true;
+    $('status').textContent = sock.connected ? 'Party openen…' : 'Verbinding met de server maken…';
+    if (!sock.connected) {
+      const connected = await new Promise(resolve => {
+        let timer;
+        const done = yes => { clearTimeout(timer); sock.off('connect', onConnect); resolve(yes); };
+        const onConnect = () => done(true);
+        sock.once('connect', onConnect);
+        timer = setTimeout(() => done(false), 7900);
+        sock.connect();
+      });
+      if (ticket !== partyTicket) return;
+      if (!connected) {
+        cancelPartyJoin();
+        $('status').textContent = 'Geen verbinding met de Render-server. Laad de site opnieuw en probeer dan nog eens.';
+        return;
+      }
+    }
+    sock.timeout(6500).emit('bd:join',
+      {code,bots:normalizeCount($('botCount').value),build:CLIENT_BUILD}, (err,res) => {
+      if (ticket !== partyTicket) return;
+      cancelPartyJoin();
       if (err || !res) {
-        $('status').textContent = 'Geen antwoord van de Party-server. Probeer opnieuw.';
+        $('status').textContent = 'De server is bereikbaar, maar Party antwoordt niet. Controleer de Blockblast-regel in server.js en deploy opnieuw.';
         return;
       }
       if (!res.ok) {
-        $('status').textContent = res.error;
+        $('status').textContent = res.error || 'De server heeft het Party-bericht niet geaccepteerd.';
         return;
       }
       if (res.build !== CLIENT_BUILD) {
@@ -1824,6 +1916,7 @@
       }
     });
     sock.on('disconnect', () => {
+      const wasParty = party;
       party = null;
       partyHost = false;
       partyOwner = null;
@@ -1832,6 +1925,11 @@
       peers.clear();
       applyBotCount(botCount, true);
       $('msg').textContent = 'Verbinding verbroken';
+      if (wasParty) {
+        $('leaveRound').click();
+        $('room').value = wasParty;
+        $('status').textContent = 'Verbinding verbroken. Kies Multiplayer om opnieuw bij je party te komen.';
+      }
     });
   }
   let sent = 0;
@@ -1929,7 +2027,7 @@
     }
   }
   const abilityHint = {
-    punch: 'Duik en tik kort daarna recht op je doel',
+    punch: 'Tijdens je duik of sprong extra krachtig',
     slide: 'Glijd laag en laat je tegenstander struikelen',
     shield: 'Duw spelers weg en bescherm jezelf',
     power: 'Spring hoog en laad bij de landing je andere emotes op',
@@ -2439,20 +2537,23 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'underLock','cornerWait', 'facePush', 'edgePush', 'hopContact', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
-    if (a.cornerWait > 0) {
-      if (a.usedDive || a.fall || grounded || a.y <= .1 || iz > -.3 || ix*a.cornerSign < -.1)
-        a.cornerWait = 0;
-      else if (!faceAtLip(a)) {
-        a.cornerWait = 0;
-        a.inputX = .20*a.cornerSign;
-        a.inputZ = -1;
-        beginDive(a);
-        a.inputX = ix;
-        a.inputZ = iz;
+    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    if (a.pendingRelease > 0) {
+      if (iz > -.80 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
+      else if (releasedAtRear(a, outside(a))) {
+        a.pendingRelease = 0;
+        tryEdgeDive(a);
+      }
+    }
+    if (a.edgeDive > 0 && a.y <= -.73) {
+      if (iz <= -.86 && inReach(a, outside(a)) && canQueueUnder(a)) tryEdgeDive(a);
+      else {
+        a.edgeDive = 0;
+        if (a === p && coach.active) coach.tap = null;
       }
     }
     let diving = a.dive > 0 || a.diveAir && !grounded || a.slide > 0 || a.groundGlide > 0;
+    if (a.diveAir && !grounded) a.diveAge = Math.min(1, (a.diveAge || 0) + dt);
     a.dive = Math.max(0, a.dive - dt);
     if (a.fall) {
       a.vy -= GRAVITY * dt;
@@ -2501,7 +2602,7 @@
       a.vz *= drag;
     }
     if (input > .08 && a.impulse <= 0) {
-      const d = diving ? Math.atan2(a.vx, a.vz) : Math.atan2(ix, iz);
+      const d = diving && Math.hypot(a.vx, a.vz) > .05 ? Math.atan2(a.vx, a.vz) : Math.atan2(ix, iz);
       a.dir += Math.atan2(Math.sin(d - a.dir), Math.cos(d - a.dir)) * (1 - Math.exp(-dt * 22));
       a.dir = Math.atan2(Math.sin(a.dir), Math.cos(a.dir));
     }
@@ -2621,8 +2722,10 @@
           a.z = wz + (oldZ >= oldWz ? 1 : -1) * (zHalf + .001);
           a.vz = 0;
           if (a.z > wz && iz < -.68 && !b.bar && !b.spike) a.hopContact = .048;
-          if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar && !b.cracked)
-            a.facePush = .32;
+          if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar && !b.cracked) {
+            a.facePush = .064;
+            a.wallRelease = .148;
+          }
         } else {
           a.x = b.x + (oldX >= b.x ? 1 : -1) * (xHalf + .001);
           a.vx = 0;
@@ -2630,7 +2733,7 @@
         const sinkingLip = a.z > 12.25 && wz + b.depth > 12.375 && shiftY < 0 && a.z >= wz;
         if (sinkingLip) a.edgePush = .18;
         // At the sinking lip, keep the vertical jump while the face still pushes horizontally.
-        if (a.vy > 0 && !sinkingLip && a.z <= Course.rear && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
+        if (a.vy > 0 && !sinkingLip && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
         if (diving || a.diveAir) {
           if (a.attack?.kind === "slide") a.attack = null;
           a.dive = 0;
@@ -2735,7 +2838,7 @@
           }
           puff(a, 7);
         }
-        a.cornerWait = 0;
+        a.edgeDive = a.wallRelease = a.pendingRelease = 0;
         a.underWall = null;
         a.clutch = 0;
         a.rearReturn = false;
@@ -2785,7 +2888,7 @@
         a.usedDive = false;
       }
     } else {
-      if (grounded) a.coyote = a.z > Course.rear ? .115 : .085;
+      if (grounded) a.coyote = .085;
     }
     // Allow steering and diving while falling. Only enter irreversible fall beyond the real recovery envelope.
     if (a.y < -3.4 || edge > 4.5 && a.y < -.4) {
@@ -3027,7 +3130,7 @@
     if($('scoreLabel').textContent!==scoreMode)$('scoreLabel').textContent=scoreMode;
     $('abilityStatus').hidden = !running;
     $('msg').hidden = !running;
-    const prompt=p.ground || (p.coyote>0 && !p.usedDive && !rimRoute(p,faceAtLip(p))) ?'spring':p.usedDive?'':'duik';
+    const prompt=p.ground?'spring':p.usedDive?'':'duik';
     if($('jump').dataset.action!==prompt)$('jump').dataset.action=prompt;
     $('guide').hidden = !running || clock > 0 || time > 7 && !trainingEdge() || party !== null || mode !== 'practice' || drill < Course.standard;
     $('botSettings').style.visibility = $('guide').hidden ? 'visible' : 'hidden';
@@ -3103,7 +3206,7 @@
         if (party && now - sent > 50) {
           sent = now;
           sendPose();
-          if (partyHost) sock.emit('bd:botPoses', bots.map(b => ({
+          if (partyHost) sock.emit('bd:botPoses', {rows:bots.map(b => ({
             x: b.x,
             y: b.y,
             z: b.z,
@@ -3116,7 +3219,7 @@
             slide: b.slide > 0,
             ball: b.ball > 0,
             attack: b.attack?.kind || null
-          })));
+          }))});
         }
         if (abilityNotice > 0) {
           abilityNotice -= dt;
