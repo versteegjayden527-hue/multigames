@@ -11,6 +11,7 @@ module.exports = function (io) {
   const botCount = n => Number.isFinite(n) ? Math.max(0, Math.min(24, Math.round(n))) : 12;
   const targets = r => [...r.players.values(), ...r.bots.values()];
   function impact(r, b, q) {
+    if (!b.bot) b.hitAt = Date.now();
     if (b.bot) io.to(r.host).emit('bd:botImpact', {
       ...q,
       index: b.index
@@ -35,7 +36,7 @@ module.exports = function (io) {
       ballUntil = 0,
       invisUntil = 0,
       ballHits = new Set(),
-      strike = null;
+      strike = null, pendingPunch = null;
     function leave() {
       if (!room) return;
       room.players.delete(s.id);
@@ -56,7 +57,7 @@ module.exports = function (io) {
       ballUntil = 0;
       invisUntil = 0;
       ballHits.clear();
-      strike = null;
+      strike = pendingPunch = null;
     }
     s.on('bd:leave', leave);
     s.on('disconnect', leave);
@@ -228,6 +229,7 @@ module.exports = function (io) {
         stamp: now,
         shield: shieldUntil,
         disabled: old.disabled || 0,
+        hitAt: old.hitAt || 0,
         ball: ballUntil > now,
         invis: invisUntil > now
       });
@@ -249,9 +251,42 @@ module.exports = function (io) {
         }
       }
     });
+    s.on('bd:punch', q => {
+      const now = Date.now(), r = room, a = r?.players.get(s.id);
+      if (!a || !q || !Number.isFinite(q.aim) || Math.abs(q.aim)>Math.PI+.001 ||
+          a.fall || a.y < -1.65 || now-a.stamp>350 ||
+          now<(cool.punch||0) || now<(a.disabled||0)) return;
+      cool.punch=now+cd.punch-100;
+      invisUntil=0;
+      const shot={start:now,aim:q.aim,hit:false,superPunch:q.superPunch===true &&
+        a.dive && !a.ground && a.diveAt>0 &&
+        Course.superWindow((now-a.diveAt)/1000,a.speed,.028)};
+      pendingPunch=shot;
+      const details={id:s.id,kind:'punch',superPunch:shot.superPunch};
+      io.to('bd:'+r.code).emit('bd:abilityFx',{...details,hit:false,retry:false});
+      function contact(){
+        if(room!==r||pendingPunch!==shot||shot.hit)return;
+        const t=Date.now(), me=r.players.get(s.id);
+        const [open,close]=Course.timing.punch;
+        if(!me||me.fall||me.y< -1.65||t-me.stamp>350||t<(me.disabled||0)||
+           me.hitAt>shot.start||t-shot.start>(shot.superPunch?Course.superContactEnd:close)*1000+55)return;
+        const a={...me,dir:shot.aim};
+        const b=targets(r).filter(p=>p.id!==s.id&&p.shield<=t&&t-p.stamp<=350&&
+          Course.contact(a,p,'punch',shot.superPunch)&&clear(r,a,p,t))
+          .sort((x,y)=>Math.hypot(x.x-a.x,x.z-a.z)-Math.hypot(y.x-a.x,y.z-a.z))[0];
+        if(!b)return;
+        shot.hit=true;
+        const highPunch=shot.superPunch&&a.y>.48&&!a.glide&&!a.slide;
+        impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch));
+        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,highPunch,hit:true,retry:true});
+      }
+      const [open,end]=Course.timing.punch;
+      for(let elapsed=open;elapsed<=(shot.superPunch?Course.superContactEnd:end);elapsed+=.040)
+        setTimeout(contact,Math.round(elapsed*1000)).unref();
+    });
     s.on('bd:ability', q => {
       const now = Date.now();
-      if (!room || !q || !Object.hasOwn(cd, q.kind)) return;
+      if (!room || !q || q.kind === 'punch' || !Object.hasOwn(cd, q.kind)) return;
       const a = room.players.get(s.id),
         kind = q.kind,
         repeat = q.retry === true;

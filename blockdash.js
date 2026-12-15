@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-tricks-6';
+  const CLIENT_BUILD = 'classic-punch-8';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -160,10 +160,10 @@
     depthWrite: false,
     blending: T.AdditiveBlending
   });
-  const LASER_END = 11.55;
+  const {end:LASER_END,radius:LASER_RADIUS,x:LASER_X,heights:LASER_HEIGHTS}=Course.rail;
   const railGlow = new T.CylinderGeometry(.229, .229, LASER_END*2, 12),
-    ringBand = new T.CylinderGeometry(.449, .449, .066, 24);
-  const railGeo = new T.CylinderGeometry(.13, .13, LASER_END*2, 10),
+    ringBand = new T.CylinderGeometry(.292, .292, .053, 24);
+  const railGeo = new T.CylinderGeometry(LASER_RADIUS, LASER_RADIUS, LASER_END*2, 12),
     railCore = new T.CylinderGeometry(.075, .075, LASER_END*2, 10),
     railMat = new T.MeshBasicMaterial({
       color: 0x72ff65
@@ -171,9 +171,9 @@
     railLight = new T.MeshBasicMaterial({
       color: 0xe2ffce
     }),
-    railEndGeo = new T.SphereGeometry(.43, 14, 9),
+    railEndGeo = new T.SphereGeometry(.28, 14, 9),
     railEndMat = mat(0xc855db, 0x43004c);
-  for (const x of [-9.55, 9.55]) for (const y of [.65, 1.6]) {
+  for (const x of [-LASER_X, LASER_X]) for (const y of LASER_HEIGHTS) {
     const rail = new T.Mesh(railGeo, railMat);
     rail.rotation.x = Math.PI / 2;
     rail.position.set(x, y, 0);
@@ -184,7 +184,7 @@
     s.add(halo);
     const core = new T.Mesh(railCore, railLight);
     core.rotation.x = Math.PI / 2;
-    core.position.set(x, y + .09, 0);
+    core.position.set(x, y + .035, 0);
     s.add(core);
     for (const z of [-LASER_END, LASER_END]) {
       const end = new T.Mesh(railEndGeo, railEndMat);
@@ -684,14 +684,14 @@
     });
   });
   const crackMat = mat(0x3e134e),
-    barMat = mat(0x63ff35, 0x246900),
+    barMat = mat(0xffa948, 0x8a3919),
     barGeo = new T.CylinderGeometry(.23, .23, 1, 12),
     crackGeo = new T.BoxGeometry(.068, 1, .03);
   const steelMat = mat(0x32304c),
     boltGeo = new T.SphereGeometry(.115, 10, 8),
     boltMat = mat(0xe4e9f4);
   const spikeMat = mat(0xffede0, 0x43242b),
-    spikeGeo = new T.CylinderGeometry(0, .15, .42, 5),
+    spikeGeo = new T.CylinderGeometry(0, Course.cone.radius, Course.cone.height, 12),
     wallPool = [];
   function newWall() {
     const group = new T.Group(),
@@ -713,11 +713,9 @@
       b.add(cracks);
       b.userData.cracks = cracks;
       const spikes = new T.Group();
-      for (let j = 0; j < 4; j++) {
-        const sp = new T.Mesh(spikeGeo, spikeMat);
-        sp.position.set(-.72 + j * .48, .85, 0);
-        spikes.add(sp);
-      }
+      const spike = new T.Mesh(spikeGeo, spikeMat);
+      spike.position.y = .64 + Course.cone.height*.5;
+      spikes.add(spike);
       for (const sign of [-1, 1]) {
         const bolt = new T.Mesh(boltGeo, boltMat);
         bolt.position.set(0, 0, sign * .535);
@@ -1433,7 +1431,16 @@
           a.y - surface <= -a.vy * .10 + .5 * GRAVITY * .10 * .10) a.jumpBuffer = .11;
       return;
     }
-    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .9))) {
+    if (a.vy < 0 && walls.some(w => w.blocks.some(b => {
+      if (!b.spike || b.broken || a.shield || a.spikeGrace) return false;
+      const top=b.h+w.group.position.y, z=w.group.position.z;
+      const relative=a.y-(top+Course.cone.height), lead=.092;
+      if(a.y<top-.04 || relative> -a.vy*lead+.5*GRAVITY*lead*lead) return false;
+      const dz=a.z-z;
+      const projected=dz+(a.vz-Course.speed)*lead*.6;
+      return Math.abs(a.x-b.x)<=BODY_RADIUS+Course.cone.radius*.6 &&
+        Math.min(Math.abs(dz),Math.abs(projected))<=BODY_RADIUS+Course.cone.radius;
+    }))) {
       a.jumpBuffer = .092;
       return;
     }
@@ -1688,6 +1695,13 @@
     } else {
       a.attack = makeAttack(kind, superPunch, highPunch);
       if (kind === 'punch') {
+        a.attack.aim = a.dir;
+        if (a === p && party && sock.connected) {
+          sendPose();
+          // Send the input once. The server runs the contact window itself,
+          // including when the mobile browser renders only a few frames.
+          sock.emit('bd:punch', {aim:a.attack.aim,superPunch});
+        }
         // Even a regular Punch during a dive must keep its momentum. The
         // narrow Superpunch timing still determines the stronger knockback.
         if (!divingPunch) a.vx = a.vz = 0;
@@ -1727,11 +1741,12 @@
       superPunch,
       highPunch
     } = at;
-    const candidates = (a === p ? bots : [p]).filter(b => b.g.visible && !b.fall && b.shield <= 0 && punchInfo(a, b, kind, superPunch) && clearShot(a, b)).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
+    const aim = kind === 'punch' && Number.isFinite(at.aim) ? {x:a.x,y:a.y,z:a.z,fall:a.fall,dir:at.aim} : a;
+    const candidates = (a === p ? bots : [p]).filter(b => b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, superPunch) && clearShot(a, b)).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
     for (const b of candidates) {
       at.hit = true;
       if (kind === 'shutdown') b.disabled = 2.5;else {
-        const q = Course.impact(a, b, kind, superPunch, highPunch);
+        const q = Course.impact(aim, b, kind, superPunch, highPunch);
         knock(b, q.dx, q.dz, q.force, q.up, q.stun);
         puff(b, 6, .82);
       }
@@ -1751,7 +1766,7 @@
     at.t -= dt;
     if (!at.hit && duration - at.t >= open && start < close) {
       if (a === p && party) {
-        if (at.lastTry === undefined || at.lastTry - at.t >= .046) {
+        if (kind !== 'punch' && (at.lastTry === undefined || at.lastTry - at.t >= .046)) {
           const retry = at.lastTry !== undefined;
           at.lastTry = at.t;
           sendPose();
@@ -1977,6 +1992,7 @@
       if (q.id === sock.id) {
         if (q.hit && p.attack?.kind === q.kind) {
           p.attack.hit = true;
+          if (q.kind === 'punch') puff(p,4,.72);
           if (q.superPunch) notice(q.highPunch ? 'High punch!' : 'Low punch!');
         }
         return;
@@ -2542,29 +2558,14 @@
     return Math.abs(a.x - b.x) < b.half + BODY_RADIUS && Math.abs(a.z - wz) < b.depth + BODY_RADIUS;
   }
   function laserContact(a, oldX, oldY, oldZ, bodyH) {
-    // The rails are at x=+-9.55, y=.65 and 1.6. Use the same dimensions as the mesh.
-    if (a.fall) return false;
-    for (const x of [-9.55, 9.55]) for (const y of [.65, 1.6]) {
-      const dx = a.x - oldX,
-        u = Math.abs(dx) < 1e-8 ? 0 : Math.max(0, Math.min(1, (x - oldX) / dx));
-      for (const t of [0, u, 1]) {
-        const px = oldX + dx * t,
-          py = oldY + (a.y - oldY) * t,
-          pz = oldZ + (a.z - oldZ) * t;
-        if (Math.hypot(Math.max(0, Math.abs(pz)-LASER_END), px-x) <= BODY_RADIUS+.13 && py <= y + .13 && py + bodyH >= y - .13) return true;
-      }
-    }
-    return false;
+    return !a.fall && Course.hitsRail(a,oldX,oldY,oldZ,bodyH,BODY_RADIUS);
   }
   function spikeContact(a,b,top,oldTop,oldY,bodyH,wz) {
-    if(!b.spike || a.shield>0 || a.spikeGrace>0 || a.y+bodyH<top || a.y>top+.42)return false;
-    // The four visible cones are scaled along with the tile.
-    const radius=.15*(1-clamp((a.y-top)/.42,0,1));
-    for(let i=0;i<4;i++){
-      const dx=a.x-b.x-(-.72+i*.48)*b.half/.98;
-      if(Math.hypot(dx,a.z-wz)<=BODY_RADIUS+radius)return true;
-    }
-    return false;
+    const {height,radius}=Course.cone;
+    if(!b.spike || a.shield>0 || a.spikeGrace>0 || a.y+bodyH<top || a.y>top+height)return false;
+    const r=radius*(1-clamp((a.y-top)/height,0,1));
+    return Math.hypot((a.x-b.x)/(BODY_RADIUS+r*b.half/.98),
+      (a.z-wz)/(BODY_RADIUS+r*b.depth/.525))<=1;
   }
   function spikeBounce(a,b,top,wz) {
     const centered=Math.abs(a.x-b.x)<b.half*.60;
@@ -2790,11 +2791,12 @@
           oldBottom = b.bottom + oldWy;
         if (spikeContact(a, b, top, oldTop, oldY, bodyH, wz)) {
           spikeBounce(a, b, top, wz);
-          continue;
+          return;
         }
         const oldGap = oldY - oldTop,
           newGap = a.y - top;
-        if (oldGap >= -.002 && newGap <= .0001 && newGap <= oldGap + .0001) {
+        if (oldGap >= -.002 && newGap <= .0001 && newGap <= oldGap + .0001 &&
+            (!b.bar || Math.abs(a.z-wz)<=BODY_RADIUS+.065)) {
           if (top > land) {
             land = top;
             support = {
@@ -2806,7 +2808,9 @@
         }
         if (a.y >= top || a.y + bodyH <= bottom) continue;
         const xHalf = b.half + BODY_RADIUS,
-          zHalf = b.depth + BODY_RADIUS;
+          barHeight = b.bar ? Math.max(0,bottom+b.depth-(a.y+bodyH),a.y-(bottom+b.depth)) : 0,
+          zHalf = b.bar ? Math.sqrt(Math.max(0,b.depth*b.depth-barHeight*barHeight))+BODY_RADIUS : b.depth + BODY_RADIUS;
+        if (b.bar && Math.abs(a.z-wz)>=zHalf) continue;
         const wasInside = Math.abs(oldX - b.x) < xHalf && Math.abs(oldZ - oldWz) < zHalf;
         if (wasInside && oldY + bodyH <= oldBottom + .002 && a.y + bodyH >= bottom) {
           a.y = bottom - bodyH;

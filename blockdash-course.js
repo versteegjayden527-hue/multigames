@@ -8,7 +8,7 @@
   'use strict';
   // Classic only; layouts transcribed left-to-right from Jay's Classic recording.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-tricks-6', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-punch-8', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -22,6 +22,17 @@
     {name:'Drie opstappen en muur', line:'oo...oo...oo', color:1, follow:[
       {line:'oo...oo...oo', at:1.05/speed},
       {line:'DDDDDDDDDDDD', at:1.05/speed+.84}
+    ]},
+    // Both rows are visible at 02:20 in Zoetje357's Classic recording.
+    // 05:50 explicitly identifies the mode; 06:00 repeats the mixed-height row.
+    {name:'Dubbele lage staven', line:'oo___oo___oo', color:2},
+    {name:'Hoge en lage staaf', line:'##^^^##___##', color:2},
+    // JP is OP, two full Classic formations at 01:24 and 01:34.
+    // The positions of gaps and steel are visible; smaller surface cracks
+    // are not transcribed where the public frames do not resolve them.
+    {name:'Paarse poort links', line:'#.##########', color:3},
+    {name:'Versprongen stekelpoort', line:'..S#S..S#S..', color:2, follow:[
+      {line:'#S..S##S..S#',at:1.26}
     ]}
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
@@ -35,7 +46,7 @@
       if(ch==='^'||ch==='_'){
         let j=i;
         while(line[j+1]===ch) j++;
-        const y=ch==='_'?.63:1.55;
+        const y=ch==='_'?.70:1.72;
         list.push({x:(laneCenter(i)+laneCenter(j))/2, half:(j-i+1)*laneWidth/2+.03, bottom:y-.23,h:y+.23,depth:.23,bar:true});
         i=j;
         continue;
@@ -63,9 +74,9 @@
   const plan=(spec,duration)=>({duration,rows:spec.flatMap(([i,at])=>
     layouts[i].map(r=>({...r,at:at+r.offset}))).sort((a,b)=>a.at-b.at)});
   const opening=plan(openingSpec,17.65);
-  const mid=plan([[1,0],[5,4.2],[4,8.1]],12.35);
-  const hard=plan([[5,0],[6,4.05],[4,8.1]],12);
-  const expert=plan([[6,0],[5,3.8],[4,7.15],[5,10.38]],13.50);
+  const mid=plan([[1,0],[7,2.95],[8,4.26],[5,7.0],[4,10.7]],14.90);
+  const hard=plan([[9,0],[6,3.8],[10,7.1],[5,11.0]],14.9);
+  const expert=plan([[10,0],[6,3.6],[7,6.65],[8,7.96],[9,10.95],[5,13.8]],16.9);
   const drills=layouts.map((_,i)=>plan([[i,0]],4.6));
   function active(t,practice=-1){
     if (!Number.isFinite(t) || t<0) return [];
@@ -105,7 +116,7 @@
     if(b.fall||a.fall||b.y< -1.65||d<.001)return false;
     if(kind==='spin'||kind==='shutdown'||kind==='shield')return d<=(kind==='spin'?1.85:kind==='shield'?1.6:2.4)&&dy<1.1;
     const reach=kind==='slap'?1.65:kind==='slide'?1.6:superPunch?1.55:1.65;
-    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?20:32;
+    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?20:35;
     return d<=reach&&dy<(kind==='slide'?.65:superPunch?.76:1.05)&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
   }
   // Exact segment vs solid volume. Four sample points could miss a
@@ -125,10 +136,50 @@
       axis(a.x,b.x,q.x-q.half+e,q.x+q.half-e) &&
       axis(a.y+.7,b.y+.7,wy+q.bottom+e,wy+q.h-e);
   }
+  // One definition drives both visible side beams and contact checks.
+  const rail={x:9.55, heights:[.65,1.6], end:11.55, radius:.13};
+  const cone={height:.42, radius:.22};
+  function hitsRail(a,ox,oy,oz,height,body) {
+    // Limit time to the moving player's vertical overlap with each rail.
+    // Within that interval, find the closest point on the finite beam in
+    // horizontal space. This catches diagonal/fast traversals without a
+    // phantom beam beyond the cap. Visual glow isn't part of the hurtbox.
+    const reach=rail.radius+body;
+    if((Math.max(ox,a.x)<rail.x-reach && Math.min(ox,a.x)>-rail.x+reach) ||
+       Math.min(oz,a.z)>rail.end+reach || Math.max(oz,a.z)<-rail.end-reach) return false;
+    const dx=a.x-ox, dy=a.y-oy, dz=a.z-oz, r=reach**2;
+    for(const y of rail.heights) {
+      const bottom=y-rail.radius-height, top=y+rail.radius;
+      let lo=0, hi=1;
+      if(Math.abs(dy)<1e-8) {
+        if(oy<bottom || oy>top) continue;
+      } else {
+        const a=(bottom-oy)/dy,b=(top-oy)/dy;
+        lo=Math.max(0,Math.min(a,b)); hi=Math.min(1,Math.max(a,b));
+        if(lo>hi)continue;
+      }
+      const cuts=[lo,hi];
+      if(Math.abs(dz)>1e-8)for(const edge of [-rail.end,rail.end]) {
+        const t=(edge-oz)/dz;
+        if(t>lo && t<hi)cuts.push(t);
+      }
+      cuts.sort((a,b)=>a-b);
+      for(const x of [-rail.x,rail.x])for(let i=1;i<cuts.length;i++){
+        const min=cuts[i-1],max=cuts[i];
+        const z=oz+dz*(min+max)*.5;
+        const cross=Math.abs(z)>rail.end, end=Math.sign(z)*rail.end;
+        const ax=ox-x,az=cross?oz-end:0,vz=cross?dz:0;
+        const vv=dx*dx+vz*vz;
+        const t=vv>1e-10?Math.max(min,Math.min(max,-(ax*dx+az*vz)/vv)):min;
+        if((ax+dx*t)**2+(az+vz*t)**2<=r)return true;
+      }
+    }
+    return false;
+  }
   function impact(a,b,kind,superPunch=false,high=false) {
     const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
     const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[14.5,high?7.2:3.4,.72]:[9.5,4.7,.46];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,speed,life,rear,holdPastRear,fallTime};
+  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });
