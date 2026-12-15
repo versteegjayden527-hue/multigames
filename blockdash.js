@@ -972,10 +972,14 @@
     if (p.fall || p.y < EDGE_DEPTH) return 'Te laat';
     if (p.z > Course.rear && !p.support && !p.playerSupport) {
       if (p.usedDive) return 'Duik al gebruikt';
+      if (faceAtLip(p) && !underWindow(p)) return p.y < -1.40 ? 'Te laat' : 'Wacht tot je zakt';
       if (p.y > .1 && !canQueueUnder(p)) return 'Wacht tot je zakt';
       return 'Duik nu · ' + Math.round((coach.elapsed || 0) * 1000) + ' ms';
     }
     return 'Laat je achteruit duwen · stuur naar het veld en tik bij “Duik nu”';
+  }
+  function nearRimDrill() {
+    return trainingEdge() || (!party && mode === 'practice' && drill >= Course.standard + 4);
   }
   function trainingEdge() {
     return !party && mode === "practice" && drill === Course.standard;
@@ -1003,7 +1007,7 @@
     animateFragments(3);
     walls = [];
     coach = {};
-    resetActor(p, 0, trainingEdge() ? 11.4 : 5);
+    resetActor(p, 0, nearRimDrill() ? 11.4 : 5);
     applyBotCount(botCount, true);
     time = 0;
     deaths = 0;
@@ -1025,7 +1029,7 @@
     abilityNotice = 0;
     $('menu').hidden = true;
     $('msg').textContent = '3';
-    syncWaves(trainingEdge() ? 5.12 : 0);
+    syncWaves(nearRimDrill() ? 4.90 : 0);
   }
   const MOVE_SPEED = 5.45,
     // Timed against the side-on dive in the supplied clip (13.47 to 14.34).
@@ -1153,20 +1157,29 @@
   function pushedAtRear(a) {
     return a.facePush > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 && faceAtLip(a);
   }
+  // A short input lead, measured in seconds to full prone clearance.
+  function underWindow(a) {
+    const lead = .092;
+    return a.vy < 0 && a.y >= -1.40 && a.y + lead * a.vy - .5 * GRAVITY * lead * lead <= -.73;
+  }
   function canQueueUnder(a) {
-    return a.vy < 0 && a.y <= 1.15 && outside(a) <= 4.12 && pushedAtRear(a);
+    return underWindow(a) && outside(a) <= 4.12 && pushedAtRear(a);
   }
   function inReach(a, edge) {
     return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH || edge <= 4.12 && pushedAtRear(a));
   }
   function tryEdgeDive(a) {
     const wall = faceAtLip(a);
+    if (wall && (!underWindow(a) || a.inputZ > -.62)) {
+      if (a === p && trainingEdge()) coach.miss = a.inputZ > -.62 ? 'Richt meer naar het veld' : a.y < -1.40 ? 'Te laat' : 'Te vroeg';
+      return;
+    }
     if (a === p && trainingEdge() && coach.active && coach.tap == null)
       coach.tap = Math.round(coach.elapsed * 1000);
     // Buffer only the player's directed input. The entire prone body must pass below
     // a solid block before the return stroke starts.
     if (wall && a.y > -.73) {
-      a.edgeDive = .34;
+      a.edgeDive = .11;
       a.jumpBuffer = 0;
       return;
     }
@@ -1181,7 +1194,7 @@
     return walls.some(w => w.blocks.some(b => {
       if (b.broken || b.bar || b.spike || b.h < 2.5) return false;
       const h = b.h + w.group.position.y;
-      if (a.y < h - .8 || a.y > h + .025 || Math.abs(a.x - b.x) > b.half + .21 || Math.abs(a.z - w.group.position.z) > b.depth + BODY_RADIUS + .46) return false;
+      if (a.z < w.group.position.z || a.y < h - .79 || a.y > h + .025 || Math.abs(a.x - b.x) > b.half + .06 || Math.abs(a.z - w.group.position.z) > b.depth + BODY_RADIUS + .24) return false;
       // A solid third tier closes the ledge. Broken windows remain usable.
       return !w.blocks.some(q => !q.broken && !q.cracked && q.x === b.x && Math.abs(q.bottom - b.h) < .01);
     }));
@@ -1193,12 +1206,31 @@
         underside > a.y + .65 && underside < a.y + BODY_HEIGHT;
     }));
   }
+  // Test the prone body against every layer at the face. The actual
+  // collision solver still decides whether each brittle block breaks.
+  function rimRoute(a, wall) {
+    if (!wall || a.y < -.10) return false;
+    const floor = wall.group.position.y;
+    return wall.blocks.every(b => b.broken || b.cracked ||
+      Math.abs(a.x - b.x) >= b.half + BODY_RADIUS ||
+      a.y >= b.h + floor || a.y + .66 <= b.bottom + floor);
+  }
   function jumpActor(a) {
     if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0 || a.edgeDive > 0) return;
     const edge = outside(a),
       ix = a.inputX || 0,
       iz = a.inputZ || 0;
     if (a.z > Course.rear) a.rearReturn = true;
+    if (edge > 0 && a.z > Course.rear && !a.support && !a.playerSupport &&
+        !a.usedDive && !a.clutch && iz < -.62 && edge <= EDGE_REACH &&
+        rimRoute(a, faceAtLip(a))) {
+      // A low window needs a flat entry. A high dive keeps the jump arc.
+      if (a.y <= .1) {
+        beginDive(a, true);
+        a.vy = 1.6;
+      } else beginDive(a);
+      return;
+    }
     if (edge > 0 && !a.support && !a.playerSupport && a.y > .1 &&
         iz < -.12 && !a.usedDive && !a.clutch && pushedAtRear(a)) {
       // An early tap aimed straight at a solid face would consume the only dive.
@@ -1230,16 +1262,16 @@
       a.tucked = a.ground = a.usedDive = a.diveAir = false;
       a.support = a.playerSupport = null;
       a.jumpBase = a.y;
-      a.vy = a.ball > 0 ? 12.4 : 8.85;
+      a.vy = a.ball > 0 ? 12.4 : 9.35;
       if (a === p) puff(a, 3);
       return;
     }
     if (a.ball > 0 && a.vy < 0 && a.y >= 0 && a.y < .85) return;
-    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .68))) {
-      a.jumpBuffer = .16;
+    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .62))) {
+      a.jumpBuffer = .092;
       return;
     }
-    if (!a.usedDive && !a.wallHopped && a.vy < 2.6 && a.vy > -3 && hopSurface(a)) {
+    if (!a.usedDive && !a.wallHopped && iz < -.63 && a.vy < 1.65 && a.vy > -1.65 && hopSurface(a)) {
       a.wallHopped = true;
       a.wallRide = .3;
       a.vy = 6.9;
@@ -1746,11 +1778,11 @@
   }
   function respawn() {
     if (trainingEdge() && coach.active) {
-      reportEdge(coach.tap == null ? 'Gemist · stuur naar het veld en tik bij “Duik nu”' : 'Gemist · duik na ' + coach.tap + ' ms');
+      reportEdge(coach.tap == null ? (coach.miss || 'Gemist · stuur naar het veld en tik bij “Duik nu”') : 'Gemist · duik na ' + coach.tap + ' ms');
     }
     const cooldowns = p.cd;
     deaths++;
-    resetSafe(p, 0, trainingEdge() ? 11.4 : 5);
+    resetSafe(p, 0, nearRimDrill() ? 11.4 : 5);
     p.cd = cooldowns;
   }
   onkeydown = e => {
@@ -2273,7 +2305,7 @@
     return a.y <= top + .42 && a.y + bodyH >= top - .06 && Math.abs(a.z - wz) < b.depth + BODY_RADIUS && Math.abs(a.x - b.x) < b.half + BODY_RADIUS;
   }
   function spikeBounce(a, b, top) {
-    const timed = a.jumpBuffer > 0 && Math.abs(a.x - b.x) < .72 && a.y >= top - .52;
+    const timed = a.jumpBuffer > 0 && Math.abs(a.x - b.x) < .53 && a.y >= top - .52;
     a.spikeGrace = .55;
     a.jumpBuffer = 0;
     a.ground = false;
@@ -2335,7 +2367,7 @@
     const input = Math.hypot(ix, iz);
     for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'edgePush', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.edgeDive > 0 && a.y <= -.73) {
-      if (iz < -.12 && inReach(a, outside(a))) tryEdgeDive(a);
+      if (iz <= -.62 && inReach(a, outside(a))) tryEdgeDive(a);
       else {
         a.edgeDive = 0;
         if (a === p && coach.active) coach.tap = null;
@@ -2431,7 +2463,9 @@
     }
     // The gentler acceleration is exclusive to the active free dive.
     // Impacts, edge returns, normal jumps and long falls use ordinary gravity.
-    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : GRAVITY;
+    const normalJump = a.jumpBase != null && !a.usedDive && !a.wallHopped &&
+      !a.ball && !a.impulse && !a.powerLanding;
+    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? 23.6 : GRAVITY;
     a.vy -= gravity * dt;
     a.y += a.vy * dt;
     a.ground = false;
@@ -2536,7 +2570,12 @@
     if (a.underWall) {
       const w = a.underWall;
       const cleared = walls.includes(w) && w.blocks.every(b => b.broken || Math.abs(a.x - b.x) >= b.half + BODY_RADIUS || a.z < w.prevZ + (w.group.position.z - w.prevZ) * frac - b.depth - BODY_RADIUS);
-      if (cleared && a.underGrace > 0 && a.vz < 0 && a.y >= -2.15) {
+      // Adjoining rows in L and fork formations form one continuous ceiling.
+      // Delay the upward stroke until the last overlapping tile has passed.
+      const blocked = cleared && walls.some(row => row !== w && row.blocks.some(b =>
+        !b.broken && b.bottom === 0 && solidOverlap(a, b,
+          row.prevZ + (row.group.position.z - row.prevZ) * frac)));
+      if (cleared && !blocked && a.underGrace > 0 && a.vz < 0 && a.y >= -2.15) {
         a.vy = Math.sqrt(Math.max(0, -2 * GRAVITY * a.y)) + 1.3;
         a.underWall = null;
         a.underGrace = 0;
@@ -2664,7 +2703,7 @@
         a.usedDive = false;
       }
     } else {
-      if (grounded) a.coyote = .17;
+      if (grounded) a.coyote = .085;
     }
     // Allow steering and diving while falling. Only enter irreversible fall beyond the real recovery envelope.
     if (a.y < -3.4 || edge > 4.5 && a.y < -.4) {
@@ -2910,7 +2949,10 @@
     if($('jump').dataset.action!==prompt)$('jump').dataset.action=prompt;
     $('guide').hidden = !running || clock > 0 || time > 7 && !trainingEdge() || party !== null || mode !== 'practice' || drill < Course.standard;
     $('botSettings').style.visibility = $('guide').hidden ? 'visible' : 'hidden';
-    if (!$("guide").hidden && !trainingEdge()) $("guide").textContent = ['Houd richting veld vast en duik zodra je over de rand gaat.', 'Spring tegen de muur en tik bij de bovenrand nog eens. Duik door de barst.', 'Spring en tik direct opnieuw om laag door de barst te duiken.', 'Tik vlak voor je op een punt landt om hoger te stuiteren.'][drill - Course.standard];
+    if (!$("guide").hidden && !trainingEdge()) $("guide").textContent = ['Houd richting veld vast en duik zodra je over de rand gaat.', 'Spring tegen de muur en tik bij de bovenrand nog eens. Duik door de barst.', 'Spring en tik direct opnieuw om laag door de barst te duiken.', 'Tik vlak voor je op een punt landt om hoger te stuiteren.',
+      'Spring vlak vóór de rand. Duik op het hoogste punt door de bovenste barst.',
+      'Laat je tot de rand duwen. Duik meteen door de onderste barst richting veld.',
+      'Spring bij de rand, stuur zijwaarts langs het blok en duik terug door het gat.'][drill - Course.standard];
     $('hud').hidden = !running;
     $('botSettings').hidden = !running || clock > 0;
     for (const id of ['stick', 'jump', 'abilities', 'moreAbilities', 'cameraReset', 'liveSettings']) $(id).hidden = !running || clock > 0;
@@ -2923,7 +2965,7 @@
         }
       } else {
         time = party ? Math.max(time, (Date.now() - epoch) / 1000) : time + dt;
-        syncWaves(time + (trainingEdge() ? 5.12 : 0));
+        syncWaves(time + (nearRimDrill() ? 4.90 : 0));
         animatePeers(dt);
         if (go > 0) {
           go -= dt;
