@@ -197,7 +197,7 @@ module.exports = function (io) {
         old = room.players.get(s.id),
         x = clamp(p.x, 20),
         z = clamp(p.z, 27),
-        speed = Math.min(24, Math.hypot(x - old.x, z - old.z) / Math.max(.035, (now - old.stamp) / 1000));
+        speed = Math.min(24, Math.hypot(x - old.x, z - old.z) / Math.max(.015, (now - old.stamp) / 1000));
       if (powerAt && now - powerAt < 4500) {
         if (p.ground === false && p.y > old.y + .03) powerAir = true;
         if (powerAir && p.ground === true && now - powerAt > 300 && p.y <= old.y + .1) {
@@ -222,10 +222,8 @@ module.exports = function (io) {
         glide: p.glide === true,
         slide: p.slide === true,
         speed,
-        diveAt: p.dive === true && !p.ground
-          ? (old.dive && old.diveAt ? old.diveAt :
-            now - (Number.isFinite(p.diveAge) ? Math.min(.09,Math.max(0,p.diveAge)) * 1000 : 0))
-          : 0,
+        diveStart: p.dive ? (old.dive ? old.diveStart : now) : 0,
+        diveSpeed: p.dive ? Math.max(speed,old.dive ? old.diveSpeed||0 : 0) : 0,
         stamp: now,
         shield: shieldUntil,
         disabled: old.disabled || 0,
@@ -259,9 +257,7 @@ module.exports = function (io) {
       if (!a || a.fall || now - a.stamp > 350 || a.y < -1.65 || now < (a.disabled || 0)) return;
       if (repeat) {
         const window = Course.timing[kind];
-        if (!window || !strike || strike.kind !== kind || strike.hit ||
-            now - strike.start > ((strike.superPunch ? Course.superContactEnd : window[1]) - window[0]) * 1000 + (strike.superPunch ? 18 : 55) ||
-            now - strike.last < 30) return;
+        if (!window || !strike || strike.kind !== kind || strike.hit || now - strike.start > (window[1] - window[0]) * 1000 + 55 || now - strike.last < 30) return;
         strike.last = now;
       } else {
         if (now < (cool[kind] || 0)) return;
@@ -271,8 +267,9 @@ module.exports = function (io) {
           start: now,
           last: now,
           hit: false,
-          superPunch: kind === 'punch' && q.superPunch === true && a.dive && !a.ground &&
-            a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .038),
+          superPunch: kind==='punch' && q.superPunch===true && a.diveStart>0 &&
+            a.diveSpeed>=6 && Number.isFinite(q.punchAge) &&
+            Math.abs((now-a.diveStart)/1000-Math.max(.083,Math.min(.16,q.punchAge))-.105)<.085,
           highPunch: a.y > .48 && !a.glide && !a.slide
         };
       }
@@ -290,12 +287,13 @@ module.exports = function (io) {
         const nearby = targets(room).filter(b => b !== a && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && clear(room, a, b, now)).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
         for (const b of nearby) {
           hit = true;
+          if (superPunch) strike.superPunch = Course.preciseHit(a,b);
           if (kind === 'shutdown') {
             b.disabled = now + 2500;
             if (b.bot) io.to(room.host).emit('bd:botDisabled', {
               index: b.index
             });else io.to(b.id).emit('bd:disabled', 2500);
-          } else impact(room, b, Course.impact(a, b, kind, superPunch, strike.highPunch));
+          } else impact(room, b, Course.impact(a, b, kind, strike.superPunch, strike.highPunch));
           if (!radial) break;
         }
       }
@@ -303,7 +301,7 @@ module.exports = function (io) {
       if (!repeat || hit) io.to('bd:' + room.code).emit('bd:abilityFx', {
         id: s.id,
         kind,
-        superPunch,
+        superPunch: strike.superPunch,
         highPunch: strike.highPunch,
         hit,
         retry: repeat
