@@ -197,7 +197,14 @@ module.exports = function (io) {
         old = room.players.get(s.id),
         x = clamp(p.x, 20),
         z = clamp(p.z, 27),
-        speed = Math.min(24, Math.hypot(x - old.x, z - old.z) / Math.max(.035, (now - old.stamp) / 1000));
+        moved = Math.hypot(x-old.x,z-old.z),
+        speed = Math.min(24,moved/Math.max(.035,(now-old.stamp)/1000)),
+        diving = p.dive === true && !p.ground,
+        diveAge = diving && Number.isFinite(p.diveAge) ? Math.min(1,Math.max(0,p.diveAge)) : 0,
+        diveDelta = diveAge-(old.diveAge||0),
+        sameDive = diving && old.dive && old.diveAt && diveDelta >= -.015,
+        diveSpeed = sameDive ? (diveDelta >= .008 && diveDelta <= .24 ?
+          Math.min(14,moved/diveDelta) : diveDelta < .008 ? old.diveSpeed||0 : 0) : 0;
       if (powerAt && now - powerAt < 4500) {
         if (p.ground === false && p.y > old.y + .03) powerAir = true;
         if (powerAir && p.ground === true && now - powerAt > 300 && p.y <= old.y + .1) {
@@ -222,10 +229,9 @@ module.exports = function (io) {
         glide: p.glide === true,
         slide: p.slide === true,
         speed,
-        diveAt: p.dive === true && !p.ground
-          ? (old.dive && old.diveAt ? old.diveAt :
-            now - (Number.isFinite(p.diveAge) ? Math.min(.09,Math.max(0,p.diveAge)) * 1000 : 0))
-          : 0,
+        diveAt: diving ? (sameDive ? old.diveAt : now-Math.min(.09,diveAge)*1000) : 0,
+        diveAge,
+        diveSpeed,
         stamp: now,
         shield: shieldUntil,
         disabled: old.disabled || 0,
@@ -258,18 +264,32 @@ module.exports = function (io) {
           now<(cool.punch||0) || now<(a.disabled||0)) return;
       cool.punch=now+cd.punch-100;
       invisUntil=0;
-      const shot={start:now,aim:q.aim,hit:false,superPunch:q.superPunch===true &&
-        a.dive && !a.ground && a.diveAt>0 &&
-        Course.superWindow((now-a.diveAt)/1000,a.speed,.028)};
+      const eligible=(me,pressed)=>{
+        if(!me.dive || me.ground || !me.diveAt || me.diveAt>pressed)return false;
+        const age=(pressed-me.diveAt)/1000;
+        if(!Number.isFinite(q.diveAge))return Course.superWindow(age,me.speed,.028);
+        // Prefer the press-time game clock, corroborated by the server's
+        // latest dive age and motion. Browser frames can take much longer
+        // than a simulation step, so wall-clock speed alone loses valid hits.
+        return age<=.7 && Math.abs(me.diveAge-q.diveAge)<=.095 &&
+          Course.superWindow(q.diveAge,Math.max(me.speed,me.diveSpeed));
+      };
+      const aimedSuper=q.superPunch===true;
+      const shot={start:now,aim:q.aim,hit:false,superPunch:aimedSuper && eligible(a,now)};
       pendingPunch=shot;
-      const details={id:s.id,kind:'punch',superPunch:shot.superPunch};
-      io.to('bd:'+r.code).emit('bd:abilityFx',{...details,hit:false,retry:false});
-      function contact(){
+      const details={id:s.id,kind:'punch'};
+      io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,hit:false,retry:false});
+      function contact(planned){
         if(room!==r||pendingPunch!==shot||shot.hit)return;
         const t=Date.now(), me=r.players.get(s.id);
         const [open,close]=Course.timing.punch;
-        if(!me||me.fall||me.y< -1.65||t-me.stamp>350||t<(me.disabled||0)||
-           me.hitAt>shot.start||t-shot.start>(shot.superPunch?Course.superContactEnd:close)*1000+55)return;
+        if(!me||me.fall||me.y< -1.65||t-me.stamp>350||t<(me.disabled||0)||me.hitAt>shot.start)return;
+        // A pose just before the punch can be rate-limited. Accept a newer
+        // motion sample only if it corroborates a dive already begun at press.
+        // Neither the timing nor the angle of Superpunch is widened.
+        if(aimedSuper && eligible(me,shot.start)) shot.superPunch=true;
+        const limit=shot.superPunch?Course.superContactEnd:close;
+        if(planned>limit||t-shot.start>limit*1000+55)return;
         const a={...me,dir:shot.aim};
         const b=targets(r).filter(p=>p.id!==s.id&&p.shield<=t&&t-p.stamp<=350&&
           Course.contact(a,p,'punch',shot.superPunch)&&clear(r,a,p,t))
@@ -278,11 +298,13 @@ module.exports = function (io) {
         shot.hit=true;
         const highPunch=shot.superPunch&&a.y>.48&&!a.glide&&!a.slide;
         impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch));
-        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,highPunch,hit:true,retry:true});
+        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,highPunch,hit:true,retry:true});
       }
       const [open,end]=Course.timing.punch;
-      for(let elapsed=open;elapsed<=(shot.superPunch?Course.superContactEnd:end);elapsed+=.040)
-        setTimeout(contact,Math.round(elapsed*1000)).unref();
+      for(let elapsed=open;elapsed<=end;elapsed+=.040) {
+        const planned=elapsed;
+        setTimeout(()=>contact(planned),Math.round(planned*1000)).unref();
+      }
     });
     s.on('bd:ability', q => {
       const now = Date.now();

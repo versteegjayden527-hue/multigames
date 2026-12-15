@@ -1,5 +1,5 @@
-FRED'S MADNESS · BLOCK DASH CLASSIC · PUNCH EN MOEILIJKE PATRONEN
-Versie in Instellingen: classic-punch-8
+FRED'S MADNESS · BLOCK DASH CLASSIC · SUPERPUNCH EN MOEILIJKE PATRONEN
+Versie in Instellingen: classic-super-9
 
 Installeren op je bestaande GitHub-project (multigames):
 1. Pak de ZIP uit. Vervang samen deze vier bestanden in de hoofdmap:
@@ -25,34 +25,31 @@ Samen spelen vanuit Alle spellen → Block Dash:
 - In beide online modi ga je na een val meteen terug naar dezelfde ronde.
   De golven en timer blijven lopen. Classic zonder party blijft solo.
 
-Punch
-- Druk op F of op de Punch-knop. Als Punch niet in je vier gekozen
-  abilities zit, voeg hem toe via Emotes. Een treffer blijft afhangen
-  van afstand, richting, dekking en Shield; Punch gaat niet door muren.
-- In multiplayer controleert de server het hele raakmoment met één
-  druk op de knop. Een lage framerate of een oude draairichting in de
-  vorige netwerkupdate overslaat daardoor niet meer de hele poging.
-- Normale Punch heeft een iets ruimere richting. Superpunch blijft
-  afhankelijk van een goed getimede duik, snelheid en nauwkeurig richten.
-  Punch tijdens een duik haalt je niet stil uit die duik.
+Sterkere Superpunch
+- Spring, duik en druk vroeg in je duik op F of op de Punch-knop.
+  Je moet dichtbij zijn en recht op je tegenstander richten.
+- Als je goed raakt, is de horizontale terugslag ongeveer 52% sterker.
+  Een hoge Superpunch tilt de tegenstander ook iets hoger. De gewone
+  Punch, cooldown, spronghoogte en duikafstand blijven hetzelfde.
+- De server beoordeelt een timingtreffer. De duiktijd telt ook bij een lage framerate. Een update die net
+  te laat binnenkomt mag een al begonnen duik alsnog bevestigen.
+  Laat slaan, verkeerd richten of Punch zonder duik versterkt de slag niet.
+  Shield en muren blijven tellen. De exacte waarden zijn voor deze game
+  afgesteld, niet afkomstig uit de Stumble Guys-engine.
+- Referentie: https://www.stumbleguys.com/tip/super-punch-tips
 
-Moeilijkere Classic-parcours
-- Paarse poort links: een smalle doorgang op baan 2, geteld vanaf links.
-- Versprongen stekelpoort: de openingen van de tweede rij liggen niet
-  op dezelfde banen als die van de eerste. Wissel na de eerste rij van baan.
-- Beide zijn zichtbaar in de latere Classic-beelden van JP is OP:
-  https://youtu.be/kupTUeDd0GY?t=84 en https://youtu.be/kupTUeDd0GY?t=94.
-  De banen, gaten en stekels zijn overgenomen waar ze zichtbaar zijn.
-  Kleine barsten en precieze afstanden zijn niet allemaal meetbaar.
-- De negen bestaande routes blijven, inclusief de twee echte staafrijen
-  uit https://youtu.be/zVgEdVo6B7A?t=140. In Oefenen staan nu elf keuzes.
-  Alle elf komen ook in de eerste minuut van de normale reeks aan bod.
-  We gebruiken hardere combinaties later; de blokken blijven even snel.
-- De aangevulde, niet-geverifieerde formaties uit de aparte Classic Routes-
-  ZIP zijn niet als officiële Classic-parcours opgenomen. De volledige
-  officiële reeks is niet vastgesteld.
+Twee moeilijke Classic-patronen erbij
+- Blauwe afwisselende stekelmuur: de bruikbare barsten zitten tussen
+  de zwarte stekelkolommen en niet allemaal op dezelfde hoogte.
+  https://youtu.be/kupTUeDd0GY?t=74 en https://youtu.be/zVgEdVo6B7A?t=160
+- Paarse breekpoort: breek door de paarse blokken tussen twee stalen
+  stekelkolommen. https://youtu.be/kupTUeDd0GY?t=198
+- Kleine markeringen buiten de duidelijke breekroutes zijn niet allemaal
+  leesbaar. De blokkencombinaties zijn overgenomen waar ze zichtbaar zijn;
+  timing tussen golven is lokaal afgesteld.
+- Dertien keuzes onder Oefenen, alle dertien in de eerste minuut van de
+  normale reeks. Die twee komen pas later in het potje. Zelfde bloksnelheid;
+  geen verzonnen, Legendary- of Remastered-patronen toegevoegd.
 
 Getest tegen een lokale Socket.IO-server met Fred's netwerkcontrole,
-waaronder Punch via F en via de knop in telefoonformaat, gewone Punch
-en Superpunch, twee spelers in dezelfde ronde en de nieuwe obstakels.
-Render is niet gewijzigd.
+waaronder gewone Punch, Superpunch en Party. Render niet gewijzigd.

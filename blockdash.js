@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-punch-8';
+  const CLIENT_BUILD = 'classic-super-9';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -1700,7 +1700,7 @@
           sendPose();
           // Send the input once. The server runs the contact window itself,
           // including when the mobile browser renders only a few frames.
-          sock.emit('bd:punch', {aim:a.attack.aim,superPunch});
+          sock.emit('bd:punch', {aim:a.attack.aim,superPunch,diveAge:a.diveAge});
         }
         // Even a regular Punch during a dive must keep its momentum. The
         // narrow Superpunch timing still determines the stronger knockback.

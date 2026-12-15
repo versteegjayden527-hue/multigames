@@ -8,7 +8,7 @@
   'use strict';
   // Classic only; layouts transcribed left-to-right from Jay's Classic recording.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-punch-8', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-super-9', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -33,10 +33,14 @@
     {name:'Paarse poort links', line:'#.##########', color:3},
     {name:'Versprongen stekelpoort', line:'..S#S..S#S..', color:2, follow:[
       {line:'#S..S##S..S#',at:1.26}
-    ]}
+    ]},
+    // Full Classic rows at 01:14 and 03:18 in JP is OP's video.
+    // The broken blue openings are corroborated at 02:40 in Zoetje357's round.
+    {name:'Blauwe afwisselende stekelmuur',line:'S#SbS#tStS#S',color:0},
+    {name:'Paarse breekpoort tussen stekels',line:'#######SCCS#',color:3}
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
-    if (line.length!==lanes || !/^[.o#XDucbtTsS_^]+$/.test(line)) throw Error('Ongeldig videopatroon');
+    if (line.length!==lanes || !/^[.o#XDucbtTsSC_^]+$/.test(line)) throw Error('Ongeldig videopatroon');
   const standard=courses.length;
   function geometry(line) {
     const list=[];
@@ -55,7 +59,7 @@
       for(let j=0;j<n;j++){
         const level=j+(ch==='u'?1:0);
         list.push({x:laneCenter(i),half:laneWidth/2-.012,bottom:level*1.28,h:(level+1)*1.28,depth:ch==='D'?1.05:.525,
-          cracked:('cb'.includes(ch)&&j===0)||(ch==='t'&&j===1)||(ch==='T'&&j===2),
+          cracked:ch==='C'||('cb'.includes(ch)&&j===0)||(ch==='t'&&j===1)||(ch==='T'&&j===2),
           steel:'sS'.includes(ch),spike:'sS'.includes(ch)&&j===n-1});
       }
     }
@@ -75,8 +79,8 @@
     layouts[i].map(r=>({...r,at:at+r.offset}))).sort((a,b)=>a.at-b.at)});
   const opening=plan(openingSpec,17.65);
   const mid=plan([[1,0],[7,2.95],[8,4.26],[5,7.0],[4,10.7]],14.90);
-  const hard=plan([[9,0],[6,3.8],[10,7.1],[5,11.0]],14.9);
-  const expert=plan([[10,0],[6,3.6],[7,6.65],[8,7.96],[9,10.95],[5,13.8]],16.9);
+  const hard=plan([[9,0],[6,3.8],[10,7.1],[11,10.7],[12,14.4],[5,17.9]],21.8);
+  const expert=plan([[10,0],[11,3.65],[6,7.35],[7,10.45],[8,11.76],[12,14.55],[5,18.05],[9,20.95]],24.5);
   const drills=layouts.map((_,i)=>plan([[i,0]],4.6));
   function active(t,practice=-1){
     if (!Number.isFinite(t) || t<0) return [];
@@ -178,7 +182,7 @@
   }
   function impact(a,b,kind,superPunch=false,high=false) {
     const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
-    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[14.5,high?7.2:3.4,.72]:[9.5,4.7,.46];
+    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[22,high?8.6:4.15,.82]:[9.5,4.7,.46];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
   return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
