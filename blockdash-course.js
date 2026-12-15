@@ -8,7 +8,7 @@
   'use strict';
   // Classic only; layouts transcribed left-to-right from Jay's Classic recording.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-party-4', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-rim-4', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -50,9 +50,9 @@
     }
     return list;
   }
-  // Measured front face → visible drop on Blue A / Yellow A: about .70–.74 s.
+  // Keep the return path clear during the last part of a backward jump.
   // The face is ~.12 s ahead of the center; schedule from the center.
-  const holdPastRear=.59, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
+  const holdPastRear=.40, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
   const layouts=courses.map((row,i)=>[row,...(row.follow||[])].map((r,j)=>({
     i, color:row.color, parts:geometry(r.line), offset:j?r.at:0
   })));

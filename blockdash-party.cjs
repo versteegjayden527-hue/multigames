@@ -1,9 +1,6 @@
 'use strict';
 
 module.exports = function (io) {
-  const key = Symbol.for('fred.blockblast.party');
-  if (io[key]) return;
-  io[key] = true;
   const rooms = new Map(),
     crypto = require('crypto'),
     Course = require('./blockdash-course.js'),
@@ -67,12 +64,12 @@ module.exports = function (io) {
     }
     s.on('bd:leave', leave);
     s.on('disconnect', leave);
-    s.on('bd:join', (config, ack) => {
+    s.on('bd:join', (code, config, ack) => {
+      if (typeof config === 'function') ack = config;
       if (typeof ack !== 'function') return;
       if (!config || config.build !== Course.build) return ack({
         ok:false, error:'Andere Blockblast-versie. Vernieuw de pagina en gebruik dezelfde update.'
       });
-      let {code} = config;
       const n = config.bots;
       if (typeof code !== 'string' || !/^[A-Z0-9]{0,6}$/.test(code)) return ack({
         ok: false,
@@ -140,9 +137,9 @@ module.exports = function (io) {
         broken: [...r.broken.keys()]
       });
     });
-    s.on('bd:botCount', q => {
-      if (!room || room.host !== s.id || !Number.isInteger(q?.bots)) return;
-      room.botCount = botCount(q.bots);
+    s.on('bd:botCount', n => {
+      if (!room || room.host !== s.id) return;
+      room.botCount = botCount(n);
       for (const [id, b] of room.bots) if (b.index >= room.botCount) {
         room.bots.delete(id);
         room.botCooldown.delete(id);
@@ -152,8 +149,8 @@ module.exports = function (io) {
         botCount: room.botCount
       });
     });
-    s.on('bd:botPoses', q => {
-      const now = Date.now(), rows=q?.rows;
+    s.on('bd:botPoses', rows => {
+      const now = Date.now();
       if (!room || room.host !== s.id || !Array.isArray(rows) || rows.length !== room.botCount || now - (room.botStamp || 0) < 35) return;
       room.botStamp = now;
       for (let i = 0; i < rows.length; i++) {

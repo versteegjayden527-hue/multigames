@@ -1,36 +1,48 @@
-FRED'S MADNESS · BLOCKBLAST CLASSIC + PARTY
-Versie in Instellingen: classic-party-4
+FRED'S MADNESS · BLOCKBLAST CLASSIC
+Versie in Instellingen: classic-rim-4
 
-1. Pak de ZIP uit. Vervang op GitHub de vier bestanden in de hoofdmap:
-   blockdash.html, blockdash.js, blockdash-course.js, blockdash-party.cjs.
-   Laat index.html en alle andere spelbestanden staan.
-2. Open server.js op GitHub. Zoek op blockdash-party.cjs. Staat de Party-regel
-   er al? Laat server.js dan staan. Zo niet, zet deze ene regel net boven de
-   bestaande server.listen(...)-regel, en commit:
+Pak de ZIP uit en vervang alle vier bestanden samen in je bestaande GitHub-
+hoofdmap: blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs.
+Laat index.html en server.js staan. Deploy op Render en laad Blockblast opnieuw
+op beide apparaten.
 
-   require("./blockdash-party.cjs")(io);
+Klassieke golven
+De vijf rijen uit je opname blijven als opening. Later verschijnen de gouden
+stekelmuur en de combinatie van drie opstapjes en een volle muur uit Classic-
+gameplay. De moeilijke golven volgen elkaar korter op, maar de blokken rijden
+op dezelfde snelheid en zakken nu eerder bij de achterrand.
+De volgorde en intervallen na de opening zijn lokaal afgestemd, niet de
+volledige officiële volgorde. Er zijn geen patronen uit Remastered of Legendary.
 
-   Vervang server.js niet door een oud bestand. Gebruik je Codespaces?
-   Als de vier bestanden in de repo staan kun je blockdash-install.cjs uit
-   dezelfde ZIP daar neerzetten en uitvoeren met: node blockdash-install.cjs
-   Het script voegt alleen de ene serverregel toe als die ontbreekt, commit
-   of deployt niet. Voor alleen een controle: node blockdash-install.cjs --check.
-   Je hoeft het hulpscript en deze handleiding niet naar GitHub te uploaden.
-3. Deploy op Render. Open Blockblast op de Render-site, niet als los HTML.
-   Herlaad op allebei de apparaten en controleer classic-party-4 in
-   Instellingen. Host: laat code leeg en kies Multiplayer. Gast: vul de
-   zescijferige/zesletterige code van de host in en kies Multiplayer.
+Sprong, duik en punch
+Sta je tegen een blok: stuur van de wand weg, spring en tik in de lucht
+nogmaals om te duiken. De gewone sprong heeft dezelfde hoogte en zwaartekracht.
+De duik houdt iets meer rekening met je aanloop, heeft minder overdreven zweven
+bij een vroege/topduik en glijdt kort na de landing. Voor de terugduik spring je achteruit en stuur je terug naar het veld.
+Tik opnieuw terwijl je nog boven de vloer bent. Je blijft op de hoogte van
+de duik tot je de rand bereikt. Bij een zakkende muur kan de game je tik
+kort vasthouden. Blijf in die tijd naar het veld sturen.
 
-Waarom multiplayer stuk kon lopen
-De beveiligingscontrole uit Fred's Madness accepteert één object per
-Socket.IO-bericht, maar de oude Party stuurde losse argumenten of een array.
-Deze versie stuurt de kamergegevens en bots in het formaat dat de server
-accepteert. De veiligheidscontrole zelf is niet aangepast. De game laat nu
-ook expliciet weten als de server bereikbaar is maar Party niet is ingeladen.
+Hoeken en gevaren
+De zijlasers stoppen aan beide kanten eerder. Stuur om de uiteinden heen.
+Een raakpunt met de straal schakelt je direct uit, ook met Shield. Bij
+Oefenen en in Party kom je meteen terug. In Classic eindigt je ronde.
+Bij de gouden stekels bepalen je snelheid en waar je de punt raakt de
+terugslag. Met vaart door het midden kun je doorschieten. Tik tijdens de
+afdaling vlak voor een centrale landing om hoger terug te veren.
 
-Parcoursen
-Op de eerder gecontroleerde live build stonden vijf openingspatronen.
-Deze versie heeft zeven geverifieerde Classic-formaties: vijf uit Jays
-screenrecording en twee latere uit https://youtu.be/kupTUeDd0GY?t=58
-(ook 01:18–01:22). Dit is niet een complete officiële lijst. Als een patroon
-niet goed zichtbaar was, is het niet op basis van giswerk toegevoegd.
+Voor een Superpunch: duik, druk vroeg in de duik op Punch, en raak iemand
+dichtbij recht voor je. Bij gewone Punch stopt je beweging, bij de goed
+getimede duikpunch behoud je vaart. Een gewone sprong of slide maakt Punch
+niet automatisch sterker. De precieze hitvensters zijn afgesteld voor deze
+browsergame; Scopely publiceert hier geen exacte waarden voor.
+
+Referenties:
+- Officiële fysica: https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+- Officiële Super Punch-tip: https://www.stumbleguys.com/tip/super-punch-tips
+- Officiële punchhoek: https://www.stumbleguys.com/news/ability-balance-changes-
+- Classic-beelden: https://youtu.be/kupTUeDd0GY?t=58 (stekels); zelfde video
+  01:18–01:22 (opstapjes en volle muur). De bestaande opening komt uit je
+  eigen 26,7-secondenvideo van 10 december.
+
+Lokaal getest met gesimuleerde invoer. Geen test op de live Render-site.

@@ -8,24 +8,18 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-party-4';
-  if (!Course || Course.build !== CLIENT_BUILD) {
+  const CLIENT_BUILD = 'classic-rim-4';
+  if (!Course) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
   }
   const T = THREE,
     s = new T.Scene();
   s.background = new T.Color(0x160c33);
-  const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180);
-  let r;
-  try {
-    r = new T.WebGLRenderer({antialias:true});
-  } catch (error) {
-    $('status').textContent = 'Deze browser kon 3D niet starten (WebGL). Open de game in Safari of Chrome met 3D-ondersteuning.';
-    for (const id of ['play','practice','party']) $(id).disabled=true;
-    console.error('Blockblast 3D:', error);
-    return;
-  }
+  const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180),
+    r = new T.WebGLRenderer({
+      antialias: true
+    });
   r.outputEncoding = T.sRGBEncoding;
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   r.setSize(innerWidth, innerHeight);
@@ -160,10 +154,11 @@
     depthWrite: false,
     blending: T.AdditiveBlending
   });
-  const railGlow = new T.CylinderGeometry(.229, .229, 26.8, 12),
+  const LASER_END = 11.55;
+  const railGlow = new T.CylinderGeometry(.229, .229, LASER_END*2, 12),
     ringBand = new T.CylinderGeometry(.449, .449, .066, 24);
-  const railGeo = new T.CylinderGeometry(.13, .13, 26.7, 10),
-    railCore = new T.CylinderGeometry(.075, .075, 26.85, 10),
+  const railGeo = new T.CylinderGeometry(.13, .13, LASER_END*2, 10),
+    railCore = new T.CylinderGeometry(.075, .075, LASER_END*2, 10),
     railMat = new T.MeshBasicMaterial({
       color: 0x72ff65
     }),
@@ -185,7 +180,7 @@
     core.rotation.x = Math.PI / 2;
     core.position.set(x, y + .09, 0);
     s.add(core);
-    for (const z of [-13.48, 13.48]) {
+    for (const z of [-LASER_END, LASER_END]) {
       const end = new T.Mesh(railEndGeo, railEndMat);
       end.scale.y = .7;
       end.position.set(x, y, z);
@@ -304,38 +299,18 @@
   });
   const shadowGeo = new T.PlaneGeometry(1.25, 1.25); // A soft pulse and a handful of dust motes mark jumps, glides and contacts.
 
-  // Shared paint layers for HUD, picker and above-player badges.
-  const ink = '#211730', white = '#fff', shine = d => [white,d,0];
   const symbols = {
-    punch: [
-      ['#b41832','M7 16Q2 12 4 7Q5 1 13 2Q22 2 21 9Q21 13 17 17Z'],
-      ['#ff3538','M5 10Q3 3 12 3Q22 3 19 11L16 14H9Z',0],
-      ['#ff4540','M11 16Q9 8 4 9Q0 11 7 17Z'],
-      ['#ee2834','M7 15L18 14L19 20L8 22Z'],
-      shine('M10 17L15 16L15.5 19L10.5 20Z M7 7Q7 4 13 4Q13 5 7 7 M4 11L6 11L5 12Z')],
-    slide: [
-      ['#ffd231','M2 8H12L10 11H3L7 13H1L8 16H3L15 18Z',.9],
-      ['#18caff','M8 5L14 3L17 11Q23 11 22 17L8 21L6 16L11 12Z'],
-      [white,'M7 17L22 14L22 18L8 21Z M11 7L16 6L17 9L12 10Z',1]],
-    shield: [
-      ['#8c69fd','M2 5L12 1L22 5Q22 18 12 23Q2 18 2 5Z'],
-      ['#20cdff','M5 7L12 4L19 7Q18 16 12 20Q6 16 5 7Z',1],
-      shine('M12 5L13 10L18 11L13 12L12 18L11 12L6 11L11 10Z')],
-    power: [
-      ['#ff6732','M2 21L12 12L22 21L12 18Z'],
-      ['#ffc824','M1 15L12 2L23 15L12 10Z'],shine('M7 10L12 4L13 6Z')],
-    slap: [
-      ['#ffbf2d','M7 21L2 13Q1 9 5 11L7 13L4 6Q4 3 7 4L10 10L8 3Q9 0 11 2L13 9L13 3Q15 0 16 3L16 10L18 6Q21 5 21 8L19 17Q18 22 12 22Z'],
-      shine('M9 13Q13 10 17 13Q13 12 9 15Z')],
-    ball: [
-      [white,'M2 12A10 10 0 1 0 22 12A10 10 0 1 0 2 12Z'],
-      [ink,'M12 7L17 11L15 16H9L7 11Z M9 3H15L12 5Z M2 9L5 10L3 14Z M22 9L19 10L21 14Z M6 20L8 18L10 21Z M18 20L16 18L14 21Z',1],
-      ['none','M12 4V8M4 10L8 11M20 10L16 11M7 19L9 16M17 19L15 16',1]],
-    rewind: [['#9861ff','M12 4L1 12L12 20Z M22 4L12 12L22 20Z'],shine('M5 12L10 8V10Z M15 12L20 8V10Z')],
-    boost: [['#ffcf18','M11 2H20L14 10H21L6 23L10 14H3Z'],shine('M12 4H16L8 11Z')],
-    invis: [['#dbbcff','M3 21V10A9 9 0 0 1 21 10V21L16 18L12 22L8 18Z'],[ink,'M8 9H10V13H8Z M14 9H16V13H14Z',.8],shine('M6 8Q7 3 13 4Z')],
-    spin: [['#2aedd3','M2 5Q12 0 22 5L20 9L5 11Z M5 13L19 11L16 15L8 17Z M9 19L15 18L10 23Z'],shine('M5 6Q10 3 18 5Z')],
-    shutdown: [['#ff4886','M7 4L9 8A6 6 0 1 0 15 8L17 4A10 10 0 1 1 7 4Z M10 2H14V12H10Z'],shine('M4 11L6 9L4 15Z')]
+    punch: '<path d="M7 17v-4L4 9Q3 5 7 6l1-2q2-2 4 0 3-2 5 1 4-1 4 4l-1 5-3 3zm1 0v4h9v-4M7 12l4-1 2 2"/>',
+    slide: '<path d="M3 19h18M3 9h6M2 13h4M10 5l5 4v3l5 2v2H8l-1-2 5-5"/>',
+    shield: '<path d="M12 2l9 4-1 8-3 5-5 3-5-3-3-5-1-8zM8 12l3 3 6-7"/>',
+    power: '<path d="M3 12l9-9 9 9M6 17l6-6 6 6M8 21h8"/>',
+    slap: '<path d="M6 13V6q1-3 3 0v5-7q1-3 3 0v7-7q2-2 3 0v7-5q2-2 3 0v9q0 7-7 6l-4-1-5-8q0-2 2-1z"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M6 11q1-4 5-5m-2 14q9-2 10-13"/>',
+    rewind: '<path d="M12 5l-9 7 9 7zm9 0-9 7 9 7z"/>',
+    boost: '<path d="M14 2L4 14h7l-1 8 10-12h-7z"/>',
+    invis: '<path d="M4 20V10a8 8 0 0 1 16 0v10l-4-3-4 4-4-4zM9 10v2m6-2v2"/>',
+    spin: '<path d="M12 12a2 2 0 0 0-4 0 5 5 0 0 0 10 0 7 7 0 0 0-14 0 9 9 0 0 0 16 6M20 22v-5h-5"/>',
+    shutdown: '<path d="M12 3v9m-5-7a9 9 0 1 0 10 0"/>'
   };
   const tones = {
     punch: '#ff4e62',
@@ -351,8 +326,7 @@
     shutdown: '#ef53af'
   };
   function glyph(k) {
-    return '<svg viewBox="0 0 24 24" stroke="'+ink+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      symbols[k].map(([fill,d,width=1.65])=>'<path fill="'+fill+'" stroke-width="'+width+'" d="'+d+'"/>').join('')+'</svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + symbols[k] + '</svg>';
   }
   const badgeMaps = {};
   for (const k of Object.keys(symbols)) {
@@ -368,18 +342,14 @@
       g.fill();
       g.translate(21, 12);
       g.scale(2.93, 2.93);
-      g.strokeStyle = ink;
+      g.strokeStyle = tones[k];
+      g.lineWidth = 2.3;
       g.lineJoin = g.lineCap = 'round';
-      for (const [fill,d,width=1.65] of symbols[k]) {
-        const path = new Path2D(d);
-        if (fill !== 'none') {
-          g.fillStyle = fill;
-          g.fill(path);
-        }
-        if (width) {
-          g.lineWidth = width;
-          g.stroke(path);
-        }
+      for (const [, d] of symbols[k].matchAll(/ d="([^"]+)"/g)) g.stroke(new Path2D(d));
+      if (k === 'ball') {
+        g.beginPath();
+        g.arc(12, 12, 9, 0, Math.PI * 2);
+        g.stroke();
       }
     });
   }
@@ -909,6 +879,8 @@
       groundGlide: 0,
       edgePush: 0,
       facePush: 0,
+      waitedForWall:false,
+      levelTime: 0,
       wallRelease: 0,
       pendingRelease: 0,
       ball: 0,
@@ -993,12 +965,12 @@
     $('liveBotCount').blur();
     const n = normalizeCount($('liveBotCount').value);
     if (party) {
-      if (partyHost) sock.emit('bd:botCount', {bots:n});else $('liveBotCount').value = String(botCount);
+      if (partyHost) sock.emit('bd:botCount', n);else $('liveBotCount').value = String(botCount);
     } else applyBotCount(n);
   };
   $('botCount').onchange = () => {
     const n = normalizeCount($('botCount').value);
-    if (party && partyHost) sock.emit('bd:botCount', {bots:n});else if (!party) botCount = n;
+    if (party && partyHost) sock.emit('bd:botCount', n);else if (!party) botCount = n;
   };
   let coach = {};
   function reportEdge(text) {
@@ -1134,6 +1106,7 @@
     a.tucked = false;
     a.support = a.playerSupport = null;
     a.vy = -6;
+    a.y = -5.1; // Same-tick elimination for players and bots.
     a.impulse = 0;
     a.ground = false;
   }
@@ -1164,6 +1137,7 @@
     a.diveAge = 0;
     a.usedDive = a.tucked = true;
     a.groundGlide = a.slide = a.diveStop = a.diveVisual = 0;
+    a.levelTime = 0;
     a.diveGravity = GRAVITY;
     const specialArc = returning || a.wallHopped || a.powerLanding || a.ball > 0;
     a.dive = specialArc ? .34 : DIVE_TIME;
@@ -1312,6 +1286,30 @@
       }
     }
   }
+  function returnBlocked(a,frac=1) {
+    return walls.some(w=>{
+      const wz=w.prevZ+(w.group.position.z-w.prevZ)*frac;
+      const wy=w.prevY+(w.group.position.y-w.prevY)*frac;
+      return wz>Course.rear-1 && wz<a.z && w.blocks.some(b=>!b.broken && !b.cracked &&
+        b.h+wy>a.y-.025 && b.bottom+wy<a.y+.66 && Math.abs(a.x-b.x)<b.half+BODY_RADIUS);
+    });
+  }
+  function returnLine(a) {
+    // Limit the horizontal glide to a single inward dive from a real jump.
+    if (a.jumpBase == null || a.y <= .015 || a.z <= Course.rear ||
+        a.inputZ > -.50 || a.z-Course.rear>4.5 || a.ball || a.impulse || a.usedDive) return false;
+    const dist=a.z-Course.rear;
+    const time=(dist+.08)/(-a.inputZ*WALL_RETURN_SPEED*.89);
+    if(time>.54)return false;
+    beginDive(a,true);
+    a.vx=Math.sin(a.dir)*WALL_RETURN_SPEED;
+    a.vz=Math.cos(a.dir)*WALL_RETURN_SPEED;
+    a.vy=0;
+    a.levelTime=time;
+    a.dive=Math.max(a.dive,time+.03);
+    a.pendingRelease=a.wallRelease=0;
+    return true;
+  }
   function jumpActor(a) {
     if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0 || a.edgeDive > 0) return;
     const edge = outside(a),
@@ -1319,6 +1317,17 @@
       iz = a.inputZ || 0;
     if (a.z > Course.rear) a.rearReturn = true;
     if (edge > 0 && !a.support && !a.playerSupport && !a.usedDive && !a.clutch && a.y >= EDGE_DEPTH) {
+      if (a.jumpBase != null && a.y>.015 && a.z>Course.rear && iz<=-.5 &&
+          edge<=4.5 && Math.abs(ix)<.55) {
+        if (returnBlocked(a)) {
+          if (!a.pendingRelease && !a.waitedForWall) {
+            a.pendingRelease=.182;
+            a.waitedForWall=true;
+          }
+          return;
+        }
+        if(returnLine(a)) return;
+      }
       if (releasedAtRear(a, edge)) {
         tryEdgeDive(a);
         return;
@@ -1349,7 +1358,8 @@
       else if (Math.abs(ix) > .55) beginDive(a);
       return;
     }
-    if (edge > 0 && !a.support && !a.playerSupport && a.y <= .1) {
+    const lateTakeoff=a.coyote>0 && a.jumpBase==null && !a.usedDive && !a.clutch;
+    if (edge > 0 && !lateTakeoff && !a.support && !a.playerSupport && a.y <= .1) {
       if (!a.clutch && !a.usedDive && inReach(a, edge) && inward(a, ix, iz)) tryEdgeDive(a);
       return;
     }
@@ -1357,7 +1367,7 @@
       a.jumpBuffer = .105;
       return;
     }
-    if (a.ground || a.coyote > 0 && !a.rearReturn) {
+    if (a.ground || lateTakeoff) {
       // A deliberate second tap can chain the next jump after the short landing skid.
       if (a.tucked && a.diveStop > 0 && lowClearance(a)) {
         // Keep a queued jump until there is room to stand, without renewing it.
@@ -1372,13 +1382,14 @@
       a.jumpBuffer = a.coyote = a.groundGlide = a.diveStop = a.dive = 0;
       a.tucked = a.ground = a.usedDive = a.diveAir = false;
       a.support = a.playerSupport = null;
+      a.waitedForWall=false;
       a.jumpBase = a.y;
       a.vy = a.ball > 0 ? 12.4 : 9.35;
       if (a === p) puff(a, 3);
       return;
     }
     if (a.ball > 0 && a.vy < 0 && a.y >= 0 && a.y < .85) return;
-    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .62))) {
+    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .9))) {
       a.jumpBuffer = .092;
       return;
     }
@@ -1728,15 +1739,8 @@
     });
   }
   const sock = typeof io === 'function' ? io() : null;
-  let partyTicket = 0, partyConnecting = false;
-  function cancelPartyJoin() {
-    partyTicket++;
-    partyConnecting = false;
-    $('party').disabled = false;
-  }
   function solo(m) {
-    cancelPartyJoin();
-    if (sock?.connected) sock.emit('bd:leave');
+    if (sock) sock.emit('bd:leave');
     party = null;
     partyHost = false;
     partyOwner = null;
@@ -1752,47 +1756,19 @@
     drill = Number($('drill').value);
     solo('practice');
   };
-  $('party').onclick = async () => {
-    if (partyConnecting) return;
-    if (!sock) {
-      $('status').textContent = 'Socket.IO ontbreekt. Open Blockblast op je Render-site, niet als los HTML-bestand.';
+  $('party').onclick = () => {
+    if (!sock?.connected) {
+      $('status').textContent = 'Server niet verbonden';
       return;
     }
-    const code = $('room').value.trim().toUpperCase().replace(/\s+/g,'');
-    if (code && !/^[A-Z0-9]{6}$/.test(code)) {
-      $('status').textContent = 'Vul de kamercode van zes tekens in, of maak een kamer met een leeg veld.';
-      return;
-    }
-    const ticket = ++partyTicket;
-    partyConnecting = true;
-    $('party').disabled = true;
-    $('status').textContent = sock.connected ? 'Party openen…' : 'Verbinding met de server maken…';
-    if (!sock.connected) {
-      const connected = await new Promise(resolve => {
-        let timer;
-        const done = yes => { clearTimeout(timer); sock.off('connect', onConnect); resolve(yes); };
-        const onConnect = () => done(true);
-        sock.once('connect', onConnect);
-        timer = setTimeout(() => done(false), 7900);
-        sock.connect();
-      });
-      if (ticket !== partyTicket) return;
-      if (!connected) {
-        cancelPartyJoin();
-        $('status').textContent = 'Geen verbinding met de Render-server. Laad de site opnieuw en probeer dan nog eens.';
-        return;
-      }
-    }
-    sock.timeout(6500).emit('bd:join',
-      {code,bots:normalizeCount($('botCount').value),build:CLIENT_BUILD}, (err,res) => {
-      if (ticket !== partyTicket) return;
-      cancelPartyJoin();
+    sock.timeout(4500).emit('bd:join', $('room').value.trim().toUpperCase(),
+      {bots: normalizeCount($('botCount').value), build: CLIENT_BUILD}, (err, res) => {
       if (err || !res) {
-        $('status').textContent = 'De server is bereikbaar, maar Party antwoordt niet. Controleer de Blockblast-regel in server.js en deploy opnieuw.';
+        $('status').textContent = 'Geen antwoord van de Party-server. Probeer opnieuw.';
         return;
       }
       if (!res.ok) {
-        $('status').textContent = res.error || 'De server heeft het Party-bericht niet geaccepteerd.';
+        $('status').textContent = res.error;
         return;
       }
       if (res.build !== CLIENT_BUILD) {
@@ -1916,7 +1892,6 @@
       }
     });
     sock.on('disconnect', () => {
-      const wasParty = party;
       party = null;
       partyHost = false;
       partyOwner = null;
@@ -1925,11 +1900,6 @@
       peers.clear();
       applyBotCount(botCount, true);
       $('msg').textContent = 'Verbinding verbroken';
-      if (wasParty) {
-        $('leaveRound').click();
-        $('room').value = wasParty;
-        $('status').textContent = 'Verbinding verbroken. Kies Multiplayer om opnieuw bij je party te komen.';
-      }
     });
   }
   let sent = 0;
@@ -2458,7 +2428,7 @@
   }
   function laserContact(a, oldX, oldY, oldZ, bodyH) {
     // The rails are at x=+-9.55, y=.65 and 1.6. Use the same dimensions as the mesh.
-    if (a.fall || a.shield > 0) return false;
+    if (a.fall) return false;
     for (const x of [-9.55, 9.55]) for (const y of [.65, 1.6]) {
       const dx = a.x - oldX,
         u = Math.abs(dx) < 1e-8 ? 0 : Math.max(0, Math.min(1, (x - oldX) / dx));
@@ -2466,39 +2436,40 @@
         const px = oldX + dx * t,
           py = oldY + (a.y - oldY) * t,
           pz = oldZ + (a.z - oldZ) * t;
-        if (Math.abs(pz) <= 13.48 + BODY_RADIUS && Math.abs(px - x) <= BODY_RADIUS + .13 && py <= y + .13 && py + bodyH >= y - .13) return true;
+        if (Math.hypot(Math.max(0, Math.abs(pz)-LASER_END), px-x) <= BODY_RADIUS+.13 && py <= y + .13 && py + bodyH >= y - .13) return true;
       }
     }
     return false;
   }
-  function spikeContact(a, b, top, oldTop, oldY, bodyH, wz) {
-    if (!b.spike || a.shield > 0 || a.spikeGrace > 0) return false;
-    // Spike cones extend .42 above the cube, including a descending or side contact.
-    return a.y <= top + .42 && a.y + bodyH >= top - .06 && Math.abs(a.z - wz) < b.depth + BODY_RADIUS && Math.abs(a.x - b.x) < b.half + BODY_RADIUS;
-  }
-  function spikeBounce(a, b, top) {
-    const timed = a.jumpBuffer > 0 && Math.abs(a.x - b.x) < .53 && a.y >= top - .52;
-    a.spikeGrace = .55;
-    a.jumpBuffer = 0;
-    a.ground = false;
-    a.support = null;
-    a.playerSupport = null;
-    if (a.y >= top - .52) a.y = Math.max(a.y, top + .035);
-    if (timed && a === p) notice('Spike-sprong!');
-    a.vy = timed ? 11.2 : 5.8;
-    a.usedDive = false;
-    a.dive = 0;
-    a.diveAir = false;
-    a.tucked = false;
-    a.slide = 0;
-    a.groundGlide = 0;
-    a.recover = 0;
-    a.stumble = timed ? 0 : .36;
-    a.impulse = timed ? 0 : .26;
-    if (!timed) {
-      a.vz += 3.4;
+  function spikeContact(a,b,top,oldTop,oldY,bodyH,wz) {
+    if(!b.spike || a.shield>0 || a.spikeGrace>0 || a.y+bodyH<top || a.y>top+.42)return false;
+    // The four visible cones are scaled along with the tile.
+    const radius=.15*(1-clamp((a.y-top)/.42,0,1));
+    for(let i=0;i<4;i++){
+      const dx=a.x-b.x-(-.72+i*.48)*b.half/.98;
+      if(Math.hypot(dx,a.z-wz)<=BODY_RADIUS+radius)return true;
     }
-    return timed;
+    return false;
+  }
+  function spikeBounce(a,b,top,wz) {
+    const centered=Math.abs(a.x-b.x)<b.half*.60;
+    const timed=centered && a.jumpBuffer>0 && a.vy<=0 && a.y>=top-.04;
+    const side=Math.sign(a.z-wz)||1;
+    const carry=centered && a.y>=top-.16 && a.vz*side < -4;
+    a.spikeGrace=.24;
+    a.jumpBuffer=a.coyote=a.dive=a.levelTime=a.slide=a.groundGlide=0;
+    a.ground=a.diveAir=a.tucked=false;
+    a.support=a.playerSupport=null;
+    if(a.y>=top-.04) a.y=Math.max(a.y,top+.015);
+    a.vy=timed?10.4:carry?6.6:5.25;
+    a.usedDive=!timed;
+    a.recover=0;
+    a.stumble=timed?0:.32;
+    a.impulse=timed?0:.23;
+    if(!timed && !carry){
+      a.vz=side*4.2;
+      a.vx=clamp((a.x-b.x)*5,-3,3);
+    }
   }
   function stepActor(a, ix, iz, dt, frac, frameDt) {
     // A final gate is deliberately separate from the contact solver: a block,
@@ -2539,7 +2510,10 @@
     const input = Math.hypot(ix, iz);
     for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
-      if (iz > -.80 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
+      if (iz > -.50 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
+      else if (a.jumpBase!=null && a.y>.015) {
+        if (!returnBlocked(a,frac)) returnLine(a);
+      }
       else if (releasedAtRear(a, outside(a))) {
         a.pendingRelease = 0;
         tryEdgeDive(a);
@@ -2648,7 +2622,15 @@
     const normalJump = a.jumpBase != null && !a.usedDive && !a.wallHopped &&
       !a.ball && !a.impulse && !a.powerLanding;
     const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? 23.6 : GRAVITY;
-    a.vy -= gravity * dt;
+    if (a.pendingRelease>0 && a.waitedForWall && a.vy<=0 && a.y>.015 && !a.impulse) {
+      a.vy=0;
+    } else if (a.levelTime>0 && a.diveAir && a.dive>0 && !a.impulse && a.z>Course.rear) {
+      a.levelTime=Math.max(0,a.levelTime-dt);
+      a.vy=0;
+    } else {
+      a.levelTime=0;
+      a.vy -= gravity * dt;
+    }
     a.y += a.vy * dt;
     a.ground = false;
     a.support = null;
@@ -2684,7 +2666,7 @@
           oldTop = b.h + oldWy,
           oldBottom = b.bottom + oldWy;
         if (spikeContact(a, b, top, oldTop, oldY, bodyH, wz)) {
-          spikeBounce(a, b, top);
+          spikeBounce(a, b, top, wz);
           continue;
         }
         const oldGap = oldY - oldTop,
@@ -2733,7 +2715,7 @@
         const sinkingLip = a.z > 12.25 && wz + b.depth > 12.375 && shiftY < 0 && a.z >= wz;
         if (sinkingLip) a.edgePush = .18;
         // At the sinking lip, keep the vertical jump while the face still pushes horizontally.
-        if (a.vy > 0 && !sinkingLip && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
+        if (a.vy > 0 && !sinkingLip && a.z<=Course.rear && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
         if (diving || a.diveAir) {
           if (a.attack?.kind === "slide") a.attack = null;
           a.dive = 0;
@@ -2867,18 +2849,7 @@
       }
       a.diveAir = false;
       a.usedDive = false;
-      if (support?.b.spike && a.spikeGrace <= 0 && a.shield <= 0) {
-        const timed = a.jumpBuffer > 0;
-        a.spikeGrace = .55;
-        a.jumpBuffer = 0;
-        a.ground = false;
-        a.support = null;
-        a.playerSupport = null;
-        a.vy = timed ? 11.2 : 5.4;
-        a.usedDive = false;
-        a.vz += timed ? 0 : 3.4;
-        a.impulse = timed ? 0 : .25;
-      } else if (a.jumpBuffer > 0 && a.recover <= 0 && a.groundGlide <= GROUND_GLIDE_TIME - DIVE_CHAIN_TIME) {
+      if (a.jumpBuffer > 0 && a.recover <= 0 && a.groundGlide <= GROUND_GLIDE_TIME - DIVE_CHAIN_TIME) {
         jumpActor(a);
       } else if (a.ball > 0 && a.ball < 2.74) {
         a.vy = 8.1;
@@ -3206,7 +3177,7 @@
         if (party && now - sent > 50) {
           sent = now;
           sendPose();
-          if (partyHost) sock.emit('bd:botPoses', {rows:bots.map(b => ({
+          if (partyHost) sock.emit('bd:botPoses', bots.map(b => ({
             x: b.x,
             y: b.y,
             z: b.z,
@@ -3219,7 +3190,7 @@
             slide: b.slide > 0,
             ball: b.ball > 0,
             attack: b.attack?.kind || null
-          }))});
+          })));
         }
         if (abilityNotice > 0) {
           abilityNotice -= dt;
