@@ -8,7 +8,7 @@
   'use strict';
   // Classic only; layouts transcribed left-to-right from Jay's Classic recording.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-video-1', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-video-2', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -42,9 +42,9 @@
     }
     return list;
   }
-  // Release the block shortly after it passes the rear edge so a normal
-  // inward dive can use the space. The shrinking face stays synchronized.
-  const holdPastRear=.95, fallTime=.25, life=(rear-start)/speed+holdPastRear+fallTime;
+  // Measured front face → visible drop on Blue A / Yellow A: about .70–.74 s.
+  // The face is ~.12 s ahead of the center; schedule from the center.
+  const holdPastRear=.59, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
   const layouts=courses.map((row,i)=>({...row,i,parts:geometry(row.line)}));
   const duration=courses[courses.length-1].at+5.70;
   function active(t,practice=-1){
@@ -78,5 +78,5 @@
     const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[14.5,high?7.2:3.4,.72]:[9.5,4.7,.46];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,impact,speed,life,rear};
+  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,impact,speed,life,rear,holdPastRear,fallTime};
 });

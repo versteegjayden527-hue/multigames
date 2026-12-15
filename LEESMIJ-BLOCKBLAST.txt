@@ -1,38 +1,19 @@
-FRED'S MADNESS · BLOCKBLAST CLASSIC
-Versie: classic-video-1
+FRED'S MADNESS · BLOCKBLAST – KORTERE UITLOOP
+Versie in Instellingen: classic-video-2
 
-Installeren op je bestaande Fred's Madness met Blockblast
-Pak de ZIP uit. Vervang onderstaande vier bestanden samen in de hoofdmap van
-je GitHub-project (de map met server.js). Laat index.html, server.js en alle
-andere spellen staan. De bestaande Blockblast Party-koppeling moet aanwezig
-zijn. Deploy de commit op Render en laad Blockblast opnieuw. Onder Instellingen
-staat de versie, zodat jullie kunnen zien of je dezelfde build gebruikt.
+Pak de ZIP uit en vervang alle vier Blockblast-bestanden tegelijk in je
+bestaande GitHub-hoofdmap: blockdash.html, blockdash.js, blockdash-course.js
+en blockdash-party.cjs. Laat server.js en index.html staan. Deploy op Render
+en vernieuw Blockblast op beide apparaten.
 
-  blockdash.html
-  blockdash.js
-  blockdash-course.js
-  blockdash-party.cjs
+In de opgenomen Classic-wedstrijd zag ik de eerste blauwe en gele muur
+ongeveer 0,7 seconde na het passeren van de voorste muurzijde zakken.
+De timing in deze update: ongeveer 0,59 s vlak vanaf het midden van de muur
+over de rand (voorheen 0,95), dan een snelle val van 0,17 s. Dit benadert
+de opname; het is geen bevestigde officiële enginewaarde.
 
-Parcours
-Alleen vijf volledig zichtbare rijen uit de opname “Google Search - Stumble
-Guys 2026-12-10 18-57-12.mp4”, met in beeld BLOCK DASH CLASSIC. Twaalf banen.
-Eigen patronen, spiegels en losse zelfgemaakte oefenbanen zijn verwijderd.
-Solo, oefenen en Party gebruiken dezelfde vijf rijen. Ze herhalen zich zodat
-Endless door kan gaan. De verdere officiële volgorde is niet zichtbaar in
-de opname; de deels zichtbare zesde rij is daarom niet toegevoegd.
-Tijdstippen in het videobestand: 06.10, 07.20 en 11.95–12.15 voor de tweede
-blauwe rij; 13.75–14.10, 18.20 ter controle van de tweede gele rij, 19.25
-voor de volledig zichtbare roze rij. De onderlinge timing is geschat vanaf
-de zichtbare matchklok, niet overgenomen uit de officiële engine.
-
-Beweging
-De gewone sprong gebruikt dezelfde hoogte, zwaartekracht en airtime als
-Randduiken. Rennen, stoppen, draaien en de overgang naar de pas zijn vloeiender.
-Een wallhop vraagt recent contact, gericht sturen en een tik vlak bij het
-hoogste punt. Er verschijnt geen wallhopmelding. Een underblock vraagt
-expliciet gericht duiken op het smalle moment onder een echte wand; over een
-vrije rand terugduiken gebruikt die regel niet. Muren zakken eerder zodat
-de rand weer vrijkomt. De ronde hoek accepteert een diagonale terugduik.
-De poppetjes en emote-afbeeldingen blijven eigen vormgeving van Fred's Madness.
-
-Testen zijn lokaal en bedoeld voor deze build; niet je live Render-site.
+Een muur die onder je is gezakt blokkeert de normale terugduik niet meer.
+Een gerichte tik tijdens het zakken wordt alleen kort onthouden als de muur
+je echt over de rand heeft geduwd en je nog naar het veld stuurt. Geen
+automatische redding en geen wijziging aan de gewone sprong, rijpatronen
+of snelheid van muren op het veld.

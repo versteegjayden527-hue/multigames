@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-video-1';
+  const CLIENT_BUILD = 'classic-video-2';
   if (!Course) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -877,6 +877,8 @@
       groundGlide: 0,
       edgePush: 0,
       facePush: 0,
+      wallRelease: 0,
+      pendingRelease: 0,
       ball: 0,
       boost: 0,
       invis: 0,
@@ -1159,8 +1161,12 @@
   }
   function faceAtLip(a) {
     return walls.find(w => {
-      const z = w.group.position.z;
-      return z > 11.65 && z <= a.z && w.blocks.some(b => !b.broken && !b.cracked && !b.bar && b.bottom === 0 && Math.abs(a.x - b.x) < b.half + BODY_RADIUS && a.z - z <= b.depth + BODY_RADIUS + .18);
+      const {z, y} = w.group.position;
+      // Do not mistake a sinking collider that's already below the player
+      // for an overhead obstacle. Any remaining solid upper tier still counts.
+      return z > 11.65 && z <= a.z && w.blocks.some(b => !b.broken && !b.cracked && !b.bar &&
+        b.h + y > a.y + .035 && Math.abs(a.x - b.x) < b.half + BODY_RADIUS &&
+        a.z - z <= b.depth + BODY_RADIUS + .18);
     });
   }
   // Only a moving face can carry a jumper this far off the back.
@@ -1177,11 +1183,19 @@
   function canQueueUnder(a) {
     return a.inputZ <= -.86 && underWindow(a) && outside(a) <= 3.15 && pushedAtRear(a);
   }
+  function releasedAtRear(a, edge) {
+    // Restore the ordinary input window when a retreating face stopped
+    // pushing you. No auto-rescue or extra reach for walking off the edge.
+    return a.wallRelease > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 &&
+      edge <= 3.90 && a.inputZ <= -.80 && !faceAtLip(a);
+  }
   function inReach(a, edge) {
-    return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH || edge <= 3.15 && pushedAtRear(a));
+    return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH ||
+      edge <= 3.15 && pushedAtRear(a) || releasedAtRear(a, edge));
   }
   function tryEdgeDive(a) {
     const wall = faceAtLip(a);
+    const released = !wall && releasedAtRear(a, outside(a));
     if (wall && !canQueueUnder(a)) {
       if (a === p && trainingEdge()) coach.miss = a.inputZ > -.86 ? 'Richt meer naar het veld' : a.y < -1.14 ? 'Te laat' : 'Te vroeg';
       return;
@@ -1201,6 +1215,18 @@
     a.underWall = wall || null;
     a.underGrace = wall ? .46 : 0;
     a.vy = wall ? -.25 : Math.max(4.4, Math.sqrt(Math.max(0, -2 * GRAVITY * a.y)) + 1.15);
+    if (released) {
+      // The descending wall has carried the player farther than a free edge
+      // slip. Use the existing normal dive speed, with just enough lift to
+      // reach the lip from this distance. Only a timed inward input gets it.
+      const speed = DIVE_SPEED;
+      a.vx = Math.sin(a.dir) * speed;
+      a.vz = Math.cos(a.dir) * speed;
+      const travel = clamp((a.z - Course.rear + .08) / Math.max(1, -a.vz * .91), .13, .43);
+      a.dive = Math.max(a.dive, travel + .04);
+      a.vy = Math.min(7.7, Math.max(a.vy, (.14 - a.y + .5 * GRAVITY * travel * travel) / travel + .25));
+      a.wallRelease = 0;
+    }
   }
   function hopSurface(a) {
     return walls.some(w => w.blocks.some(b => {
@@ -1235,6 +1261,19 @@
       ix = a.inputX || 0,
       iz = a.inputZ || 0;
     if (a.z > Course.rear) a.rearReturn = true;
+    if (edge > 0 && !a.support && !a.playerSupport && !a.usedDive && !a.clutch && a.y >= EDGE_DEPTH) {
+      if (releasedAtRear(a, edge)) {
+        tryEdgeDive(a);
+        return;
+      }
+      const droppingWall = a.wallRelease > 0 && edge <= 3.90 && iz <= -.80 && faceAtLip(a);
+      if (droppingWall && droppingWall.group.position.y < 0) {
+        // Keep only an explicit tap made during the drop. When the solid
+        // face clears, consume it once if the player is still aiming inward.
+        a.pendingRelease = .085;
+        return;
+      }
+    }
     if (edge > 0 && a.z > Course.rear && !a.support && !a.playerSupport &&
         !a.usedDive && !a.clutch && iz < -.62 && edge <= EDGE_REACH &&
         rimRoute(a, faceAtLip(a))) {
@@ -2394,7 +2433,14 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'edgePush', 'hopContact', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    if (a.pendingRelease > 0) {
+      if (iz > -.80 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
+      else if (releasedAtRear(a, outside(a))) {
+        a.pendingRelease = 0;
+        tryEdgeDive(a);
+      }
+    }
     if (a.edgeDive > 0 && a.y <= -.73) {
       if (iz <= -.86 && inReach(a, outside(a)) && canQueueUnder(a)) tryEdgeDive(a);
       else {
@@ -2571,8 +2617,10 @@
           a.z = wz + (oldZ >= oldWz ? 1 : -1) * (zHalf + .001);
           a.vz = 0;
           if (a.z > wz && iz < -.68 && !b.bar && !b.spike) a.hopContact = .048;
-          if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar && !b.cracked)
+          if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar && !b.cracked) {
             a.facePush = .064;
+            a.wallRelease = .148;
+          }
         } else {
           a.x = b.x + (oldX >= b.x ? 1 : -1) * (xHalf + .001);
           a.vx = 0;
@@ -2685,7 +2733,7 @@
           }
           puff(a, 7);
         }
-        a.edgeDive = 0;
+        a.edgeDive = a.wallRelease = a.pendingRelease = 0;
         a.underWall = null;
         a.clutch = 0;
         a.rearReturn = false;
