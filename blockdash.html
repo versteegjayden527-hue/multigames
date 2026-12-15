@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .bot-choice{display:flex;justify-content:space-between;align-items:center;text-align:left;padding-left:9px}
 .bot-choice select{width:44%;font-size:14px;padding:6px}
 .lobby small{display:block;color:#cad8ff;font-size:11px;font-weight:500}#status{color:#ffda53;font-size:14px}
-#hud{position:absolute;inset:10px var(--edge) auto var(--pad);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#openParty{grid-column:1/-1}#copyParty{position:absolute;top:50px;left:50%;transform:translateX(-50%);font-size:12px;padding:6px 9px;white-space:nowrap;touch-action:manipulation}@media(max-width:480px){#copyParty{top:103px}}#hud{position:absolute;inset:10px var(--edge) auto var(--pad);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 #hud .panel{display:grid;justify-items:center;min-width:112px;font-weight:950}
 #hud b{font-size:clamp(10px,1.85vh,13px);padding:3px 12px;background:#ff5270;color:#370f38;transform:skew(-6deg);z-index:1;margin-bottom:-2px;border-radius:6px}
 #hud span{background:#fffaf6;color:#24172c;min-width:100%;text-align:center;padding:5px 12px;border-radius:9px;box-shadow:0 3px #190b4877;font-size:clamp(14px,2.6vh,21px);line-height:1.15}
@@ -79,6 +79,7 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 </div>
 <div id="playerName" hidden>Jij</div>
 <button id="back" onclick="location.href='./index.html'">← Spellen</button>
+<button type="button" id="copyParty" hidden>Kopieer uitnodiging</button>
 <button id="leaveRound" hidden>← Menu</button>
 <div id="guide" hidden></div>
 <button id="liveSettings" hidden type="button">⚙ Instellingen</button>
@@ -132,12 +133,13 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 <button id="play">CLASSIC</button>
 <select id="drill" aria-label="Oefenpatroon"><option value="-1">Alle patronen</option></select>
 <button id="practice">Oefenen ↻</button>
-<input aria-label="Partycode" id="room" maxlength="6" placeholder="Partycode"><button id="party">Multiplayer</button>
-<small class="partyHint">Laat de code leeg om een party te maken.</small><small id="status"></small><button onclick="location.href='./index.html'">← Alle spellen</button>
+<input aria-label="Partycode" id="room" maxlength="6" placeholder="Partycode"><button id="party" type="button">Privéparty</button>
+<button id="openParty" type="button">Open multiplayer</button>
+<small class="partyHint">Privéparty: voer je code in of laat leeg om er een te maken.</small><small id="status" role="status"></small><button onclick="location.href='./index.html'">← Alle spellen</button>
 <small><span id="controlSummary"></span></small></div>
 </div>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/vendor/three.min.js"></script>
-<script src="blockdash-course.js?v=classic-rim-4"></script>
-<script src="blockdash.js?v=classic-rim-4"></script>
+<script src="blockdash-course.js?v=classic-party-5"></script>
+<script src="blockdash.js?v=classic-party-5"></script>
 </body></html>

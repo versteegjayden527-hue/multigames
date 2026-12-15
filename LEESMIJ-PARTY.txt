@@ -1,0 +1,32 @@
+FRED'S MADNESS · BLOCK DASH MULTIPLAYER
+Versie in Instellingen: classic-party-5
+
+Installeren op je bestaande GitHub-project (multigames):
+1. Pak de ZIP uit. Vervang samen deze vier bestanden in de hoofdmap:
+   blockdash.html, blockdash.js, blockdash-course.js, blockdash-party.cjs
+   Upload niet de ZIP zelf. Laat andere spelbestanden en index.html staan.
+2. Open je bestaande server.js. Zorg dat deze regel één keer aanwezig is,
+   direct boven server.listen(...), met dezelfde io als de andere spellen:
+     require("./blockdash-party.cjs")(io);
+   Staat de regel er al? Laat server.js ongewijzigd.
+   Werk je in Codespaces? Je kunt in plaats daarvan blockdash-install.cjs
+   ook uitpakken en in de hoofdmap uitvoeren: node blockdash-install.cjs
+   Dat voegt zo nodig die ene regel toe. Het commit of deployt niets.
+3. Commit de vier bestanden samen. Deploy die commit op Render en laad Block
+   Dash opnieuw op beide apparaten. Gebruik de Render-link, niet GitHub Pages
+   of een los HTML-bestand: online spelen heeft de Node-server nodig.
+
+Samen spelen vanuit Alle spellen → Block Dash:
+- Met je vriend: laat de code leeg, klik Privéparty en houd het spel open.
+  Stuur de 6 tekens of tik tijdens het spel op Kopieer uitnodiging.
+  Je vriend vult de code in (de link vult hem al in) en klikt Privéparty.
+- Zonder code: kies allebei Open multiplayer. Dit zoekt een vrije openbare
+  kamer. Andere spelers kunnen daarin meedoen; je privéparty blijft apart.
+- In beide online modi ga je na een val meteen terug naar dezelfde ronde.
+  De golven en timer blijven lopen. Classic zonder party blijft solo.
+
+Deze versie behoudt de hoeken, zijlasers, stekels, terugduik en parcours van
+classic-rim-4 (Hoeken). Er zijn geen nieuwe of bedachte parcours toegevoegd.
+De nieuwe versie is in desktop- en telefoonformaat tegen een lokale
+Socket.IO-server met Fred's bestaande netwerkcontrole getest. De Render-site
+is niet door mij gewijzigd.

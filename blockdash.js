@@ -8,18 +8,24 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-rim-4';
-  if (!Course) {
+  const CLIENT_BUILD = 'classic-party-5';
+  if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
   }
   const T = THREE,
     s = new T.Scene();
   s.background = new T.Color(0x160c33);
-  const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180),
-    r = new T.WebGLRenderer({
-      antialias: true
-    });
+  const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180);
+  let r;
+  try {
+    r = new T.WebGLRenderer({antialias:true});
+  } catch (error) {
+    $('status').textContent = 'Deze browser kon 3D niet starten (WebGL). Open de game in Safari of Chrome met 3D-ondersteuning.';
+    for (const id of ['play','practice','party','openParty']) $(id).disabled=true;
+    console.error('Blockblast 3D:', error);
+    return;
+  }
   r.outputEncoding = T.sRGBEncoding;
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   r.setSize(innerWidth, innerHeight);
@@ -965,12 +971,12 @@
     $('liveBotCount').blur();
     const n = normalizeCount($('liveBotCount').value);
     if (party) {
-      if (partyHost) sock.emit('bd:botCount', n);else $('liveBotCount').value = String(botCount);
+      if (partyHost) sock.emit('bd:botCount', {bots:n});else $('liveBotCount').value = String(botCount);
     } else applyBotCount(n);
   };
   $('botCount').onchange = () => {
     const n = normalizeCount($('botCount').value);
-    if (party && partyHost) sock.emit('bd:botCount', n);else if (!party) botCount = n;
+    if (party && partyHost) sock.emit('bd:botCount', {bots:n});else if (!party) botCount = n;
   };
   let coach = {};
   function reportEdge(text) {
@@ -1739,8 +1745,29 @@
     });
   }
   const sock = typeof io === 'function' ? io() : null;
+  let partyTicket = 0, partyConnecting = false, publicParty = false;
+  const inviteCode = new URLSearchParams(location.search).get('party');
+  if (inviteCode && /^[A-Z0-9]{6}$/i.test(inviteCode)) $('room').value = inviteCode.toUpperCase();
+  $('copyParty').onclick = async () => {
+    if (!party || publicParty) return;
+    const url = new URL('blockdash.html', location.href);
+    url.searchParams.set('party', party);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      $('copyParty').textContent = 'Gekopieerd!';
+      setTimeout(() => { $('copyParty').textContent = 'Kopieer uitnodiging'; }, 1800);
+    } catch {
+      $('copyParty').textContent = 'Code: ' + party;
+    }
+  };
+  function cancelPartyJoin() {
+    partyTicket++;
+    partyConnecting = false;
+    $('party').disabled = $('openParty').disabled = false;
+  }
   function solo(m) {
-    if (sock) sock.emit('bd:leave');
+    cancelPartyJoin();
+    if (sock?.connected) sock.emit('bd:leave');
     party = null;
     partyHost = false;
     partyOwner = null;
@@ -1756,19 +1783,47 @@
     drill = Number($('drill').value);
     solo('practice');
   };
-  $('party').onclick = () => {
-    if (!sock?.connected) {
-      $('status').textContent = 'Server niet verbonden';
+  async function joinParty(open) {
+    if (partyConnecting) return;
+    if (!sock) {
+      $('status').textContent = 'Socket.IO ontbreekt. Open Blockblast op je Render-site, niet als los HTML-bestand.';
       return;
     }
-    sock.timeout(4500).emit('bd:join', $('room').value.trim().toUpperCase(),
-      {bots: normalizeCount($('botCount').value), build: CLIENT_BUILD}, (err, res) => {
+    const code = open ? '' : $('room').value.trim().toUpperCase().replace(/\s+/g,'');
+    if (code && !/^[A-Z0-9]{6}$/.test(code)) {
+      $('status').textContent = 'Vul de kamercode van zes tekens in, of maak een kamer met een leeg veld.';
+      return;
+    }
+    const ticket = ++partyTicket;
+    partyConnecting = true;
+    $('party').disabled = $('openParty').disabled = true;
+    $('status').textContent = sock.connected ? 'Party openen…' : 'Verbinding met de server maken…';
+    if (!sock.connected) {
+      const connected = await new Promise(resolve => {
+        let timer;
+        const done = yes => { clearTimeout(timer); sock.off('connect', onConnect); resolve(yes); };
+        const onConnect = () => done(true);
+        sock.once('connect', onConnect);
+        timer = setTimeout(() => done(false), 7900);
+        sock.connect();
+      });
+      if (ticket !== partyTicket) return;
+      if (!connected) {
+        cancelPartyJoin();
+        $('status').textContent = 'Geen verbinding met de Render-server. Laad de site opnieuw en probeer dan nog eens.';
+        return;
+      }
+    }
+    sock.timeout(6500).emit('bd:join',
+      {code,open,bots:normalizeCount($('botCount').value),build:CLIENT_BUILD}, (err,res) => {
+      if (ticket !== partyTicket) return;
+      cancelPartyJoin();
       if (err || !res) {
-        $('status').textContent = 'Geen antwoord van de Party-server. Probeer opnieuw.';
+        $('status').textContent = 'De server is bereikbaar, maar Party antwoordt niet. Controleer de Blockblast-regel in server.js en deploy opnieuw.';
         return;
       }
       if (!res.ok) {
-        $('status').textContent = res.error;
+        $('status').textContent = res.error || 'De server heeft het Party-bericht niet geaccepteerd.';
         return;
       }
       if (res.build !== CLIENT_BUILD) {
@@ -1776,6 +1831,7 @@
         $('status').textContent = 'De server gebruikt een andere Blockblast-versie. Werk alle vier bestanden samen bij.';
         return;
       }
+      publicParty = res.open === true;
       party = res.code;
       partyOwner = res.host;
       partyHost = res.host === sock.id;
@@ -1795,7 +1851,10 @@
       $('msg').textContent = 'GO!';
       go = .65;
     });
-  };
+  }
+  $('party').onclick = () => joinParty(false);
+  $('openParty').onclick = () => joinParty(true);
+  $('room').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); joinParty(false); } });
   if (sock) {
     sock.on('bd:settings', refreshPartySettings);
     sock.on('bd:botDisabled', q => {
@@ -1892,6 +1951,7 @@
       }
     });
     sock.on('disconnect', () => {
+      const wasParty = party, wasOpen = publicParty;
       party = null;
       partyHost = false;
       partyOwner = null;
@@ -1900,6 +1960,11 @@
       peers.clear();
       applyBotCount(botCount, true);
       $('msg').textContent = 'Verbinding verbroken';
+      if (wasParty) {
+        $('leaveRound').click();
+        $('room').value = wasOpen ? '' : wasParty;
+        $('status').textContent = wasOpen ? 'Verbinding verbroken. Kies Open multiplayer om opnieuw mee te doen.' : 'Verbinding verbroken. Kies Privéparty om opnieuw mee te doen.';
+      }
     });
   }
   let sent = 0;
@@ -3096,6 +3161,7 @@
   const nameProjection = new T.Vector3();
   function tick(now, dt) {
     $('leaveRound').hidden = !running;
+    $('copyParty').hidden = !running || !party || publicParty;
     $('back').hidden = running;
     const scoreMode = mode === 'practice' ? 'Respawns' : 'Uitgeschakeld';
     if($('scoreLabel').textContent!==scoreMode)$('scoreLabel').textContent=scoreMode;
@@ -3173,11 +3239,11 @@
         if (p.y < -5) {
           if (mode === 'practice') respawn();else finish(false);
         } else if (mode === 'classic' && botCount > 0 && eliminated === botCount) finish(true);
-        if (mode === 'practice') $('score').textContent = party ? party + ' · ' + botCount + ' bots · ' + deaths + '×' : deaths + '×';
+        if (mode === 'practice') $('score').textContent = party ? (publicParty ? 'Open' : party) + ' · ' + botCount + ' bots · ' + deaths + '×' : deaths + '×';
         if (party && now - sent > 50) {
           sent = now;
           sendPose();
-          if (partyHost) sock.emit('bd:botPoses', bots.map(b => ({
+          if (partyHost) sock.emit('bd:botPoses', {rows:bots.map(b => ({
             x: b.x,
             y: b.y,
             z: b.z,
@@ -3190,7 +3256,7 @@
             slide: b.slide > 0,
             ball: b.ball > 0,
             attack: b.attack?.kind || null
-          })));
+          }))});
         }
         if (abilityNotice > 0) {
           abilityNotice -= dt;
