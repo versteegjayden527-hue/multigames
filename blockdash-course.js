@@ -96,7 +96,7 @@
     }
     return list;
   }
-  const life=(rear-start)/speed+2.25;
+  const life=(rear-start)/speed+.49;
   function schedule(indices,practice=false){
     const events=[];
     let duration=0;
@@ -124,7 +124,7 @@
         if(born<=min)continue;
         const age=t-born;
         result.push({id:base+i,born,course:e.course,parts:mirror?e.reverse:e.parts,
-          z:start+speed*age,y:-10*Math.min(1,Math.max(0,(age-life+.25)/.25))});
+          z:start+speed*age,y:-10*Math.min(1,Math.max(0,(age-life+.18)/.18))**2});
       }
     };
     if(min<first.duration)add(first,0,0,false);

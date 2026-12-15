@@ -47,8 +47,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #jump[data-action="duik"]{border-color:#67fff4;background:#13677d88}
 #jump::after{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;content:attr(data-action)}
 #abilities{position:absolute;right:calc(5% + var(--big) + 14px);bottom:6%;display:grid;grid-template-columns:repeat(2,var(--small));gap:8px;pointer-events:none}
-#abilities button{height:var(--small);padding:0;position:relative;display:grid;place-items:center;pointer-events:auto;touch-action:none;isolation:isolate;border-radius:30%;border:2px solid #fffafa99;box-shadow:0 3px #0e052655,inset 0 -4px #12053544;background:linear-gradient(150deg,#fff3,transparent 58%,#1209354d),var(--tone)}
-#abilities button::after{display:none}#abilities svg{width:62%;height:62%;filter:drop-shadow(0 2px 1px #21063855)}
+#abilities button{height:var(--small);padding:0;position:relative;display:grid;place-items:center;pointer-events:auto;touch-action:none;isolation:isolate;border-radius:50%;border:2px solid #211730;box-shadow:0 2px #0e052688,inset 0 0 0 2px #ffffffbb,inset 0 -6px #12053533;background:radial-gradient(circle at 38% 26%,#fff9,transparent 66%),var(--tone)}
+#abilities button::after{display:none}#abilities svg{width:79%;height:79%;filter:drop-shadow(0 2px 1px #21063855)}
 #abilities button span{position:absolute;bottom:-4px;right:-4px;font-size:11px;line-height:1;background:#1b1641;padding:3px 5px;border-radius:6px}
 #abilities button:disabled span{inset:0;display:grid;place-items:center;font-size:18px;background:transparent;text-shadow:1px 1px 3px #000;z-index:2}
 #abilities button:disabled i{position:absolute;inset:0;border-radius:inherit;background:conic-gradient(#101036ef var(--remain),#1214378c 0)}
@@ -137,6 +137,6 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 </div>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/vendor/three.min.js"></script>
-<script src="blockdash-course.js?v=tricks17"></script>
-<script src="blockdash.js?v=tricks17"></script>
+<script src="blockdash-course.js?v=edge18"></script>
+<script src="blockdash.js?v=edge18"></script>
 </body></html>

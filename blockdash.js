@@ -297,18 +297,38 @@
   });
   const shadowGeo = new T.PlaneGeometry(1.25, 1.25); // A soft pulse and a handful of dust motes mark jumps, glides and contacts.
 
+  // Shared paint layers for HUD, picker and above-player badges.
+  const ink = '#211730', white = '#fff', shine = d => [white,d,0];
   const symbols = {
-    punch: '<path d="M7 17v-4L4 9Q3 5 7 6l1-2q2-2 4 0 3-2 5 1 4-1 4 4l-1 5-3 3zm1 0v4h9v-4M7 12l4-1 2 2"/>',
-    slide: '<path d="M3 19h18M3 9h6M2 13h4M10 5l5 4v3l5 2v2H8l-1-2 5-5"/>',
-    shield: '<path d="M12 2l9 4-1 8-3 5-5 3-5-3-3-5-1-8zM8 12l3 3 6-7"/>',
-    power: '<path d="M3 12l9-9 9 9M6 17l6-6 6 6M8 21h8"/>',
-    slap: '<path d="M6 13V6q1-3 3 0v5-7q1-3 3 0v7-7q2-2 3 0v7-5q2-2 3 0v9q0 7-7 6l-4-1-5-8q0-2 2-1z"/>',
-    ball: '<circle cx="12" cy="12" r="9"/><path d="M6 11q1-4 5-5m-2 14q9-2 10-13"/>',
-    rewind: '<path d="M12 5l-9 7 9 7zm9 0-9 7 9 7z"/>',
-    boost: '<path d="M14 2L4 14h7l-1 8 10-12h-7z"/>',
-    invis: '<path d="M4 20V10a8 8 0 0 1 16 0v10l-4-3-4 4-4-4zM9 10v2m6-2v2"/>',
-    spin: '<path d="M12 12a2 2 0 0 0-4 0 5 5 0 0 0 10 0 7 7 0 0 0-14 0 9 9 0 0 0 16 6M20 22v-5h-5"/>',
-    shutdown: '<path d="M12 3v9m-5-7a9 9 0 1 0 10 0"/>'
+    punch: [
+      ['#b41832','M7 16Q2 12 4 7Q5 1 13 2Q22 2 21 9Q21 13 17 17Z'],
+      ['#ff3538','M5 10Q3 3 12 3Q22 3 19 11L16 14H9Z',0],
+      ['#ff4540','M11 16Q9 8 4 9Q0 11 7 17Z'],
+      ['#ee2834','M7 15L18 14L19 20L8 22Z'],
+      shine('M10 17L15 16L15.5 19L10.5 20Z M7 7Q7 4 13 4Q13 5 7 7 M4 11L6 11L5 12Z')],
+    slide: [
+      ['#ffd231','M2 8H12L10 11H3L7 13H1L8 16H3L15 18Z',.9],
+      ['#18caff','M8 5L14 3L17 11Q23 11 22 17L8 21L6 16L11 12Z'],
+      [white,'M7 17L22 14L22 18L8 21Z M11 7L16 6L17 9L12 10Z',1]],
+    shield: [
+      ['#8c69fd','M2 5L12 1L22 5Q22 18 12 23Q2 18 2 5Z'],
+      ['#20cdff','M5 7L12 4L19 7Q18 16 12 20Q6 16 5 7Z',1],
+      shine('M12 5L13 10L18 11L13 12L12 18L11 12L6 11L11 10Z')],
+    power: [
+      ['#ff6732','M2 21L12 12L22 21L12 18Z'],
+      ['#ffc824','M1 15L12 2L23 15L12 10Z'],shine('M7 10L12 4L13 6Z')],
+    slap: [
+      ['#ffbf2d','M7 21L2 13Q1 9 5 11L7 13L4 6Q4 3 7 4L10 10L8 3Q9 0 11 2L13 9L13 3Q15 0 16 3L16 10L18 6Q21 5 21 8L19 17Q18 22 12 22Z'],
+      shine('M9 13Q13 10 17 13Q13 12 9 15Z')],
+    ball: [
+      [white,'M2 12A10 10 0 1 0 22 12A10 10 0 1 0 2 12Z'],
+      [ink,'M12 7L17 11L15 16H9L7 11Z M9 3H15L12 5Z M2 9L5 10L3 14Z M22 9L19 10L21 14Z M6 20L8 18L10 21Z M18 20L16 18L14 21Z',1],
+      ['none','M12 4V8M4 10L8 11M20 10L16 11M7 19L9 16M17 19L15 16',1]],
+    rewind: [['#9861ff','M12 4L1 12L12 20Z M22 4L12 12L22 20Z'],shine('M5 12L10 8V10Z M15 12L20 8V10Z')],
+    boost: [['#ffcf18','M11 2H20L14 10H21L6 23L10 14H3Z'],shine('M12 4H16L8 11Z')],
+    invis: [['#dbbcff','M3 21V10A9 9 0 0 1 21 10V21L16 18L12 22L8 18Z'],[ink,'M8 9H10V13H8Z M14 9H16V13H14Z',.8],shine('M6 8Q7 3 13 4Z')],
+    spin: [['#2aedd3','M2 5Q12 0 22 5L20 9L5 11Z M5 13L19 11L16 15L8 17Z M9 19L15 18L10 23Z'],shine('M5 6Q10 3 18 5Z')],
+    shutdown: [['#ff4886','M7 4L9 8A6 6 0 1 0 15 8L17 4A10 10 0 1 1 7 4Z M10 2H14V12H10Z'],shine('M4 11L6 9L4 15Z')]
   };
   const tones = {
     punch: '#ff4e62',
@@ -324,7 +344,8 @@
     shutdown: '#ef53af'
   };
   function glyph(k) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + symbols[k] + '</svg>';
+    return '<svg viewBox="0 0 24 24" stroke="'+ink+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      symbols[k].map(([fill,d,width=1.65])=>'<path fill="'+fill+'" stroke-width="'+width+'" d="'+d+'"/>').join('')+'</svg>';
   }
   const badgeMaps = {};
   for (const k of Object.keys(symbols)) {
@@ -340,14 +361,18 @@
       g.fill();
       g.translate(21, 12);
       g.scale(2.93, 2.93);
-      g.strokeStyle = tones[k];
-      g.lineWidth = 2.3;
+      g.strokeStyle = ink;
       g.lineJoin = g.lineCap = 'round';
-      for (const [, d] of symbols[k].matchAll(/ d="([^"]+)"/g)) g.stroke(new Path2D(d));
-      if (k === 'ball') {
-        g.beginPath();
-        g.arc(12, 12, 9, 0, Math.PI * 2);
-        g.stroke();
+      for (const [fill,d,width=1.65] of symbols[k]) {
+        const path = new Path2D(d);
+        if (fill !== 'none') {
+          g.fillStyle = fill;
+          g.fill(path);
+        }
+        if (width) {
+          g.lineWidth = width;
+          g.stroke(path);
+        }
       }
     });
   }
@@ -494,6 +519,8 @@
     shadow.position.y = .056;
     g.add(shadow);
     const glove = sphere(arms[1], gloveMat, .08, -.30, .025, .15, .15, .15);
+    sphere(glove, gloveMat, -.77, .12, .31, .48, .62, .5);
+    sphere(glove, gloveMat, 0, .91, 0, .84, .43, .84);
     glove.visible = false;
     const bubble = sphere(g, shieldMat, 0, .76, 0, .68, .91, .68);
     bubble.visible = false;
@@ -880,7 +907,7 @@
       underWall: null,
       ballHit: false
     });
-    a.edgeDive = a.badge = a.trail = 0;
+    a.underLock = a.cornerWait = a.badge = a.trail = 0;
     a.g.position.set(x, 0, z);
     a.g.rotation.set(0, a.dir, 0);
     a.body.rotation.set(0, 0, 0);
@@ -968,15 +995,17 @@
   function edgeGuide() {
     if (coach.until > time) return coach.result;
     if (p.underWall || p.clutch) return 'Blijf naar het veld sturen';
-    if (p.edgeDive > 0) return 'Duik klaar · houd richting vast';
+
     if (p.fall || p.y < EDGE_DEPTH) return 'Te laat';
     if (p.z > Course.rear && !p.support && !p.playerSupport) {
       if (p.usedDive) return 'Duik al gebruikt';
-      if (faceAtLip(p) && !underWindow(p)) return p.y < -1.40 ? 'Te laat' : 'Wacht tot je zakt';
-      if (p.y > .1 && !canQueueUnder(p)) return 'Wacht tot je zakt';
+      if (p.coyote > 0) return 'Spring nu of laat je vallen';
+      if (p.jumpBase != null && faceAtLip(p)) return 'Wacht tot de muur zakt';
+      if (faceAtLip(p) && !underWindow(p)) return p.y < -1.10 ? 'Te laat' : 'Wacht tot je zakt';
+
       return 'Duik nu · ' + Math.round((coach.elapsed || 0) * 1000) + ' ms';
     }
-    return 'Laat je achteruit duwen · stuur naar het veld en tik bij “Duik nu”';
+    return 'Spring bij de rand en duik terug zodra de muur zakt';
   }
   function nearRimDrill() {
     return trainingEdge() || (!party && mode === 'practice' && drill >= Course.standard + 4);
@@ -1149,7 +1178,10 @@
   function faceAtLip(a) {
     return walls.find(w => {
       const z = w.group.position.z;
-      return z > 11.65 && z <= a.z && w.blocks.some(b => !b.broken && b.bottom === 0 && Math.abs(a.x - b.x) < b.half + BODY_RADIUS && a.z - z <= b.depth + BODY_RADIUS + .31);
+      return z > 11.65 && z <= a.z && w.blocks.some(b => !b.broken &&
+        (w.group.position.y >= -.02 ? b.bottom === 0 :
+          b.h + w.group.position.y > (a.y ?? 0) && b.bottom + w.group.position.y < (a.y ?? 0) + .66) &&
+        Math.abs(a.x - b.x) < b.half + BODY_RADIUS && a.z - z <= b.depth + BODY_RADIUS + .31);
     });
   }
   // Only a moving face can carry a jumper this far off the back.
@@ -1157,34 +1189,25 @@
   function pushedAtRear(a) {
     return a.facePush > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 && faceAtLip(a);
   }
-  // A short input lead, measured in seconds to full prone clearance.
+  // Sample the clearance at the tap, never predict a future underblock.
   function underWindow(a) {
-    const lead = .092;
-    return a.vy < 0 && a.y >= -1.40 && a.y + lead * a.vy - .5 * GRAVITY * lead * lead <= -.73;
-  }
-  function canQueueUnder(a) {
-    return underWindow(a) && outside(a) <= 4.12 && pushedAtRear(a);
+    return a.jumpBase == null && a.vy < 0 && a.y >= -1.10 && a.y <= -.73 &&
+      a.facePush > 0 && !a.underLock && a.z > Course.rear;
   }
   function inReach(a, edge) {
     return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH || edge <= 4.12 && pushedAtRear(a));
   }
   function tryEdgeDive(a) {
     const wall = faceAtLip(a);
-    if (wall && (!underWindow(a) || a.inputZ > -.62)) {
-      if (a === p && trainingEdge()) coach.miss = a.inputZ > -.62 ? 'Richt meer naar het veld' : a.y < -1.40 ? 'Te laat' : 'Te vroeg';
+    if (wall && (wall.group.position.y < -.02 || !underWindow(a) || a.inputZ > -.90 || Math.abs(a.inputX) > .29)) {
+      if (a.y < -.10) a.underLock = .095;
+      if (a === p && trainingEdge()) coach.miss = a.inputZ > -.9 || Math.abs(a.inputX) > .29 ? 'Richt recht vooruit' : a.y < -1.10 ? 'Te laat' : 'Te vroeg';
       return;
     }
     if (a === p && trainingEdge() && coach.active && coach.tap == null)
       coach.tap = Math.round(coach.elapsed * 1000);
-    // Buffer only the player's directed input. The entire prone body must pass below
-    // a solid block before the return stroke starts.
-    if (wall && a.y > -.73) {
-      a.edgeDive = .11;
-      a.jumpBuffer = 0;
-      return;
-    }
     a.clutch = 1;
-    a.recover = a.stumble = a.impulse = a.edgeDive = 0;
+    a.recover = a.stumble = a.impulse = a.cornerWait = 0;
     beginDive(a, true);
     a.underWall = wall || null;
     a.underGrace = wall ? .46 : 0;
@@ -1216,7 +1239,7 @@
       a.y >= b.h + floor || a.y + .66 <= b.bottom + floor);
   }
   function jumpActor(a) {
-    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0 || a.edgeDive > 0) return;
+    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.slide > 0) return;
     const edge = outside(a),
       ix = a.inputX || 0,
       iz = a.inputZ || 0;
@@ -1231,23 +1254,35 @@
       } else beginDive(a);
       return;
     }
-    if (edge > 0 && !a.support && !a.playerSupport && a.y > .1 &&
-        iz < -.12 && !a.usedDive && !a.clutch && pushedAtRear(a)) {
-      // An early tap aimed straight at a solid face would consume the only dive.
-      // Let the player tap again on descent. Keep sideways escape dives available.
-      if (canQueueUnder(a)) tryEdgeDive(a);
-      else if (Math.abs(ix) > .55) beginDive(a);
-      return;
-    }
-    if (edge > 0 && !a.support && !a.playerSupport && a.y <= .1) {
-      if (!a.clutch && !a.usedDive && inReach(a, edge) && inward(a, ix, iz)) tryEdgeDive(a);
-      return;
+    const rearJump = a.rearReturn && a.coyote > 0 && !a.usedDive &&
+      !a.clutch && a.jumpBase == null && a.z > Course.rear;
+    if (edge > 0 && !a.support && !a.playerSupport && !rearJump && !a.ground) {
+      if (a.y <= .1) {
+        if (!a.clutch && !a.usedDive && inReach(a, edge) && inward(a, ix, iz)) tryEdgeDive(a);
+        return;
+      }
+      if (!a.usedDive && !a.clutch && iz < -.12 && pushedAtRear(a)) {
+        // Only anticipate a turn within a short strafe of a real gap.
+        if (Math.abs(ix) > .5 && a.y > .35 &&
+            !faceAtLip({x:a.x + Math.sign(ix)*.49,z:a.z,y:a.y})) {
+          a.cornerWait = .12;
+          a.cornerSign = Math.sign(ix);
+        }
+        return;
+      }
+      if (a.rearReturn && !a.usedDive && a.jumpBase != null && a.facePush > 0 &&
+          iz < -.6 && !faceAtLip(a) && edge < 3.5) {
+        beginDive(a, true);
+        a.vy = 2.48;
+        if (a === p && coach.active) coach.tap = Math.round(coach.elapsed*1000);
+        return;
+      }
     }
     if (a.recover > 0) {
       a.jumpBuffer = .105;
       return;
     }
-    if (a.ground || a.coyote > 0 && !a.rearReturn) {
+    if (a.ground || rearJump || a.coyote > 0 && !a.rearReturn) {
       // A deliberate second tap can chain the next jump after the short landing skid.
       if (a.tucked && a.diveStop > 0 && lowClearance(a)) {
         // Keep a queued jump until there is room to stand, without renewing it.
@@ -1332,7 +1367,7 @@
   function knock(a, dx, dz, force, up, stun) {
     if (a.shield > 0 || a.fall) return false;
     a.attack = null;
-    a.edgeDive = 0;
+    a.cornerWait = 0;
     a.underWall = null;
     a.jumpBuffer = a.coyote = 0;
     a.vx = dx * force;
@@ -1397,7 +1432,7 @@
     const superPunch = kind === 'punch' && ((a.diveAir || a.groundGlide > 0 || a.slide > 0) && Math.hypot(a.vx, a.vz) > 3.6 || !a.ground && Math.abs(a.vy) > 1.4 && Math.hypot(a.vx, a.vz) > 3.2);
     const highPunch = superPunch && a.y > .48;
     if (kind === 'punch' || kind === 'slap') a.dir = inputDirection(a);
-    if (a.edgeDive > 0 || a.underWall || a.ball > 0 && kind !== 'shield') return false;
+    if (a.underWall || a.ball > 0 && kind !== 'shield') return false;
     a.cd[kind] = ABILITIES[kind];
     if (['ball', 'rewind', 'boost', 'invis'].includes(kind)) {
       if (kind === 'rewind') {
@@ -2365,12 +2400,17 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'edgePush', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
-    if (a.edgeDive > 0 && a.y <= -.73) {
-      if (iz <= -.62 && inReach(a, outside(a))) tryEdgeDive(a);
-      else {
-        a.edgeDive = 0;
-        if (a === p && coach.active) coach.tap = null;
+    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'cornerWait', 'underLock', 'facePush', 'edgePush', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    if (a.cornerWait > 0) {
+      if (a.usedDive || a.fall || grounded || a.y <= .1 || iz > -.3 || ix*a.cornerSign < -.1)
+        a.cornerWait = 0;
+      else if (!faceAtLip(a)) {
+        a.cornerWait = 0;
+        a.inputX = .20*a.cornerSign;
+        a.inputZ = -1;
+        beginDive(a);
+        a.inputX = ix;
+        a.inputZ = iz;
       }
     }
     let diving = a.dive > 0 || a.diveAir && !grounded || a.slide > 0 || a.groundGlide > 0;
@@ -2540,7 +2580,7 @@
           a.z = wz + (oldZ >= oldWz ? 1 : -1) * (zHalf + .001);
           a.vz = 0;
           if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar)
-            a.facePush = .09;
+            a.facePush = .32;
         } else {
           a.x = b.x + (oldX >= b.x ? 1 : -1) * (xHalf + .001);
           a.vx = 0;
@@ -2548,7 +2588,7 @@
         const sinkingLip = a.z > 12.25 && wz + b.depth > 12.375 && shiftY < 0 && a.z >= wz;
         if (sinkingLip) a.edgePush = .18;
         // At the sinking lip, keep the vertical jump while the face still pushes horizontally.
-        if (a.vy > 0 && !sinkingLip && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
+        if (a.vy > 0 && !sinkingLip && a.z <= Course.rear && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
         if (diving || a.diveAir) {
           if (a.attack?.kind === "slide") a.attack = null;
           a.dive = 0;
@@ -2653,7 +2693,7 @@
           }
           puff(a, 7);
         }
-        a.edgeDive = 0;
+        a.cornerWait = 0;
         a.underWall = null;
         a.clutch = 0;
         a.rearReturn = false;
@@ -2703,7 +2743,7 @@
         a.usedDive = false;
       }
     } else {
-      if (grounded) a.coyote = .085;
+      if (grounded) a.coyote = a.z > Course.rear ? .115 : .085;
     }
     // Allow steering and diving while falling. Only enter irreversible fall beyond the real recovery envelope.
     if (a.y < -3.4 || edge > 4.5 && a.y < -.4) {
@@ -2945,7 +2985,7 @@
     if($('scoreLabel').textContent!==scoreMode)$('scoreLabel').textContent=scoreMode;
     $('abilityStatus').hidden = !running;
     $('msg').hidden = !running;
-    const prompt=p.ground?'spring':p.usedDive?'':'duik';
+    const prompt=p.ground || (p.coyote>0 && !p.usedDive && !rimRoute(p,faceAtLip(p))) ? 'spring' : p.usedDive?'':'duik';
     if($('jump').dataset.action!==prompt)$('jump').dataset.action=prompt;
     $('guide').hidden = !running || clock > 0 || time > 7 && !trainingEdge() || party !== null || mode !== 'practice' || drill < Course.standard;
     $('botSettings').style.visibility = $('guide').hidden ? 'visible' : 'hidden';

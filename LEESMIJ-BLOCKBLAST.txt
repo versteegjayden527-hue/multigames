@@ -1,5 +1,5 @@
 FRED'S MADNESS  •  BLOCKBLAST
-Randduiken en bochten
+Clutches, hoeken en emotes
 
 INSTALLEREN
 
@@ -30,20 +30,21 @@ Kies 0 bots, kies een truc bovenaan de lijst en druk op Oefenen.
 Bij een mislukte poging kom je terug terwijl de muren blijven bewegen.
 
   Randclutch
-  Laat de muur je achteruit duwen. Richt naar het midden van het veld
-  en wacht tot je zakt. Tik bij “Duik nu” en blijf richting veld sturen.
-  Je duikt terug zodra je onder het blok past. Wie te diep valt, mist.
+  Spring vlak voor of net na de achterrand. Stuur naar het veld.
+  Wacht tot de muur omlaag valt en duik terug terwijl je nog boven
+  de vloer bent. Je kunt na een afzet niet in de lucht blijven springen.
 
-  Probeer daarna vlak vóór de rand tegen een hoge muur te springen.
-  Houd richting veld vast. Wacht tot je zakt en tik opnieuw bij “Duik nu”.
-  De teller begint zodra je over de rand gaat. Na de landing zie je
-  hoeveel milliseconden er tussen de rand en jouw tik zaten.
+  Underblock (zeer moeilijk)
+  Laat je zonder sprong door een dichte muur over de rand duwen.
+  Richt recht naar het veld. Tik één keer wanneer je lichaam net onder
+  de muur past. Te vroeg tikken wordt niet bewaard en snel blijven
+  tikken kan de poging blokkeren. In de middelste baan bij 60 fps
+  lukte dit in de test bij 15, 16, 17 en 18 frames na de rand.
+  De precieze timing hangt af van hoe je over de rand komt.
 
-  In een test op 60 fps met de middelste muur lukte dit zonder sprong
-  tussen 170 en 330 ms na de rand. Met een sprong vlak vóór de rand was
-  dat ongeveer 700 tot 830 ms. Je afzet en richting maken verschil.
-  Dit zijn voorbeelden uit Blockblast. De timer voor je duik verschijnt alleen
-  in Randclutch. De beweging werkt ook in gewone rondes en party's.
+  Bij Randclutch zie je aanwijzingen en na een geslaagde duik de tijd
+  tussen het passeren van de rand en je tik. Dezelfde bewegingen werken
+  ook in gewone rondes en party's.
 
   Wallhop
   Neem een aanloop. Blijf naar de muur sturen en tik rond de top van
@@ -74,7 +75,8 @@ Bij een mislukte poging kom je terug terwijl de muren blijven bewegen.
 
 EMOTES
 
-Je kiest vier van de elf emotes via Emotes. Je keuze blijft lokaal bewaard.
+De elf emotes hebben nieuwe, eigen iconen op de knoppen en boven je speler.
+Je kiest er vier via Emotes. Je keuze blijft lokaal bewaard.
 De standaardknoppen zijn F voor Punch, Q voor Slide, E voor Shield en R
 voor Power Jump. Op je telefoon tik je op de gekleurde pictogrammen.
 
@@ -87,8 +89,8 @@ PARCOURS EN PARTY
 
 Alle patronen bevat 40 eigen formaties met in totaal 100 muurrijen.
 Later volgen de groepen elkaar sneller op. De blokken zelf blijven met
-4,35 speleenheden per seconde bewegen. Elke rij blijft na het passeren van
-de achterrand nog 2 seconden op hoogte en zakt dan in 0,25 seconde weg.
+4,35 speleenheden per seconde bewegen. Het midden van een rij blijft voorbij
+de achterrand nog 0,31 seconde op hoogte en valt in 0,18 seconde weg.
 
 Laat bij Multiplayer de partycode leeg om een kamer te maken. Deel de code
 op het scherm met je vrienden. De host bepaalt het aantal bots.
