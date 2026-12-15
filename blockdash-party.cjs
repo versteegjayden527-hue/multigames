@@ -64,12 +64,13 @@ module.exports = function (io) {
     }
     s.on('bd:leave', leave);
     s.on('disconnect', leave);
-    s.on('bd:join', (code, n, ack) => {
-      if (typeof n === 'function') {
-        ack = n;
-        n = 12;
-      }
+    s.on('bd:join', (code, config, ack) => {
+      if (typeof config === 'function') ack = config;
       if (typeof ack !== 'function') return;
+      if (!config || config.build !== Course.build) return ack({
+        ok:false, error:'Andere Blockblast-versie. Vernieuw de pagina en gebruik dezelfde update.'
+      });
+      const n = config.bots;
       if (typeof code !== 'string' || !/^[A-Z0-9]{0,6}$/.test(code)) return ack({
         ok: false,
         error: 'Ongeldige code'
@@ -81,6 +82,7 @@ module.exports = function (io) {
       });
       if (room === r && r) return ack({
         ok: true,
+        build: Course.build,
         code: r.code,
         elapsed: Date.now() - r.start,
         host: r.host,
@@ -127,6 +129,7 @@ module.exports = function (io) {
       s.join('bd:' + code);
       ack({
         ok: true,
+        build: Course.build,
         code,
         elapsed: Date.now() - r.start,
         host: r.host,

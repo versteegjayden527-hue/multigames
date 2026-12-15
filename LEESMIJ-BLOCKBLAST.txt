@@ -1,104 +1,38 @@
-FRED'S MADNESS  •  BLOCKBLAST
-Clutches, hoeken en emotes
+FRED'S MADNESS · BLOCKBLAST CLASSIC
+Versie: classic-video-1
 
-INSTALLEREN
+Installeren op je bestaande Fred's Madness met Blockblast
+Pak de ZIP uit. Vervang onderstaande vier bestanden samen in de hoofdmap van
+je GitHub-project (de map met server.js). Laat index.html, server.js en alle
+andere spellen staan. De bestaande Blockblast Party-koppeling moet aanwezig
+zijn. Deploy de commit op Render en laad Blockblast opnieuw. Onder Instellingen
+staat de versie, zodat jullie kunnen zien of je dezelfde build gebruikt.
 
-Deze update hoort bij je bestaande Fred's Madness-project met Blockblast.
-Pak de ZIP uit. Zet deze vier bestanden samen in de hoofdmap van je repository.
+  blockdash.html
+  blockdash.js
+  blockdash-course.js
+  blockdash-party.cjs
 
-  blockdash.html        vervangt de spelpagina
-  blockdash.js          vervangt het spel
-  blockdash-party.cjs   vervangt de multiplayercode
-  blockdash-course.js   nodig voor solo en multiplayer
+Parcours
+Alleen vijf volledig zichtbare rijen uit de opname “Google Search - Stumble
+Guys 2026-12-10 18-57-12.mp4”, met in beeld BLOCK DASH CLASSIC. Twaalf banen.
+Eigen patronen, spiegels en losse zelfgemaakte oefenbanen zijn verwijderd.
+Solo, oefenen en Party gebruiken dezelfde vijf rijen. Ze herhalen zich zodat
+Endless door kan gaan. De verdere officiële volgorde is niet zichtbaar in
+de opname; de deels zichtbare zesde rij is daarom niet toegevoegd.
+Tijdstippen in het videobestand: 06.10, 07.20 en 11.95–12.15 voor de tweede
+blauwe rij; 13.75–14.10, 18.20 ter controle van de tweede gele rij, 19.25
+voor de volledig zichtbare roze rij. De onderlinge timing is geschat vanaf
+de zichtbare matchklok, niet overgenomen uit de officiële engine.
 
-Laat de andere spellen en server.js staan. Commit de vier bestanden tegelijk
-en laat Render opnieuw deployen. Herlaad daarna de pagina bij alle spelers.
-De game gebruikt je bestaande /vendor/three.min.js en Socket.IO. Dubbelklikken
-op de uitgepakte html start geen server.
+Beweging
+De gewone sprong gebruikt dezelfde hoogte, zwaartekracht en airtime als
+Randduiken. Rennen, stoppen, draaien en de overgang naar de pas zijn vloeiender.
+Een wallhop vraagt recent contact, gericht sturen en een tik vlak bij het
+hoogste punt. Er verschijnt geen wallhopmelding. Een underblock vraagt
+expliciet gericht duiken op het smalle moment onder een echte wand; over een
+vrije rand terugduiken gebruikt die regel niet. Muren zakken eerder zodat
+de rand weer vrijkomt. De ronde hoek accepteert een diagonale terugduik.
+De poppetjes en emote-afbeeldingen blijven eigen vormgeving van Fred's Madness.
 
-SPELEN
-
-Beweeg met WASD, de pijltjes of de joystick. Sleep over het speelveld om de
-camera te draaien. Bij Instellingen kun je je toetsen en gevoeligheid wijzigen.
-
-Druk op Spatie of de springknop. Druk in de lucht nog eens om te duiken.
-Een snelle tweede tik geeft een lage duik. Wacht voor meer hoogte tot je
-bijna op het hoogste punt bent. Na de landing glijd je kort door.
-De donkere scheuren markeren breekbare blokken. Dichte blokken houden je tegen.
-
-Kies 0 bots, kies een truc bovenaan de lijst en druk op Oefenen.
-Bij een mislukte poging kom je terug terwijl de muren blijven bewegen.
-
-  Randclutch
-  Spring vlak voor of net na de achterrand. Stuur naar het veld.
-  Wacht tot de muur omlaag valt en duik terug terwijl je nog boven
-  de vloer bent. Je kunt na een afzet niet in de lucht blijven springen.
-
-  Underblock (zeer moeilijk)
-  Laat je zonder sprong door een dichte muur over de rand duwen.
-  Richt recht naar het veld. Tik één keer wanneer je lichaam net onder
-  de muur past. Te vroeg tikken wordt niet bewaard en snel blijven
-  tikken kan de poging blokkeren. In de middelste baan bij 60 fps
-  lukte dit in de test bij 15, 16, 17 en 18 frames na de rand.
-  De precieze timing hangt af van hoe je over de rand komt.
-
-  Bij Randclutch zie je aanwijzingen en na een geslaagde duik de tijd
-  tussen het passeren van de rand en je tik. Dezelfde bewegingen werken
-  ook in gewone rondes en party's.
-
-  Wallhop
-  Neem een aanloop. Blijf naar de muur sturen en tik rond de top van
-  je sprong vlak bij de tweede laag. Duik daarna door de barst.
-
-  Lage duik
-  Druk kort na je sprong opnieuw om het onderste blok te breken.
-  Onder een hoge balk kun je ook Slide gebruiken.
-
-  Spike-sprong
-  Mik op het midden van een blok met punten. Tik vlak voor het contact
-  op springen om extra hoog te stuiteren. Een zijlaser kan je uitschakelen.
-
-  Hoge randduik
-  Zoek de barst in de tweede laag. Spring vlak voordat de muur je
-  van de achterrand duwt en duik rond je hoogste punt naar het veld.
-  Raak je het dichte blok eronder, dan houdt het je tegen.
-
-  Lage randduik
-  Houd richting veld vast. Tik direct nadat de muur je over de rand
-  heeft geduwd om door de onderste barst te duiken. Als je al verder
-  bent gezakt, kun je nog proberen onder de hele muur door te gaan.
-
-  Om de hoek
-  Spring vlak voor de rand, stuur naar links of rechts tot je het
-  uitstekende blok voorbij bent en duik door het gat naar het veld.
-  Stuur je te vroeg terug, dan bots je tegen de voorkant.
-
-EMOTES
-
-De elf emotes hebben nieuwe, eigen iconen op de knoppen en boven je speler.
-Je kiest er vier via Emotes. Je keuze blijft lokaal bewaard.
-De standaardknoppen zijn F voor Punch, Q voor Slide, E voor Shield en R
-voor Power Jump. Op je telefoon tik je op de gekleurde pictogrammen.
-
-Gebruik Punch tijdens een snelle duik, direct na de landing of tijdens Slide
-voor een lage stoot. Gebruik Punch in een snelle sprong voor een hoge stoot.
-Shield duwt spelers om je heen weg. Spin en Shutdown werken ook rondom je.
-Power Jump laadt je andere emotes op zodra je weer landt.
-
-PARCOURS EN PARTY
-
-Alle patronen bevat 40 eigen formaties met in totaal 100 muurrijen.
-Later volgen de groepen elkaar sneller op. De blokken zelf blijven met
-4,35 speleenheden per seconde bewegen. Het midden van een rij blijft voorbij
-de achterrand nog 0,31 seconde op hoogte en valt in 0,18 seconde weg.
-
-Laat bij Multiplayer de partycode leeg om een kamer te maken. Deel de code
-op het scherm met je vrienden. De host bepaalt het aantal bots.
-In een party speelt iedereen dezelfde reeks met respawns.
-
-De beelden en timings zijn voor deze game uitgewerkt aan de hand van je
-opnames en de officiële uitleg over beweging en abilities. De parcoursen,
-modellen en precieze spelwaarden zijn eigen ontwerpen.
-
-https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/221-how-do-game-physics-work/
-https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/210-examples-of-abilities/
+Testen zijn lokaal en bedoeld voor deze build; niet je live Render-site.
