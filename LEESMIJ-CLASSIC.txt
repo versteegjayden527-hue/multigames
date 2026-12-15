@@ -1,55 +1,61 @@
-FRED'S MADNESS · BLOCK DASH CLASSIC · SUPERPUNCH EN MOEILIJKE PATRONEN
-Versie in Instellingen: classic-super-9
+FRED'S MADNESS · BLOCK DASH
+Versie classic-dive-11
 
-Installeren op je bestaande GitHub-project (multigames):
-1. Pak de ZIP uit. Vervang samen deze vier bestanden in de hoofdmap:
-   blockdash.html, blockdash.js, blockdash-course.js, blockdash-party.cjs
-   Upload niet de ZIP zelf. Laat andere spelbestanden en index.html staan.
-2. Open je bestaande server.js. Zorg dat deze regel één keer aanwezig is,
-   direct boven server.listen(...), met dezelfde io als de andere spellen:
-     require("./blockdash-party.cjs")(io);
-   Staat de regel er al? Laat server.js ongewijzigd.
-   Werk je in Codespaces? Je kunt in plaats daarvan blockdash-install.cjs
-   ook uitpakken en in de hoofdmap uitvoeren: node blockdash-install.cjs
-   Dat voegt zo nodig die ene regel toe. Het commit of deployt niets.
-3. Commit de vier bestanden samen. Deploy die commit op Render en laad Block
-   Dash opnieuw op beide apparaten. Gebruik de Render-link, niet GitHub Pages
-   of een los HTML-bestand: online spelen heeft de Node-server nodig.
+Installeren
+1. Pak de ZIP uit. Vervang in de hoofdmap van multigames de vier bestanden
+   blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs.
+2. Staat de Party-koppeling al in server.js? Dan is dat bestand klaar.
+   Anders hoort deze regel één keer boven server.listen(...) te staan
+   met dezelfde io als de andere spellen.
+   require("./blockdash-party.cjs")(io);
+   In Codespaces kan het meegeleverde hulpscript de koppeling controleren
+   met node blockdash-install.cjs --check en zo nodig toevoegen met
+   node blockdash-install.cjs.
+3. Commit de vier spelbestanden tegelijk. Laat Render de commit uitrollen.
+   Herlaad op alle apparaten en controleer de versie onder Instellingen.
+   De game gebruikt de bestaande Three.js- en Socket.IO-server van de site.
 
-Samen spelen vanuit Alle spellen → Block Dash:
-- Met je vriend: laat de code leeg, klik Privéparty en houd het spel open.
-  Stuur de 6 tekens of tik tijdens het spel op Kopieer uitnodiging.
-  Je vriend vult de code in (de link vult hem al in) en klikt Privéparty.
-- Zonder code: kies allebei Open multiplayer. Dit zoekt een vrije openbare
-  kamer. Andere spelers kunnen daarin meedoen; je privéparty blijft apart.
-- In beide online modi ga je na een val meteen terug naar dezelfde ronde.
-  De golven en timer blijven lopen. Classic zonder party blijft solo.
+Spelen
+- Stuur met WASD, de pijltjes of de joystick. Tik op springen of gebruik
+  Spatie. Een tweede tik in de lucht zet de duik in.
+- De speler is ongeveer 12% kleiner. Breek het onderste blok met een
+  lage duik. Daarna kun je door het gat lopen, ook als iemand anders het
+  heeft gemaakt. Je poppetje bukt vanzelf en komt na de opening weer omhoog.
+  Als alleen het bovenste blok breekt, moet je over het onderste springen.
+- Loop onder een hoge groene stang door. Spring over lage stangen.
+  Gebruik voor stangen boven op muren de twee opstappen.
+- De eerste duik begint op volle kracht. Het herstel begint telkens
+  wanneer je een duik inzet. Na 0,1 seconde is de afstand 10% en elke
+  0,1 seconde komt er 5 procentpunt bij. Na 0,5 seconde is het 30%,
+  na 1 seconde 55% en na 1,9 seconde weer 100%. Er is geen meter in beeld.
+  Een gewone sprong of een extra tik tijdens de duik start de teller
+  niet opnieuw. Je kunt één keer per sprong duiken.
+- Een Superpunch vraagt nog steeds genoeg snelheid. Wacht zo nodig
+  tot je duikkracht is hersteld. Duik naar een speler en druk vroeg in
+  de duik op F of op de Punch-knop.
+- Voor een privéparty laat de host de code leeg. De andere speler
+  gebruikt de code of de uitnodiging. Voor een openbare kamer kiezen
+  beide spelers Open multiplayer.
 
-Sterkere Superpunch
-- Spring, duik en druk vroeg in je duik op F of op de Punch-knop.
-  Je moet dichtbij zijn en recht op je tegenstander richten.
-- Als je goed raakt, is de horizontale terugslag ongeveer 52% sterker.
-  Een hoge Superpunch tilt de tegenstander ook iets hoger. De gewone
-  Punch, cooldown, spronghoogte en duikafstand blijven hetzelfde.
-- De server beoordeelt een timingtreffer. De duiktijd telt ook bij een lage framerate. Een update die net
-  te laat binnenkomt mag een al begonnen duik alsnog bevestigen.
-  Laat slaan, verkeerd richten of Punch zonder duik versterkt de slag niet.
-  Shield en muren blijven tellen. De exacte waarden zijn voor deze game
-  afgesteld, niet afkomstig uit de Stumble Guys-engine.
-- Referentie: https://www.stumbleguys.com/tip/super-punch-tips
+Parcoursen
+Onder Oefenen staan 27 formaties. Kies 0 bots om alleen te oefenen.
+De drie doolhoven staan bovenaan. In de volledige reeks komt de eerste
+roze doolhofmuur na ongeveer een minuut in beeld.
+- Roze doolhof. Begin links of rechts, beweeg naar het midden en weer
+  terug naar buiten.
+- Doolhof · slalom. Ga links, rechts, links en weer rechts. Wacht tot
+  de vorige muur voorbij is voor je van baan wisselt.
+- Doolhof · breekroute. Kies de open zijroute of duik door de barsten.
 
-Twee moeilijke Classic-patronen erbij
-- Blauwe afwisselende stekelmuur: de bruikbare barsten zitten tussen
-  de zwarte stekelkolommen en niet allemaal op dezelfde hoogte.
-  https://youtu.be/kupTUeDd0GY?t=74 en https://youtu.be/zVgEdVo6B7A?t=160
-- Paarse breekpoort: breek door de paarse blokken tussen twee stalen
-  stekelkolommen. https://youtu.be/kupTUeDd0GY?t=198
-- Kleine markeringen buiten de duidelijke breekroutes zijn niet allemaal
-  leesbaar. De blokkencombinaties zijn overgenomen waar ze zichtbaar zijn;
-  timing tussen golven is lokaal afgesteld.
-- Dertien keuzes onder Oefenen, alle dertien in de eerste minuut van de
-  normale reeks. Die twee komen pas later in het potje. Zelfde bloksnelheid;
-  geen verzonnen, Legendary- of Remastered-patronen toegevoegd.
+Deze versie combineert de 13 formaties van de Superpunch-update en de
+8 extra keuzes van Classic Routes met 3 doolhoven en 3 combinaties.
+Het zijn varianten voor Fred's Madness. De exacte posities, intervallen
+en het herstel zijn lokaal afgesteld. Er is geen volledige officiële
+lijst van alle blokpatronen geverifieerd.
 
-Getest tegen een lokale Socket.IO-server met Fred's netwerkcontrole,
-waaronder gewone Punch, Superpunch en Party. Render niet gewijzigd.
+Naslag
+https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
+https://stumbleguys.fandom.com/wiki/Block_Dash_Endless
+https://youtu.be/kupTUeDd0GY?t=74
+https://youtu.be/zVgEdVo6B7A?t=160

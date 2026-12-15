@@ -6,9 +6,9 @@
   else root.Blockblast = api;
 })(globalThis, function() {
   'use strict';
-  // Classic only; layouts transcribed left-to-right from Jay's Classic recording.
+  // The opening follows the supplied recording. Later variations are local.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-super-9', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-dive-11', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -37,12 +37,61 @@
     // Full Classic rows at 01:14 and 03:18 in JP is OP's video.
     // The broken blue openings are corroborated at 02:40 in Zoetje357's round.
     {name:'Blauwe afwisselende stekelmuur',line:'S#SbS#tStS#S',color:0},
-    {name:'Paarse breekpoort tussen stekels',line:'#######SCCS#',color:3}
+    {name:'Paarse breekpoort tussen stekels',line:'#######SCCS#',color:3},
+    // Local arrangements of the opening, spike and stair mechanics.
+    {name:'Enkele poort · links',line:'##.#########',color:0},
+    {name:'Enkele poort · midden',line:'#####.######',color:2},
+    {name:'Enkele poort · rechts',line:'#########.##',color:1},
+    {name:'Paarse stekelpoorten',line:'##S.S##S.S##',color:3},
+    {name:'Trap met groene stangen',line:'.o.o.o.o.o..',color:2,follow:[
+      {line:'.#.#.#.#.#..',at:1.48},
+      {line:'X###X###X##X',at:2.58,rods:[[1,3],[5,7],[9,10]]}
+    ]},
+    {name:'Twee verschoven muren',line:'###..#####..',color:0,follow:[
+      {line:'..#####..###',at:1.55}
+    ]},
+    {name:'Breekmuur met stekels',line:'SbtS.SStbS.S',color:1},
+    {name:'Brede opstap met stang',line:'oo...oo...oo',color:2,follow:[
+      {line:'##...##...##',at:1.48},
+      {line:'###XX##XX###',at:2.58,rods:[[0,2],[5,6],[9,11]]}
+    ]},
+    // Independent routes based on the pink maze and its alternating openings.
+    // Row delays are relative to the first gate, including the side partitions.
+    {name:'Roze doolhof',color:2,line:'#S..S##S..S#',follow:[
+      {line:'.D........D.',at:.68},
+      {line:'###S....S###',at:1.36},
+      {line:'.D........D.',at:2.04},
+      {line:'#S..S##S..S#',at:2.72}
+    ]},
+    {name:'Doolhof · slalom',color:2,line:'###..S######',follow:[
+      {line:'##......DD##',at:.78},
+      {line:'#####S..S###',at:1.56},
+      {line:'##D......D##',at:2.34},
+      {line:'###S..S#####',at:3.12},
+      {line:'######S..###',at:4.68}
+    ]},
+    {name:'Doolhof · breekroute',color:2,line:'S..S#bb#S..S',follow:[
+      {line:'#...D..D...#',at:.72},
+      {line:'##S..SS..S##',at:1.44},
+      {line:'.D...##...D.',at:2.16},
+      {line:'S..S#CC#S..S',at:2.88},
+      {line:'##S..##..S##',at:4.32}
+    ]},
+    {name:'Staven · wissel van kant',color:1,line:'##^^^##___##',follow:[
+      {line:'##___##^^^##',at:1.6}
+    ]},
+    {name:'Breekmuur · boven of onder',color:0,line:'SbbS#tt#SbbS',follow:[
+      {line:'###..##..###',at:1.50}
+    ]},
+    {name:'Stekeltrap · dubbele doorgang',color:3,line:'..oo....oo..',follow:[
+      {line:'##ttS##Stt##',at:1.48}
+    ]}
+
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
     if (line.length!==lanes || !/^[.o#XDucbtTsSC_^]+$/.test(line)) throw Error('Ongeldig videopatroon');
   const standard=courses.length;
-  function geometry(line) {
+  function geometry(line,rods=[]) {
     const list=[];
     for (let i=0;i<lanes;i++) {
       const ch=line[i];
@@ -50,7 +99,7 @@
       if(ch==='^'||ch==='_'){
         let j=i;
         while(line[j+1]===ch) j++;
-        const y=ch==='_'?.70:1.72;
+        const y=ch==='_'?.70:1.84;
         list.push({x:(laneCenter(i)+laneCenter(j))/2, half:(j-i+1)*laneWidth/2+.03, bottom:y-.23,h:y+.23,depth:.23,bar:true});
         i=j;
         continue;
@@ -63,13 +112,19 @@
           steel:'sS'.includes(ch),spike:'sS'.includes(ch)&&j===n-1});
       }
     }
+    for(const [lo,hi] of rods){
+      // A rod mounted on two stacked tiles.
+      const center=3.18;
+      list.push({bar:true,mounted:true,x:(laneCenter(lo)+laneCenter(hi))/2,
+        half:(hi-lo+1)*laneWidth/2, bottom:center-.23,h:center+.23,depth:.23});
+    }
     return list;
   }
   // Keep the return path clear during the last part of a backward jump.
   // The face is ~.12 s ahead of the center; schedule from the center.
   const holdPastRear=.40, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
   const layouts=courses.map((row,i)=>[row,...(row.follow||[])].map((r,j)=>({
-    i, color:row.color, parts:geometry(r.line), offset:j?r.at:0
+    i, color:row.color, parts:geometry(r.line,r.rods), offset:j?r.at:0
   })));
   const openingSpec=courses.slice(0,5).map((r,i)=>[i,r.at]);
   // Timings after the observed opening are a difficulty progression for
@@ -78,10 +133,18 @@
   const plan=(spec,duration)=>({duration,rows:spec.flatMap(([i,at])=>
     layouts[i].map(r=>({...r,at:at+r.offset}))).sort((a,b)=>a.at-b.at)});
   const opening=plan(openingSpec,17.65);
-  const mid=plan([[1,0],[7,2.95],[8,4.26],[5,7.0],[4,10.7]],14.90);
-  const hard=plan([[9,0],[6,3.8],[10,7.1],[11,10.7],[12,14.4],[5,17.9]],21.8);
-  const expert=plan([[10,0],[11,3.65],[6,7.35],[7,10.45],[8,11.76],[12,14.55],[5,18.05],[9,20.95]],24.5);
-  const drills=layouts.map((_,i)=>plan([[i,0]],4.6));
+  const mid=plan([[13,0],[14,3.8],[15,7.5],[7,10.6],[8,11.91],[5,15.2],[18,18.75]],23.1);
+  const hard=plan([[9,0],[6,3.8],[10,7.3],[11,11.6],[12,15.25],[21,19],[16,24.8],[17,28.2],[19,33.8]],37.3);
+  const expert=plan([[24,0],[20,4.2],[25,9.7],[22,14.4],[26,22.2],[23,27],[11,34.4],
+    [6,37.85],[12,41.55],[17,44.9],[21,50.35],[10,55.8],[5,60],[18,63.15]],67.6);
+  const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+3.1)));
+  // Recharge independently for every actor. No jump lockout.
+  const recovery=1.9;
+  function divePower(remaining=0){
+    // Use completed tenths. The epsilon absorbs substep rounding at exact boundaries.
+    const ticks=Math.floor((recovery-Math.max(0,remaining))*10+1e-8);
+    return Math.max(1,Math.min(20,1+ticks))/20;
+  }
   function active(t,practice=-1){
     if (!Number.isFinite(t) || t<0) return [];
     const min=t-life, result=[];
@@ -185,5 +248,5 @@
     const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[22,high?8.6:4.15,.82]:[9.5,4.7,.46];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

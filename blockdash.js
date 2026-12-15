@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-super-9';
+  const CLIENT_BUILD = 'classic-dive-11';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -595,10 +595,12 @@
   preview.shadow.position.y = .002;
   preview.g.position.set(0, 0, 0);
   preview.g.rotation.y = 0;
+  // One size for the local player, bots and remote avatars.
+  const AVATAR_SIZE = .90, BODY_RADIUS = .285, BODY_HEIGHT = 1.40, DUCK_HEIGHT = 1.22;
   const p = person(0xf77a20, 0x65d32f),
     bot = person(0xffaf68, 0xf6c0a1);
-  p.body.scale.setScalar(1.02);
-  bot.body.scale.setScalar(1.02);
+  p.body.scale.setScalar(AVATAR_SIZE);
+  bot.body.scale.setScalar(AVATAR_SIZE);
   const botPool = [bot, ...Array.from({
     length: 23
   }, (_, i) => person([0xff395c, 0x446aff, 0x58e3a8, 0xb86afd, 0xffd24b, 0xeeeeee][i % 6], [0xf5c13b, 0x344c95, 0xee5685, 0xa7dd37][i % 4]))];
@@ -625,11 +627,11 @@
     ended = false,
     clock = 0;
   $('buildLabel').textContent = 'Versie ' + CLIENT_BUILD;
-  for (const [title,start,end] of [['Parcours uit de opname',0,Course.standard]]){
+  for (const [title,start,end] of [['Doolhoven',21,24],['Classic',0,13],['Poorten en trappen',13,21],['Combinaties',24,Course.standard]]){
     const group=document.createElement('optgroup');
     group.label=title;
     for(let i=start;i<end;i++){
-      const label=(i<Course.standard?(i+1)+' · ':'')+Course.courses[i].name;
+      const label=Course.courses[i].name;
       group.appendChild(new Option(label,i));
     }
     $('drill').appendChild(group);
@@ -684,7 +686,7 @@
     });
   });
   const crackMat = mat(0x3e134e),
-    barMat = mat(0xffa948, 0x8a3919),
+    barMat = mat(0x56ef59, 0x126031),
     barGeo = new T.CylinderGeometry(.23, .23, 1, 12),
     crackGeo = new T.BoxGeometry(.068, 1, .03);
   const steelMat = mat(0x32304c),
@@ -874,6 +876,9 @@
       wasGround: true,
       diveStop: 0,
       diveAir: false,
+      duck: 0,
+      diveRest: 0,
+      launchPower: 1,
       diveAge: 0,
       diveVisual: 0,
       diveBlend: 0,
@@ -903,7 +908,8 @@
     a.g.rotation.set(0, a.dir, 0);
     a.body.rotation.set(0, 0, 0);
     a.body.position.set(0, 0, 0);
-    a.body.scale.setScalar(1.02);
+    a.body.scale.setScalar(AVATAR_SIZE);
+    a.head.position.y=.99;
     a.head.rotation.set(0, 0, 0);
     for (const limb of [...a.arms, ...a.legs]) limb.rotation.set(0, 0, 0);
     a.glove.visible = a.bubble.visible = a.ballMesh.visible = a.icon.visible = false;
@@ -1129,7 +1135,13 @@
       iz = a.inputZ || 0;
     return Math.hypot(ix, iz) > .12 ? Math.atan2(ix, iz) : a.dir;
   }
+  function availableDive(a){
+    return Course.divePower(a.diveRest);
+  }
   function beginDive(a, returning = false) {
+    // Charge only an accepted dive. Repeated inputs in the air do not drain it.
+    a.launchPower=availableDive(a);
+    a.diveRest=Course.recovery;
     const dir = inputDirection(a),
       fx = Math.sin(dir),
       fz = Math.cos(dir);
@@ -1169,7 +1181,7 @@
     // Retain a little of the incoming run in the actual dive direction.
     const carry = specialArc ? clamp((forward - MOVE_SPEED) * .34, 0, .7)
       : clamp((forward - MOVE_SPEED) * .29, -.36, .51);
-    const speed = baseSpeed + carry;
+    const speed = (baseSpeed + carry)*a.launchPower;
     a.vx = fx * speed;
     a.vz = fz * speed;
     if (a.z > Course.rear && fz < -.18) a.rearReturn = a.rearDiveReturn = true;
@@ -1235,7 +1247,7 @@
       // The descending wall has carried the player farther than a free edge
       // slip. Use the existing normal dive speed, with just enough lift to
       // reach the lip from this distance. Only a timed inward input gets it.
-      const speed = WALL_RETURN_SPEED;
+      const speed = WALL_RETURN_SPEED*a.launchPower;
       a.vx = Math.sin(a.dir) * speed;
       a.vz = Math.cos(a.dir) * speed;
       const travel = clamp((a.z - Course.rear + .08) / Math.max(1, -a.vz * .91), .13, .43);
@@ -1254,6 +1266,18 @@
       // A solid third tier closes the ledge. Broken windows remain usable.
       return !w.blocks.some(q => !q.broken && !q.cracked && q.x === b.x && Math.abs(q.bottom - b.h) < .01);
     }));
+  }
+  // Only fold under a clear one-tile tunnel. Solid lower tiles keep their
+  // own collision and still require an actual break or a route around them.
+  function tunnel(a,margin=0){
+    if (!a.ground || a.ball || a.fall) return false;
+    return walls.some(w=>Math.abs(a.z-w.group.position.z)<=1.05+BODY_RADIUS+margin &&
+      w.blocks.some(b=>!b.broken && !b.bar && b.bottom>0 &&
+        b.bottom+w.group.position.y-a.y>=DUCK_HEIGHT &&
+        b.bottom+w.group.position.y-a.y<BODY_HEIGHT &&
+        Math.abs(a.x-b.x)<b.half+BODY_RADIUS+margin &&
+        Math.abs(a.z-w.group.position.z)<b.depth+BODY_RADIUS+margin &&
+        !w.blocks.some(q=>!q.broken && q.x===b.x && q.h===b.bottom)));
   }
   function lowClearance(a) {
     return walls.some(w => w.blocks.some(b => {
@@ -1304,11 +1328,12 @@
     if (a.jumpBase == null || a.y <= .015 || a.z <= Course.rear ||
         a.inputZ > -.50 || a.z-Course.rear>4.5 || a.ball || a.impulse || a.usedDive) return false;
     const dist=a.z-Course.rear;
-    const time=(dist+.08)/(-a.inputZ*WALL_RETURN_SPEED*.89);
+    const speed=WALL_RETURN_SPEED*availableDive(a);
+    const time=(dist+.08)/(-a.inputZ*speed*.89);
     if(time>.54)return false;
     beginDive(a,true);
-    a.vx=Math.sin(a.dir)*WALL_RETURN_SPEED;
-    a.vz=Math.cos(a.dir)*WALL_RETURN_SPEED;
+    a.vx=Math.sin(a.dir)*speed;
+    a.vz=Math.cos(a.dir)*speed;
     a.vy=0;
     a.levelTime=time;
     a.dive=Math.max(a.dive,time+.03);
@@ -1397,7 +1422,7 @@
     }
     if (a.ground || lateTakeoff) {
       // A deliberate second tap can chain the next jump after the short landing skid.
-      if (a.tucked && a.diveStop > 0 && lowClearance(a)) {
+      if (tunnel(a) || a.tucked && a.diveStop > 0 && lowClearance(a)) {
         // Keep a queued jump until there is room to stand, without renewing it.
         if (!a.jumpBuffer) a.jumpBuffer = .16;
         return;
@@ -2373,8 +2398,7 @@
     };
     $('knob').style.transform = '';
   };
-  const BODY_RADIUS = .32,
-    BODY_HEIGHT = 1.52;
+
   function keepPoseAboveDeck(a) {
     if (!onDeck(a) || a.y > 1.8 || !a.body.visible || !a.floorMeshes?.length) return;
     a.body.updateWorldMatrix(true, true);
@@ -2391,6 +2415,9 @@
   }
   function poseActor(a, dt, pace) {
     const blend = 1 - Math.exp(-dt * 23);
+    const crouching=tunnel(a,.14);
+    a.duck=(a.duck||0)+((crouching?1:0)-(a.duck||0))*(1-Math.exp(-dt*28));
+    if(crouching && tunnel(a))a.duck=1;
     const wantedGait = clamp(pace / MOVE_SPEED, 0, 1);
     a.gait = (a.gait || 0) + (wantedGait - (a.gait || 0)) * (1 - Math.exp(-dt * 14));
     const run = a.gait;
@@ -2430,13 +2457,16 @@
     const pitch = mix(a.stumble > 0 ? .30 : air ? .10 - .15 * ascent : .09 * run + .14 * compress,
       kick ? -1.22 : 1.485 - .068 * ascent + .046 * compress);
     a.pose += (pitch - a.pose) * easing;
-    a.body.rotation.x = a.pose;
+    const stoop=a.duck*(1-f);
+    a.body.rotation.x = a.pose+.34*stoop;
+    a.head.position.y=.99-.12*stoop;
     const lift = mix(air ? .015 : .043 * Math.abs(stride) - .035 * compress,
       kick ? .29 : a.ground ? .347 - .025 * compress + .033 * contact : .39);
     a.body.position.y += (lift - a.body.position.y) * easing;
     a.body.position.z += ((kick ? .42 : -.73) * f - a.body.position.z) * easing;
-    a.body.scale.set(1.02 * (1 + .025 * compress * (1 - f)), 1.02 * (1 - .055 * compress * (1 - f)), 1.02);
-    a.head.rotation.x += (mix(air ? -.05 * ascent : 0, kick ? -.48 : -.85 + .14 * brace) - a.head.rotation.x) * easing;
+    a.body.scale.set(AVATAR_SIZE*(1+.025*compress*(1-f)),
+      AVATAR_SIZE*(1-.055*compress*(1-f)-.12*stoop),AVATAR_SIZE);
+    a.head.rotation.x += (mix(air ? -.05 * ascent : -.25*stoop, kick ? -.48 : -.85 + .14 * brace) - a.head.rotation.x) * easing;
     for (let i = 0; i < 2; i++) {
       const sign = i ? 1 : -1;
       const leg = mix(air ? -.22 + .20 * sign * ascent : stride * sign * .72 - .20 * compress,
@@ -2507,10 +2537,10 @@
     a.g.rotation.z = a.stumble > 0 ? Math.sin(a.stumble * 14) * .24 : a.lean;
     keepPoseAboveDeck(a);
   }
-  const PLAYER_HEAD_RADIUS = .49,
-    PLAYER_BODY_DIAMETER = .65;
+  const PLAYER_HEAD_RADIUS = .45,
+    PLAYER_BODY_DIAMETER = BODY_RADIUS*2;
   function playerHeight(a) {
-    return a.ball > 0 ? .90 : a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? .70 : 1.60;
+    return a.ball > 0 ? .90 : a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? .70 : a.duck > .5 ? DUCK_HEIGHT : BODY_HEIGHT;
   }
   function playerColliders(a) {
     const list = !party || partyHost ? [p, ...bots] : [p];
@@ -2624,7 +2654,7 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    for (const k of ['diveRest', 'recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
       if (iz > -.50 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
       else if (a.jumpBase!=null && a.y>.015) {
@@ -2770,6 +2800,9 @@
       // Begin the get-up motion only after leaving the low passage.
       a.diveStop = GLIDE_RISE_TIME;
     }
+    // A ground step can enter a broken lower cell at walking speed. Check
+    // the interpolated wall below, including the first frame of overlap.
+    const walking = grounded && a.vy<=0 && !a.ball && !compact;
     const bodyH = compact ? .66 : a.ball > 0 ? .85 : BODY_HEIGHT;
     for (const b of colliders) playerContact(a, b, oldX, startY, oldZ, bodyH);
     if (laserContact(a, oldX, oldY, oldZ, bodyH)) {
@@ -2807,6 +2840,7 @@
           continue;
         }
         if (a.y >= top || a.y + bodyH <= bottom) continue;
+        if (walking && !b.bar && b.bottom>0 && startY+DUCK_HEIGHT<=bottom) continue;
         const xHalf = b.half + BODY_RADIUS,
           barHeight = b.bar ? Math.max(0,bottom+b.depth-(a.y+bodyH),a.y-(bottom+b.depth)) : 0,
           zHalf = b.bar ? Math.sqrt(Math.max(0,b.depth*b.depth-barHeight*barHeight))+BODY_RADIUS : b.depth + BODY_RADIUS;
@@ -2958,13 +2992,13 @@
         pulse(a, 'power');
         for (const k of Object.keys(ABILITIES)) if (k !== 'power') a.cd[k] = 0;
       }
-      if (a.usedDive && !grounded && (a.diveAir || a.dive > 0) && Math.hypot(a.vx, a.vz) > 1.2) {
+      if (a.usedDive && !grounded && (a.diveAir || a.dive > 0) && Math.hypot(a.vx, a.vz) > 1.2 * (a.launchPower || 1)) {
         if (a === p) {
           diveDust(a, 5);
           a.trail = .058;
         }
         const speed = Math.hypot(a.vx, a.vz),
-          landingSpeed = Math.min(8.15, speed * .96);
+          landingSpeed = Math.min(8.15 * (a.launchPower||1), speed * .96);
         a.groundGlide = GROUND_GLIDE_TIME;
         a.recover = 0;
         a.diveStop = GROUND_GLIDE_TIME + GLIDE_RISE_TIME;
@@ -3269,7 +3303,7 @@
           if (w) {
             const gaps = Array.from({
               length: Course.lanes
-            }, (_, i) => Course.laneCenter(i)).filter(x => !w.blocks.some(q => !q.broken && Math.abs(q.x - x) < q.half + .1));
+            }, (_, i) => Course.laneCenter(i)).filter(x => !w.blocks.some(q => !q.broken && q.bottom<BODY_HEIGHT && Math.abs(q.x - x) < q.half + .1));
             if (gaps.length) target = gaps.reduce((a, x) => Math.abs(a - b.x) < Math.abs(x - b.x) ? a : x);
             const ahead = b.z - w.group.position.z;
             if (ahead > 0 && ahead < 3.2 + i % 3 * .25 && b.ground && (!gaps.length || Math.abs(target - b.x) > 1)) jumpActor(b);
