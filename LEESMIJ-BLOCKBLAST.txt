@@ -1,5 +1,5 @@
 FRED'S MADNESS  •  BLOCKBLAST
-Precieze sprongen en clutches
+Randclutch en duiktiming
 
 INSTALLEREN
 
@@ -31,7 +31,7 @@ Bij een mislukte poging kom je terug terwijl de muren blijven bewegen.
 
   Randclutch
   Laat de muur je achteruit duwen. Richt naar het midden van het veld
-  en wacht tot je zakt. Tik bij “Duik nu” en blijf richting veld sturen.
+  en tik net buiten de achterrand op springen. Houd de richting vast.
   Je duikt terug zodra je onder het blok past. Wie te diep valt, mist.
 
   Probeer daarna vlak vóór de rand tegen een hoge muur te springen.
@@ -40,14 +40,14 @@ Bij een mislukte poging kom je terug terwijl de muren blijven bewegen.
   hoeveel milliseconden er tussen de rand en jouw tik zaten.
 
   In een test op 60 fps met de middelste muur lukte dit zonder sprong
-  tussen 170 en 330 ms na de rand. Met een sprong vlak vóór de rand was
-  dat ongeveer 700 tot 830 ms. Je afzet en richting maken verschil.
+  tot ongeveer 370 ms na de rand. Met een sprong vlak vóór de rand was
+  dat ongeveer 620 tot 920 ms. Je afzet en richting maken verschil.
   Dit zijn voorbeelden uit Blockblast. De oefenhulp verschijnt alleen
   in Randclutch. De beweging werkt ook in gewone rondes en party's.
 
   Wallhop
-  Neem een aanloop. Blijf naar de muur sturen en tik rond de top van
-  je sprong vlak bij de tweede laag. Duik daarna door de barst.
+  Neem een aanloop. Spring richting muur en tik bij de bovenrand van
+  de tweede laag nog een keer. Duik door de barst in de bovenste rij.
 
   Lage duik
   Druk kort na je sprong opnieuw om het onderste blok te breken.
@@ -72,7 +72,7 @@ PARCOURS EN PARTY
 
 Alle patronen bevat 40 eigen formaties met in totaal 100 muurrijen.
 Later volgen de groepen elkaar sneller op. De blokken zelf blijven met
-4,35 speleenheden per seconde bewegen. Elke rij blijft na het passeren van
+4,2 speleenheden per seconde bewegen. Elke rij blijft na het passeren van
 de achterrand nog 2 seconden op hoogte en zakt dan in 0,25 seconde weg.
 
 Laat bij Multiplayer de partycode leeg om een kamer te maken. Deel de code

@@ -9,13 +9,12 @@
   // Each line spans nine lanes. Underscore and caret denote low and high beams.
   // . = gap, o = step, # = double, X = triple, D = deep, u = canopy,
   // c/b/t = cracked low/bottom/top, T = cracked third tier, s/S = spikes.
-  const speed=4.35, rear=13.175, start=-15;
   const courses = [];
   function track(name, ...lines) {
     const rows = [];
     let at = 0;
     for (const spec of lines) {
-      if (typeof spec === 'number') { at += spec === .25 ? 1.05 / speed : spec; continue; }
+      if (typeof spec === 'number') { at += spec; continue; }
       if (!/^[.o#XDucbtTsS_^]{9}$/.test(spec)) throw Error('Blockblast ' + name + ' ' + spec);
       rows.push({line:spec, at});
     }
@@ -70,6 +69,7 @@
   track('Wallhop', 'XXTTTTTXX');
   track('Lage duik', '##bbbbb##');
   track('Spike-sprong', 'oosssssoo');
+  const speed=4.2, rear=13.175, start=-15;
   function geometry(line) {
     const list=[];
     for (let i=0;i<9;i++) {

@@ -972,7 +972,6 @@
     if (p.fall || p.y < EDGE_DEPTH) return 'Te laat';
     if (p.z > Course.rear && !p.support && !p.playerSupport) {
       if (p.usedDive) return 'Duik al gebruikt';
-      if (faceAtLip(p) && !underWindow(p)) return p.y < -1.40 ? 'Te laat' : 'Wacht tot je zakt';
       if (p.y > .1 && !canQueueUnder(p)) return 'Wacht tot je zakt';
       return 'Duik nu · ' + Math.round((coach.elapsed || 0) * 1000) + ' ms';
     }
@@ -1026,7 +1025,7 @@
     abilityNotice = 0;
     $('menu').hidden = true;
     $('msg').textContent = '3';
-    syncWaves(trainingEdge() ? 4.90 : 0);
+    syncWaves(trainingEdge() ? 5.12 : 0);
   }
   const MOVE_SPEED = 5.45,
     // Timed against the side-on dive in the supplied clip (13.47 to 14.34).
@@ -1154,29 +1153,20 @@
   function pushedAtRear(a) {
     return a.facePush > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 && faceAtLip(a);
   }
-  // A short input lead, measured in seconds to full prone clearance.
-  function underWindow(a) {
-    const lead = .092;
-    return a.vy < 0 && a.y >= -1.40 && a.y + lead * a.vy - .5 * GRAVITY * lead * lead <= -.73;
-  }
   function canQueueUnder(a) {
-    return underWindow(a) && outside(a) <= 4.12 && pushedAtRear(a);
+    return a.vy < 0 && a.y <= 1.15 && outside(a) <= 4.12 && pushedAtRear(a);
   }
   function inReach(a, edge) {
     return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH || edge <= 4.12 && pushedAtRear(a));
   }
   function tryEdgeDive(a) {
     const wall = faceAtLip(a);
-    if (wall && (!underWindow(a) || a.inputZ > -.62)) {
-      if (a === p && trainingEdge()) coach.miss = a.inputZ > -.62 ? 'Richt meer naar het veld' : a.y < -1.40 ? 'Te laat' : 'Te vroeg';
-      return;
-    }
     if (a === p && trainingEdge() && coach.active && coach.tap == null)
       coach.tap = Math.round(coach.elapsed * 1000);
     // Buffer only the player's directed input. The entire prone body must pass below
     // a solid block before the return stroke starts.
     if (wall && a.y > -.73) {
-      a.edgeDive = .11;
+      a.edgeDive = .34;
       a.jumpBuffer = 0;
       return;
     }
@@ -1191,7 +1181,7 @@
     return walls.some(w => w.blocks.some(b => {
       if (b.broken || b.bar || b.spike || b.h < 2.5) return false;
       const h = b.h + w.group.position.y;
-      if (a.y < h - .79 || a.y > h + .025 || Math.abs(a.x - b.x) > b.half + .06 || Math.abs(a.z - w.group.position.z) > b.depth + BODY_RADIUS + .24) return false;
+      if (a.y < h - .8 || a.y > h + .025 || Math.abs(a.x - b.x) > b.half + .21 || Math.abs(a.z - w.group.position.z) > b.depth + BODY_RADIUS + .46) return false;
       // A solid third tier closes the ledge. Broken windows remain usable.
       return !w.blocks.some(q => !q.broken && !q.cracked && q.x === b.x && Math.abs(q.bottom - b.h) < .01);
     }));
@@ -1240,16 +1230,16 @@
       a.tucked = a.ground = a.usedDive = a.diveAir = false;
       a.support = a.playerSupport = null;
       a.jumpBase = a.y;
-      a.vy = a.ball > 0 ? 12.4 : 9.35;
+      a.vy = a.ball > 0 ? 12.4 : 8.85;
       if (a === p) puff(a, 3);
       return;
     }
     if (a.ball > 0 && a.vy < 0 && a.y >= 0 && a.y < .85) return;
-    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .62))) {
-      a.jumpBuffer = .092;
+    if (a.vy < 0 && walls.some(w => w.blocks.some(b => b.spike && !b.broken && solidOverlap(a, b, w.group.position.z) && a.y >= b.h + w.group.position.y - .03 && a.y - b.h - w.group.position.y < .68))) {
+      a.jumpBuffer = .16;
       return;
     }
-    if (!a.usedDive && !a.wallHopped && iz < -.63 && a.vy < 1.65 && a.vy > -1.65 && hopSurface(a)) {
+    if (!a.usedDive && !a.wallHopped && a.vy < 2.6 && a.vy > -3 && hopSurface(a)) {
       a.wallHopped = true;
       a.wallRide = .3;
       a.vy = 6.9;
@@ -1756,7 +1746,7 @@
   }
   function respawn() {
     if (trainingEdge() && coach.active) {
-      reportEdge(coach.tap == null ? (coach.miss || 'Gemist · stuur naar het veld en tik bij “Duik nu”') : 'Gemist · duik na ' + coach.tap + ' ms');
+      reportEdge(coach.tap == null ? 'Gemist · stuur naar het veld en tik bij “Duik nu”' : 'Gemist · duik na ' + coach.tap + ' ms');
     }
     const cooldowns = p.cd;
     deaths++;
@@ -2283,7 +2273,7 @@
     return a.y <= top + .42 && a.y + bodyH >= top - .06 && Math.abs(a.z - wz) < b.depth + BODY_RADIUS && Math.abs(a.x - b.x) < b.half + BODY_RADIUS;
   }
   function spikeBounce(a, b, top) {
-    const timed = a.jumpBuffer > 0 && Math.abs(a.x - b.x) < .53 && a.y >= top - .52;
+    const timed = a.jumpBuffer > 0 && Math.abs(a.x - b.x) < .72 && a.y >= top - .52;
     a.spikeGrace = .55;
     a.jumpBuffer = 0;
     a.ground = false;
@@ -2345,7 +2335,7 @@
     const input = Math.hypot(ix, iz);
     for (const k of ['recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'edgePush', 'diveStop', 'groundGlide']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.edgeDive > 0 && a.y <= -.73) {
-      if (iz <= -.62 && inReach(a, outside(a))) tryEdgeDive(a);
+      if (iz < -.12 && inReach(a, outside(a))) tryEdgeDive(a);
       else {
         a.edgeDive = 0;
         if (a === p && coach.active) coach.tap = null;
@@ -2441,9 +2431,7 @@
     }
     // The gentler acceleration is exclusive to the active free dive.
     // Impacts, edge returns, normal jumps and long falls use ordinary gravity.
-    const normalJump = a.jumpBase != null && !a.usedDive && !a.wallHopped &&
-      !a.ball && !a.impulse && !a.powerLanding;
-    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? 23.6 : GRAVITY;
+    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : GRAVITY;
     a.vy -= gravity * dt;
     a.y += a.vy * dt;
     a.ground = false;
@@ -2676,7 +2664,7 @@
         a.usedDive = false;
       }
     } else {
-      if (grounded) a.coyote = .085;
+      if (grounded) a.coyote = .17;
     }
     // Allow steering and diving while falling. Only enter irreversible fall beyond the real recovery envelope.
     if (a.y < -3.4 || edge > 4.5 && a.y < -.4) {
@@ -2935,7 +2923,7 @@
         }
       } else {
         time = party ? Math.max(time, (Date.now() - epoch) / 1000) : time + dt;
-        syncWaves(time + (trainingEdge() ? 4.90 : 0));
+        syncWaves(time + (trainingEdge() ? 5.12 : 0));
         animatePeers(dt);
         if (go > 0) {
           go -= dt;
