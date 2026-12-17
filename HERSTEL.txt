@@ -1,0 +1,1 @@
+Upload deze vier bestanden naar de hoofdmap van multigames. Render: build npm ci, start npm start. Oude fred-ai map mag weg. De server blokkeert die route ook als de map blijft staan.

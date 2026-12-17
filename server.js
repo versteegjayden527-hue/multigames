@@ -65,6 +65,7 @@ require('./krillion-extra.cjs').register(app);
 // Do not serve backend implementation or dependency manifests as public files.
 app.use((req,res,next)=>{let pathname;try{pathname=decodeURIComponent(req.path);}catch{return res.sendStatus(400);}if(/(?:^|\/)(?:server\.js|package(?:-lock)?\.json)$/i.test(pathname)||/\.cjs$/i.test(pathname))return res.sendStatus(404);next();});
 require("./fred-regions-online.cjs")(io,app,__dirname);
+app.use("/fred-ai", (_req,res)=>res.sendStatus(404));
 app.use(express.static(__dirname, { extensions: ["html"] }));
 app.get("/health", (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 
