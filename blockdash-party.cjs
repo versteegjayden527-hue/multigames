@@ -12,6 +12,7 @@ module.exports = function (io) {
   const targets = r => [...r.players.values(), ...r.bots.values()];
   function impact(r, b, q) {
     if (!b.bot) b.hitAt = Date.now();
+    b.downUntil = q.knockdown ? Date.now() + q.stun * 1000 : 0;
     if (b.bot) io.to(r.host).emit('bd:botImpact', {
       ...q,
       index: b.index
@@ -161,6 +162,7 @@ module.exports = function (io) {
         room.bots.set(id, {
           id,
           index: i,
+          downUntil: room.bots.get(id)?.downUntil || 0,
           bot: true,
           x: cap(q.x, 20),
           y: cap(q.y, 15),
@@ -185,8 +187,8 @@ module.exports = function (io) {
       const a = room.bots.get('bot:' + q.index),
         b = room.players.get(q.target);
       if (!a || !b || now - a.stamp > 350 || now - b.stamp > 350 || a.fall || b.fall || a.y < -1.42 || b.y < -1.42 || b.shield > now || now < (room.botCooldown.get(a.id) || 0) || Math.hypot(a.x - q.x, a.z - q.z) > .9 || Math.abs(a.y - q.y) > .9) return;
-      if (!Course.contact(q, b) || !clear(room, q, b, now)) return;
-      room.botCooldown.set(a.id, now + 7000);
+      if (a.downUntil > now || !Course.contact(q, b) || !clear(room, q, b, now)) return;
+      room.botCooldown.set(a.id, now + cd.punch);
       impact(room, b, Course.impact(q, b, 'punch'));
     });
     s.on('bd:pose', p => {
@@ -236,6 +238,7 @@ module.exports = function (io) {
         shield: shieldUntil,
         disabled: old.disabled || 0,
         hitAt: old.hitAt || 0,
+        downUntil: old.downUntil || 0,
         ball: ballUntil > now,
         invis: invisUntil > now
       });
@@ -261,7 +264,7 @@ module.exports = function (io) {
       const now = Date.now(), r = room, a = r?.players.get(s.id);
       if (!a || !q || !Number.isFinite(q.aim) || Math.abs(q.aim)>Math.PI+.001 ||
           a.fall || a.y < -1.65 || now-a.stamp>350 ||
-          now<(cool.punch||0) || now<(a.disabled||0)) return;
+          now<(cool.punch||0) || now<(a.disabled||0) || now<a.downUntil) return;
       cool.punch=now+cd.punch-100;
       invisUntil=0;
       const eligible=(me,pressed)=>{
@@ -274,10 +277,16 @@ module.exports = function (io) {
         return age<=.7 && Math.abs(me.diveAge-q.diveAge)<=.095 &&
           Course.superWindow(q.diveAge,Math.max(me.speed,me.diveSpeed));
       };
-      const aimedSuper=q.superPunch===true;
-      const shot={start:now,aim:q.aim,hit:false,superPunch:aimedSuper && eligible(a,now)};
+      // Only a slide registered here can prime a combo. An immediate second
+      // tap can arrive before the first slide pose passes the pose rate limit.
+      const slideAge = strike?.kind === 'slide' ? now-strike.start : Infinity;
+      const slidePunch = q.slidePunch === true && strike?.windup === true &&
+        slideAge <= Course.timing.slide[2]*1000+55 && (a.slide || slideAge <= 80);
+      const aimedSuper=!slidePunch && q.superPunch===true;
+      const shot={start:now,aim:q.aim,hit:false,slidePunch,superPunch:aimedSuper && eligible(a,now)};
+      strike=null;
       pendingPunch=shot;
-      const details={id:s.id,kind:'punch'};
+      const details={id:s.id,kind:'punch',slidePunch};
       io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,hit:false,retry:false});
       function contact(planned){
         if(room!==r||pendingPunch!==shot||shot.hit)return;
@@ -297,7 +306,7 @@ module.exports = function (io) {
         if(!b)return;
         shot.hit=true;
         const highPunch=shot.superPunch&&a.y>.48&&!a.glide&&!a.slide;
-        impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch));
+        impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch,shot.slidePunch));
         io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,highPunch,hit:true,retry:true});
       }
       const [open,end]=Course.timing.punch;
@@ -312,25 +321,33 @@ module.exports = function (io) {
       const a = room.players.get(s.id),
         kind = q.kind,
         repeat = q.retry === true;
-      if (!a || a.fall || now - a.stamp > 350 || a.y < -1.65 || now < (a.disabled || 0)) return;
+      if (!a || a.fall || now - a.stamp > 350 || a.y < -1.65 || now < (a.disabled || 0) || now < a.downUntil) return;
       if (repeat) {
         const window = Course.timing[kind];
         if (!window || !strike || strike.kind !== kind || strike.hit ||
-            now - strike.start > ((strike.superPunch ? Course.superContactEnd : window[1]) - window[0]) * 1000 + (strike.superPunch ? 18 : 55) ||
+            (strike.windup && now - strike.start < window[0]*1000 - 20) ||
+            now - strike.start > ((strike.superPunch ? Course.superContactEnd : window[1]) - (strike.windup ? 0 : window[0])) * 1000 + (strike.superPunch ? 18 : 55) ||
             now - strike.last < 30) return;
         strike.last = now;
       } else {
         if (now < (cool[kind] || 0)) return;
+        if (kind === 'slide' && q.windup !== true) return;
         cool[kind] = now + cd[kind] - 100;
         strike = {
           kind,
           start: now,
-          last: now,
+          last: kind === 'slide' ? 0 : now,
+          windup: kind === 'slide',
           hit: false,
           superPunch: kind === 'punch' && q.superPunch === true && a.dive && !a.ground &&
             a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .028),
           highPunch: a.y > .48 && !a.glide && !a.slide
         };
+      }
+      if (strike.windup && !repeat) {
+        invisUntil = 0;
+        io.to('bd:' + room.code).emit('bd:abilityFx', {id:s.id, kind, hit:false, retry:false});
+        return;
       }
       let hit = false;
       const superPunch = strike.superPunch;
@@ -393,6 +410,7 @@ module.exports = function (io) {
       for (const [k, t] of r.broken) if (now - t > 15000) r.broken.delete(k);
       io.to('bd:' + r.code).emit('bd:poses', targets(r).map(a => ({
         ...a,
+        down: Math.max(0, ((a.downUntil || 0) - now)/1000),
         collidable: now - a.stamp < 600 && !a.fall
       })));
     }

@@ -8,7 +8,7 @@
   'use strict';
   // The opening follows the supplied recording. Later variations are local.
   // Match timestamps and source stills are listed in the delivery notes.
-  const build='classic-dive-11', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-slide-13', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   const courses=[
     {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
@@ -169,7 +169,7 @@
       add(forever,offset+k*forever.duration,base+k*forever.rows.length);
     return result;
   }
-  const cooldown={punch:7,slide:9,shield:12,power:10,slap:8,ball:11,rewind:15,boost:10,invis:12,spin:9,shutdown:13};
+  const cooldown={punch:4,slide:9,shield:12,power:10,slap:8,ball:11,rewind:15,boost:10,invis:12,spin:9,shutdown:13};
   // Wind-up, end of contact, end of pose. The two sides use the same contact dimensions.
   const timing={punch:[.083,.215,.33],slap:[.042,.155,.25],slide:[.045,.425,.48],spin:[.065,.305,.44],shutdown:[.04,.17,.34]};
   // Project tuning, not official engine constants. Dive punch is a narrow
@@ -182,9 +182,9 @@
     const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),dy=Math.abs(a.y-b.y);
     if(b.fall||a.fall||b.y< -1.65||d<.001)return false;
     if(kind==='spin'||kind==='shutdown'||kind==='shield')return d<=(kind==='spin'?1.85:kind==='shield'?1.6:2.4)&&dy<1.1;
-    const reach=kind==='slap'?1.65:kind==='slide'?1.6:superPunch?1.55:1.65;
-    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?20:35;
-    return d<=reach&&dy<(kind==='slide'?.65:superPunch?.76:1.05)&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
+    const reach=kind==='slap'?1.65:kind==='slide'?1.6:superPunch?2.3:2.15;
+    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?20:42;
+    return d<=reach&&dy<(kind==='slide'?.65:1.05)&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
   }
   // Exact segment vs solid volume. Four sample points could miss a
   // thin high rail entirely, particularly at the end of punch reach.
@@ -243,10 +243,18 @@
     }
     return false;
   }
-  function impact(a,b,kind,superPunch=false,high=false) {
+  // Both punches share drag and recovery. Their horizontal travel on clear
+  // ground stays in the same 6:1 ratio at every simulation step.
+  const punchDownTime=.74, punchSpeed=5.25, slideMultiplier=6;
+  function impact(a,b,kind,superPunch=false,high=false,slidePunch=false) {
+    if (kind==='punch' && !superPunch) {
+      return {dx:Math.sin(a.dir), dz:Math.cos(a.dir),
+        force:punchSpeed*(slidePunch?slideMultiplier:1), up:slidePunch?7.1:1.55,
+        stun:punchDownTime, knockdown:true, slidePunch, superPunch:false};
+    }
     const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
-    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:superPunch?[22,high?8.6:4.15,.82]:[9.5,4.7,.46];
+    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:[39,high?9.8:5.2,.86];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

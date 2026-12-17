@@ -1,5 +1,5 @@
 FRED'S MADNESS · BLOCK DASH
-Versie classic-dive-11
+Versie classic-slide-13
 
 Installeren
 1. Pak de ZIP uit. Vervang in de hoofdmap van multigames de vier bestanden
@@ -30,6 +30,15 @@ Spelen
   na 1 seconde 55% en na 1,9 seconde weer 100%. Er is geen meter in beeld.
   Een gewone sprong of een extra tik tijdens de duik start de teller
   niet opnieuw. Je kunt één keer per sprong duiken.
+- Met Punch (standaard F) sla je de dichtstbijzijnde tegenstander voor
+  je op de rug. Na 0,74 seconde staat die weer op. Je kunt na 4 seconden
+  opnieuw slaan.
+- Start Slide (standaard Q) en druk tijdens het glijden op Punch (F).
+  Op je telefoon tik je op Slide en meteen daarna op Punch. Je behoudt
+  je snelheid. Op een vrij veld vliegt de tegenstander 6 keer zo ver
+  als bij een gewone Punch. Muren en schilden houden de klap tegen.
+- Een licht silhouet toont waar een muur een andere speler of bot
+  afdekt. Invisibility blijft werken. Je kunt niet door muren slaan.
 - Een Superpunch vraagt nog steeds genoeg snelheid. Wacht zo nodig
   tot je duikkracht is hersteld. Duik naar een speler en druk vroeg in
   de duik op F of op de Punch-knop.

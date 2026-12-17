@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-dive-11';
+  const CLIENT_BUILD = 'classic-slide-13';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -19,7 +19,7 @@
   const c = new T.PerspectiveCamera(49, innerWidth / innerHeight, .1, 180);
   let r;
   try {
-    r = new T.WebGLRenderer({antialias:true});
+    r = new T.WebGLRenderer({antialias:true,stencil:true});
   } catch (error) {
     $('status').textContent = 'Deze browser kon 3D niet starten (WebGL). Open de game in Safari of Chrome met 3D-ondersteuning.';
     for (const id of ['play','practice','party','openParty']) $(id).disabled=true;
@@ -546,6 +546,7 @@
       pose: 0,
       tilt: 0,
       stumble: 0,
+      down: 0,
       cd: {},
       attack: null,
       shield: 0,
@@ -695,6 +696,17 @@
   const spikeMat = mat(0xffede0, 0x43242b),
     spikeGeo = new T.CylinderGeometry(0, Course.cone.radius, Course.cone.height, 12),
     wallPool = [];
+  // Mark only opaque obstacle pixels. A closer character clears the mark,
+  // so a silhouette can never paint over a visible face or the local player.
+  for (const m of [...wallMats, barMat, steelMat, boltMat, spikeMat, crackMat]) {
+    m.stencilWrite = true;
+    m.stencilRef = 1;
+    m.stencilZPass = T.ReplaceStencilOp;
+  }
+  for (const piece of [...p.floorMeshes, p.ballMesh]) {
+    piece.material.stencilWrite = true;
+    piece.material.stencilZPass = T.ZeroStencilOp;
+  }
   function newWall() {
     const group = new T.Group(),
       parts = [],
@@ -850,6 +862,7 @@
       pose: 0,
       tilt: 0,
       stumble: 0,
+      down: 0,
       dir: Math.PI,
       cd: {},
       attack: null,
@@ -1350,7 +1363,7 @@
     return y;
   }
   function jumpActor(a) {
-    if (a.fall || a.impulse > .15 || a.stumble > .12 || a.edgeDive > 0) return;
+    if (a.fall || a.down > 0 || a.impulse > .15 || a.stumble > .12 || a.edgeDive > 0) return;
     let slideExit = false;
     if (a.slide > 0) {
       // Jump-cancel only with real support, the usual coyote time, or a fresh
@@ -1518,7 +1531,7 @@
     }
     return true;
   }
-  function knock(a, dx, dz, force, up, stun) {
+  function knock(a, dx, dz, force, up, stun, knockdown = false) {
     if (a.shield > 0 || a.fall) return false;
     a.attack = null;
     a.edgeDive = 0;
@@ -1537,6 +1550,14 @@
     a.recover = 0;
     a.impulse = stun;
     a.stumble = stun;
+    a.down = knockdown ? stun : 0;
+    if (knockdown) {
+      a.dir = Math.atan2(-dx, -dz);
+      a.pendingRelease = a.levelTime = a.wallRelease = 0;
+      a.jumpBase = null;
+      a.diveVisual = a.diveBlend = 0;
+      a.risingFromDive = false;
+    }
     a.usedDive = false;
     return true;
   }
@@ -1582,7 +1603,9 @@
     }
   }
   function performAbility(a, kind) {
-    if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.impulse > .15 || a.disabled > 0 || a.cd[kind] > 0 || a.attack && !(kind === 'punch' && a.attack.kind === 'slide' && a.attack.t < .37)) return false;
+    const slidePunch = kind === 'punch' && a.slide > 0;
+    if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.down > 0 || a.impulse > .15 ||
+        a.disabled > 0 || a.cd[kind] > 0 || (a.attack && !(slidePunch && a.attack.kind === 'slide'))) return false;
     const divingPunch = kind === 'punch' && !a.ground && a.diveAir && a.dive > 0;
     const superPunch = divingPunch && !a.clutch &&
       Course.superWindow(a.diveAge, Math.hypot(a.vx, a.vz));
@@ -1633,6 +1656,7 @@
           groundGlide: 0,
           powerLanding: false,
           stumble: 0,
+          down: 0,
           underWall: null,
           underGrace: 0,
           jumpBase: null,
@@ -1717,19 +1741,25 @@
       a.vx = Math.sin(a.dir) * SLIDE_SPEED;
       a.vz = Math.cos(a.dir) * SLIDE_SPEED;
       a.attack = makeAttack(kind);
+      if (a === p && party && sock.connected) {
+        // Register the slide at button-down, even if a Punch replaces the
+        // kick before its first contact frame.
+        sendPose();
+        sock.emit('bd:ability', {kind,windup:true});
+      }
     } else {
-      a.attack = makeAttack(kind, superPunch, highPunch);
+      a.attack = makeAttack(kind, superPunch, highPunch, slidePunch);
       if (kind === 'punch') {
         a.attack.aim = a.dir;
         if (a === p && party && sock.connected) {
           sendPose();
           // Send the input once. The server runs the contact window itself,
           // including when the mobile browser renders only a few frames.
-          sock.emit('bd:punch', {aim:a.attack.aim,superPunch,diveAge:a.diveAge});
+          sock.emit('bd:punch', {aim:a.attack.aim,superPunch,slidePunch,diveAge:a.diveAge});
         }
         // Even a regular Punch during a dive must keep its momentum. The
         // narrow Superpunch timing still determines the stronger knockback.
-        if (!divingPunch) a.vx = a.vz = 0;
+        if (!divingPunch && !slidePunch) a.vx = a.vz = 0;
       } else if (a.levelTime <= 0 && !a.clutch) {
         a.vx *= .65;
         a.vz *= .65;
@@ -1743,12 +1773,13 @@
       performAbility(p, kind);
     }
   }
-  function makeAttack(kind, superPunch = false, highPunch = false) {
+  function makeAttack(kind, superPunch = false, highPunch = false, slidePunch = false) {
     const duration = Course.timing[kind][2];
     return {
       kind,
       superPunch,
       highPunch,
+      slidePunch,
       duration,
       t: duration,
       hit: false
@@ -1771,8 +1802,8 @@
     for (const b of candidates) {
       at.hit = true;
       if (kind === 'shutdown') b.disabled = 2.5;else {
-        const q = Course.impact(aim, b, kind, superPunch, highPunch);
-        knock(b, q.dx, q.dz, q.force, q.up, q.stun);
+        const q = Course.impact(aim, b, kind, superPunch, highPunch, at.slidePunch);
+        knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown);
         puff(b, 6, .82);
       }
       if (!['spin', 'shutdown', 'shield'].includes(kind)) break;
@@ -1792,7 +1823,7 @@
     if (!at.hit && duration - at.t >= open && start < close) {
       if (a === p && party) {
         if (kind !== 'punch' && (at.lastTry === undefined || at.lastTry - at.t >= .046)) {
-          const retry = at.lastTry !== undefined;
+          const retry = kind === 'slide' || at.lastTry !== undefined;
           at.lastTry = at.t;
           sendPose();
           sock.emit('bd:ability', {
@@ -1953,7 +1984,7 @@
     sock.on('bd:botImpact', q => {
       if (!partyHost || !q || !Number.isInteger(q.index) || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
       const b = bots[q.index];
-      if (b) knock(b, q.dx, q.dz, q.force, q.up, q.stun);
+      if (b) knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown);
     });
     sock.on('bd:poses', rows => {
       if (!party) return;
@@ -1978,6 +2009,7 @@
           prone: q.prone === true,
           glide: q.glide === true,
           slide: q.slide === true,
+          down: q.down || 0,
           fall: q.fall === true,
           collidable: q.collidable !== false,
           received: Date.now(),
@@ -2007,7 +2039,7 @@
     });
     sock.on('bd:impact', q => {
       if (!party || !q || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
-      if (knock(p, q.dx, q.dz, q.force, q.up, q.stun)) puff(p, 6, .82);
+      if (knock(p, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown)) puff(p, 6, .82);
     });
     sock.on('bd:disabled', ms => {
       if (party && Number.isFinite(ms)) p.disabled = clamp(ms / 1000, 0, 3);
@@ -2026,7 +2058,7 @@
       if (!a || q.retry) return;
       emoteFX(a, q.kind);
       if (q.kind === 'shield') a.shield = 2;else if (q.kind === 'ball') a.ball = 2.8;else if (q.kind === 'invis') a.invis = 2.4;else if (Course.timing[q.kind]) {
-        a.attack = makeAttack(q.kind, q.superPunch, q.highPunch);
+        a.attack = makeAttack(q.kind, q.superPunch, q.highPunch, q.slidePunch);
         a.attack.hit = true;
       }
     });
@@ -2153,8 +2185,8 @@
     }
   }
   const abilityHint = {
-    punch: 'Duik en tik vroeg, recht op je doel, voor een Superpunch',
-    slide: 'Glijd laag; tik daarna op springen als je steun hebt',
+    punch: 'Sla iemand omver. Punch tijdens Slide voor 6× de afstand.',
+    slide: 'Glijd laag en tik tijdens de slide op Punch voor de combo.',
     shield: 'Duw spelers weg en bescherm jezelf',
     power: 'Spring hoog en laad bij de landing je andere emotes op',
     slap: 'Snelle tik in een brede boog',
@@ -2420,7 +2452,7 @@
     if(crouching && tunnel(a))a.duck=1;
     const wantedGait = clamp(pace / MOVE_SPEED, 0, 1);
     a.gait = (a.gait || 0) + (wantedGait - (a.gait || 0)) * (1 - Math.exp(-dt * 14));
-    const run = a.gait;
+    const run = a.down > 0 ? 0 : a.gait;
     const facing = Number.isFinite(a.visualDir) ? a.visualDir : a.dir;
     const turnDelta = Math.atan2(Math.sin(a.dir - facing), Math.cos(a.dir - facing));
     a.visualDir = facing + turnDelta * (1 - Math.exp(-dt * (a.attack || a.diveAir ? 33 : 17)));
@@ -2477,6 +2509,23 @@
       a.arms[i].rotation.x += (arm - a.arms[i].rotation.x) * easing;
       a.arms[i].rotation.z += (mix(sign * (air ? .48 : .12), sign * (kick ? .22 : .32 + .39 * brace)) - a.arms[i].rotation.z) * easing;
     }
+    if (a.down > 0) {
+      // Pivot around the hips, land on the back, then tuck the legs to rise.
+      const age = Course.punchDownTime - a.down;
+      const flat = smooth(age / .16) * smooth(a.down / .23);
+      const bend = Math.sin(Math.PI * smooth(a.down / .24));
+      a.pose += (-1.52 + .23 * bend - a.pose) * flat;
+      a.body.rotation.x = a.pose;
+      a.body.position.z += (.64 - a.body.position.z) * flat;
+      a.body.position.y += (.35 + .075 * bend - a.body.position.y) * flat;
+      a.head.rotation.x += (.24 - a.head.rotation.x) * flat;
+      for (let i=0;i<2;i++) {
+        const side = i ? 1 : -1;
+        a.legs[i].rotation.x += (-.32 - .62 * bend + .12 * side - a.legs[i].rotation.x) * flat;
+        a.arms[i].rotation.z += (side * 1.12 - a.arms[i].rotation.z) * flat;
+        a.arms[i].rotation.x += (-.28 - a.arms[i].rotation.x) * flat;
+      }
+    }
     a.ballMesh.visible = a.ball > 0;
     a.body.visible = !(a.ball > 0) && !(a.invis > 0 && a !== p);
     let surface = outside(a) === 0 ? 0 : -Infinity;
@@ -2512,7 +2561,7 @@
         a.arms[1].rotation.x = -a.pose - 1.6 * reach;
         a.arms[1].rotation.z = slap ? 1.2 - 2 * reach : .15 * (1 - reach);
         a.body.rotation.y = slap ? .68 * reach - .32 : -.32 * reach;
-        a.glove.scale.setScalar((at.superPunch ? .215 : .17) * (1 + .45 * reach));
+        a.glove.scale.setScalar((at.superPunch || at.slidePunch ? .29 : .22) * (1 + .45 * reach));
       } else if (at.kind === 'spin') {
         a.body.rotation.y = elapsed / duration * 4 * Math.PI;
         a.arms[0].rotation.z = -1.52;
@@ -2534,13 +2583,13 @@
     }
     a.g.position.set(a.x, a.y, a.z);
     a.g.rotation.y = a.visualDir;
-    a.g.rotation.z = a.stumble > 0 ? Math.sin(a.stumble * 14) * .24 : a.lean;
+    a.g.rotation.z = a.down > 0 ? 0 : a.stumble > 0 ? Math.sin(a.stumble * 14) * .24 : a.lean;
     keepPoseAboveDeck(a);
   }
   const PLAYER_HEAD_RADIUS = .45,
     PLAYER_BODY_DIAMETER = BODY_RADIUS*2;
   function playerHeight(a) {
-    return a.ball > 0 ? .90 : a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? .70 : a.duck > .5 ? DUCK_HEIGHT : BODY_HEIGHT;
+    return a.ball > 0 ? .90 : a.down > .16 || a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? .70 : a.duck > .5 ? DUCK_HEIGHT : BODY_HEIGHT;
   }
   function playerColliders(a) {
     const list = !party || partyHost ? [p, ...bots] : [p];
@@ -2654,7 +2703,7 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['diveRest', 'recover', 'stumble', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    for (const k of ['diveRest', 'recover', 'stumble', 'down', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
       if (iz > -.50 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
       else if (a.jumpBase!=null && a.y>.015) {
@@ -2803,7 +2852,7 @@
     // A ground step can enter a broken lower cell at walking speed. Check
     // the interpolated wall below, including the first frame of overlap.
     const walking = grounded && a.vy<=0 && !a.ball && !compact;
-    const bodyH = compact ? .66 : a.ball > 0 ? .85 : BODY_HEIGHT;
+    const bodyH = compact || a.down > .16 ? .66 : a.ball > 0 ? .85 : BODY_HEIGHT;
     for (const b of colliders) playerContact(a, b, oldX, startY, oldZ, bodyH);
     if (laserContact(a, oldX, oldY, oldZ, bodyH)) {
       ejectLaser(a, oldX);
@@ -3084,7 +3133,9 @@
       a.slide = q.slide ? .15 : 0;
       a.ball = q.ball ? .15 : 0;
       a.invis = q.invis ? .15 : 0;
-      a.stumble = 0;
+      a.down = Math.max(0, q.down - (Date.now() - q.received) / 1000);
+      if (a.down > 0) a.attack = null;
+      a.stumble = a.down;
       a.shield = Math.max(0, a.shield - dt);
       if (a.attack) {
         a.attack.t -= dt;
@@ -3124,11 +3175,34 @@
   crowd.instanceColor.setUsage(T.DynamicDrawUsage);
   crowd.frustumCulled = false;
   crowd.count = 0;
+  crowd.material.stencilWrite = true;
+  crowd.material.stencilZPass = T.ZeroStencilOp;
   s.add(crowd);
+  // One extra batched draw, using the live pose matrices. GreaterDepth only
+  // fills hidden fragments. Clear the stencil once per covered pixel so
+  // overlapping limbs don't build up opacity.
+  const behindWall = new T.InstancedMesh(crowd.geometry, new T.MeshBasicMaterial({
+    color: 0xe7fbff, transparent: true, opacity: .73, depthWrite: false,
+    depthFunc: T.GreaterDepth, stencilWrite: true, stencilRef: 1,
+    stencilFunc: T.EqualStencilFunc, stencilZPass: T.ZeroStencilOp
+  }), 1);
+  behindWall.instanceMatrix = crowd.instanceMatrix;
+  behindWall.frustumCulled = false;
+  behindWall.visible = false;
+  behindWall.renderOrder = 1;
+  s.add(behindWall);
   function drawCrowd() {
     let n = 0;
     function add(a) {
-      if (!a.g.visible || !a.body.visible) return;
+      if (!a.g.visible || a.invis > 0) return;
+      if (a.ballMesh.visible) {
+        a.ballMesh.layers.set(1);
+        a.ballMesh.updateWorldMatrix(true, false);
+        crowd.setMatrixAt(n, a.ballMesh.matrixWorld);
+        crowd.setColorAt(n++, a.ballMesh.material.color);
+        return;
+      }
+      if (!a.body.visible) return;
       a.body.updateWorldMatrix(true, true);
       for (const piece of a.floorMeshes) {
         piece.layers.set(1);
@@ -3139,6 +3213,8 @@
     }
     if (!party || partyHost) for (const a of bots) add(a);
     for (const a of peers.values()) add(a);
+    behindWall.count = n;
+    behindWall.visible = n > 0 && walls.length > 0;
     crowd.count = n;
     crowd.visible = n > 0;
     if (n) {
@@ -3204,6 +3280,7 @@
           ghost.transparent = true;
           ghost.opacity = .21;
           ghost.depthWrite = false;
+          ghost.stencilWrite = false;
           ghostMaterials.set(b.material, ghost);
         }
         m.material = ghostMaterials.get(b.material);
