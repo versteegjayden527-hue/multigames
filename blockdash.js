@@ -8,9 +8,9 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-taunt-17';
+  const CLIENT_BUILD = 'fred-clutch-challenges-19';
   if (!Course || Course.build !== CLIENT_BUILD) {
-    $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
+    $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
   }
   const T = THREE,
@@ -633,7 +633,8 @@
   $('drill').options[0].text='Alle '+Course.standard+' patronen';
   for (const [title,start,end] of [
     ['Stekeldoolhof',13,15],['Classic',0,5],['Stekels en opstappen',5,7],
-    ['Groene staven',7,9],['Poorten en breekmuren',9,13]
+    ['Groene staven',7,9],['Poorten en breekmuren',9,13],
+    ['Nieuwe clutch-uitdagingen',15,Course.standard]
   ]){
     const group=document.createElement('optgroup');
     group.label=title;
@@ -662,7 +663,7 @@
     if (dx || dy || dz) wn.setXYZ(i, dx / n, dy / n, dz / n);
   }
   wp.needsUpdate = wn.needsUpdate = true;
-  const wallMats = [0x318bff, 0xffbc1c, 0xff217e, 0x993dff, 0x7fdf23, 0x04c9db].map(color => {
+  const wallMats = [0x318bff, 0xffbc1c, 0xff217e, 0x993dff, 0x7fdf23, 0x04c9db, 0xff784d, 0x5260d9, 0xe43949, 0xc98dff].map(color => {
     const rgb = [color >> 16 & 255, color >> 8 & 255, color & 255],
       shade = k => 'rgb(' + rgb.map(n => Math.round(n * k)).join(',') + ')',
       bright = 'rgb(' + rgb.map(n => Math.round(n + (255 - n) * .58)).join(',') + ')';
@@ -1126,8 +1127,8 @@
     DIVE_CHAIN_TIME = .13,
     SLIDE_SPEED = Course.slide.speed,
     GRAVITY = 21,
-    EDGE_REACH = 1.92,
-    EDGE_DEPTH = -1.65;
+    EDGE_REACH = Course.clutch.freeReach,
+    EDGE_DEPTH = Course.clutch.minDepth;
   function outside(a) {
     // The actual outer deck is 18.35 by 26.35. Include its visible rim.
     const dx = Math.abs(a.x) - 9.175,
@@ -1264,26 +1265,27 @@
   }
   // A short input lead, measured in seconds to full prone clearance.
   function underWindow(a) {
-    const lead = .035;
-    return a.vy < -2.6 && a.y >= -1.14 &&
-      a.y + lead * a.vy - .5 * GRAVITY * lead * lead <= -.73;
+    const lead = Course.clutch.underLead;
+    return a.vy < -2.6 && a.y >= Course.clutch.underMinY &&
+      a.y + lead * a.vy - .5 * GRAVITY * lead * lead <= Course.clutch.underStartY;
   }
   function canQueueUnder(a) {
-    return a.inputZ <= -.86 && underWindow(a) && outside(a) <= 3.15 && pushedAtRear(a);
+    return a.inputZ <= -Course.clutch.underMinAim && underWindow(a) && outside(a) <= Course.clutch.pushedReach && pushedAtRear(a);
   }
   function releasedAtRear(a, edge) {
     // Restore the ordinary input window when a retreating face stopped
     // pushing you. No auto-rescue or extra reach for walking off the edge.
     return a.wallRelease > 0 && a.z > Course.rear && Math.abs(a.x) <= 9.175 &&
-      edge <= 3.90 && a.inputZ <= -.80 && !faceAtLip(a);
+      edge <= Course.clutch.releaseReach && a.inputZ <= -.85 && !faceAtLip(a);
   }
   function inReach(a, edge) {
     return a.y >= EDGE_DEPTH && (edge <= EDGE_REACH ||
-      edge <= 3.15 && pushedAtRear(a) || releasedAtRear(a, edge));
+      edge <= Course.clutch.pushedReach && pushedAtRear(a) || releasedAtRear(a, edge));
   }
   function tryEdgeDive(a) {
     const wall = faceAtLip(a);
     const released = !wall && releasedAtRear(a, outside(a));
+    if (availableDive(a) < Course.clutch.returnPower) return;
     if (wall && !canQueueUnder(a)) {
       if (a === p && trainingEdge()) coach.miss = a.inputZ > -.86 ? 'Richt meer naar het veld' : a.y < -1.14 ? 'Te laat' : 'Te vroeg';
       return;
@@ -1292,8 +1294,8 @@
       coach.tap = Math.round(coach.elapsed * 1000);
     // Buffer only the player's directed input. The entire prone body must pass below
     // a solid block before the return stroke starts.
-    if (wall && a.y > -.73) {
-      a.edgeDive = .052;
+    if (wall && a.y > Course.clutch.underStartY) {
+      a.edgeDive = Course.clutch.underBuffer;
       a.jumpBuffer = 0;
       return;
     }
@@ -1301,7 +1303,7 @@
     a.recover = a.stumble = a.impulse = a.edgeDive = 0;
     beginDive(a, true);
     a.underWall = wall || null;
-    a.underGrace = wall ? .46 : 0;
+    a.underGrace = wall ? Course.clutch.underGrace : 0;
     a.vy = wall ? -.25 : Math.max(4.4, Math.sqrt(Math.max(0, -2 * GRAVITY * a.y)) + 1.15);
     if (released) {
       // The descending wall has carried the player farther than a free edge
@@ -1320,7 +1322,7 @@
     return walls.some(w => w.blocks.some(b => {
       if (b.broken || b.bar || b.spike || b.h < 2.5) return false;
       const h = b.h + w.group.position.y;
-      if (a.z < w.group.position.z || a.y < h - .79 || a.y > h - .22 ||
+      if (a.z < w.group.position.z || a.y < h - Course.clutch.wallHopMaxGap || a.y > h - Course.clutch.wallHopMinGap ||
           Math.abs(a.x - b.x) > b.half - .08 ||
           Math.abs(a.z - w.group.position.z) > b.depth + BODY_RADIUS + .065) return false;
       // A solid third tier closes the ledge. Broken windows remain usable.
@@ -1386,11 +1388,11 @@
   function returnLine(a) {
     // Limit the horizontal glide to a single inward dive from a real jump.
     if (a.jumpBase == null || a.y <= .015 || a.z <= Course.rear ||
-        a.inputZ > -.50 || a.z-Course.rear>4.5 || a.ball || a.impulse || a.usedDive) return false;
+        a.inputZ > -Course.clutch.returnMinAim || a.z-Course.rear>Course.clutch.returnReach || availableDive(a)<Course.clutch.returnPower || a.ball || a.impulse || a.usedDive) return false;
     const dist=a.z-Course.rear;
     const speed=WALL_RETURN_SPEED*availableDive(a);
     const time=(dist+.08)/(-a.inputZ*speed*.89);
-    if(time>.54)return false;
+    if(time>Course.clutch.returnTime)return false;
     beginDive(a,true);
     a.vx=Math.sin(a.dir)*speed;
     a.vz=Math.cos(a.dir)*speed;
@@ -1434,12 +1436,12 @@
       // A diagonal return is eligible only when its projected landing is
       // on the deck. Never snap to a lane or steer through an occupied face.
       const diagonal=Math.abs(ix)>=.55;
-      const backToDeck=iz<=-.5 && Math.abs(a.x+ix*(a.z-Course.rear+.08)/-iz)<9.12;
-      if (a.jumpBase != null && a.y>.015 && a.z>Course.rear && iz<=-.5 &&
-          edge<=4.5 && (!diagonal || backToDeck && !returnBlocked(a))) {
+      const backToDeck=iz<=-Course.clutch.returnMinAim && Math.abs(a.x+ix*(a.z-Course.rear+.08)/-iz)<9.12;
+      if (a.jumpBase != null && a.y>.015 && a.z>Course.rear && iz<=-Course.clutch.returnMinAim &&
+          edge<=Course.clutch.returnReach && (!diagonal || backToDeck && !returnBlocked(a))) {
         if (returnBlocked(a)) {
           if (!a.pendingRelease && !a.waitedForWall) {
-            a.pendingRelease=.182;
+            a.pendingRelease=Course.clutch.waitBuffer;
             a.waitedForWall=true;
           }
           return;
@@ -1450,11 +1452,11 @@
         tryEdgeDive(a);
         return;
       }
-      const droppingWall = a.wallRelease > 0 && edge <= 3.90 && iz <= -.80 && faceAtLip(a);
+      const droppingWall = a.wallRelease > 0 && edge <= Course.clutch.releaseReach && iz <= -.85 && faceAtLip(a);
       if (droppingWall && droppingWall.group.position.y < 0) {
         // Keep only an explicit tap made during the drop. When the solid
         // face clears, consume it once if the player is still aiming inward.
-        a.pendingRelease = .085;
+        a.pendingRelease = Course.clutch.releaseBuffer;
         return;
       }
     }
@@ -1522,10 +1524,10 @@
       return;
     }
     if (!a.usedDive && !a.wallHopped && a.jumpBase != null && a.hopContact > 0 &&
-        iz <= -.85 && a.vy <= .8 && a.vy >= -.8 && hopSurface(a)) {
+        iz <= -Course.clutch.wallHopMinAim && Math.abs(a.vy) <= Course.clutch.wallHopMaxVy && hopSurface(a)) {
       a.wallHopped = true;
       a.wallRide = .3;
-      a.vy = 6.9;
+      a.vy = Course.clutch.wallHopUp;
       a.jumpBuffer = 0;
       a.hopContact = 0;
       return;
@@ -2865,7 +2867,7 @@
     const input = Math.hypot(ix, iz);
     for (const k of ['diveRest', 'recover', 'stumble', 'down','slip','hazard', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
-      if (iz > -.50 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
+      if (iz > -Course.clutch.returnMinAim || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
       else if (a.jumpBase!=null && a.y>.015) {
         if (!returnBlocked(a,frac)) returnLine(a);
       }
@@ -2874,8 +2876,8 @@
         tryEdgeDive(a);
       }
     }
-    if (a.edgeDive > 0 && a.y <= -.73) {
-      if (iz <= -.86 && inReach(a, outside(a)) && canQueueUnder(a)) tryEdgeDive(a);
+    if (a.edgeDive > 0 && a.y <= Course.clutch.underStartY) {
+      if (iz <= -Course.clutch.underMinAim && inReach(a, outside(a)) && canQueueUnder(a)) tryEdgeDive(a);
       else {
         a.edgeDive = 0;
         if (a === p && coach.active) coach.tap = null;
@@ -2987,9 +2989,7 @@
     const normalJump = a.jumpBase != null && !a.usedDive && !a.wallHopped &&
       !a.ball && !a.impulse && !a.powerLanding;
     const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? 23.6 : GRAVITY;
-    if (a.pendingRelease>0 && a.waitedForWall && a.vy<=0 && a.y>.015 && !a.impulse) {
-      a.vy=0;
-    } else if (a.levelTime>0 && a.diveAir && a.dive>0 && !a.impulse && a.z>Course.rear) {
+    if (a.levelTime>0 && a.diveAir && a.dive>0 && !a.impulse && a.z>Course.rear) {
       a.levelTime=Math.max(0,a.levelTime-dt);
       a.vy=0;
     } else {
@@ -3076,7 +3076,7 @@
         if (enteredZ || !enteredX && depthZ <= depthX) {
           a.z = wz + (oldZ >= oldWz ? 1 : -1) * (zHalf + .001);
           a.vz = 0;
-          if (a.z > wz && iz < -.68 && !b.bar && !b.spike) a.hopContact = .048;
+          if (a.z > wz && iz < -.68 && !b.bar && !b.spike) a.hopContact = Course.clutch.wallHopContact;
           if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar && !b.cracked) {
             a.facePush = .064;
             a.wallRelease = .148;
@@ -3110,7 +3110,7 @@
     }
     if (a.underWall) {
       const w = a.underWall;
-      const cleared = walls.includes(w) && w.blocks.every(b => b.broken || Math.abs(a.x - b.x) >= b.half + BODY_RADIUS || a.z < w.prevZ + (w.group.position.z - w.prevZ) * frac - b.depth - BODY_RADIUS);
+      const cleared = !walls.includes(w) || w.blocks.every(b => b.broken || Math.abs(a.x - b.x) >= b.half + BODY_RADIUS || a.z < w.prevZ + (w.group.position.z - w.prevZ) * frac - b.depth - BODY_RADIUS);
       // Adjoining rows in L and fork formations form one continuous ceiling.
       // Delay the upward stroke until the last overlapping tile has passed.
       const blocked = cleared && walls.some(row => row !== w && row.blocks.some(b =>

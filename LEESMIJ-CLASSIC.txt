@@ -1,112 +1,50 @@
-UPDATE: Punch-hitbox
-Normale punch: bereik 2.15 -> 3.225, verticale tolerantie 1.05 -> 1.575, hoek 42 -> 55 graden. Superpunch: bereik 2.3 -> 3.45, verticale tolerantie 1.575; timing en hoek ongewijzigd. Gedeelde regels voor client, bots en server. Herstart de server na vervangen.
+FRED'S MADNESS — BLOCKDASH CLUTCH-UITBREIDING
+Versie fred-clutch-challenges-19
 
-FRED'S MADNESS · BLOCK DASH
-Versie classic-taunt-17
+INSTALLATIE (bestaande multigames-repository)
+1. Pak de ZIP uit.
+2. Upload blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs
+   naar dezelfde hoofdmap als server.js. Vervang oude versies samen.
+3. Als Blockdash Party nog niet in server.js staat, zet blockdash-install.cjs
+   in de hoofdmap en voer in Codespaces uit:
+     node blockdash-install.cjs --check
+     node blockdash-install.cjs
+   Als Party al geregistreerd is, hoeft server.js niet te worden veranderd.
+4. Commit de bijgewerkte spelbestanden en eventueel server.js; laat Render
+   opnieuw deployen. Vernieuw daarna de pagina. De bestanden vormen een
+   versie-eenheid en gebruiken dezelfde parcoursdata in browser en server.
+   Alle losse bestanden zijn ruim kleiner dan 25 MB.
+5. Oefenen: kies Nieuwe clutch-uitdagingen, of Alle 25 patronen.
+   Een privéparty kan ook een afzonderlijk patroon selecteren.
+   Oefen desgewenst met 0 bots. Open multiplayer gebruikt de hele rotatie.
 
-Installeren
-1. Pak de ZIP uit. Vervang in de hoofdmap van multigames de vier bestanden
-   blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs.
-2. Staat de Party-koppeling al in server.js? Dan is dat bestand klaar.
-   Anders hoort deze regel één keer boven server.listen(...) te staan
-   met dezelfde io als de andere spellen.
-   require("./blockdash-party.cjs")(io);
-   In Codespaces kan het meegeleverde hulpscript de koppeling controleren
-   met node blockdash-install.cjs --check en zo nodig toevoegen met
-   node blockdash-install.cjs.
-3. Commit de vier spelbestanden tegelijk. Laat Render de commit uitrollen.
-   Herlaad op alle apparaten en controleer de versie onder Instellingen.
-   De game gebruikt de bestaande Three.js- en Socket.IO-server van de site.
+WAT IS NIEUW
+- De 15 bestaande patronen behouden, plus 10 originele Fred's Madness-
+  uitdagingen met meerdere bewegende rijen en nieuwe kleurcombinaties.
+- Nieuwe patronen komen in de moeilijkere fase en in de expertrotatie.
+- Extra poorten, verspringende stekelcombinaties, groene staven, tunnels,
+  breekpoorten, hoge richels, randproef en kleurenwisselfinale.
+- Onder-muur-clutch en wallhop hebben nauwkeurigere timing. Terugkeerduiken
+  hebben beperktere afstand, richten en minimale duiklading. Een wachtende
+  tap bevriest je niet meer op het hoogste punt van je sprong.
+- Geen automatische redding of nieuwe clutchmeldingen.
+- Normale loop- en sprongfysica, emotes, 50% grotere punch-hitbox,
+  Superpunch-timing, knockback, bots, party's en respawns blijven behouden.
+- Versieverschil tussen de eerdere client en de parcoursdata is gerepareerd.
 
-Taunt starten en stoppen
-- Druk op Y of tik op Taunt naast de springknop. Je poppetje stopt
-  met lopen en zwaait, juicht of danst. Het gebaar duurt 1,35 seconde.
-- Druk opnieuw op dezelfde toets of tik op dezelfde knop, die nu Stop
-  heet. Je stopt direct met het gebaar. Houd je de joystick of een
-  looptoets vast, dan loop je meteen verder. Je hoeft niet te springen.
-- De wachttijd geldt alleen voor het starten van een nieuwe taunt.
-  Je kunt ook springen om te stoppen. Een klap of botsing met een
-  bewegende muur kan het gebaar onderbreken.
-- In de lucht heet de knop Rem. Daarmee rem je één keer per sprong
-  maximaal 0,27 seconde horizontaal af. Druk opnieuw om dit eerder te
-  stoppen. Je blijft vallen en krijgt geen extra sprong.
-- Wijzig de toets bij Instellingen onder Taunt starten / stoppen.
-  Als Y al in je opgeslagen instellingen stond, kiest de game een vrije
-  toets. Je vier emoteplekken blijven beschikbaar.
+TESTS
+Optioneel: node blockdash-tests.cjs
+55 controles: onder andere 30 fysieke routes door de 10 nieuwe patronen
+(30/60/120 fps), ruimte en timing van duiken/wallhops, diagonale terugkeer,
+hitbox, gevaren en synchronisatie van de gedeelde parcoursdata.
+Afzonderlijk zijn met twee lokale Socket.IO-clients de juiste room-versie,
+het gedeelde nieuwe parcours, remote poses, uitgebreide punch en het
+synchroniseren van een nieuw breekbaar blok gecontroleerd.
 
-Slide en bewegen
-- Gebruik Q of tik op Slide. Je glijdt 0,48 seconde met je voeten
-  vooruit. Met een aanloop kom je iets verder. Stuur tijdens het
-  glijden licht bij. De cooldown is 9 seconden.
-- Richt op een barst in de onderste rij. Met Slide breek je het blok.
-  Ook andere spelers kunnen daarna door de opening lopen.
-- Een tegenstander die je bij de benen raakt, valt 0,44 seconde en
-  glijdt daarna nog 0,28 seconde na. Je kunt meerdere spelers raken,
-  ieder één keer per slide. Ze kunnen over de trap heen springen.
-- Spring tijdens het glijden. Na de eerste 0,17 seconde kun je de slide
-  onderbreken. Tik je iets eerder, dan bewaart het spel de sprong kort.
-  Tik in de lucht nog eens om te duiken. Je krijgt geen extra luchtsprong.
-- Slide-punch werkt zoals voorheen. Druk tijdens Slide op F of op Punch.
-  Op een vrij veld is de afstand zes keer zo groot als bij een gewone
-  punch. Een muur of een schild kan de klap tegenhouden.
-- Loop met WASD, de pijltjes of de joystick. Stapritme en armzwaai
-  volgen je snelheid. Het midden van de joystick is minder gevoelig.
-- Schuin terugduiken lukt ook. Spring bij de achterrand schuin naar
-  achteren. Richt in de lucht terug naar een vrije landingsplek op
-  het veld en druk opnieuw op springen. De duik blijft vlak tot de rand
-  als je genoeg snelheid en hoogte hebt. Een muur blijft je blokkeren.
-- De duik herstelt zoals in de vorige versie. Na 0,1 seconde heb je 10%,
-  na 0,5 seconde 30% en na 1,9 seconde weer de volle afstand.
-
-Stekels en staven
-- Een punt op of naast een stalen blok duwt je terug. Je kunt 0,44
-  seconde niet sturen, springen, duiken of een emote inzetten. De ronde
-  doppen op de voorkant zijn ongevaarlijk.
-- Een groene staaf geeft een duw en 0,36 seconde controleverlies.
-  Spring over lage staven en loop onder hoge staven door. Ook met je
-  hoofd tegen een hoge staaf springen telt als een botsing.
-- Een actief schild beschermt tegen de verdoving. De groene lasers
-  langs de zijkant van het veld schakelen je nog steeds direct uit.
-
-Parcourskeuze
-In Classic, Oefenen en multiplayer zijn 15 formaties beschikbaar.
-De 33 extra of onvoldoende herkenbare varianten zijn verwijderd.
-De afstanden, bewegingstijden en volgorde in deze versie zijn voor
-Fred's Madness afgesteld. Sommige delen van de opgenomen muren vallen
-buiten beeld. De posities van die blokken zijn geschat.
-
-De selectie onder Oefenen
-- Classic. Vijf blauwe, gele en roze muren uit je opname van 18.57.12.
-- Stekels en opstappen. Gouden stekels en Drie opstappen en muur.
-  Spring op een lage trede en spring vanaf die trede over de grote muur.
-- Groene staven. Dubbele lage staven en Hoge en lage staaf.
-- Poorten en breekmuren. Paarse poort links, Versprongen stekelpoort,
-  Blauwe afwisselende stekelmuur en Paarse breekpoort tussen stekels.
-- Stekeldoolhof. De twee gele ingangen uit je opname van 18.54.32.
-  Kies rechts of links. Breek de tussenwand om bij de volgende poort
-  te komen. Bij de uitgang neem je weer je oorspronkelijke kant.
-
-Samen oefenen
-1. Kies als host het parcours en het aantal bots. Laat Partycode leeg.
-2. Druk op Privéparty en deel de code of kopieer de uitnodiging.
-3. Je medespelers vullen de code in en drukken op Privéparty.
-Bij Open multiplayer volgt iedereen de gewone reeks.
-Kies Alle 15 patronen en druk op Oefenen om met respawns door te spelen.
-
-Controle
-De taunt is lokaal in Chromium getest met het toetsenbord en met
-gesimuleerde aanrakingen, ook met de joystick ingedrukt. Twee lokale
-Socket.IO-clients hebben de start en het stoppen in een openbare
-party gecontroleerd. De 15 parcours zijn getest bij 20, 30, 60 en
-120 simulatiestappen per seconde.
-Deze ZIP bevat de Block Dash-update voor je bestaande website.
-
-Naslag
-Spelregels en beweging
-https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
-https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/210-examples-of-abilities/
-https://www.stumbleguys.com/nl/news/ability-balance-changes-
-https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
-Classic-beelden die bij de bestaande formaties in het project staan
-https://youtu.be/kupTUeDd0GY?t=58
-https://youtu.be/zVgEdVo6B7A?t=140
+BEPERKINGEN
+De opgegeven YouTube-video kon niet worden afgespeeld wegens een
+verificatieblokkade. De nieuwe parcours zijn originele ontwerpen en geen
+reconstructies van de video. De tests controleren de code in gecontroleerde
+simulaties; niet iedere clutch uit de video of elke mogelijke combinatie is
+daarmee gevalideerd. WebGL/visuele test op desktop en telefoon is niet
+uitgevoerd omdat Chromium in deze testomgeving niet beschikbaar was.

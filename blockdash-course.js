@@ -6,8 +6,8 @@
   else root.Blockblast = api;
 })(globalThis, function() {
   'use strict';
-  // Only previously documented Classic formations are in the rotation.
-  const build='classic-punch-hitbox-18', speed=4.35, rear=13.175, start=-15, lanes=12;
+  // Existing formations plus original Fred's Madness challenge courses.
+  const build='fred-clutch-challenges-19', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -60,7 +60,47 @@
     // The two visible entrances in the supplied clip 18.54.32.
     // Tile spacing and obscured faces are estimates for this arena.
     chambers('Geel · ingang rechts',1,gates,ribs),
-    chambers('Geel · ingang links',1,gates,ribs,true)
+    chambers('Geel · ingang links',1,gates,ribs,true),
+    // Original challenge formations. Gaps shift laterally by achievable distances;
+    // colours also distinguish successive rows of the multi-stage challenges.
+    {name:'Mint · verspringende poorten',color:5,line:'##S..S####oo',follow:[
+      {line:'###oS..S####',at:1.55,color:4},
+      {line:'####S..S#oo#',at:3.05,color:6}
+    ]},
+    {name:'Koraal · dubbele sprong',color:6,line:'##oo..oo##S#',follow:[
+      {line:'##o#..#o##o#',at:1.35,color:7},
+      {line:'##S#..#S####',at:2.80,color:6}
+    ]},
+    {name:'Indigo · wisselgang',color:7,line:'###S..S#####',follow:[
+      {line:'#####S..S###',at:1.45,color:8},
+      {line:'###S..S#####',at:2.90,color:7}
+    ]},
+    {name:'Limoen · staafslalom',color:4,line:'##^^..___###',follow:[
+      {line:'##___..^^###',at:1.55,color:5},
+      {line:'###^^..__###',at:3.05,color:4}
+    ]},
+    {name:'Vuur · breekpoort',color:8,line:'###SCCS..###',follow:[
+      {line:'###S..SCC###',at:1.45,color:6},
+      {line:'##SCC..S####',at:2.90,color:8}
+    ]},
+    {name:'Lavendel · hoge richel',color:9,line:'XXoo..#ttXXX',follow:[
+      {line:'####..####oo',at:1.65,color:7}
+    ]},
+    {name:'Turkoois · smalle tunnel',color:5,line:'###SuuS..###',follow:[
+      {line:'###S..Suu###',at:1.45,color:9}
+    ]},
+    {name:'Robijn · stekelzigzag',color:8,line:'##S..S######',follow:[
+      {line:'####S..S####',at:1.35,color:2},
+      {line:'######S..S##',at:2.85,color:8}
+    ]},
+    {name:'Indigo · randproef',color:7,line:'..S######S..',follow:[
+      {line:'..S#C##C#S..',at:1.45,color:5}
+    ]},
+    {name:'Finale · kleurenwissel',color:6,line:'##S..S##oo##',follow:[
+      {line:'###S..S##___',at:1.3,color:9},
+      {line:'#####S..S###',at:2.7,color:8},
+      {line:'####S..S####',at:4.15,color:4}
+    ]}
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
     if (line.length!==lanes || !/^[.o#XKDucbtTsSC_^]+$/.test(line)) throw Error('Ongeldig blokpatroon');
@@ -109,7 +149,7 @@
   // The face is ~.12 s ahead of the center; schedule from the center.
   const holdPastRear=.40, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
   const layouts=courses.map((row,i)=>[row,...(row.follow||[])].map((r,j)=>({
-    i, color:row.color, parts:geometry(r.line,r.rods,r.depth), offset:j?r.at:0
+    i, color:r.color??row.color, parts:geometry(r.line,r.rods,r.depth), offset:j?r.at:0
   })));
   const openingSpec=courses.slice(0,5).map((r,i)=>[i,r.at]);
   // Timings after the observed opening are a difficulty progression for
@@ -132,8 +172,8 @@
     }
     return plan(spec,t);
   }
-  const hard=sequence([10,11,12,13,5,9,14]);
-  const expert=sequence([11,6,7,8,12,13,10,5,9,11,14,12]);
+  const hard=sequence([10,11,15,12,17,13,18,5,9,14,16]);
+  const expert=sequence([19,11,20,6,21,7,22,12,23,13,10,15,14,24,17,16,18]);
   const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+(courses[i].maze?4.25:3.1))));
   // Recharge independently for every actor. No jump lockout.
   const recovery=1.9;
@@ -171,6 +211,16 @@
   const slide={speed:8.55,boost:.16,maxSpeed:9.55,drag:1.04,turn:1.82,
     cancel:.17, slip:.28, stun:.44, force:6.25};
   const hazard={spike:.44,bar:.36};
+  // Separate clutch-only settings; do not make standard running, jumping or punching harder.
+  const clutch=Object.freeze({
+    freeReach:1.72, minDepth:-1.55, pushedReach:2.90, releaseReach:3.45,
+    returnReach:3.85, returnTime:.44, returnMinAim:.64,
+    underLead:.025, underMinY:-1.06, underStartY:-.73, underMinAim:.90,
+    underBuffer:.040, underGrace:.42, releaseBuffer:.060, waitBuffer:.105,
+    wallHopMinAim:.90, wallHopMaxVy:.64, wallHopContact:.035,
+    wallHopMinGap:.25, wallHopMaxGap:.79, wallHopUp:6.65,
+    returnPower:.60
+  });
   const cooldown={punch:4,slide:9,shield:12,power:10,slap:8,ball:11,rewind:15,boost:10,invis:12,spin:9,shutdown:13};
   // Wind-up, end of contact, end of pose. The two sides use the same contact dimensions.
   const timing={punch:[.083,.215,.33],slap:[.042,.155,.25],slide:[.045,.425,.48],spin:[.065,.305,.44],shutdown:[.04,.17,.34]};
@@ -275,5 +325,5 @@
     const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[8.5,3.8,.4]:[39,high?9.8:5.2,.86];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {slide,hazard,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });
