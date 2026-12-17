@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-slide-13';
+  const CLIENT_BUILD = 'classic-maze-14';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -628,7 +628,12 @@
     ended = false,
     clock = 0;
   $('buildLabel').textContent = 'Versie ' + CLIENT_BUILD;
-  for (const [title,start,end] of [['Doolhoven',21,24],['Classic',0,13],['Poorten en trappen',13,21],['Combinaties',24,Course.standard]]){
+  $('drill').options[0].text='Alle '+Course.standard+' patronen';
+  for (const [title,start,end] of [
+    ['Stekeldoolhof',27,33],['Doolhoven',21,24],['Classic',0,13],
+    ['Poorten en trappen',13,21],['Combinaties',24,27],
+    ['Trappen en muren',33,39],['Stangen en stekels',39,Course.standard]
+  ]){
     const group=document.createElement('optgroup');
     group.label=title;
     for(let i=start;i<end;i++){
@@ -686,19 +691,43 @@
       roughness: .7
     });
   });
-  const crackMat = mat(0x3e134e),
-    barMat = mat(0x56ef59, 0x126031),
-    barGeo = new T.CylinderGeometry(.23, .23, 1, 12),
-    crackGeo = new T.BoxGeometry(.068, 1, .03);
-  const steelMat = mat(0x32304c),
-    boltGeo = new T.SphereGeometry(.115, 10, 8),
+  // Put the fracture in the tile texture, including its sides and top.
+  // This replaces ten little meshes per block with six shared materials.
+  const crackedMats = wallMats.map(base => {
+    const map=tex(128,128,(g,w,h)=>{
+      g.drawImage(base.map.image,0,0,w,h);
+      const paths=[
+        [[48,0],[61,22],[55,38],[76,54],[65,76],[85,98],[77,114],[80,128]],
+        [[55,38],[34,47],[25,65],[0,71]],
+        [[76,54],[92,47],[110,26],[128,23]],
+        [[65,76],[47,97],[32,99],[22,128]],
+        [[85,98],[103,91],[119,100],[128,98]]
+      ];
+      for(const path of paths){
+        g.beginPath();
+        const edge=(x,y,n)=>g.lineTo(x+n,y);
+        path.forEach(([x,y],i)=>edge(x,y,i?2:1));
+        for(let i=path.length-1;i>=0;i--)edge(...path[i],i===2?-4:-1);
+        g.closePath();
+        g.fillStyle='rgba(35,12,44,.78)';
+        g.fill();
+      }
+    });
+    const m=base.clone();
+    m.map=m.emissiveMap=map;
+    return m;
+  });
+  const barMat = mat(0x56ef59, 0x126031),
+    barGeo = new T.CylinderGeometry(.23, .23, 1, 12);
+  const steelMat = mat(0x393746),
+    boltGeo = new T.SphereGeometry(.17, 8, 6),
     boltMat = mat(0xe4e9f4);
   const spikeMat = mat(0xffede0, 0x43242b),
     spikeGeo = new T.CylinderGeometry(0, Course.cone.radius, Course.cone.height, 12),
     wallPool = [];
   // Mark only opaque obstacle pixels. A closer character clears the mark,
   // so a silhouette can never paint over a visible face or the local player.
-  for (const m of [...wallMats, barMat, steelMat, boltMat, spikeMat, crackMat]) {
+  for (const m of [...wallMats, ...crackedMats, barMat, steelMat, boltMat, spikeMat]) {
     m.stencilWrite = true;
     m.stencilRef = 1;
     m.stencilZPass = T.ReplaceStencilOp;
@@ -707,42 +736,44 @@
     piece.material.stencilWrite = true;
     piece.material.stencilZPass = T.ZeroStencilOp;
   }
-  function newWall() {
-    const group = new T.Group(),
-      parts = [],
-      bars = [];
-    for (let i = 0; i < Course.lanes * 3; i++) {
-      const b = new T.Mesh(wallGeo, wallMats[0]);
-      const cracks = new T.Group();
-      for (const sign of [-1, 1]) {
-        const lines = [[-.36, .63, .03, .19], [.03, .19, -.18, .03], [-.18, .03, .22, -.27], [.22, -.27, .05, -.63], [.03, .19, .4, .32]];
-        for (const [x, y, u, v] of lines) {
-          const q = new T.Mesh(crackGeo, crackMat);
-          q.position.set((x + u) * .5, (y + v) * .5, sign * .532);
-          q.rotation.z = -Math.atan2(u - x, v - y);
-          q.scale.y = Math.hypot(u - x, v - y) + .025;
-          cracks.add(q);
-        }
-      }
-      b.add(cracks);
-      b.userData.cracks = cracks;
-      const spikes = new T.Group();
-      const spike = new T.Mesh(spikeGeo, spikeMat);
-      spike.position.y = .64 + Course.cone.height*.5;
-      spikes.add(spike);
-      for (const sign of [-1, 1]) {
-        const bolt = new T.Mesh(boltGeo, boltMat);
-        bolt.position.set(0, 0, sign * .535);
-        bolt.scale.z = .35;
-        spikes.add(bolt);
-      }
-      spikes.visible = false;
-      b.add(spikes);
-      b.userData.spikes = spikes;
-      group.add(b);
-      b.visible = false;
-      parts.push(b);
+  // Most rows inside a chamber use two tiles. Grow pooled rows only
+  // as needed, and allocate the steel hardware only on a steel tile.
+  function tile(w,i) {
+    if(w.parts[i])return w.parts[i];
+    const m=new T.Mesh(wallGeo,wallMats[0]);
+    w.parts.push(m);
+    w.group.add(m);
+    return m;
+  }
+  function hardware(m) {
+    if(m.userData.hardware)return m.userData.hardware;
+    const g=new T.Group();
+    m.add(g);
+    m.userData.hardware=g;
+    const top=new T.Mesh(spikeGeo,spikeMat);
+    top.position.y=.64+Course.cone.height/2;
+    g.add(top);
+    g.userData.top=top;
+    for(const sign of [-1,1]){
+      const bolt=new T.Mesh(boltGeo,boltMat);
+      bolt.position.z=sign*.535;
+      bolt.scale.z=.48;
+      g.add(bolt);
+      const side=new T.Mesh(spikeGeo,spikeMat);
+      side.rotation.z=-sign*Math.PI/2;
+      const length=Course.cone.side/m.scale.x;
+      side.scale.y=length/Course.cone.height;
+      side.position.x=sign*(.98+length/2);
+      g.add(side);
+      g.userData[sign]=side;
     }
+    return g;
+  }
+  function exposed(w,side) {
+    return side.neighbour<0 || w.blocks[side.neighbour].broken;
+  }
+  function newWall() {
+    const group = new T.Group(), parts = [], bars = [];
     for (let i = 0; i < 4; i++) {
       const b = new T.Mesh(barGeo, barMat);
       b.rotation.z = Math.PI / 2;
@@ -796,17 +827,21 @@
     let k = 0,
       nbar = 0;
     w.blocks = event.parts.map((part, index) => {
-      const mesh = part.bar ? w.bars[nbar++] : w.parts[k++];
+      const mesh = part.bar ? w.bars[nbar++] : tile(w,k++);
       mesh.position.set(part.x, (part.h + part.bottom) / 2, 0);
       if (part.bar) {
         mesh.material = barMat;
         mesh.scale.y = part.half * 2;
       } else {
-        mesh.material = part.steel ? steelMat : color;
+        mesh.material = part.steel ? steelMat : part.cracked ? crackedMats[event.color] : color;
         mesh.scale.x = part.half / .98;
         mesh.scale.z = part.depth / .525;
-        mesh.userData.cracks.visible = part.cracked;
-        mesh.userData.spikes.visible = part.spike;
+        if (part.steel) {
+          const g=hardware(mesh);
+          g.visible=true;
+          g.userData.top.visible=part.spike;
+          for(const sign of [-1,1])g.userData[sign].visible=false;
+        } else if (mesh.userData.hardware) mesh.userData.hardware.visible=false;
       }
       const broken = part.cracked && brokenOnline.has(w.id + ':' + index);
       mesh.visible = !broken;
@@ -827,7 +862,7 @@
     return w;
   }
   function syncWaves(t) {
-    const events = Course.active(t, !party && mode === 'practice' ? drill : -1);
+    const events = Course.active(t, mode === 'practice' ? drill : -1);
     for (let i = walls.length - 1; i >= 0; i--) {
       const w = walls[i],
         ev = events.find(e => e.id === w.id);
@@ -936,7 +971,8 @@
     const spots = [-7, -4.7, -2.35, 0, 2.35, 4.7, 7];
     const x = spots[i % 7],
       z = 2.2 - Math.floor(i / 7) * 2.1;
-    resetActor(b, x, z);
+    if (walls.length) resetSafe(b, x, z);
+    else resetActor(b, x, z);
     b.homeX = x;
     b.homeZ = z;
     b.g.visible = true;
@@ -1936,7 +1972,7 @@
       }
     }
     sock.timeout(6500).emit('bd:join',
-      {code,open,bots:normalizeCount($('botCount').value),build:CLIENT_BUILD}, (err,res) => {
+      {code,open,drill:open||code?-1:Number($('drill').value),bots:normalizeCount($('botCount').value),build:CLIENT_BUILD}, (err,res) => {
       if (ticket !== partyTicket) return;
       cancelPartyJoin();
       if (err || !res) {
@@ -1953,6 +1989,7 @@
         return;
       }
       publicParty = res.open === true;
+      drill = !publicParty && Number.isInteger(res.drill) ? res.drill : -1;
       party = res.code;
       partyOwner = res.host;
       partyHost = res.host === sock.id;
@@ -1964,11 +2001,11 @@
       clock = 0;
       time = Math.max(0, Number(res.elapsed) || 0) / 1000;
       syncWaves(time);
-      resetSafe(p, 0, 5);
       for (const w of walls) for (const [i, b] of w.blocks.entries()) if (b.cracked && brokenOnline.has(w.id + ':' + i)) {
         b.broken = true;
         b.mesh.visible = false;
       }
+      resetSafe(p, 0, 5);
       $('msg').textContent = 'GO!';
       go = .65;
     });
@@ -2046,6 +2083,16 @@
     });
     sock.on('bd:abilityFx', q => {
       if (!party || !q || !Object.hasOwn(ABILITIES, q.kind)) return;
+      // Start the remote reaction on confirmed contact. The next 50 ms
+      // pose update remains authoritative for the rest of the animation.
+      if(q.kind==='punch' && q.hit && q.down>0){
+        const hit=peers.get(q.victim);
+        if(hit?.target){
+          hit.target.down=Math.min(q.down,Course.punchDownTime);
+          hit.target.hitReceived=Date.now();
+          hit.attack=null;
+        }
+      }
       if (q.id === sock.id) {
         if (q.hit && p.attack?.kind === q.kind) {
           p.attack.hit = true;
@@ -2092,12 +2139,28 @@
   }
   let sent = 0;
   function resetSafe(a, preferredX, preferredZ) {
-    const choices = [preferredX, 0, -4, 4, -7, 7].flatMap(x => [preferredZ, 0, -5, 9, -9].map(z => ({
-      x,
-      z
-    })));
-    const safe = choices.find(q => walls.every(w => Math.abs(w.group.position.z - q.z) > 3 || w.blocks.every(b => b.broken || Math.abs(b.x - q.x) > b.half + .5)) && playerColliders(a).every(b => Math.hypot(q.x - b.x, q.z - b.z) > 1.12));
-    resetActor(a, safe?.x ?? 0, safe?.z ?? -10);
+    const others=playerColliders(a);
+    const xs=[preferredX,...Array.from({length:Course.lanes},(_,i)=>Course.laneCenter(i))
+      .sort((x,y)=>Math.abs(x-preferredX)-Math.abs(y-preferredX))];
+    const zs=[preferredZ,3,1,-1,-3,-5,7,9,-7,-9,11,-11];
+    // Prefer a clear runway. In a crowded maze, progressively shorten the
+    // look-ahead without ever choosing the inside of a moving wall.
+    for(const horizon of [.72,.38,.12,0]) for(const z of zs) {
+      const nearby=walls.filter(w=>w.group.position.z<=z+1.6 &&
+        w.group.position.z>=z-1.6-Course.speed*horizon);
+      for(const x of xs){
+        if(others.some(b=>Math.hypot(x-b.x,z-b.z)<(horizon?1.12:.60)))continue;
+        if(nearby.some(w=>w.blocks.some(b=>{
+          if(b.broken || b.bottom+w.group.position.y>=BODY_HEIGHT ||
+            b.h+w.group.position.y<=0 || Math.abs(x-b.x)>b.half+BODY_RADIUS+(b.steel?Course.cone.side:.05))return false;
+          const dz=z-w.group.position.z, gap=b.depth+BODY_RADIUS+.09;
+          return dz>=-gap && dz<=gap+Course.speed*horizon;
+        })))continue;
+        resetActor(a,x,z);
+        return;
+      }
+    }
+    resetActor(a,0,-12);
   }
   function respawn() {
     if (trainingEdge() && coach.active) {
@@ -2106,6 +2169,8 @@
     const cooldowns = p.cd;
     deaths++;
     resetSafe(p, 0, nearRimDrill() ? 11.4 : 5);
+    camX = p.x;
+    camZ = p.z;
     p.cd = cooldowns;
   }
   onkeydown = e => {
@@ -2639,6 +2704,30 @@
   function laserContact(a, oldX, oldY, oldZ, bodyH) {
     return !a.fall && Course.hitsRail(a,oldX,oldY,oldZ,bodyH,BODY_RADIUS);
   }
+  function sideSpike(a,w,b,wz,wy,bodyH) {
+    const {side,radius}=Course.cone;
+    if(a.shield>0 || a.spikeGrace>0 || Math.abs(a.z-wz)>radius+BODY_RADIUS)return false;
+    const y=wy+(b.bottom+b.h)*.5;
+    for(const flank of b.flanks){
+      const dx=(a.x-b.x)*flank.sign-b.half;
+      if(dx<0 || dx>=side+BODY_RADIUS || !exposed(w,flank))continue;
+      const r=radius*(1-clamp((dx-BODY_RADIUS)/side,0,1));
+      if(Math.hypot(Math.max(0,Math.abs(a.z-wz)-BODY_RADIUS),Math.max(0,a.y-y,y-a.y-bodyH))>r)continue;
+      // Deflect into the opening. A centred dive through a single tile stays clear.
+      a.spikeGrace=.24;
+      a.dive=a.slide=a.groundGlide=a.levelTime=a.jumpBuffer=a.coyote=0;
+      a.ground=a.diveAir=a.tucked=false;
+      a.support=a.playerSupport=null;
+      a.usedDive=true;
+      a.stumble=.22;
+      a.impulse=.16;
+      a.vx=flank.sign*3.2;
+      a.vy=2.7;
+      a.vz*=.45;
+      return true;
+    }
+    return false;
+  }
   function spikeContact(a,b,top,oldTop,oldY,bodyH,wz) {
     const {height,radius}=Course.cone;
     if(!b.spike || a.shield>0 || a.spikeGrace>0 || a.y+bodyH<top || a.y>top+height)return false;
@@ -2863,10 +2952,13 @@
         shiftY = w.group.position.y - w.prevY;
       const wz = w.prevZ + shiftZ * frac,
         wy = w.prevY + shiftY * frac;
+      if(Math.abs(a.z-wz)>1.05+BODY_RADIUS)continue;
       const oldWz = w.prevZ + shiftZ * previousFraction,
         oldWy = w.prevY + shiftY * previousFraction;
       for (const b of w.blocks) {
-        if (b.broken || !solidOverlap(a, b, wz)) continue;
+        if (b.broken) continue;
+        if (b.steel && sideSpike(a,w,b,wz,wy,bodyH)) return;
+        if (!solidOverlap(a,b,wz)) continue;
         const top = b.h + wy,
           bottom = b.bottom + wy,
           oldTop = b.h + oldWy,
@@ -3133,7 +3225,7 @@
       a.slide = q.slide ? .15 : 0;
       a.ball = q.ball ? .15 : 0;
       a.invis = q.invis ? .15 : 0;
-      a.down = Math.max(0, q.down - (Date.now() - q.received) / 1000);
+      a.down = Math.max(0, q.down - (Date.now() - (q.hitReceived??q.received)) / 1000);
       if (a.down > 0) a.attack = null;
       a.stumble = a.down;
       a.shield = Math.max(0, a.shield - dt);
@@ -3278,16 +3370,17 @@
         if (!ghostMaterials.has(b.material)) {
           const ghost = b.material.clone();
           ghost.transparent = true;
-          ghost.opacity = .21;
+          ghost.opacity = .16;
           ghost.depthWrite = false;
           ghost.stencilWrite = false;
           ghostMaterials.set(b.material, ghost);
         }
         m.material = ghostMaterials.get(b.material);
       } else m.material = b.material;
-      if (!b.bar) {
-        m.userData.cracks.visible = b.cracked && !cover;
-        m.userData.spikes.visible = b.spike && !cover;
+      if (b.steel) {
+        const g=m.userData.hardware;
+        g.visible=!cover;
+        for(const side of b.flanks) g.userData[side.sign].visible=exposed(w,side);
       }
     }
   }
@@ -3332,6 +3425,55 @@
     cameraPitch = .62;
   };
   const nameProjection = new T.Vector3();
+  // The narrow partitions run lengthwise. Steer for the next gate, not
+  // a different gap in every tile of the same partition. The cache lasts
+  // one simulation frame and can be shared by the whole crowd.
+  function lanesAt(w,cache) {
+    if(cache.has(w)) return cache.get(w);
+    const open=[], weak=[];
+    for(let i=0;i<Course.lanes;i++){
+      const x=Course.laneCenter(i);
+      const q=w.blocks.find(b=>!b.broken && Math.abs(b.x-x)<b.half+BODY_RADIUS &&
+        b.bottom<(b.bar?BODY_HEIGHT:DUCK_HEIGHT));
+      if(!q)open.push(x);
+      else if(q.cracked && q.bottom===0)weak.push(x);
+    }
+    const route={open,weak};
+    cache.set(w,route);
+    return route;
+  }
+  function steerBot(b,index,cache) {
+    const w=walls.find(w=>w.group.position.z<b.z+.82 && w.group.position.z>b.z-11 &&
+      !(Course.courses[w.course]?.maze && w.blocks.length<=4));
+    let target=b.homeX??2,goal=b.homeZ??3;
+    if(w){
+      const {open,weak}=lanesAt(w,cache);
+      const choices=open.length?open:weak, ahead=b.z-w.group.position.z;
+      if(choices.length){
+        target=choices.reduce((a,x)=>Math.abs(a-b.x)<Math.abs(x-b.x)?a:x);
+        const dx=target-b.x;
+        const canDive=!party && b.ground && !b.down && !b.recover && !b.groundGlide &&
+          !b.stumble && !b.attack && !tunnel(b);
+        const divider=canDive && Math.abs(dx)>1 && walls.some(row=>
+          Course.courses[row.course]?.maze && row.blocks.length<=4 &&
+          Math.abs(row.group.position.z-b.z)<1.02 &&
+          row.blocks.some(q=>!q.broken && q.cracked && !q.bottom &&
+            (q.x-b.x)*dx>0 && Math.abs(q.x-b.x)<1.43));
+        if(canDive && (divider || !open.length && Math.abs(dx)<.27 && ahead>0 && ahead<1.6)){
+          b.inputX=divider?Math.sign(dx):0;
+          b.inputZ=divider?0:-1;
+          jumpActor(b);
+          if(!b.ground && !b.usedDive)jumpActor(b);
+        }
+        // Keep the bot on its line in an opened one-tile tunnel.
+        if(ahead<1.8 && Math.abs(dx)<.32)goal=b.z;
+      } else {
+        if(ahead>0 && ahead<3.2+index%3*.25 && b.ground)jumpActor(b);
+        if(ahead<1.6 && !b.ground && !b.usedDive && b.vy<.8)jumpActor(b);
+      }
+    }
+    return [clamp((target-b.x)*2.5,-1,1),clamp((goal-b.z)*.5,-1,1)];
+  }
   function tick(now, dt) {
     $('leaveRound').hidden = !running;
     $('copyParty').hidden = !running || !party || publicParty;
@@ -3342,12 +3484,11 @@
     $('msg').hidden = !running;
     const prompt=p.ground?'spring':p.usedDive?'':'duik';
     if($('jump').dataset.action!==prompt)$('jump').dataset.action=prompt;
-    $('guide').hidden = !running || clock > 0 || time > 7 && !trainingEdge() || party !== null || mode !== 'practice' || drill < Course.standard;
+    const maze=mode==='practice' && Course.courses[drill]?.maze;
+    $('guide').hidden = !running || clock > 0 || !maze || time > 4;
     $('botSettings').style.visibility = $('guide').hidden ? 'visible' : 'hidden';
-    if (!$("guide").hidden && !trainingEdge()) $("guide").textContent = ['Houd richting veld vast en duik zodra je over de rand gaat.', 'Spring tegen de muur en tik bij de bovenrand nog eens. Duik door de barst.', 'Spring en tik direct opnieuw om laag door de barst te duiken.', 'Tik vlak voor je op een punt landt om hoger te stuiteren.',
-      'Spring vlak vóór de rand. Duik op het hoogste punt door de bovenste barst.',
-      'Laat je tot de rand duwen. Duik meteen door de onderste barst richting veld.',
-      'Spring bij de rand, stuur zijwaarts langs het blok en duik terug door het gat.'][drill - Course.standard];
+    if (!$('guide').hidden) $('guide').textContent =
+      'Duik door de barsten. Ook de tussenwanden kunnen breken.';
     $('hud').hidden = !running;
     $('botSettings').hidden = !running || clock > 0;
     for (const id of ['stick', 'jump', 'abilities', 'moreAbilities', 'cameraReset', 'liveSettings']) $(id).hidden = !running || clock > 0;
@@ -3368,24 +3509,14 @@
         }
         move(p, ...readInput(), dt);
         if (trainingEdge()) $("guide").textContent = edgeGuide();
+        const lanesThisFrame=new Map();
         if (!party || partyHost) for (const [i, b] of bots.entries()) {
           if (b.fall) {
             if (mode === 'practice' && b.y < -5) resetSafe(b, b.homeX, b.homeZ);else if (b.y > -5) move(b, 0, 0, dt);
             b.g.visible = b.y > -5;
             continue;
           }
-          const w = walls.find(w => w.group.position.z < b.z + 1 && w.group.position.z > b.z - 11);
-          let target = b.homeX ?? 2,
-            goal = b.homeZ ?? 3;
-          if (w) {
-            const gaps = Array.from({
-              length: Course.lanes
-            }, (_, i) => Course.laneCenter(i)).filter(x => !w.blocks.some(q => !q.broken && q.bottom<BODY_HEIGHT && Math.abs(q.x - x) < q.half + .1));
-            if (gaps.length) target = gaps.reduce((a, x) => Math.abs(a - b.x) < Math.abs(x - b.x) ? a : x);
-            const ahead = b.z - w.group.position.z;
-            if (ahead > 0 && ahead < 3.2 + i % 3 * .25 && b.ground && (!gaps.length || Math.abs(target - b.x) > 1)) jumpActor(b);
-            if (ahead < 1.6 && !b.ground && !b.usedDive && b.vy < .8) jumpActor(b);
-          }
+          const [botX,botZ]=steerBot(b,i,lanesThisFrame);
           if (time > 4 && i % 3 === 0) {
             const humans = party ? [{
               id: sock.id,
@@ -3403,7 +3534,7 @@
               performAbility(b, 'punch');
             }
           }
-          move(b, clamp((target - b.x) * .8, -1, 1), clamp((goal - b.z) * .5, -1, 1), dt);
+          move(b,botX,botZ,dt);
           b.g.visible = !b.fall || b.y > -5;
         }
         const eliminated = party && !partyHost ? [...peers.entries()].filter(([id, b]) => String(id).startsWith('bot:') && b.target?.y < -5).length : bots.filter(b => b.y < -5).length;

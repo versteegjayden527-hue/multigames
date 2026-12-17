@@ -19,7 +19,7 @@ module.exports = function (io) {
     });else io.to(b.id).emit('bd:impact', q);
   }
   function active(r, now) {
-    return Course.active((now - r.start) / 1000);
+    return Course.active((now - r.start) / 1000, r.drill);
   }
   function clear(r, a, b, now) {
     for (const w of active(r, now)) for (const [i,q] of w.parts.entries()) {
@@ -81,6 +81,7 @@ module.exports = function (io) {
       if (room === r && r) return ack({
         ok: true,
         build: Course.build,
+        drill: r.drill,
         code: r.code,
         open: r.open,
         elapsed: Date.now() - r.start,
@@ -105,6 +106,10 @@ module.exports = function (io) {
           code,
           open,
           start: Date.now(),
+          // The host chooses only when creating a private room. Joining
+          // clients always receive the room's schedule, including late joins.
+          drill: !open && Number.isInteger(config.drill) && config.drill >= 0 &&
+            config.drill < Course.standard ? config.drill : -1,
           players: new Map(),
           broken: new Map(),
           host: s.id,
@@ -130,6 +135,7 @@ module.exports = function (io) {
       ack({
         ok: true,
         build: Course.build,
+        drill: r.drill,
         code: r.code,
         open: r.open,
         elapsed: Date.now() - r.start,
@@ -307,7 +313,8 @@ module.exports = function (io) {
         shot.hit=true;
         const highPunch=shot.superPunch&&a.y>.48&&!a.glide&&!a.slide;
         impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch,shot.slidePunch));
-        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,highPunch,hit:true,retry:true});
+        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,highPunch,
+          hit:true,retry:true,victim:b.id,down:shot.superPunch?0:Course.punchDownTime});
       }
       const [open,end]=Course.timing.punch;
       for(let elapsed=open;elapsed<=end;elapsed+=.040) {

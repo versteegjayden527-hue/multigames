@@ -1,5 +1,5 @@
 FRED'S MADNESS · BLOCK DASH
-Versie classic-slide-13
+Versie classic-maze-14
 
 Installeren
 1. Pak de ZIP uit. Vervang in de hoofdmap van multigames de vier bestanden
@@ -47,24 +47,54 @@ Spelen
   beide spelers Open multiplayer.
 
 Parcoursen
-Onder Oefenen staan 27 formaties. Kies 0 bots om alleen te oefenen.
-De drie doolhoven staan bovenaan. In de volledige reeks komt de eerste
-roze doolhofmuur na ongeveer een minuut in beeld.
-- Roze doolhof. Begin links of rechts, beweeg naar het midden en weer
-  terug naar buiten.
-- Doolhof · slalom. Ga links, rechts, links en weer rechts. Wacht tot
-  de vorige muur voorbij is voor je van baan wisselt.
-- Doolhof · breekroute. Kies de open zijroute of duik door de barsten.
+Er zijn 48 formaties. In het keuzemenu boven Oefenen staan de zes
+nieuwe stekeldoolhoven bovenaan. Met 0 bots oefen je alleen. Kies
+Alle 48 patronen om de hele reeks met respawns te spelen.
 
-Deze versie combineert de 13 formaties van de Superpunch-update en de
-8 extra keuzes van Classic Routes met 3 doolhoven en 3 combinaties.
-Het zijn varianten voor Fred's Madness. De exacte posities, intervallen
-en het herstel zijn lokaal afgesteld. Er is geen volledige officiële
-lijst van alle blokpatronen geverifieerd.
+In de normale reeks verschijnt de eerste gele ingang na ongeveer
+61 seconden. Bij Classic eindigt een ronde eerder als je afvalt of
+alle bots hebt verslagen. De openbare kamers volgen de normale reeks.
 
-Naslag
-https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
-https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
-https://stumbleguys.fandom.com/wiki/Block_Dash_Endless
-https://youtu.be/kupTUeDd0GY?t=74
-https://youtu.be/zVgEdVo6B7A?t=160
+Samen oefenen
+1. Kies als host het parcours en het aantal bots. Laat Partycode leeg.
+2. Druk op Privéparty en deel de code of kopieer de uitnodiging.
+3. De andere speler vult de code in en drukt op Privéparty.
+De keuze van de host geldt voor iedereen, ook als je later aansluit.
+Voor een gewone privéparty kies je Alle 48 patronen.
+
+Het stekeldoolhof
+- Geel · ingang rechts. Ga rechts door de gebarsten poort. Duik in
+  de kamer zijwaarts door de scheidingswand. Neem de linkerpoort,
+  breek de volgende scheidingswand en eindig aan de rechterkant.
+- Geel · ingang links. Volg de omgekeerde route. Blijf midden in
+  het gebroken vak, want de stalen blokken hebben ook zijstekels.
+- Groen · doolhof en trap. Na de laatste poort komt de trap met
+  groene stangen. Bewaar genoeg ruimte voor de eerste sprong.
+- Roze · dubbele splitsing, Paars · vier poorten en Blauw · vrije
+  buitenbaan zijn extra varianten met een andere route.
+- Een lage duik werkt ook met een korte aanloop. Spring en tik snel
+  opnieuw terwijl je naar de barst stuurt. Je kunt ook door een gat
+  lopen dat een medespeler al heeft gemaakt.
+
+De gele en groene kamers zijn opgebouwd aan de hand van de opname
+van 18.54.32. De ingang, de zijwanden en de uitgang zijn in delen
+zichtbaar. Ontbrekende stukken zijn gespiegeld of ingevuld voor het
+speelveld van Fred's Madness. De 48 formaties bevatten eigen varianten.
+Het aantal officiële parcoursen en hun precieze volgorde zijn onbekend.
+
+Overige verbeteringen
+- Een zijstekel naast een breekbaar blok komt pas vrij wanneer het
+  blok ernaast weg is. Een schild beschermt ook tegen zijstekels.
+- Bij een respawn zoekt het spel een vrije plek en houdt het rekening
+  met naderende muren en andere spelers. De camera volgt de nieuwe plek.
+- Bots zoeken de volgende poort en gebruiken ook lage openingen.
+  In solo kunnen ze zelf tussenwanden breken. In een party kunnen ze
+  de doorgangen gebruiken die de spelers maken.
+- De barsten zijn ook van de zijkant en van boven te zien.
+- Na een bevestigde punch krijgen de andere spelers direct bericht
+  over het omvallen. De afstand van de slide-punch is gelijk gebleven.
+
+Lokaal getest in Chromium met gesimuleerde aanraakbediening, toetsenbord
+en een Socket.IO-server. De gele routes zijn in beide richtingen met
+20, 30, 60 en 120 simulatiestappen per seconde doorlopen. De privéparty
+is ook getest met drie spelers, later aansluiten en een hostwissel.
