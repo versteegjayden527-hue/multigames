@@ -1,0 +1,38 @@
+Fred AI · Achtergrondtaken op je eigen server
+
+Deze extra functie is standaard uitgeschakeld. Ze werkt met je bestaande Express-site
+op bijvoorbeeld Render, met Node.js 20 of hoger. Voor alleen het spel en de gewone AI-chat
+kun je deze stappen overslaan. GitHub Pages voert geen servercode uit.
+
+1. Voeg de tegel en map fred-ai toe zoals beschreven in LEES-EERST.txt.
+2. Zet fred-ai-werk.cjs in dezelfde map als server.js. Voeg in server.js direct na
+   const app = express(); de volgende regel toe, vóór je andere routes.
+
+require('./fred-ai-werk.cjs')(app);
+
+3. Zet in de geheime omgevingsvariabelen van de server een eigen OPENAI_API_KEY met
+   API-tegoed en FRED_AI_PASSWORD met een uniek willekeurig wachtwoord van minstens
+   20 tekens. Deel geen van beide. Zet ze nooit in GitHub of in je websitebestanden.
+   De browser vraagt alleen naar het aparte wachtwoord. Gebruik een HTTPS-website.
+   Iedereen met dit wachtwoord kan je taken zien en betaalde taken starten.
+
+4. Werk de server bij. Open Fred AI Studio via het spelmenu en klik op Server.
+   Log in met het aparte wachtwoord. Start een taak met drie of zes stappen.
+   Elke stap vraagt apart een AI-antwoord op. Stappen 1 en 4 gebruiken webonderzoek.
+   De API en webzoekacties kosten geld. Stel vooraf een budget en meldingen in.
+   Je kunt een taak stoppen. Al gemaakt verbruik kan nog steeds in rekening komen.
+
+5. De taak loopt op je eigen server. Je mag het tabblad sluiten nadat je taak in de
+   lijst verschijnt. Open later opnieuw Server om het resultaat te bekijken.
+   De server kan één taak tegelijk verwerken en accepteert maximaal drie open taken.
+   Gebruik één serverinstantie. Slaapstand, een herstart of een storing kan het werk
+   onderbreken. Een onderbroken stap wordt niet automatisch opnieuw in rekening gebracht
+   door deze module. De standaardlocatie is een tijdelijke map buiten je website.
+   Op tijdelijke opslag kunnen je taken bij een herstart of nieuwe versie verdwijnen.
+
+Optioneel kun je FRED_AI_DATA_DIR instellen op een privémap op een permanente schijf
+buiten je website. De server bewaart daar opdrachten en antwoorden als leesbare tekst
+in opdrachten.json. Deel geen gevoelige gegevens. Met FRED_AI_MODEL kies je een
+ander Responses-model met ondersteuning voor webzoeken. Standaard is dit gpt-5-mini.
+De server schrijft voorstellen en code. Hij voert geen gegenereerde code uit en
+verandert je bestaande spellen niet automatisch.

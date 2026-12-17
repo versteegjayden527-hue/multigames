@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Fred’s Madness · AI Studio</title>
+<meta name="theme-color" content="#0c101b">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script><script defer src="game.js"></script><script defer src="brain.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a id="brand" class="brand"><i data-icon="pad"></i>Fred’s Madness</a>
+ <div class="title"><i data-icon="magic"></i>AI Studio</div>
+ <div class="spacer"></div>
+ <button id="help" class="plain" aria-label="Uitleg" title="Uitleg" data-icon="help"></button>
+ <button class="gold" id="download" data-icon="save" aria-label="Spel downloaden"><span>Spel downloaden</span></button>
+</div></header>
+<main class="wrap">
+ <section id="workspace">
+  <article id="stage">
+   <nav>
+    <div class="switch"><button id="play" data-icon="pad" aria-pressed="true">Spel</button><button id="code" data-icon="code" aria-pressed="false">Code</button></div>
+    <div class="spacer"></div>
+    <button class="plain" id="pause" aria-label="Pauzeren" title="Pauzeren" data-icon="pause"></button>
+    <button class="plain" id="restart" aria-label="Opnieuw spelen" title="Opnieuw spelen" data-icon="restart"></button>
+    <button class="plain" id="expand" aria-label="Volledig scherm" title="Volledig scherm" data-icon="expand"></button>
+   </nav>
+   <div id="view">
+    <canvas width="504" height="270" id="world" tabindex="0" aria-label="Pixel Rush. Haal de vlag in drie levels. Loop met A en D, spring met spatie en dash met Shift."></canvas>
+    <div class="bindings">
+     <strong>Pixel Rush</strong>
+     <div class="spacer"></div>
+     <span><kbd>A</kbd><kbd>D</kbd> Lopen</span><span><kbd>Spatie</kbd> Springen</span><span><kbd>Shift</kbd> Dash</span>
+    </div>
+    <div class="touch"><button data-key="left" aria-label="Links">◀</button><button data-key="right" aria-label="Rechts">▶</button><span class="spacer"></span><button data-key="dash">Dash</button><button class="gold" data-key="jump">Spring</button></div>
+   </div>
+   <div id="source" hidden>
+    <div class="row"><b>Pixel Rush.js</b><button id="copy" data-icon="copy">Kopiëren</button></div>
+    <pre tabindex="0" id="program"></pre>
+   </div>
+  </article>
+  <article id="settings">
+   <div class="row"><h2><i data-icon="tune"></i>Spelinstellingen</h2><button class="plain" id="defaults" data-icon="restart">Herstel</button></div>
+   <div id="parameters"></div>
+  </article>
+ </section>
+ <article id="assistant">
+  <div class="row chathead">
+    <h2><span class="avatar"><img src="assets/logo.png" alt=""></span>Fred AI</h2>
+    <button class="plain" id="clear" title="Nieuwe chat" aria-label="Nieuwe chat" data-icon="new"></button>
+  </div>
+  <div id="messages" role="log" aria-live="polite">
+   <div id="intro">
+    <p>Hoi! Ik ben Fred. 👋<br>Wat wil je veranderen aan je game? Ik pas het meteen voor je aan.</p>
+    <h3>Probeer eens</h3>
+    <div id="examples"></div>
+   </div>
+   <div id="history"></div>
+   <div id="loading" hidden><span class="dots">● ● ●</span> <span id="activity">Fred denkt na…</span></div>
+  </div>
+  <div class="foot">
+   <div class="row modes"><button id="local" data-icon="pad" aria-pressed="true">Spelhulp</button><button id="cloud" data-icon="magic" aria-pressed="false">AI-chat</button><button id="job" hidden data-icon="clock" aria-pressed="false">Server</button></div>
+   <form id="form">
+    <textarea id="prompt" aria-label="Bericht aan Fred" placeholder="Vraag Fred om iets te veranderen…" maxlength="12000" rows="2"></textarea>
+    <div class="row">
+     <button type="button" class="plain" id="undo" data-icon="undo">Ongedaan maken</button>
+     <button type="button" class="plain" id="web" hidden data-icon="globe" aria-pressed="false">Webonderzoek</button>
+     <input id="codeFile" type="file" accept=".txt,.md,.js,.mjs,.css,.html,.ts,.json,.py,.lua,.cs,.gd" hidden>
+     <button id="attach" type="button" class="plain" data-icon="clip" title="Codebestand toevoegen" aria-label="Codebestand toevoegen" hidden></button>
+     <button type="submit" class="gold" id="send" aria-label="Versturen" title="Versturen" data-icon="send"></button>
+    </div>
+   </form>
+   <small id="notice">Spelhulp werkt direct in je browser.</small>
+  </div>
+ </article>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="modalHeader">AI Studio</h2><button id="close" class="plain" data-icon="cross" aria-label="Sluiten"></button></div><div id="details"></div></dialog>
+<dialog id="testGame"><div class="row"><h2>Jouw AI-game</h2><button class="plain" id="exitTest" data-icon="cross" aria-label="Test sluiten"></button></div><div id="preview"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

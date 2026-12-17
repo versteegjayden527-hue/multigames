@@ -1,0 +1,43 @@
+Fred’s Madness · AI Studio
+
+METEEN OPENEN
+https://freds-game-studio-jay0318.resilientosprey5.chatgpt.site
+Deze privélink hoort bij het ChatGPT-account van de eigenaar.
+
+Klik op AI-chat, kies AI-chat verbinden en log in bij Puter.
+Voorbeeld — Maak een speelbaar racespel in één HTML-codeblok met knoppen voor mobiel.
+Bij een compleet html-codeblok kun je op Spel testen klikken. Controleer de code eerst.
+Je kunt ook via de paperclip één codebestand in je bericht zetten. Deel geen geheimen.
+Met Webonderzoek kan de AI informatie en bronlinks zoeken. Controleer de bronnen zelf.
+Puter heeft gebruikslimieten en kan kosten rekenen. Het tabblad moet open blijven voor het antwoord.
+
+Bij Spelhulp speel je zonder extra account of AI-tegoed. Deze functie herkent alleen
+spelopdrachten voor Pixel Rush. Probeer “Geef me 5 levens en een dubbele sprong” of
+“Laat me hoger springen”. Druk op Herstel voor de standaardinstellingen. Je instellingen
+blijven in je browser. Met Spel downloaden bewaar je jouw spel als één HTML-bestand.
+De chat en je bestanden worden niet mee geëxporteerd.
+
+FRED AI ALS TEGEL TUSSEN JE EIGEN SPELLEN
+1. Pak de ZIP uit. Zet de HELE map fred-ai naast de bestaande index.html in je GitHub-project.
+   Laat de bestanden in die map staan. Je bestaande index.html blijft behouden.
+2. Open je bestaande index.html op GitHub en klik op het potlood.
+   Plak de volgende regel vlak boven </body> en sla de wijziging op via Commit changes.
+
+<script src="./fred-ai/tegel.js" defer></script>
+
+3. Wacht tot je site is bijgewerkt. Ververs Alle spellen en klik op Fred AI Studio.
+   De tegel gebruikt het bestaande menu met id launchGrid. De titel Fred’s Madness
+   brengt je vanuit het spel terug naar de andere spellen.
+   Lukt het menu niet, voeg dan /fred-ai/ toe aan het einde van je websiteadres.
+
+EEN APARTE NIEUWE WEBSITE OP GITHUB PAGES
+Zet alleen de INHOUD van de map fred-ai in een nieuwe repository.
+Zorg dat index.html in de hoofdmap staat en dat assets een map blijft.
+Ga naar Settings > Pages, kies Deploy from a branch, main en / (root).
+Sla op en gebruik Visit site zodra GitHub de website heeft gepubliceerd.
+Voor alleen de website heb je geen eigen server of API-sleutel nodig.
+Voor een eigen openbare website gebruiken bezoekers hun eigen Puter-account.
+
+ACHTERGRONDTAKEN
+Alleen als je wilt dat een opdracht doorgaat nadat je het tabblad sluit, lees dan
+ACHTERGRONDTAKEN.txt. Dit is een optionele uitbreiding voor je eigen Fred’s-server.
