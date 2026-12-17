@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Existing formations plus original Fred's Madness challenge courses.
-  const build='fred-party-sync-combat-20', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='fred-dive-power-slap-21', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -251,7 +251,7 @@
       }
     };
   }
-  const abilityRange=Object.freeze({slap:6.55,shutdown:26});
+  const abilityRange=Object.freeze({slap:18,shutdown:26});
   const shutdownTime=2.5;
   // Values are tuned in arena units. The slide is a low, steerable kick.
   // Its cooldown and the combo use the same clock locally and in a room.
@@ -292,8 +292,8 @@
     // Enlarge punch-only hurtbox; preserve the precise Superpunch aim and timing.
     const punch=kind==='punch';
     const reach=kind==='slap'?abilityRange.slap:(superPunch?2.3:2.15)*(punch?1.5:1);
-    const arc=kind==='slap'?65:superPunch?20:punch?55:42;
-    const height=punch?1.575:kind==='slap'?1.8:1.05;
+    const arc=kind==='slap'?85:superPunch?20:punch?55:42;
+    const height=punch?1.575:kind==='slap'?3.2:1.05;
     return d<=reach&&dy<height&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
   }
   // Exact segment vs solid volume. Four sample points could miss a
@@ -355,12 +355,21 @@
   }
   // Normal punch, dive punch and precision superpunch remain distinct.
   const punchDownTime=.74, punchSpeed=7.1, slideMultiplier=6;
+  const divePunchForce=78, superPunchForce=104, slapStun=1;
+  function physicsSteps(dt,vx=0,vz=0){
+    // Fast launches must not tunnel through thin wall or laser colliders.
+    return Math.max(1,Math.ceil(dt*120),Math.ceil(dt*Math.hypot(vx,vz)/.16));
+  }
+  function isDiveStrike(a){
+    return !a.fall && !(a.down>0) && !a.slide && !a.ball &&
+      ((!a.ground && (a.diveAir || a.dive>0)) || a.groundGlide>0);
+  }
   function impact(a,b,kind,superPunch=false,high=false,slidePunch=false,divePunch=false) {
     if (kind==='punch' && !superPunch) {
       return {dx:Math.sin(a.dir), dz:Math.cos(a.dir),
-        force:slidePunch?punchSpeed*slideMultiplier:divePunch?34:punchSpeed,
-        up:slidePunch?5.4:divePunch?3.5:1.55,
-        stun:punchDownTime, knockdown:true, slidePunch, divePunch, superPunch:false};
+        force:slidePunch?punchSpeed*slideMultiplier:divePunch?divePunchForce:punchSpeed,
+        up:slidePunch?5.4:divePunch?4.1:1.55,
+        stun:divePunch&&!slidePunch?.95:punchDownTime, knockdown:true, hardLaunch:divePunch&&!slidePunch, slidePunch, divePunch, superPunch:false};
     }
     if(kind==='slide'){
       const aim=Math.atan2(b.x-a.x,b.z-a.z);
@@ -369,9 +378,9 @@
       return {dx:Math.sin(angle),dz:Math.cos(angle),force:slide.force,up:1.68,
         stun:slide.stun,knockdown:true,slip:slide.slip};
     }
-    const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
-    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[.85,.15,.12]:[56,high?7.8:4.2,.92];
-    return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
+    const angle=['spin','shield','slap'].includes(kind)&&Number.isFinite(a.x)&&Number.isFinite(a.z)&&Number.isFinite(b.x)&&Number.isFinite(b.z)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
+    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[.55,.10,slapStun]:[superPunchForce,high?7.5:4.4,1.10];
+    return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch,knockdown:kind==='slap'||superPunch,hardLaunch:superPunch};
   }
-  return {roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

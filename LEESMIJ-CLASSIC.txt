@@ -1,5 +1,5 @@
-FRED'S MADNESS — BLOCKDASH PARTY & COMBAT UPDATE
-Versie fred-party-sync-combat-20
+FRED'S MADNESS — BLOCKDASH DIVE POWER & SLAP UPDATE
+Versie fred-dive-power-slap-21
 
 INSTALLATIE
 1. Pak de ZIP uit en upload blockdash.html, blockdash.js, blockdash-course.js
@@ -12,45 +12,36 @@ INSTALLATIE
    Bestaande Party-registratie hoeft niet opnieuw geïnstalleerd te worden.
 3. Commit de bijgewerkte bestanden, push naar GitHub en laat Render deployen.
    Vernieuw daarna de webpagina op alle apparaten.
-4. Maak een nieuwe privéparty, laat iemand de code invoeren. De server bepaalt
-   de parcourskeuze, voortgang, bewegende muren en gebroken blokken.
-   Een speler die later aansluit komt bij hetzelfde lopende parcours terecht.
-   Iedere speler kan de nieuwe patronen oefenen met nul of meer bots.
-   Gebruik voor een openbare party de standaardrotatie van 29 patronen.
 
 NIEUW
-- Synchronisatie via één monotone serverklok. De browser schat de vertraging
-  bij het verbinden en vraagt ongeveer iedere 1,8 seconde de actuele tijd
-  en bevestigde gebroken blokken op. Grote klokafwijkingen worden gecorrigeerd.
-  Verschillende pings kunnen nog kleine tijdelijke afwijkingen veroorzaken.
-- 29 parcours: alle 25 uit de vorige ZIP, plus 4 originele uitdagende varianten:
-  Oranje dubbele wisselrichel, Cyaan laserdans, Roze breekbare vork,
-  Nacht zigzagfinale. De volgorde wordt gedeeld door browser en server.
-- Normale punch: kracht 7,1 (was 5,25).
-- Gewone punch tijdens een actieve duik: kracht 34 (was 5,25).
-- Precisie-superpunch: kracht 56 (was 39); vereist nog steeds goede timing.
-  Slide-punch-combo blijft bestaan. Richt naar de zijlaser voor een uitschakeling.
-  Afhankelijk van de hoogte, afstand, richting, muur en schild kan een hit anders uitpakken.
-- Slap (T): bereik 6,55 spel-eenheden, ongeveer een kwart van de 26,35 lange arena.
-  Kracht 0,85, heel kleine verticale impuls. Richtingsboog en blokkering door muren behouden.
-- Shutdown / cancel-emote (C): radius 26 spel-eenheden rondom de speler,
-  ook door muren. Onderbreekt lopende emotes en blokkeert nieuwe emotes 2,5 s.
-  Shield blijft bescherming bieden. Normale sprongen en beweging worden niet geblokkeerd.
-  Vanaf een uiterste hoek wordt niet noodzakelijk de absoluut verste hoek geraakt.
-- De clutch-mechanics, grotere punch-hitbox, oefenmodus en multiplayer blijven behouden.
+- Normale punch blijft 7,1 kracht-eenheden.
+- Duikpunch: 34 -> 78; precisie-superpunch: 56 -> 104.
+  Bij een geldige duikpunch blijft het doelwit .95 seconde in een sterke
+  knockdown; bij de superpunch 1.10 seconde. Tegensturen stopt de klap niet.
+  Hard gelanceerde spelers worden niet afgeremd door andere spelerlichamen.
+  Muren, schilden en lasers blijven werken. De vlucht bij de zijlaser
+  blijft kort zichtbaar in plaats van direct naar de oefenspawn te springen.
+- Duik beginnen kort na de punch (voor het raakmoment) kan de punch
+  upgraden. Ook een actieve duik die net op de grond glijdt telt mee.
+  Server accepteert de duikovergang direct; superpunch blijft precisie.
+  Als het precisievenster of de smalle hoek niet klopt, kan een geldige
+  hit in de gewone duikpunch-hoek nog steeds als gewone duikpunch raken.
+- Slap (T): 6,55 -> 18 eenheden (68% van de lengte van de 26,35 arena).
+  Raakt meerdere spelers in een brede boog voor je, met 1 seconde stun
+  (niet lopen, springen of emotes gebruiken). Minieme knockback: .55 kracht,
+  .10 omhoog. Muren en schilden kunnen de Slap blokkeren.
+- Alle 29 bestaande originele parcours, gedeelde partyklok, clutch-
+  mechanics, cancel-emote en de bestaande normale controls blijven behouden.
+- Versiecontrole voorkomt het mengen van oude en nieuwe clients in rooms.
 
 TESTS (optioneel)
   node blockdash-tests.cjs
   node blockdash-party-tests.cjs
 De tweede test gebruikt socket.io en socket.io-client als Node-modules.
-77 automatische tests, waaronder routes door alle 14 extra patronen bij
-30/60/120 fps, klokcorrectie, Slap, cancel-emote en side-laser-uitschakeling
-vanaf het midden door duikpunch en superpunch.
-9 aanvullende integratiecontroles via drie lokale Socket.IO-clients:
-versiebeheer, gedeeld parcours, klokafstemming, gedeelde breekblokken,
-normale en duikpunch, Slap, Shutdown en servervalidatie van emotes.
-De grafische speeltest op de echte Render-site en telefoon is niet uitgevoerd.
-
-Opmerking: de videobeelden konden eerder niet worden afgespeeld. De vier
-nieuwe patronen zijn originele ontwerpen, geen exacte kopieën van een
-Stumble Guys-level of van de YouTube-video.
+79 automatische tests: parcours, clutches, klok, fysieke worpen van bijna
+de andere kant van de map tot de zijlaser tegen de input in, bij 30/60/120 fps,
+botsing met een gewone muur, slap-stun en kleine verplaatsing.
+13 integratiecontroles via drie lokale Socket.IO-clients: gedeelde klok,
+servervalidatie, lange Slap op twee doelwitten, stun van een seconde,
+duikpunch, superpunch, snelle duikovergangen en landing, cancel-emote.
+De live Render-site en fysieke telefoons zijn niet getest.

@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-party-sync-combat-20';
+  const CLIENT_BUILD = 'fred-dive-power-slap-21';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -548,7 +548,7 @@
       tilt: 0,
       stumble: 0,
       down: 0,
-      downSpan: 0, slip: 0, hazard: 0,
+      downSpan: 0, slip: 0, hazard: 0, hardLaunch: 0,
       cd: {},
       attack: null,
       shield: 0,
@@ -907,7 +907,7 @@
       tilt: 0,
       stumble: 0,
       down: 0,
-      downSpan: 0, slip: 0, hazard: 0,
+      downSpan: 0, slip: 0, hazard: 0, hardLaunch: 0,
       lastHazard:null, hazardWall:null, kickBlend:0,
       dir: Math.PI,
       cd: {},
@@ -1179,7 +1179,12 @@
     a.tucked = false;
     a.support = a.playerSupport = null;
     a.vy = -6;
-    a.y = -5.1; // Same-tick elimination for players and bots.
+    if(a.hardLaunch>0){
+      // A hard punch remains visible as a real flight through the beam,
+      // not an instant teleport back to the practice spawn.
+      a.vx=sign*Math.min(22,Math.max(4,Math.abs(a.vx)));
+      a.vz=clamp(a.vz,-12,12);
+    }else a.y = -5.1;
     a.impulse = 0;
     a.ground = false;
   }
@@ -1248,7 +1253,15 @@
     a.vx = fx * speed;
     a.vz = fz * speed;
     if (a.z > Course.rear && fz < -.18) a.rearReturn = a.rearDiveReturn = true;
-    if (a === p) a.trail = 0;
+    if(a.attack?.kind==='punch'&&!a.attack.hit&&!a.attack.slidePunch){
+      a.attack.divingPunch=true;
+      a.attack.moveReleased=true;
+      a.attack.aim=dir;
+    }
+    if (a === p) {
+      a.trail = 0;
+      if(party && sock.connected)sendPose();
+    }
   }
   function faceAtLip(a) {
     return walls.find(w => {
@@ -1582,8 +1595,16 @@
     a.powerLanding=false;
     // Do not remove ordinary jump or dive momentum.
   }
-  function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0) {
-    if (a.shield > 0 || a.fall) return false;
+  function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0, hardLaunch = false, confirmed = false) {
+    if ((!confirmed && a.shield > 0) || a.fall) return false;
+    // A weak hit cannot stop an ongoing hard launch.
+    if(a.hardLaunch>0 && !hardLaunch){
+      if(knockdown){
+        a.down=Math.max(a.down||0,stun);a.downSpan=Math.max(a.downSpan||0,a.down);
+        a.impulse=Math.max(a.impulse||0,stun);
+      }
+      return true;
+    }
     a.gestureLeft = 0;
     a.attack = null;
     a.edgeDive = 0;
@@ -1600,17 +1621,19 @@
     a.tucked = false;
     a.diveStop = 0;
     a.recover = 0;
-    a.impulse = stun;
-    a.stumble = stun;
-    a.down = knockdown ? stun : 0;
-    a.downSpan = a.down;
+    a.impulse = Math.max(a.impulse||0,stun);
+    a.stumble = Math.max(a.stumble||0,stun);
+    const oldDown=a.down||0;
+    a.down = Math.max(oldDown,knockdown ? stun : 0);
+    a.downSpan = Math.max(oldDown>0?a.downSpan||0:0,a.down);
+    a.hardLaunch = hardLaunch?stun:0;
     a.slip = slip > 0 ? stun + slip : 0;
     a.hazard = 0;
     if (knockdown) {
       a.dir = Math.atan2(-dx, -dz);
       a.pendingRelease = a.levelTime = a.wallRelease = a.underGrace = 0;
       a.wallRide = a.hopContact = a.clutch = a.edgePush = 0;
-      a.ball = a.boost = 0;
+      a.ball = a.boost = a.invis = 0;
       a.powerLanding=false;
       a.jumpBase = null;
       a.kickBlend = a.diveVisual = a.diveBlend = 0;
@@ -1665,11 +1688,11 @@
     const slidePunch = kind === 'punch' && a.slide > 0;
     if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.down > 0 || a.impulse > .15 ||
         a.disabled > 0 || a.cd[kind] > 0 || (a.attack && !(slidePunch && a.attack.kind === 'slide'))) return false;
-    const divingPunch = kind === 'punch' && !a.ground && a.diveAir && a.dive > 0;
-    const superPunch = divingPunch && !a.clutch &&
+    const divingPunch = kind === 'punch' && !slidePunch && Course.isDiveStrike(a);
+    const superPunch = divingPunch && !a.ground && !a.clutch &&
       Course.superWindow(a.diveAge, Math.hypot(a.vx, a.vz));
     const highPunch = superPunch && a.y > .48;
-    if (kind === 'punch' || kind === 'slap') a.dir = inputDirection(a);
+    if (kind === 'punch' || kind === 'slap') a.dir = divingPunch && Math.hypot(a.vx,a.vz)>.4 ? Math.atan2(a.vx,a.vz) : inputDirection(a);
     if (a.edgeDive > 0 || a.underWall || a.ball > 0 && kind !== 'shield') return false;
     if (kind === 'ball' && (a.y < EDGE_DEPTH || outside(a) > EDGE_REACH ||
         outside(a) > 0 && !inward(a,a.inputX,a.inputZ))) return false;
@@ -1815,6 +1838,7 @@
     } else {
       a.attack = makeAttack(kind, superPunch, highPunch, slidePunch);
       a.attack.divingPunch=divingPunch;
+      if(divingPunch)a.attack.moveReleased=true;
       if (kind === 'punch') {
         a.attack.aim = a.dir;
         if (a === p && party && sock.connected) {
@@ -1859,24 +1883,28 @@
     if (['spin', 'shutdown', 'shield', 'power', 'rewind', 'boost', 'ball', 'invis'].includes(kind)) pulse(a, kind);
   }
   function connect(a, at) {
-    const {
-      kind,
-      superPunch,
-      highPunch
-    } = at;
+    const {kind,highPunch}=at;
+    let superPunch=at.superPunch && at.duration-at.t<=Course.superContactEnd;
+    if(kind==='punch' && !at.slidePunch && Course.isDiveStrike(a))at.divingPunch=true;
     const aim = kind === 'punch' && Number.isFinite(at.aim) ? {x:a.x,y:a.y,z:a.z,fall:a.fall,dir:at.aim} : a;
-    const candidates = (a === p ? bots : [p]).filter(b => !at.victims?.has(b) && b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, superPunch) && (kind==='shutdown'||clearShot(a, b))).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
+    const find=precision=>(a === p ? bots : [p]).filter(b => !at.victims?.has(b) && b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, precision) && (kind==='shutdown'||clearShot(a, b))).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
+    let candidates=find(superPunch);
+    // Precision misses still count as ordinary dive punches in the full cone.
+    if(superPunch&&!candidates.length){superPunch=false;candidates=find(false);}
     for (const b of candidates) {
       if (at.victims) at.victims.add(b);
       else at.hit=true;
       if (kind === 'shutdown') cancelEmotes(b);else {
         const q = Course.impact(aim, b, kind, superPunch, highPunch, at.slidePunch, at.divingPunch);
-        knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip);
+        knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip, q.hardLaunch);
         puff(b, 6, .82);
       }
-      if (!['slide', 'spin', 'shutdown', 'shield'].includes(kind)) break;
+      if (!['slide', 'spin', 'shutdown', 'shield','slap'].includes(kind)) break;
     }
-    if (at.hit && a === p && superPunch) notice(highPunch ? 'High punch!' : 'Low punch!');
+    if (at.hit && a === p && kind==='punch'){
+      if(superPunch)notice(highPunch ? 'High punch!' : 'Low punch!');
+      else if(at.divingPunch)notice('Duikpunch!');
+    }
   }
   function updateAbilities(a, dt) {
     for (const k of Object.keys(ABILITIES)) a.cd[k] = Math.max(0, (a.cd[k] || 0) - dt);
@@ -1885,7 +1913,7 @@
     if (!at) return;
     const kind = at.kind,
       [open, normalClose, duration] = Course.timing[kind];
-    const close = at.superPunch ? Course.superContactEnd : normalClose;
+    const close = normalClose;
     const start = duration - at.t;
     at.t -= dt;
     if (!at.hit && duration - at.t >= open && start < close && (kind!=='slide'||party)) {
@@ -1926,7 +1954,7 @@
       y: p.y,
       z: p.z,
       dir: p.dir,
-      dive: p.dive > 0,
+      dive: p.diveAir && !p.ground,
       diveAge: p.diveAge,
       hazard: p.hazard,
       prone: p.diveAir || p.tucked,
@@ -2085,7 +2113,7 @@
     sock.on('bd:botImpact', q => {
       if (!partyHost || !q || !Number.isInteger(q.index) || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
       const b = bots[q.index];
-      if (b) knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip);
+      if (b) knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip, q.hardLaunch,true);
     });
     sock.on('bd:poses', rows => {
       if (!party) return;
@@ -2117,6 +2145,7 @@
           glide: q.glide === true,
           slide: q.slide === true,
           down: q.down || 0,
+          hardLaunch: q.launchLeft>0,
           downSpan: q.downSpan || Course.punchDownTime,
           fall: q.fall === true,
           collidable: q.collidable !== false,
@@ -2148,7 +2177,7 @@
     });
     sock.on('bd:impact', q => {
       if (!party || !q || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
-      if (knock(p, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip)) puff(p, 6, .82);
+      if (knock(p, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip,q.hardLaunch,true)) puff(p, 6, .82);
     });
     sock.on('bd:disabled', ms => {
       if (party && Number.isFinite(ms)) cancelEmotes(p,clamp(ms / 1000,0,3));
@@ -2160,7 +2189,8 @@
       if(q.kind==='punch' && q.hit && q.down>0){
         const hit=peers.get(q.victim);
         if(hit?.target){
-          hit.target.downSpan=hit.target.down=Math.min(q.down,Course.punchDownTime);
+          hit.target.downSpan=hit.target.down=q.down;
+          hit.target.hardLaunch=q.hardLaunch===true;
           hit.target.hitReceived=Date.now();
           hit.attack=null;
         }
@@ -2170,6 +2200,7 @@
           if(q.kind!=='slide')p.attack.hit=true;
           if (q.kind === 'punch') puff(p,4,.72);
           if (q.superPunch) notice(q.highPunch ? 'High punch!' : 'Low punch!');
+          else if(q.kind==='punch'&&q.hardLaunch)notice('Duikpunch!');
         }
         return;
       }
@@ -2760,7 +2791,7 @@
   function playerColliders(a) {
     const list = !party || partyHost ? [p, ...bots] : [p];
     if (party) for (const b of peers.values()) if (b.ready && b.target && b.target.y > -3.4 && b.target.fall !== true && b.target.collidable !== false && Date.now() - (b.target.received || 0) < 600) list.push(b);
-    return list.filter(b => b !== a && b.g.visible && !b.fall && b.y > -3.4);
+    return a.hardLaunch>0?[]:list.filter(b => b !== a && b.g.visible && !b.fall && b.y > -3.4 && !(b.hardLaunch>0) && !b.target?.hardLaunch);
   }
   function playerContact(a, other, oldX, oldY, oldZ, bodyH) {
     // A trip must not turn its victim into a stationary wall. Allow the
@@ -2910,7 +2941,7 @@
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['diveRest', 'recover', 'stumble', 'down','slip','hazard', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    for (const k of ['diveRest', 'recover', 'stumble', 'down','slip','hazard', 'impulse','hardLaunch', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
       if (iz > -Course.clutch.returnMinAim || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
       else if (a.jumpBase!=null && a.y>.015) {
@@ -2983,7 +3014,7 @@
         a.vz = Math.cos(ang) * v;
       }
     } else {
-      const drag = Math.exp(-dt * (a.impulse > 0 ? 1.7 : 5));
+      const drag = Math.exp(-dt * (a.impulse > 0 ? (a.hardLaunch>0?.85:1.7) : 5));
       a.vx *= drag;
       a.vz *= drag;
     }
@@ -3306,7 +3337,7 @@
       }
     }
     updateAbilities(a, dt);
-    const steps = Math.max(1, Math.ceil(dt * 120)),
+    const steps = Course.physicsSteps(dt,a.vx,a.vz),
       h = dt / steps;
     for (let i = 0; i < steps; i++) {
       stepActor(a, x, z, h, (i + 1) / steps, dt);
@@ -3328,7 +3359,7 @@
     for (const a of peers.values()) {
       if (!a.target) continue;
       const q = a.target,
-        k = 1 - Math.exp(-dt * 15),
+        k = 1 - Math.exp(-dt * (q.hardLaunch?35:15)),
         dx = q.x - a.g.position.x,
         dz = q.z - a.g.position.z;
       a.x = a.g.position.x + dx * k;
@@ -3695,7 +3726,7 @@
             ground: b.ground,
             hazard: b.hazard,
             fall: b.fall,
-            dive: b.dive > 0,
+            dive: b.diveAir && !b.ground,
             prone: b.diveAir || b.tucked,
             glide: b.groundGlide > 0,
             slide: b.slide > 0,

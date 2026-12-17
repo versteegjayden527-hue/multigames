@@ -12,9 +12,16 @@ module.exports = function (io) {
   const botCount = n => Number.isFinite(n) ? Math.max(0, Math.min(24, Math.round(n))) : 12;
   const targets = r => [...r.players.values(), ...r.bots.values()];
   function impact(r, b, q) {
-    if (!b.bot) b.hitAt = Date.now();
-    b.downSpan = q.knockdown ? q.stun : 0;
-    b.downUntil = b.downSpan ? Date.now() + b.downSpan * 1000 : 0;
+    const now=Date.now();
+    if (!b.bot) b.hitAt = now;
+    if(q.knockdown){
+      b.downSpan=Math.max(b.downUntil>now?b.downSpan||0:0,q.stun);
+      b.downUntil=Math.max(b.downUntil||0,now+q.stun*1000);
+      b.gestureKind=b.gestureLeft=0;
+      b.ball=b.invis=b.slide=false;
+      if(!b.bot)cancelers.get(b.id)?.();
+    }
+    if(q.hardLaunch)b.launchUntil=now+q.stun*1000;
     if (b.bot) io.to(r.host).emit('bd:botImpact', {
       ...q,
       index: b.index
@@ -196,6 +203,7 @@ module.exports = function (io) {
           index: i,
           ...fallState(room.bots.get(id),q,now),
           disabled:room.bots.get(id)?.disabled||0,
+          launchUntil:room.bots.get(id)?.launchUntil||0,
           bot: true,
           x: cap(q.x, 20),
           y: cap(q.y, 15),
@@ -226,7 +234,13 @@ module.exports = function (io) {
     });
     s.on('bd:pose', p => {
       const now = Date.now();
-      if (!room || !p || (now-last<15 && !(p.hazard>0 && !(room.players.get(s.id)?.downUntil>now))) || !['x', 'y', 'z', 'dir'].every(k => typeof p[k] === 'number' && Number.isFinite(p[k]))) return;
+      if (!room || !p || !['x', 'y', 'z', 'dir'].every(k => typeof p[k] === 'number' && Number.isFinite(p[k]))) return;
+      const previous=room.players.get(s.id);
+      // A dive transition must arrive even directly after a normal pose.
+      const freshDive=p.dive===true && p.ground===false && p.prone===true && !p.slide && !p.fall &&
+        !previous.dive && now>=(previous.downUntil||0) && now-(previous.diveEdgeAt||0)>=60;
+      const freshGlide=p.glide===true && previous.dive && !previous.glide;
+      if(now-last<15&&!freshDive&&!freshGlide&&!(p.hazard>0&&!(previous.downUntil>now)))return;
       last = now;
       const clamp = (v, n) => Math.max(-n, Math.min(n, v)),
         old = room.players.get(s.id),
@@ -234,7 +248,7 @@ module.exports = function (io) {
         z = clamp(p.z, 27),
         moved = Math.hypot(x-old.x,z-old.z),
         speed = Math.min(24,moved/Math.max(.035,(now-old.stamp)/1000)),
-        diving = p.dive === true && !p.ground,
+        diving = p.dive === true && !p.ground && !p.slide && !p.fall && !(old.downUntil>now),
         diveAge = diving && Number.isFinite(p.diveAge) ? Math.min(1,Math.max(0,p.diveAge)) : 0,
         diveDelta = diveAge-(old.diveAge||0),
         sameDive = diving && old.dive && old.diveAt && diveDelta >= -.015,
@@ -265,7 +279,7 @@ module.exports = function (io) {
         gestureKind: !(old.disabled>now) && !p.fall && !p.dive && !p.slide && !p.glide && !p.prone &&
           Number.isInteger(p.gestureKind) && p.gestureKind >= 1 && p.gestureKind <= 3 ? p.gestureKind : 0,
         gestureLeft: Number.isFinite(p.gestureLeft) ? Math.min(p.ground === true ? 1.35 : .27, Math.max(0, p.gestureLeft)) : 0,
-        dive: p.dive === true,
+        dive: diving,
         prone: p.prone === true,
         fall: p.fall === true,
         glide: p.glide === true,
@@ -274,6 +288,9 @@ module.exports = function (io) {
         diveAt: diving ? (sameDive ? old.diveAt : now-Math.min(.09,diveAge)*1000) : 0,
         diveAge,
         diveSpeed,
+        diveEdgeAt:freshDive?now:old.diveEdgeAt||0,
+        recentDiveUntil:diving?now+190:old.recentDiveUntil||0,
+        launchUntil:old.launchUntil||0,
         stamp: now,
         shield: shieldUntil,
         disabled: old.disabled || 0,
@@ -282,6 +299,11 @@ module.exports = function (io) {
         ball: ballUntil > now,
         invis: invisUntil > now
       });
+      if(pendingPunch&&!pendingPunch.hit&&!pendingPunch.slidePunch&&
+          now-pendingPunch.start<=Course.timing.punch[1]*1000 && diving){
+        if(!pendingPunch.divePunch)pendingPunch.aim=Math.atan2(Math.sin(p.dir),Math.cos(p.dir));
+        pendingPunch.divePunch=true;
+      }
       if (ballUntil > now) {
         const a = room.players.get(s.id);
         for (const b of targets(room)) {
@@ -323,9 +345,9 @@ module.exports = function (io) {
       const slidePunch = q.slidePunch === true && strike?.windup === true &&
         slideAge <= Course.timing.slide[2]*1000+55 && (a.slide || slideAge <= 80);
       const aimedSuper=!slidePunch && q.superPunch===true;
-      const eligibleDive=me=>!slidePunch && q.divingPunch===true &&
-        me.dive&&!me.ground&&!me.glide&&!me.slide&&me.diveAt>0&&me.diveAt<=now &&
-        Number.isFinite(q.diveAge)&&Math.abs(me.diveAge-q.diveAge)<=.15;
+      const eligibleDive=me=>!slidePunch&&!me.slide&&!me.ball&&
+        ((me.dive&&!me.ground&&me.diveAt>0) ||
+          (me.glide&&me.recentDiveUntil>=Date.now()));
       const shot={start:now,aim:q.aim,hit:false,slidePunch,
         divePunch:eligibleDive(a),superPunch:aimedSuper && eligible(a,now)};
       strike=null;
@@ -342,18 +364,21 @@ module.exports = function (io) {
         // Neither the timing nor the angle of Superpunch is widened.
         if(aimedSuper && eligible(me,shot.start)) shot.superPunch=true;
         if(eligibleDive(me))shot.divePunch=true;
-        const limit=shot.superPunch?Course.superContactEnd:close;
-        if(planned>limit||t-shot.start>limit*1000+55)return;
+        if(planned>close||t-shot.start>close*1000+55)return;
         const a={...me,dir:shot.aim};
-        const b=targets(r).filter(p=>p.id!==s.id&&p.shield<=t&&t-p.stamp<=350&&
-          Course.contact(a,p,'punch',shot.superPunch)&&clear(r,a,p,t))
+        let precision=shot.superPunch&&planned<=Course.superContactEnd&&t-shot.start<=Course.superContactEnd*1000+35;
+        const find=prec=>targets(r).filter(p=>p.id!==s.id&&p.shield<=t&&t-p.stamp<=350&&
+          Course.contact(a,p,'punch',prec)&&clear(r,a,p,t))
           .sort((x,y)=>Math.hypot(x.x-a.x,x.z-a.z)-Math.hypot(y.x-a.x,y.z-a.z))[0];
+        let b=find(precision);
+        if(!b&&precision){precision=false;b=find(false);}
         if(!b)return;
         shot.hit=true;
-        const highPunch=shot.superPunch&&a.y>.48&&!a.glide&&!a.slide;
-        impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch,shot.slidePunch,shot.divePunch));
-        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,highPunch,
-          hit:true,retry:true,victim:b.id,down:shot.superPunch?0:Course.punchDownTime});
+        const highPunch=precision&&a.y>.48&&!a.glide&&!a.slide;
+        const effect=Course.impact(a,b,'punch',precision,highPunch,shot.slidePunch,shot.divePunch);
+        impact(r,b,effect);
+        io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:precision,highPunch,
+          hit:true,retry:true,victim:b.id,down:effect.stun,hardLaunch:effect.hardLaunch});
       }
       const [open,end]=Course.timing.punch;
       for(let elapsed=open;elapsed<=end;elapsed+=.040) {
@@ -407,7 +432,7 @@ module.exports = function (io) {
         powerAir = false;
       } else if (kind === 'shield' || Course.timing[kind]) {
         if (kind === 'shield') a.shield = shieldUntil = now + 2000;
-        const radial = ['shield', 'shutdown', 'spin','slide'].includes(kind);
+        const radial = ['shield', 'shutdown', 'spin','slide','slap'].includes(kind);
         const nearby = targets(room).filter(b => b !== a && !strike.victims?.has(b.id) && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && (kind==='shutdown'||clear(room, a, b, now))).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
         for (const b of nearby) {
           hit = true;
@@ -460,7 +485,8 @@ module.exports = function (io) {
         gestureLeft: a.gestureKind && !(a.downUntil > now) && !(a.disabled>now) ?
           Math.max(0, a.gestureLeft - (now - a.stamp) / 1000) : 0,
         down: Math.max(0, ((a.downUntil || 0) - now)/1000),
-        collidable: now - a.stamp < 600 && !a.fall
+        launchLeft: Math.max(0,((a.launchUntil||0)-now)/1000),
+        collidable: now - a.stamp < 600 && !a.fall && !(a.launchUntil>now)
       })));
     }
   }, 50);

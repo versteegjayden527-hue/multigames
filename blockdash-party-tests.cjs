@@ -51,12 +51,21 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
  const broken=wait(b,'bd:broken');
  assert(await emit(a,'bd:break',{wave:row.id,part:idx}));assert.equal((await broken).part,idx);
  assert((await clock(c)).res.broken.includes(row.id+':'+idx));pass('server sends shared broken blocks in clock response');
- // Slap targets up to 6.55 and has almost no knockback.
+ // Slap reaches 18 units, wide frontal arc, hits several targets.
  r=await room(27);
- pose(a,{z:0});pose(b,{z:6.5});pose(c,{x:8,z:12});
+ pose(a,{z:-7});pose(b,{z:10.9});pose(c,{x:6,z:8});
  await sleep(30);
- const slapped=wait(b,'bd:impact');a.emit('bd:ability',{kind:'slap'});
- let q=await slapped;assert(q.force<1&&q.up<.2);pass('server confirms distant slap and tiny knockback');
+ const slapped=wait(b,'bd:impact'),slappedC=wait(c,'bd:impact');
+ a.emit('bd:ability',{kind:'slap'});
+ let q=await slapped;const slapTime=Date.now();
+ assert(q.force<1&&q.up<.2&&q.stun===1&&q.knockdown);
+ assert.equal((await slappedC).stun,1);pass('Slap reaches nearly 18 units and locks multiple targets with tiny knockback');
+ let attempted=false;const capture=q=>{if(q.id===b.id&&q.kind==='boost')attempted=true;};a.on('bd:abilityFx',capture);
+ await sleep(500);pose(b,{z:10.9});b.emit('bd:ability',{kind:'boost'});await sleep(100);assert(!attempted);
+ const remaining=await wait(a,'bd:poses',rows=>rows.some(p=>p.id===b.id&&p.down>0));
+ assert(remaining.find(p=>p.id===b.id).down<.5);
+ await sleep(Math.max(0,slapTime+1050-Date.now()));pose(b,{z:10.9});b.emit('bd:ability',{kind:'boost'});
+ await sleep(100);a.off('bd:abilityFx',capture);assert(attempted);pass('Slap stun blocks emotes until the one-second server lock expires');
  // Strong diving strike, verified against a real observed dive state.
  for(const superPunch of [false,true]){
    r=await room(27);
@@ -65,8 +74,25 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
    pose(a,{x:.46,z:0,y:.4,dir:Math.PI/2,ground:false,dive:true,prone:true,diveAge:.075});
    await sleep(5);
    const hit=wait(b,'bd:impact');a.emit('bd:punch',{aim:Math.PI/2,divingPunch:true,superPunch,slidePunch:false,diveAge:.075});
-   q=await hit;assert.equal(q.force,superPunch?56:34);pass((superPunch?'precision superpunch':'regular dive punch')+' accepted with high force');
+   q=await hit;assert.equal(q.force,superPunch?C.superPunchForce:C.divePunchForce);assert(q.hardLaunch&&q.knockdown);pass((superPunch?'precision superpunch':'regular dive punch')+' accepted with high force');
  }
+ // Same-frame dive transition is not lost to the 15 ms pose throttle.
+ r=await room(27);pose(a,{dir:Math.PI/2});pose(b,{x:2,z:0});pose(c,{x:8,z:12});
+ const rapid=wait(b,'bd:impact');
+ pose(a,{dir:Math.PI/2,ground:false,dive:true,prone:true,diveAge:.01,y:.2});
+ a.emit('bd:punch',{aim:Math.PI/2,divingPunch:true,diveAge:.01});
+ q=await rapid;assert.equal(q.force,C.divePunchForce);pass('same-frame dive input survives pose throttling');
+ // Punch first, dive during contact windup.
+ r=await room(27);pose(a,{dir:Math.PI/2,ground:false,y:.4});pose(b,{x:2,z:0});pose(c,{x:8,z:12});
+ await sleep(20);
+ const late=wait(b,'bd:impact');a.emit('bd:punch',{aim:Math.PI/2,divingPunch:false});
+ await sleep(30);pose(a,{dir:Math.PI/2,ground:false,dive:true,prone:true,diveAge:.01,y:.4});
+ q=await late;assert.equal(q.force,C.divePunchForce);pass('punch windup correctly upgrades on subsequent actual dive');
+ // A slide on landing still carries the preceding dive's power.
+ r=await room(27);pose(a,{dir:Math.PI/2,ground:false,dive:true,prone:true,diveAge:.2,y:.1});pose(b,{x:2,z:0});pose(c,{x:8,z:12});
+ await sleep(20);pose(a,{dir:Math.PI/2,ground:true,glide:true,prone:true});
+ const glide=wait(b,'bd:impact');a.emit('bd:punch',{aim:Math.PI/2,divingPunch:true});
+ q=await glide;assert.equal(q.force,C.divePunchForce);pass('observed dive landing glide retains full dive impact');
  // Power cannot be spoofed with a ground pose.
  r=await room(27);pose(a,{dir:Math.PI/2});pose(b,{x:2,z:0});pose(c,{x:8,z:12});await sleep(30);
  const normal=wait(b,'bd:impact');a.emit('bd:punch',{aim:Math.PI/2,divingPunch:true,superPunch:true,slidePunch:false,diveAge:.075});

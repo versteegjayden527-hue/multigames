@@ -20,7 +20,7 @@ const noop=()=>{};function obj(){return {position:{set:noop},rotation:{set:noop}
 function create(x=0,z=5){let a={g:obj(),body:obj(),head:obj(),arms:[obj(),obj()],legs:[obj(),obj()],glove:obj(),bubble:obj(),ballMesh:obj(),icon:obj()};resetActor(a,x,z);return a}
 function events(t,drill){const old=new Map(walls.map(w=>[w.id,w]));walls=Course.active(t,drill).map(e=>{let w=old.get(e.id);if(w){w.prevZ=w.group.position.z;w.prevY=w.group.position.y;w.group.position.z=e.z;w.group.position.y=e.y;return w;}return {id:e.id,course:e.course,prevZ:e.z,prevY:e.y,group:{position:{z:e.z,y:e.y}},blocks:e.parts.map(b=>({...b,broken:false}))};});}
 function wall(z,y=0,depth=.525,x=0){walls=[{id:0,prevZ:z,prevY:y,group:{position:{z,y}},blocks:[{half:.738,x,bottom:0,h:1.28,depth},{half:.738,x,bottom:1.28,h:2.56,depth}]}];return walls[0]}
-function advance(a,x,z,dt,moveWall=false){const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps; if(moveWall)for(const w of walls){w.prevZ=w.group.position.z;w.prevY=w.group.position.y;w.group.position.z+=Course.speed*dt;}
+function advance(a,x,z,dt,moveWall=false){const steps=Course.physicsSteps(dt,a.vx,a.vz),h=dt/steps; if(moveWall)for(const w of walls){w.prevZ=w.group.position.z;w.prevY=w.group.position.y;w.group.position.z+=Course.speed*dt;}
 for(let k=0;k<steps;k++)stepActor(a,x,z,h,(k+1)/steps,dt);}
 function clean(){walls=[];p.g={visible:false};}
 `+range('  function resetActor(', '  function normalizeCount(')+range('  const MOVE_SPEED =', '  let cameraYaw =')+range('  function cancelEmotes(', '  const fragments =')+range('  const PLAYER_HEAD_RADIUS', '  function move(')+range('  function exposed(', '  function newWall(')+`
@@ -178,12 +178,12 @@ check('server elapsed clock corrects different local origins, RTT and sleeping t
 });
 check('long-range slap and nearly-arena-wide shutdown bounds',()=>{
   const a={x:0,y:0,z:0,dir:0};
-  assert(C.contact(a,{x:0,y:1.6,z:6.5},'slap'));
-  assert(!C.contact(a,{x:0,y:0,z:6.56},'slap'));
+  assert(C.contact(a,{x:0,y:1.6,z:17.9},'slap'));
+  assert(!C.contact(a,{x:0,y:0,z:18.01},'slap'));
   assert(!C.contact(a,{x:0,y:0,z:-5},'slap'));
   assert(C.contact(a,{x:8.5,y:2.8,z:12},'shutdown'));
   assert(!C.contact(a,{x:0,y:0,z:26.01},'shutdown'));
-  const slap=C.impact(a,{},'slap');assert(slap.force<1&&slap.up<.2&&slap.stun<.2);
+  const slap=C.impact(a,{},'slap');assert(slap.force<1&&slap.up<.2&&slap.stun===1&&slap.knockdown);
 });
 check('shutdown interrupts emotes without removing ordinary dive or jump motion',()=>{
   H.clean();const a=H.create();Object.assign(a,{attack:{kind:'punch'},gestureLeft:.5,ball:2,boost:2,invis:2,slide:.3,emoteJump:.2,powerLanding:true,vy:4,dive:.3});
@@ -191,17 +191,35 @@ check('shutdown interrupts emotes without removing ordinary dive or jump motion'
   assert.equal(a.gestureLeft+a.ball+a.boost+a.invis+a.slide+a.emoteJump,0);
   assert.equal(a.vy,4);assert.equal(a.dive,.3);
 });
-for(const fps of [30,60,120])for(const superPunch of [false,true])check((superPunch?'precision superpunch':'regular dive punch')+' reaches side laser from centre, '+fps+' fps',()=>{
-  H.clean();const a=H.create(0,0);
+for(const fps of [30,60,120])for(const superPunch of [false,true])check((superPunch?'precision superpunch':'regular dive punch')+' reaches opposite side laser while victim runs back, '+fps+' fps',()=>{
+  H.clean();const a=H.create(-8,0);
   const q=C.impact({dir:Math.PI/2},a,'punch',superPunch,false,false,true);
-  assert(q.force>=34);H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip);
-  let laser=false;for(let i=0;i<fps;i++){H.advance(a,0,0,1/fps);if(a.y<=-5&&a.fall){laser=true;break;}}
+  assert(q.force>=78);H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip,q.hardLaunch);
+  let laser=false;for(let i=0;i<fps;i++){H.advance(a,-1,0,1/fps);if(a.y<=-5&&a.fall){laser=true;break;}}
   assert(laser,JSON.stringify({x:a.x,y:a.y,z:a.z,fall:a.fall}));
 });
 check('weak slap moves a stationary target only a small fraction of a tile',()=>{
   H.clean();const a=H.create(0,0);const q=C.impact({dir:Math.PI/2},a,'slap');
-  H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip);
-  for(let i=0;i<60;i++)H.advance(a,0,0,1/60);
-  assert(Math.abs(a.x)<.35 && a.ground);
+  H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip,q.hardLaunch);
+  for(let i=0;i<59;i++){H.advance(a,1,0,1/60);assert(a.down>0);H.jumpActor(a);assert(a.vy<=.11);}
+  assert(Math.abs(a.x)<.35 && a.ground,JSON.stringify({x:a.x,y:a.y,down:a.down,ground:a.ground,vx:a.vx}));
+  H.advance(a,1,0,1/60);assert(a.down<1e-8);
+  for(let i=0;i<12;i++)H.advance(a,1,0,1/60);
+  assert(a.x>.5);
+});
+check('high velocity launch cannot pass through an intact block',()=>{
+  H.clean();H.wall(5);const a=H.create(0,0);
+  const q=C.impact({dir:0},a,'punch',true,false,false,true);
+  H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip,q.hardLaunch);
+  for(let i=0;i<12;i++)H.advance(a,0,1,1/60);
+  assert(a.z<4.2,JSON.stringify({x:a.x,y:a.y,z:a.z}));
+});
+check('local dive initiated after punch is latched during windup',()=>{
+  H.clean();const a=H.create(0,0);a.attack={kind:'punch',hit:false,slidePunch:false};
+  a.inputX=1;H.jumpActor(a);H.jumpActor(a);
+  assert(a.diveAir&&a.attack.divingPunch&&a.attack.moveReleased);
+  assert(C.isDiveStrike(a));
+  a.ground=true;a.diveAir=false;a.dive=0;a.groundGlide=.12;assert(C.isDiveStrike(a));
+  a.groundGlide=0;assert(!C.isDiveStrike(a));
 });
 console.log(checks+' checks passed');
