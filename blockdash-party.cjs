@@ -12,11 +12,20 @@ module.exports = function (io) {
   const targets = r => [...r.players.values(), ...r.bots.values()];
   function impact(r, b, q) {
     if (!b.bot) b.hitAt = Date.now();
-    b.downUntil = q.knockdown ? Date.now() + q.stun * 1000 : 0;
+    b.downSpan = q.knockdown ? q.stun : 0;
+    b.downUntil = b.downSpan ? Date.now() + b.downSpan * 1000 : 0;
     if (b.bot) io.to(r.host).emit('bd:botImpact', {
       ...q,
       index: b.index
     });else io.to(b.id).emit('bd:impact', q);
+  }
+  // Obstacle contacts use the same local movement solver as the host's
+  // bots. A pose may report a short lock on its own actor only.
+  function fallState(old,p,now){
+    const t=Number.isFinite(p.hazard)?Math.min(Course.hazard.spike,Math.max(0,p.hazard)):0;
+    const until=t>0?now+1000*t:0;
+    if(until>(old?.downUntil||0))return {downUntil:until,downSpan:Math.max(t,old?.downUntil>now?old.downSpan||0:0)};
+    return {downUntil:old?.downUntil||0,downSpan:old?.downSpan||0};
   }
   function active(r, now) {
     return Course.active((now - r.start) / 1000, r.drill);
@@ -168,7 +177,7 @@ module.exports = function (io) {
         room.bots.set(id, {
           id,
           index: i,
-          downUntil: room.bots.get(id)?.downUntil || 0,
+          ...fallState(room.bots.get(id),q,now),
           bot: true,
           x: cap(q.x, 20),
           y: cap(q.y, 15),
@@ -199,7 +208,7 @@ module.exports = function (io) {
     });
     s.on('bd:pose', p => {
       const now = Date.now();
-      if (!room || !p || now - last < 15 || !['x', 'y', 'z', 'dir'].every(k => typeof p[k] === 'number' && Number.isFinite(p[k]))) return;
+      if (!room || !p || (now-last<15 && !(p.hazard>0 && !(room.players.get(s.id)?.downUntil>now))) || !['x', 'y', 'z', 'dir'].every(k => typeof p[k] === 'number' && Number.isFinite(p[k]))) return;
       last = now;
       const clamp = (v, n) => Math.max(-n, Math.min(n, v)),
         old = room.players.get(s.id),
@@ -213,6 +222,10 @@ module.exports = function (io) {
         sameDive = diving && old.dive && old.diveAt && diveDelta >= -.015,
         diveSpeed = sameDive ? (diveDelta >= .008 && diveDelta <= .24 ?
           Math.min(14,moved/diveDelta) : diveDelta < .008 ? old.diveSpeed||0 : 0) : 0;
+      if(p.hazard>0){
+        strike=pendingPunch=null;
+        ballUntil=powerAt=0;
+      }
       if (powerAt && now - powerAt < 4500) {
         if (p.ground === false && p.y > old.y + .03) powerAir = true;
         if (powerAir && p.ground === true && now - powerAt > 300 && p.y <= old.y + .1) {
@@ -244,7 +257,7 @@ module.exports = function (io) {
         shield: shieldUntil,
         disabled: old.disabled || 0,
         hitAt: old.hitAt || 0,
-        downUntil: old.downUntil || 0,
+        ...fallState(old,p,now),
         ball: ballUntil > now,
         invis: invisUntil > now
       });
@@ -298,7 +311,7 @@ module.exports = function (io) {
         if(room!==r||pendingPunch!==shot||shot.hit)return;
         const t=Date.now(), me=r.players.get(s.id);
         const [open,close]=Course.timing.punch;
-        if(!me||me.fall||me.y< -1.65||t-me.stamp>350||t<(me.disabled||0)||me.hitAt>shot.start)return;
+        if(!me||me.fall||me.downUntil>t||me.y< -1.65||t-me.stamp>350||t<(me.disabled||0)||me.hitAt>shot.start)return;
         // A pose just before the punch can be rate-limited. Accept a newer
         // motion sample only if it corroborates a dive already begun at press.
         // Neither the timing nor the angle of Superpunch is widened.
@@ -345,6 +358,7 @@ module.exports = function (io) {
           start: now,
           last: kind === 'slide' ? 0 : now,
           windup: kind === 'slide',
+          victims:kind==='slide'?new Set():null,
           hit: false,
           superPunch: kind === 'punch' && q.superPunch === true && a.dive && !a.ground &&
             a.diveAt > 0 && Course.superWindow((now - a.diveAt) / 1000 - Course.timing.punch[0], a.speed, .028),
@@ -367,10 +381,11 @@ module.exports = function (io) {
         powerAir = false;
       } else if (kind === 'shield' || Course.timing[kind]) {
         if (kind === 'shield') a.shield = shieldUntil = now + 2000;
-        const radial = ['shield', 'shutdown', 'spin'].includes(kind);
-        const nearby = targets(room).filter(b => b !== a && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && clear(room, a, b, now)).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
+        const radial = ['shield', 'shutdown', 'spin','slide'].includes(kind);
+        const nearby = targets(room).filter(b => b !== a && !strike.victims?.has(b.id) && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && clear(room, a, b, now)).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
         for (const b of nearby) {
           hit = true;
+          strike.victims?.add(b.id);
           if (kind === 'shutdown') {
             b.disabled = now + 2500;
             if (b.bot) io.to(room.host).emit('bd:botDisabled', {
@@ -380,7 +395,7 @@ module.exports = function (io) {
           if (!radial) break;
         }
       }
-      strike.hit = hit || !Course.timing[kind];
+      strike.hit = kind!=='slide' && (hit || !Course.timing[kind]);
       if (!repeat || hit) io.to('bd:' + room.code).emit('bd:abilityFx', {
         id: s.id,
         kind,
@@ -402,7 +417,7 @@ module.exports = function (io) {
         key = q.wave + ':' + q.part;
       if (room.broken.has(key)) return finish(true);
       const compact = a.dive || a.slide || a.prone && (!a.ground || a.glide) || ballUntil > now || now < (cool.slide || 0) - 8500;
-      if (!b?.cracked || !compact || now - a.stamp > 350 || a.fall || Math.abs(a.x - b.x) > b.half + .75 || Math.abs(a.z - w.z) > b.depth + 1.9 || a.y > b.h + w.y + .35 || a.y + 1 < b.bottom + w.y) return finish(false);
+      if (!b?.cracked || now < a.downUntil || !compact || now - a.stamp > 350 || a.fall || Math.abs(a.x - b.x) > b.half + .75 || Math.abs(a.z - w.z) > b.depth + 1.9 || a.y > b.h + w.y + .35 || a.y + 1 < b.bottom + w.y) return finish(false);
       room.broken.set(key, now);
       io.to('bd:' + room.code).emit('bd:broken', {
         wave: q.wave,

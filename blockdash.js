@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-maze-14';
+  const CLIENT_BUILD = 'classic-slide-15';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -371,6 +371,7 @@
     for (let i = 0; i < n; i++) {
       const m = new T.Mesh(moteGeo, dustMat),
         angle = i * 6.283 / n;
+      m.scale.setScalar(.079);
       m.position.set(a.x + .18 * Math.sin(angle), a.y + h, a.z + .18 * Math.cos(angle));
       s.add(m);
       mobileFX.push({
@@ -547,6 +548,7 @@
       tilt: 0,
       stumble: 0,
       down: 0,
+      downSpan: 0, slip: 0, hazard: 0,
       cd: {},
       attack: null,
       shield: 0,
@@ -630,9 +632,8 @@
   $('buildLabel').textContent = 'Versie ' + CLIENT_BUILD;
   $('drill').options[0].text='Alle '+Course.standard+' patronen';
   for (const [title,start,end] of [
-    ['Stekeldoolhof',27,33],['Doolhoven',21,24],['Classic',0,13],
-    ['Poorten en trappen',13,21],['Combinaties',24,27],
-    ['Trappen en muren',33,39],['Stangen en stekels',39,Course.standard]
+    ['Stekeldoolhof',13,15],['Classic',0,5],['Stekels en opstappen',5,7],
+    ['Groene staven',7,9],['Poorten en breekmuren',9,13]
   ]){
     const group=document.createElement('optgroup');
     group.label=title;
@@ -793,7 +794,10 @@
     };
   }
   function release(w) {
-    for (const a of [p, ...bots]) if (a.support?.w === w) a.support = null;
+    for (const a of [p,...bots]){
+      if(a.support?.w===w)a.support=null;
+      if(a.hazardWall===w)a.lastHazard=a.hazardWall=null;
+    }
     w.group.visible = false;
     if (Number.isInteger(w.id)) for (let i = 0; i < w.blocks.length; i++) brokenOnline.delete(w.id + ':' + i);
     wallPool.push(w);
@@ -898,6 +902,8 @@
       tilt: 0,
       stumble: 0,
       down: 0,
+      downSpan: 0, slip: 0, hazard: 0,
+      lastHazard:null, hazardWall:null, kickBlend:0,
       dir: Math.PI,
       cd: {},
       attack: null,
@@ -960,6 +966,8 @@
     a.head.position.y=.99;
     a.head.rotation.set(0, 0, 0);
     for (const limb of [...a.arms, ...a.legs]) limb.rotation.set(0, 0, 0);
+    for(const leg of a.legs)leg.position.y=.43;
+    a.body.position.x=a.body.position.z=0;
     a.glove.visible = a.bubble.visible = a.ballMesh.visible = a.icon.visible = false;
     a.body.visible = true;
   }
@@ -1114,7 +1122,7 @@
     GROUND_GLIDE_TIME = .14,
     GLIDE_RISE_TIME = .115,
     DIVE_CHAIN_TIME = .13,
-    SLIDE_SPEED = 7.9,
+    SLIDE_SPEED = Course.slide.speed,
     GRAVITY = 21,
     EDGE_REACH = 1.92,
     EDGE_DEPTH = -1.65;
@@ -1200,6 +1208,7 @@
     a.support = a.playerSupport = null;
     a.coyote = a.jumpBuffer = 0;
     a.diveAir = true;
+    a.kickBlend=0;
     a.diveAge = 0;
     a.usedDive = a.tucked = true;
     a.groundGlide = a.slide = a.diveStop = a.diveVisual = 0;
@@ -1405,8 +1414,8 @@
       // Jump-cancel only with real support, the usual coyote time, or a fresh
       // unused dive from an actual jump. It cannot grant an extra air jump.
       if (!(a.ground || a.coyote > 0 || (a.jumpBase != null && !a.usedDive && a.y > .10))) return;
-      if (a.slide > Course.timing.slide[2] - .17) {
-        a.emoteJump = .185;
+      if (a.slide > Course.timing.slide[2] - Course.slide.cancel) {
+        a.emoteJump = Course.slide.cancel + .02;
         return;
       }
       a.slide = a.emoteJump = 0;
@@ -1419,8 +1428,12 @@
       iz = a.inputZ || 0;
     if (a.z > Course.rear) a.rearReturn = true;
     if (edge > 0 && !a.support && !a.playerSupport && !a.usedDive && !a.clutch && a.y >= EDGE_DEPTH) {
+      // A diagonal return is eligible only when its projected landing is
+      // on the deck. Never snap to a lane or steer through an occupied face.
+      const diagonal=Math.abs(ix)>=.55;
+      const backToDeck=iz<=-.5 && Math.abs(a.x+ix*(a.z-Course.rear+.08)/-iz)<9.12;
       if (a.jumpBase != null && a.y>.015 && a.z>Course.rear && iz<=-.5 &&
-          edge<=4.5 && Math.abs(ix)<.55) {
+          edge<=4.5 && (!diagonal || backToDeck && !returnBlocked(a))) {
         if (returnBlocked(a)) {
           if (!a.pendingRelease && !a.waitedForWall) {
             a.pendingRelease=.182;
@@ -1505,19 +1518,6 @@
           a.y - surface <= -a.vy * .10 + .5 * GRAVITY * .10 * .10) a.jumpBuffer = .11;
       return;
     }
-    if (a.vy < 0 && walls.some(w => w.blocks.some(b => {
-      if (!b.spike || b.broken || a.shield || a.spikeGrace) return false;
-      const top=b.h+w.group.position.y, z=w.group.position.z;
-      const relative=a.y-(top+Course.cone.height), lead=.092;
-      if(a.y<top-.04 || relative> -a.vy*lead+.5*GRAVITY*lead*lead) return false;
-      const dz=a.z-z;
-      const projected=dz+(a.vz-Course.speed)*lead*.6;
-      return Math.abs(a.x-b.x)<=BODY_RADIUS+Course.cone.radius*.6 &&
-        Math.min(Math.abs(dz),Math.abs(projected))<=BODY_RADIUS+Course.cone.radius;
-    }))) {
-      a.jumpBuffer = .092;
-      return;
-    }
     if (!a.usedDive && !a.wallHopped && a.jumpBase != null && a.hopContact > 0 &&
         iz <= -.85 && a.vy <= .8 && a.vy >= -.8 && hopSurface(a)) {
       a.wallHopped = true;
@@ -1567,7 +1567,7 @@
     }
     return true;
   }
-  function knock(a, dx, dz, force, up, stun, knockdown = false) {
+  function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0) {
     if (a.shield > 0 || a.fall) return false;
     a.attack = null;
     a.edgeDive = 0;
@@ -1587,11 +1587,17 @@
     a.impulse = stun;
     a.stumble = stun;
     a.down = knockdown ? stun : 0;
+    a.downSpan = a.down;
+    a.slip = slip > 0 ? stun + slip : 0;
+    a.hazard = 0;
     if (knockdown) {
       a.dir = Math.atan2(-dx, -dz);
-      a.pendingRelease = a.levelTime = a.wallRelease = 0;
+      a.pendingRelease = a.levelTime = a.wallRelease = a.underGrace = 0;
+      a.wallRide = a.hopContact = a.clutch = a.edgePush = 0;
+      a.ball = a.boost = 0;
+      a.powerLanding=false;
       a.jumpBase = null;
-      a.diveVisual = a.diveBlend = 0;
+      a.kickBlend = a.diveVisual = a.diveBlend = 0;
       a.risingFromDive = false;
     }
     a.usedDive = false;
@@ -1767,15 +1773,21 @@
     }
     emoteFX(a, kind);
     if (kind === 'slide') {
+      // Retain a little speed on a running start. No vertical boost and
+      // no free extra dive when transitioning from a previous dive.
+      const dir=inputDirection(a);
+      const forward=Math.sin(dir)*a.vx+Math.cos(dir)*a.vz;
+      const speed=Math.min(Course.slide.maxSpeed,SLIDE_SPEED+Math.max(0,forward)*Course.slide.boost);
       a.tucked = true;
       a.slide = Course.timing.slide[2];
       a.groundGlide = 0;
       a.dive = 0;
       a.diveAir = false;
       a.diveVisual = 0;
-      a.dir = inputDirection(a);
-      a.vx = Math.sin(a.dir) * SLIDE_SPEED;
-      a.vz = Math.cos(a.dir) * SLIDE_SPEED;
+      a.dir = dir;
+      a.vx = Math.sin(dir) * speed;
+      a.vz = Math.cos(dir) * speed;
+      a.diveStop = a.emoteJump = a.jumpBuffer = a.recover = 0;
       a.attack = makeAttack(kind);
       if (a === p && party && sock.connected) {
         // Register the slide at button-down, even if a Punch replaces the
@@ -1816,6 +1828,7 @@
       superPunch,
       highPunch,
       slidePunch,
+      victims:kind==='slide'?new Set():null,
       duration,
       t: duration,
       hit: false
@@ -1834,15 +1847,16 @@
       highPunch
     } = at;
     const aim = kind === 'punch' && Number.isFinite(at.aim) ? {x:a.x,y:a.y,z:a.z,fall:a.fall,dir:at.aim} : a;
-    const candidates = (a === p ? bots : [p]).filter(b => b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, superPunch) && clearShot(a, b)).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
+    const candidates = (a === p ? bots : [p]).filter(b => !at.victims?.has(b) && b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, superPunch) && clearShot(a, b)).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
     for (const b of candidates) {
-      at.hit = true;
+      if (at.victims) at.victims.add(b);
+      else at.hit=true;
       if (kind === 'shutdown') b.disabled = 2.5;else {
         const q = Course.impact(aim, b, kind, superPunch, highPunch, at.slidePunch);
-        knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown);
+        knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip);
         puff(b, 6, .82);
       }
-      if (!['spin', 'shutdown', 'shield'].includes(kind)) break;
+      if (!['slide', 'spin', 'shutdown', 'shield'].includes(kind)) break;
     }
     if (at.hit && a === p && superPunch) notice(highPunch ? 'High punch!' : 'Low punch!');
   }
@@ -1856,7 +1870,7 @@
     const close = at.superPunch ? Course.superContactEnd : normalClose;
     const start = duration - at.t;
     at.t -= dt;
-    if (!at.hit && duration - at.t >= open && start < close) {
+    if (!at.hit && duration - at.t >= open && start < close && (kind!=='slide'||party)) {
       if (a === p && party) {
         if (kind !== 'punch' && (at.lastTry === undefined || at.lastTry - at.t >= .046)) {
           const retry = kind === 'slide' || at.lastTry !== undefined;
@@ -1894,6 +1908,7 @@
       dir: p.dir,
       dive: p.dive > 0,
       diveAge: p.diveAge,
+      hazard: p.hazard,
       prone: p.diveAir || p.tucked,
       glide: p.groundGlide > 0,
       slide: p.slide > 0,
@@ -2021,7 +2036,7 @@
     sock.on('bd:botImpact', q => {
       if (!partyHost || !q || !Number.isInteger(q.index) || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
       const b = bots[q.index];
-      if (b) knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown);
+      if (b) knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip);
     });
     sock.on('bd:poses', rows => {
       if (!party) return;
@@ -2047,6 +2062,7 @@
           glide: q.glide === true,
           slide: q.slide === true,
           down: q.down || 0,
+          downSpan: q.downSpan || Course.punchDownTime,
           fall: q.fall === true,
           collidable: q.collidable !== false,
           received: Date.now(),
@@ -2076,7 +2092,7 @@
     });
     sock.on('bd:impact', q => {
       if (!party || !q || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
-      if (knock(p, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown)) puff(p, 6, .82);
+      if (knock(p, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip)) puff(p, 6, .82);
     });
     sock.on('bd:disabled', ms => {
       if (party && Number.isFinite(ms)) p.disabled = clamp(ms / 1000, 0, 3);
@@ -2088,14 +2104,14 @@
       if(q.kind==='punch' && q.hit && q.down>0){
         const hit=peers.get(q.victim);
         if(hit?.target){
-          hit.target.down=Math.min(q.down,Course.punchDownTime);
+          hit.target.downSpan=hit.target.down=Math.min(q.down,Course.punchDownTime);
           hit.target.hitReceived=Date.now();
           hit.attack=null;
         }
       }
       if (q.id === sock.id) {
         if (q.hit && p.attack?.kind === q.kind) {
-          p.attack.hit = true;
+          if(q.kind!=='slide')p.attack.hit=true;
           if (q.kind === 'punch') puff(p,4,.72);
           if (q.superPunch) notice(q.highPunch ? 'High punch!' : 'Low punch!');
         }
@@ -2233,7 +2249,7 @@
         el.dataset.ready = '1';
       }
       if(el.hidden)continue;
-      const v = Math.max(p.cd[k] || 0, p.disabled || 0);
+      const v = Math.max(p.cd[k] || 0, p.disabled || 0, p.down || 0);
       const caption = v > 0 ? v <= 1 ? (Math.ceil(v*10)/10).toFixed(1) : String(Math.ceil(v)) : keyLabel(controlMap[k][0]);
       const label=el.querySelector('span');
       if(label.textContent!==caption)label.textContent=caption;
@@ -2251,7 +2267,7 @@
   }
   const abilityHint = {
     punch: 'Sla iemand omver. Punch tijdens Slide voor 6× de afstand.',
-    slide: 'Glijd laag en tik tijdens de slide op Punch voor de combo.',
+    slide: 'Laat spelers uitglijden en breek lage blokken met barsten.',
     shield: 'Duw spelers weg en bescherm jezelf',
     power: 'Spring hoog en laad bij de landing je andere emotes op',
     slap: 'Snelle tik in een brede boog',
@@ -2468,11 +2484,11 @@
       range = b.width * .34,
       x = (e.clientX - b.left - b.width / 2) / range,
       y = (e.clientY - b.top - b.height / 2) / range,
-      d = Math.max(1, Math.hypot(x, y));
-    joy = {
-      x: x / d,
-      y: y / d
-    };
+      d = Math.hypot(x,y);
+    // Keep fine movement near the centre without rotating on thumb jitter.
+    const deflection=clamp((d-.07)/.93,0,1);
+    const scale=deflection*(.78+.22*deflection)/Math.max(d,.001);
+    joy={x:x*scale,y:y*scale};
     $('knob').style.transform = `translate(${joy.x * range}px,${joy.y * range}px)`;
   }
   $('stick').onpointerdown = e => {
@@ -2515,11 +2531,18 @@
     const crouching=tunnel(a,.14);
     a.duck=(a.duck||0)+((crouching?1:0)-(a.duck||0))*(1-Math.exp(-dt*28));
     if(crouching && tunnel(a))a.duck=1;
-    const wantedGait = clamp(pace / MOVE_SPEED, 0, 1);
+    const planted=a.ground && !a.fall && !a.down && !a.dive && !a.tucked &&
+      !a.slide && !a.groundGlide && !a.ball && !a.impulse;
+    const wantedGait=planted?clamp(pace/MOVE_SPEED,0,1):0;
     a.gait = (a.gait || 0) + (wantedGait - (a.gait || 0)) * (1 - Math.exp(-dt * 14));
-    const run = a.down > 0 ? 0 : a.gait;
+    const run = a.down > 0 ? 0 : a.gait*(1-.48*clamp((a.slip||0)/Course.slide.slip,0,1));
     const facing = Number.isFinite(a.visualDir) ? a.visualDir : a.dir;
-    const turnDelta = Math.atan2(Math.sin(a.dir - facing), Math.cos(a.dir - facing));
+    // Take the short way around the circle. Preserve exact attack aim.
+    const runningHeading=planted && pace>.35 && Math.hypot(a.vx,a.vz)>.35;
+    const velocityYaw=runningHeading?Math.atan2(a.vx,a.vz):a.dir;
+    const gap=Math.atan2(Math.sin(velocityYaw-a.dir),Math.cos(velocityYaw-a.dir));
+    const look=a.dir+(!a.attack && Math.abs(gap)<1.9?.48*gap:0);
+    const turnDelta=Math.atan2(Math.sin(look-facing),Math.cos(look-facing));
     a.visualDir = facing + turnDelta * (1 - Math.exp(-dt * (a.attack || a.diveAir ? 33 : 17)));
     const lean = a.ground && !a.attack && !a.tucked ? clamp(-turnDelta * .20, -.23, .23) * run : 0;
     a.lean = (a.lean || 0) + (lean - (a.lean || 0)) * (1 - Math.exp(-dt * 15));
@@ -2537,46 +2560,57 @@
     };
     // Use one timed curve for the whole skeleton. A second easing pass over
     // this curve would delay both the extension and the return to running.
-    const kick = a.slide > 0;
-    const divePose = !kick && (diving || settling || a.risingFromDive);
-    a.risingFromDive = !kick && settling && !diving;
-    const target = diving ? smooth(a.diveVisual / (kick ? .063 : DIVE_EXTENSION))
-      : settling ? smooth(a.diveStop / GLIDE_RISE_TIME) : 0;
-    a.diveBlend = divePose ? target
-      : (a.diveBlend || 0) + (target - (a.diveBlend || 0)) * (1 - Math.exp(-dt * (diving ? 42 : 19)));
-    const f = a.diveBlend, easing = divePose ? 1 : blend,
-      mix = (u, v) => u + (v - u) * f;
-    a.phase = (a.phase + dt * (2.1 + run * 9.2) * Math.min(1, run * 3)) % (Math.PI * 2);
-    const stride = Math.sin(a.phase) * run,
-      ascent = Math.max(-1, Math.min(1, a.vy / 7));
+    const sliding=a.slide>0;
+    // Keep the feet out in front during the slide and as it clears a tunnel.
+    // Avoid swapping directly to a face-first dive on the last kick frame.
+    const kick=sliding || (a.kickBlend>.1 && a.tucked && !a.diveAir && !a.groundGlide && !a.dive);
+    const kickIn=kick?smooth(a.diveVisual/.085):0;
+    a.kickBlend=kick?kickIn:Math.max(0,(a.kickBlend||0)-dt*8.5);
+    const divePose=!kick && (diving || settling || a.risingFromDive);
+    a.risingFromDive=!kick && settling && !diving;
+    const target=diving?smooth(a.diveVisual/DIVE_EXTENSION):settling?smooth(a.diveStop/GLIDE_RISE_TIME):0;
+    a.diveBlend=divePose?target:kick?a.kickBlend:a.kickBlend>0?smooth(a.kickBlend):0;
+    const f=a.diveBlend, easing=divePose?1:blend,
+      feetFirst=kick || (a.kickBlend>0 && !divePose),
+      mix=(u,v)=>u+(v-u)*f;
+    // Footfalls follow travelled ground distance. Freeze the cycle in the
+    // air, on a moving wall and when the player pushes into a solid face.
+    if(planted)a.phase=(a.phase+Math.min(pace,7.6)*dt*2*Math.PI/(1.68+.72*run))%(2*Math.PI);
+    const stride=Math.sin(a.phase)*run,
+      transfer=Math.cos(a.phase)*run,
+      ascent=clamp(a.vy/7,-1,1);
+    a.body.position.x+=(-.022*transfer*(1-f)-a.body.position.x)*blend;
     const contact = a.groundGlide > 0 ? 1 - a.groundGlide / GROUND_GLIDE_TIME : 0;
     const brace = smooth((a.diveVisual - .18) / .34);
-    const pitch = mix(a.stumble > 0 ? .30 : air ? .10 - .15 * ascent : .09 * run + .14 * compress,
-      kick ? -1.22 : 1.485 - .068 * ascent + .046 * compress);
+    const pitch = mix(a.stumble > 0 ? .30 : air ? .10 - .15 * ascent : .13 * run + .14 * compress,
+      feetFirst ? -1.36 : 1.485 - .068 * ascent + .046 * compress);
     a.pose += (pitch - a.pose) * easing;
     const stoop=a.duck*(1-f);
     a.body.rotation.x = a.pose+.34*stoop;
     a.head.position.y=.99-.12*stoop;
-    const lift = mix(air ? .015 : .043 * Math.abs(stride) - .035 * compress,
-      kick ? .29 : a.ground ? .347 - .025 * compress + .033 * contact : .39);
+    const lift = mix(air ? .015 : .052 * transfer * transfer - .035 * compress,
+      feetFirst ? .19 : a.ground ? .347 - .025 * compress + .033 * contact : .39);
     a.body.position.y += (lift - a.body.position.y) * easing;
-    a.body.position.z += ((kick ? .42 : -.73) * f - a.body.position.z) * easing;
+    a.body.position.z += ((feetFirst ? .58 : -.73) * f - a.body.position.z) * easing;
     a.body.scale.set(AVATAR_SIZE*(1+.025*compress*(1-f)),
       AVATAR_SIZE*(1-.055*compress*(1-f)-.12*stoop),AVATAR_SIZE);
-    a.head.rotation.x += (mix(air ? -.05 * ascent : -.25*stoop, kick ? -.48 : -.85 + .14 * brace) - a.head.rotation.x) * easing;
+    a.head.rotation.x += (mix(air ? -.05 * ascent : -.25*stoop, feetFirst ? .60 : -.85 + .14 * brace) - a.head.rotation.x) * easing;
     for (let i = 0; i < 2; i++) {
       const sign = i ? 1 : -1;
-      const leg = mix(air ? -.22 + .20 * sign * ascent : stride * sign * .72 - .20 * compress,
-        kick ? -1.28 + .15 * sign : .12 + .075 * sign * (1 - contact) + .08 * compress);
-      const arm = mix(air ? -.45 - .30 * ascent : -stride * sign * .59 - .10,
-        kick ? -.35 : -3.03 + .36 * brace + .12 * contact);
+      const swing=Math.max(0,-sign*transfer);
+      const leg=mix(air?-.22+.20*sign*ascent:stride*sign*.85+.18*swing-.20*compress,
+        feetFirst?.10+.12*sign:.12+.075*sign*(1-contact)+.08*compress);
+      const arm=mix(air?-.45-.30*ascent:-stride*sign*.72-.10,
+        feetFirst?.75+sign*.22:-3.03+.36*brace+.12*contact);
+      a.legs[i].position.y+=(.43+.073*swing*(1-f)-a.legs[i].position.y)*blend;
+      a.legs[i].rotation.z+=(sign*.10*(feetFirst?f:0)-a.legs[i].rotation.z)*blend;
       a.legs[i].rotation.x += (leg - a.legs[i].rotation.x) * easing;
       a.arms[i].rotation.x += (arm - a.arms[i].rotation.x) * easing;
-      a.arms[i].rotation.z += (mix(sign * (air ? .48 : .12), sign * (kick ? .22 : .32 + .39 * brace)) - a.arms[i].rotation.z) * easing;
+      a.arms[i].rotation.z += (mix(sign * (air ? .48 : .12), sign * (feetFirst ? .48 : .32 + .39 * brace)) - a.arms[i].rotation.z) * easing;
     }
     if (a.down > 0) {
       // Pivot around the hips, land on the back, then tuck the legs to rise.
-      const age = Course.punchDownTime - a.down;
+      const age = (a.downSpan || Course.punchDownTime) - a.down;
       const flat = smooth(age / .16) * smooth(a.down / .23);
       const bend = Math.sin(Math.PI * smooth(a.down / .24));
       a.pose += (-1.52 + .23 * bend - a.pose) * flat;
@@ -2613,7 +2647,7 @@
     a.icon.position.y = 2.15 + .09 * Math.sin(Math.min(1, (.82 - a.badge) * 6) * Math.PI);
     a.icon.scale.setScalar(.87 * Math.min(1, a.badge * 9));
     a.bubble.visible = a.shield > 0;
-    a.body.rotation.y = 0;
+    a.body.rotation.y = .092*stride*(1-f);
     if (a.attack) {
       const at = a.attack,
         [open,, duration] = Course.timing[at.kind];
@@ -2662,6 +2696,11 @@
     return list.filter(b => b !== a && b.g.visible && !b.fall && b.y > -3.4);
   }
   function playerContact(a, other, oldX, oldY, oldZ, bodyH) {
+    // A trip must not turn its victim into a stationary wall. Allow the
+    // feet to pass a falling player, including the round trip to the host.
+    if(a.slide>0 && a.attack?.kind==='slide' && !(other.shield>0) &&
+      (a.attack.victims.has(other) || other.down>0 ||
+       (party && Course.contact(a,other,'slide') && clearShot(a,other))))return;
     const top = other.y + playerHeight(other),
       dx = a.x - other.x,
       dz = a.z - other.z,
@@ -2704,6 +2743,24 @@
   function laserContact(a, oldX, oldY, oldZ, bodyH) {
     return !a.fall && Course.hitsRail(a,oldX,oldY,oldZ,bodyH,BODY_RADIUS);
   }
+  // The round caps on the front are harmless. Tips and rods interrupt
+  // inputs, cancel a queued combo, and share the normal fall/recovery pose.
+  function hazardHit(a,b,dx,dz,force,up){
+    if(a.shield>0 || a.lastHazard===b || a.hazard>0)return false;
+    const stun=b.bar?Course.hazard.bar:Course.hazard.spike;
+    if(!knock(a,dx,dz,force,up,stun,true))return false;
+    a.hazard=stun;
+    a.lastHazard=b;
+    a.hazardWall=walls.find(w=>w.blocks.includes(b));
+    a.spikeGrace=stun+.07;
+    a.usedDive=true;
+    a.rearDiveReturn=false;
+    if(a===p){
+      puff(a,5,.55);
+      if(party && sock?.connected)sendPose();
+    }
+    return true;
+  }
   function sideSpike(a,w,b,wz,wy,bodyH) {
     const {side,radius}=Course.cone;
     if(a.shield>0 || a.spikeGrace>0 || Math.abs(a.z-wz)>radius+BODY_RADIUS)return false;
@@ -2713,47 +2770,33 @@
       if(dx<0 || dx>=side+BODY_RADIUS || !exposed(w,flank))continue;
       const r=radius*(1-clamp((dx-BODY_RADIUS)/side,0,1));
       if(Math.hypot(Math.max(0,Math.abs(a.z-wz)-BODY_RADIUS),Math.max(0,a.y-y,y-a.y-bodyH))>r)continue;
-      // Deflect into the opening. A centred dive through a single tile stays clear.
-      a.spikeGrace=.24;
-      a.dive=a.slide=a.groundGlide=a.levelTime=a.jumpBuffer=a.coyote=0;
-      a.ground=a.diveAir=a.tucked=false;
-      a.support=a.playerSupport=null;
-      a.usedDive=true;
-      a.stumble=.22;
-      a.impulse=.16;
-      a.vx=flank.sign*3.2;
-      a.vy=2.7;
-      a.vz*=.45;
-      return true;
+      // Bounce back out through the opening, slightly away from the point.
+      return hazardHit(a,b,.30*flank.sign,(a.z<wz?-1:1)*.954,8.35,3.55);
     }
     return false;
   }
-  function spikeContact(a,b,top,oldTop,oldY,bodyH,wz) {
+  function spikeContact(a,b,top,bodyH,wz) {
     const {height,radius}=Course.cone;
     if(!b.spike || a.shield>0 || a.spikeGrace>0 || a.y+bodyH<top || a.y>top+height)return false;
     const r=radius*(1-clamp((a.y-top)/height,0,1));
-    return Math.hypot((a.x-b.x)/(BODY_RADIUS+r*b.half/.98),
-      (a.z-wz)/(BODY_RADIUS+r*b.depth/.525))<=1;
+    if(Math.hypot((a.x-b.x)/(BODY_RADIUS+r*b.half/.98),
+      (a.z-wz)/(BODY_RADIUS+r*b.depth/.525))>1)return false;
+    const x=clamp((a.x-b.x)*.68,-.32,.32);
+    return hazardHit(a,b,x,(a.z<wz?-1:1)*Math.sqrt(1-x*x),8.65,5.25);
   }
-  function spikeBounce(a,b,top,wz) {
-    const centered=Math.abs(a.x-b.x)<b.half*.60;
-    const timed=centered && a.jumpBuffer>0 && a.vy<=0 && a.y>=top-.04;
-    const side=Math.sign(a.z-wz)||1;
-    const carry=centered && a.y>=top-.16 && a.vz*side < -4;
-    a.spikeGrace=.24;
-    a.jumpBuffer=a.coyote=a.dive=a.levelTime=a.slide=a.groundGlide=0;
-    a.ground=a.diveAir=a.tucked=false;
-    a.support=a.playerSupport=null;
-    if(a.y>=top-.04) a.y=Math.max(a.y,top+.015);
-    a.vy=timed?10.4:carry?6.6:5.25;
-    a.usedDive=!timed;
-    a.recover=0;
-    a.stumble=timed?0:.32;
-    a.impulse=timed?0:.23;
-    if(!timed && !carry){
-      a.vz=side*4.2;
-      a.vx=clamp((a.x-b.x)*5,-3,3);
-    }
+  function barContact(a,b,bodyH,wz,oldWz,oldZ,bottom,top){
+    if(a.shield>0 || a.hazard>0 || a.lastHazard===b)return false;
+    const dy=Math.max(0,a.y-(top-b.depth),bottom+b.depth-a.y-bodyH);
+    if(dy>=b.depth)return false;
+    const reach=BODY_RADIUS+Math.sqrt(b.depth*b.depth-dy*dy);
+    if(Math.abs(a.z-wz)>=reach)return false;
+    const side=oldZ<oldWz?-1:1;
+    const approach=clamp((Course.speed-a.vz)*side*.16,0,1.5);
+    // A hit from below must not lift the player through the cylinder.
+    const up=a.y+bodyH<bottom+b.depth?-.65:3.85;
+    if(!hazardHit(a,b,0,side,7.50+approach,up))return false;
+    a.z=wz+side*(reach+.002);
+    return true;
   }
   function stepActor(a, ix, iz, dt, frac, frameDt) {
     // A final gate is deliberately separate from the contact solver: a block,
@@ -2786,13 +2829,20 @@
     const oldY = a.y,
       oldX = a.x,
       oldZ = a.z;
+    if(a.down>0)ix=iz=0;
+    // Allow a new hit after leaving the hazard and approaching it again.
+    if(a.hazardWall && a.spikeGrace<=0){
+      const b=a.lastHazard;
+      if(Math.abs(a.z-a.hazardWall.group.position.z)>b.depth+BODY_RADIUS+.35 ||
+         Math.abs(a.x-b.x)>b.half+BODY_RADIUS+.65)a.lastHazard=a.hazardWall=null;
+    }
     const n = Math.max(1, Math.hypot(ix, iz));
     ix /= n;
     iz /= n;
     a.inputX = ix;
     a.inputZ = iz;
     const input = Math.hypot(ix, iz);
-    for (const k of ['diveRest', 'recover', 'stumble', 'down', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
+    for (const k of ['diveRest', 'recover', 'stumble', 'down','slip','hazard', 'impulse', 'slide', 'spikeGrace', 'jumpBuffer', 'coyote', 'wallRide', 'ball', 'boost', 'invis', 'disabled', 'underGrace', 'edgeDive', 'facePush', 'wallRelease', 'pendingRelease', 'edgePush', 'hopContact', 'diveStop', 'groundGlide', 'emoteJump']) a[k] = Math.max(0, (a[k] || 0) - dt);
     if (a.pendingRelease > 0) {
       if (iz > -.50 || a.y < EDGE_DEPTH || a.fall || a.usedDive) a.pendingRelease = 0;
       else if (a.jumpBase!=null && a.y>.015) {
@@ -2810,7 +2860,7 @@
         if (a === p && coach.active) coach.tap = null;
       }
     }
-    if (a.emoteJump > 0 && a.slide <= Course.timing.slide[2] - .17) {
+    if (a.emoteJump > 0 && a.slide <= Course.timing.slide[2] - Course.slide.cancel) {
       a.emoteJump = 0;
       if (a.ground || a.coyote > 0 || (a.jumpBase != null && !a.usedDive && a.y > .10)) jumpActor(a);
       grounded = a.ground;
@@ -2841,12 +2891,14 @@
       const speed = a.stumble > 0 ? 2.1 : a.ball > 0 ? 7.2 : a.boost > 0 ? 7.6 : MOVE_SPEED,
         // Preserve the established air steering and vertical jump curve.
         // On the ground accelerate smoothly; release has a short, firm stop.
-        k = 1 - Math.exp(-dt * (grounded ? (input < .08 ? 19 : 14) : 9));
+        grip = 1-.82*clamp(a.slip/Course.slide.slip,0,1),
+        reversing=ix*a.vx+iz*a.vz<-.5,
+        k = 1 - Math.exp(-dt * (grounded ? grip*(input < .08 ? 19 : reversing ? 18 : 14) : 9));
       a.vx += (ix * speed - a.vx) * k;
       a.vz += (iz * speed - a.vz) * k;
     } else if (diving && a.impulse <= 0) {
       const gliding = a.groundGlide > 0;
-      const drag = Math.exp(-dt * (gliding ? 2.45 : a.slide > 0 ? 1.35 : a.dive > 0 ? .43 : 1.04));
+      const drag = Math.exp(-dt * (gliding ? 2.45 : a.slide > 0 ? Course.slide.drag : a.dive > 0 ? .43 : 1.04));
       a.vx *= drag;
       a.vz *= drag;
       if (input > .08) {
@@ -2857,7 +2909,7 @@
           // Keep the launch direction stable and let the player trim the line.
           // After landing, steer again as the hands push off the ground.
           turn = gliding ? .8 + 4.1 * (1 - a.groundGlide / GROUND_GLIDE_TIME)
-            : a.slide > 0 || a.clutch ? 2.26 : 1.45 * Math.min(1, input * 1.7),
+            : a.slide > 0 ? Course.slide.turn : a.clutch ? 2.26 : 1.45 * Math.min(1, input * 1.7),
           ang = angle + clamp(d, -dt * turn, dt * turn);
         a.vx = Math.sin(ang) * v;
         a.vz = Math.cos(ang) * v;
@@ -2963,14 +3015,11 @@
           bottom = b.bottom + wy,
           oldTop = b.h + oldWy,
           oldBottom = b.bottom + oldWy;
-        if (spikeContact(a, b, top, oldTop, oldY, bodyH, wz)) {
-          spikeBounce(a, b, top, wz);
-          return;
-        }
+        if (b.bar && barContact(a,b,bodyH,wz,oldWz,oldZ,bottom,top))return;
+        if (spikeContact(a,b,top,bodyH,wz))return;
         const oldGap = oldY - oldTop,
           newGap = a.y - top;
-        if (oldGap >= -.002 && newGap <= .0001 && newGap <= oldGap + .0001 &&
-            (!b.bar || Math.abs(a.z-wz)<=BODY_RADIUS+.065)) {
+        if (!b.bar && oldGap >= -.002 && newGap <= .0001 && newGap <= oldGap + .0001) {
           if (top > land) {
             land = top;
             support = {
@@ -3019,7 +3068,8 @@
         // At the sinking lip, keep the vertical jump while the face still pushes horizontally.
         if (a.vy > 0 && !sinkingLip && a.z<=Course.rear && !a.clutch && a.y + bodyH < top - .12) a.vy *= Math.exp(-dt * 2.5);
         if (diving || a.diveAir) {
-          if (a.attack?.kind === "slide") a.attack = null;
+          if (a.attack?.kind === "slide" || a.attack?.slidePunch) a.attack = null;
+          a.emoteJump=0;
           a.dive = 0;
           a.diveAir = false;
           a.tucked = false;
@@ -3191,7 +3241,13 @@
     updateAbilities(a, dt);
     const steps = Math.max(1, Math.ceil(dt * 120)),
       h = dt / steps;
-    for (let i = 0; i < steps; i++) stepActor(a, x, z, h, (i + 1) / steps, dt);
+    for (let i = 0; i < steps; i++) {
+      stepActor(a, x, z, h, (i + 1) / steps, dt);
+      if(!party && a.slide>0 && a.attack?.kind==='slide'){
+        const [start,end,total]=Course.timing.slide;
+        if(total-a.slide>=start && total-a.slide<=end)connect(a,a.attack);
+      }
+    }
     if (!party && a.ball > 0) for (const b of a === p ? bots : [p]) {
       if (b.fall || !b.g.visible || a.ballHits.has(b)) continue;
       const dx = b.x - a.x,
@@ -3199,7 +3255,7 @@
         d = Math.hypot(dx, dz);
       if (d > .01 && d < 1.1 && Math.abs(a.y - b.y) < .8 && clearShot(a, b) && knock(b, dx / d, dz / d, 6, 3, .35)) a.ballHits.add(b);
     }
-    poseActor(a, dt, Math.hypot(a.vx, a.vz));
+    poseActor(a,dt,Math.hypot(a.vx,a.vz));
   }
   function animatePeers(dt) {
     for (const a of peers.values()) {
@@ -3226,6 +3282,7 @@
       a.ball = q.ball ? .15 : 0;
       a.invis = q.invis ? .15 : 0;
       a.down = Math.max(0, q.down - (Date.now() - (q.hitReceived??q.received)) / 1000);
+      a.downSpan=q.downSpan||Course.punchDownTime;
       if (a.down > 0) a.attack = null;
       a.stumble = a.down;
       a.shield = Math.max(0, a.shield - dt);
@@ -3482,7 +3539,8 @@
     if($('scoreLabel').textContent!==scoreMode)$('scoreLabel').textContent=scoreMode;
     $('abilityStatus').hidden = !running;
     $('msg').hidden = !running;
-    const prompt=p.ground?'spring':p.usedDive?'':'duik';
+    const prompt=p.down>0?'':p.ground?'spring':p.usedDive?'':'duik';
+    $('jump').disabled=p.down>0;
     if($('jump').dataset.action!==prompt)$('jump').dataset.action=prompt;
     const maze=mode==='practice' && Course.courses[drill]?.maze;
     $('guide').hidden = !running || clock > 0 || !maze || time > 4;
@@ -3553,6 +3611,7 @@
             z: b.z,
             dir: b.dir,
             ground: b.ground,
+            hazard: b.hazard,
             fall: b.fall,
             dive: b.dive > 0,
             prone: b.diveAir || b.tucked,

@@ -44,6 +44,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #stick,#jump{position:absolute;bottom:6%;width:var(--big);height:var(--big);border-radius:50%;background:#130e3366;border:2px solid #fff9;touch-action:none;box-shadow:0 3px 15px #1a00493d,inset 0 0 14px #bce3ff33}
 #stick{left:6%}#knob{position:absolute;width:37%;height:37%;left:31.5%;top:31.5%;background:#fffffff0;border-radius:50%;box-shadow:0 3px 6px #14064088}
 #jump{right:5%;padding:0 0 8px;font-size:calc(var(--big)*.53);line-height:.9;text-shadow:0 2px 2px #06183a}
+#jump:disabled{opacity:.48}
 #jump[data-action="duik"]{border-color:#67fff4;background:#13677d88}
 #jump::after{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;content:attr(data-action)}
 #abilities{position:absolute;right:calc(5% + var(--big) + 14px);bottom:6%;display:grid;grid-template-columns:repeat(2,var(--small));gap:8px;pointer-events:none}
@@ -140,6 +141,6 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 </div>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/vendor/three.min.js"></script>
-<script src="blockdash-course.js?v=classic-maze-14"></script>
-<script src="blockdash.js?v=classic-maze-14"></script>
+<script src="blockdash-course.js?v=classic-slide-15"></script>
+<script src="blockdash.js?v=classic-slide-15"></script>
 </body></html>

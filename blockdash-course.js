@@ -6,13 +6,13 @@
   else root.Blockblast = api;
 })(globalThis, function() {
   'use strict';
-  // The opening follows the supplied recording. Later variations are local.
-  const build='classic-maze-14', speed=4.35, rear=13.175, start=-15, lanes=12;
+  // Only previously documented Classic formations are in the rotation.
+  const build='classic-slide-15', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
-  // The right-hand run, the mirrored left-hand run and the green finish are
+  // The right-hand run and the mirrored left-hand run are
   // visible in 18.54.32. The off-camera sections use the opposite chamber.
-  function chambers(name,color,gates,dividers,mirror=false,finish=false) {
+  function chambers(name,color,gates,dividers,mirror=false) {
     const orient=line=>mirror?[...line].reverse().join(''):line;
     const follow=[];
     let z=0;
@@ -24,15 +24,7 @@
       z+=1.05+4*laneWidth;
       follow.push({line:orient(gates[i+1]),at:z/speed});
     }
-    if(finish) follow.push(...steps((z/speed)+2.55));
     return {name,color,line:orient(gates[0]),follow,maze:true};
-  }
-  function steps(at) {
-    return [
-      {line:'.o.o.o.o.o.o',at},
-      {line:'.#.#.#.#.#.#',at:at+1.48},
-      {line:'X###X###X##X',at:at+2.58,rods:[[1,3],[5,7],[9,10]]}
-    ];
   }
   const rightGate='#######SCCS#',leftGate='#SCCS#######';
   const rightRib='......C.....',leftRib='.....C......';
@@ -65,96 +57,10 @@
     // The broken blue openings are corroborated at 02:40 in Zoetje357's round.
     {name:'Blauwe afwisselende stekelmuur',line:'S#SbS#tStS#S',color:0},
     {name:'Paarse breekpoort tussen stekels',line:'#######SCCS#',color:3},
-    // Local arrangements of the opening, spike and stair mechanics.
-    {name:'Enkele poort · links',line:'##.#########',color:0},
-    {name:'Enkele poort · midden',line:'#####.######',color:2},
-    {name:'Enkele poort · rechts',line:'#########.##',color:1},
-    {name:'Paarse stekelpoorten',line:'##S.S##S.S##',color:3},
-    {name:'Trap met groene stangen',line:'.o.o.o.o.o..',color:2,follow:[
-      {line:'.#.#.#.#.#..',at:1.48},
-      {line:'X###X###X##X',at:2.58,rods:[[1,3],[5,7],[9,10]]}
-    ]},
-    {name:'Twee verschoven muren',line:'###..#####..',color:0,follow:[
-      {line:'..#####..###',at:1.55}
-    ]},
-    {name:'Breekmuur met stekels',line:'SbtS.SStbS.S',color:1},
-    {name:'Brede opstap met stang',line:'oo...oo...oo',color:2,follow:[
-      {line:'##...##...##',at:1.48},
-      {line:'###XX##XX###',at:2.58,rods:[[0,2],[5,6],[9,11]]}
-    ]},
-    // Independent routes based on the pink maze and its alternating openings.
-    // Row delays are relative to the first gate, including the side partitions.
-    {name:'Roze doolhof',color:2,line:'#S..S##S..S#',follow:[
-      {line:'.D........D.',at:.68},
-      {line:'###S....S###',at:1.36},
-      {line:'.D........D.',at:2.04},
-      {line:'#S..S##S..S#',at:2.72}
-    ]},
-    {name:'Doolhof · slalom',color:2,line:'###..S######',follow:[
-      {line:'##......DD##',at:.78},
-      {line:'#####S..S###',at:1.56},
-      {line:'##D......D##',at:2.34},
-      {line:'###S..S#####',at:3.12},
-      {line:'######S..###',at:4.68}
-    ]},
-    {name:'Doolhof · breekroute',color:2,line:'S..S#bb#S..S',follow:[
-      {line:'#...D..D...#',at:.72},
-      {line:'##S..SS..S##',at:1.44},
-      {line:'.D...##...D.',at:2.16},
-      {line:'S..S#CC#S..S',at:2.88},
-      {line:'##S..##..S##',at:4.32}
-    ]},
-    {name:'Staven · wissel van kant',color:1,line:'##^^^##___##',follow:[
-      {line:'##___##^^^##',at:1.6}
-    ]},
-    {name:'Breekmuur · boven of onder',color:0,line:'SbbS#tt#SbbS',follow:[
-      {line:'###..##..###',at:1.50}
-    ]},
-    {name:'Stekeltrap · dubbele doorgang',color:3,line:'..oo....oo..',follow:[
-      {line:'##ttS##Stt##',at:1.48}
-    ]},
-    // The complete chambers and their longer local variations.
+    // The two visible entrances in the supplied clip 18.54.32.
+    // Tile spacing and obscured faces are estimates for this arena.
     chambers('Geel · ingang rechts',1,gates,ribs),
-    chambers('Geel · ingang links',1,gates,ribs,true),
-    chambers('Groen · doolhof en trap',4,gates,ribs,false,true),
-    chambers('Roze · dubbele splitsing',2,
-      ['#SCCS##SCCS#','###S.CC.S###','#S..S##S..S#','#SCCS##SCCS#'],
-      ['.....CC.....','..C......C..','.....CC.....']),
-    chambers('Paars · vier poorten',3,[leftGate,rightGate,leftGate,rightGate],
-      [leftRib,rightRib,leftRib]),
-    chambers('Blauw · vrije buitenbaan',0,
-      ['#.SCCSSCCS.#','#.S##CC##S.#','##.SCCCCS.##'],
-      ['...C....C...','....C..C....']),
-    // Towers, steps, broken upper rows and ledges seen in the other clips.
-    {name:'Roze · kleine opstappen',color:2,line:'.o.o.o.o.o.o',follow:steps(0).slice(1)},
-    {name:'Blauw · T-vorm',color:0,line:'..oo....oo..',follow:[
-      {line:'..oo....oo..',at:1.05/speed},{line:'##tt####tt##',at:1.54}]},
-    {name:'Geel · hoge barsten',color:1,line:'#t##t##t##t#'},
-    {name:'Roze · muur van drie',color:2,line:'XTXXKXXKXXTX'},
-    {name:'Blauw · dikke poort',color:0,line:'DDDD..DDDD..',follow:[
-      {line:'..DDDDD..DDD',at:2.08}]},
-    {name:'Groen · lage slalom',color:4,line:'ooo...ooo...',follow:[
-      {line:'..ooo...ooo.',at:1.12},{line:'....ooo...oo',at:2.24}]},
-    {name:'Paars · over en onder',color:3,line:'oo___##^^^##',follow:[
-      {line:'##^^^oo___oo',at:1.54},{line:'oo___##^^^##',at:3.08}]},
-    {name:'Groen · dubbele brug',color:4,line:'##^^^##^^^##',follow:[
-      {line:'###...##...#',at:1.26}]},
-    {name:'Geel · lage breekpoort',color:1,line:'#S##SbbS##S#',follow:[
-      {line:'##S..SS..S##',at:1.8}]},
-    {name:'Paars · smalle stekelgaten',color:3,line:'#S.S####S.S#',follow:[
-      {line:'###S.SS.S###',at:1.52},{line:'#S.S####S.S#',at:3.04}]},
-    {name:'Blauw · gespleten muur',color:0,line:'S#tS.SS.St#S',follow:[
-      {line:'S.CS####SC.S',at:1.68}]},
-    {name:'Roze · twee tunnels',color:2,line:'#SuuS##SuuS#',follow:[
-      {line:'###SCCCCS###',at:1.85}]},
-    {name:'Groen · dubbele stekeltrap',color:4,line:'..oo....oo..',follow:[
-      {line:'.S##S..S##S.',at:1.48},{line:'##TT####TT##',at:2.71}]},
-    {name:'Geel · drie breekmuren',color:1,line:'##SCCSSCCS##',follow:[
-      {line:'####SCCS####',at:1.82},{line:'##SCCSSCCS##',at:3.64}]},
-    {name:'Paars · stangen en stekels',color:3,line:'##^^^##___##',follow:[
-      {line:'#S..S##S..S#',at:1.6},{line:'#SbbS##SttS#',at:3.22}]}
-
-
+    chambers('Geel · ingang links',1,gates,ribs,true)
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
     if (line.length!==lanes || !/^[.o#XKDucbtTsSC_^]+$/.test(line)) throw Error('Ongeldig blokpatroon');
@@ -212,7 +118,8 @@
   const plan=(spec,duration)=>({duration,rows:spec.flatMap(([i,at])=>
     layouts[i].map(r=>({...r,at:at+r.offset}))).sort((a,b)=>a.at-b.at)});
   const opening=plan(openingSpec,17.65);
-  const mid=plan([[13,0],[14,3.8],[15,7.5],[7,10.6],[8,11.91],[5,15.2],[18,18.75]],23.1);
+  // The two rods in the documented clip arrive as a pair.
+  const mid=plan([[9,0],[7,3.7],[8,5.01],[5,8.35],[6,12.1]],16.9);
   // Leave room to switch sides after a long formation. Deriving its end
   // from its last row keeps the schedule identical in every room.
   function sequence(ids) {
@@ -225,9 +132,8 @@
     }
     return plan(spec,t);
   }
-  const hard=sequence([9,6,10,11,12,27,21,38,16,17,19,40]);
-  const expert=sequence([24,20,25,22,26,28,34,41,33,23,42,37,29,
-    43,35,39,30,7,44,18,45,32,8,36,46,31,10,47,5,27,11,6,12,17,21]);
+  const hard=sequence([10,11,12,13,5,9,14]);
+  const expert=sequence([11,6,7,8,12,13,10,5,9,11,14,12]);
   const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+(courses[i].maze?4.25:3.1))));
   // Recharge independently for every actor. No jump lockout.
   const recovery=1.9;
@@ -260,6 +166,11 @@
       add(forever,offset+k*forever.duration,base+k*forever.rows.length);
     return result;
   }
+  // Values are tuned in arena units. The slide is a low, steerable kick.
+  // Its cooldown and the combo use the same clock locally and in a room.
+  const slide={speed:8.55,boost:.16,maxSpeed:9.55,drag:1.04,turn:1.82,
+    cancel:.17, slip:.28, stun:.44, force:6.25};
+  const hazard={spike:.44,bar:.36};
   const cooldown={punch:4,slide:9,shield:12,power:10,slap:8,ball:11,rewind:15,boost:10,invis:12,spin:9,shutdown:13};
   // Wind-up, end of contact, end of pose. The two sides use the same contact dimensions.
   const timing={punch:[.083,.215,.33],slap:[.042,.155,.25],slide:[.045,.425,.48],spin:[.065,.305,.44],shutdown:[.04,.17,.34]};
@@ -273,9 +184,16 @@
     const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),dy=Math.abs(a.y-b.y);
     if(b.fall||a.fall||b.y< -1.65||d<.001)return false;
     if(kind==='spin'||kind==='shutdown'||kind==='shield')return d<=(kind==='spin'?1.85:kind==='shield'?1.6:2.4)&&dy<1.1;
-    const reach=kind==='slap'?1.65:kind==='slide'?1.6:superPunch?2.3:2.15;
-    const arc=kind==='slap'?65:kind==='slide'?45:superPunch?20:42;
-    return d<=reach&&dy<(kind==='slide'?.65:1.05)&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
+    if(kind==='slide'){
+      // Foot path, with a round toe. A jump well above the legs clears it.
+      const along=dx*Math.sin(a.dir)+dz*Math.cos(a.dir);
+      const across=dx*Math.cos(a.dir)-dz*Math.sin(a.dir);
+      return along>0 && b.y-a.y<.56 && a.y-b.y<.72 &&
+        across**2+Math.max(0,along-.99)**2 <= .57**2;
+    }
+    const reach=kind==='slap'?1.65:superPunch?2.3:2.15;
+    const arc=kind==='slap'?65:superPunch?20:42;
+    return d<=reach&&dy<1.05&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
   }
   // Exact segment vs solid volume. Four sample points could miss a
   // thin high rail entirely, particularly at the end of punch reach.
@@ -343,9 +261,16 @@
         force:punchSpeed*(slidePunch?slideMultiplier:1), up:slidePunch?7.1:1.55,
         stun:punchDownTime, knockdown:true, slidePunch, superPunch:false};
     }
+    if(kind==='slide'){
+      const aim=Math.atan2(b.x-a.x,b.z-a.z);
+      const delta=Math.atan2(Math.sin(aim-a.dir),Math.cos(aim-a.dir));
+      const angle=a.dir+delta*.32;
+      return {dx:Math.sin(angle),dz:Math.cos(angle),force:slide.force,up:1.68,
+        stun:slide.stun,knockdown:true,slip:slide.slip};
+    }
     const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
-    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slide'?[8,2.4,.51]:kind==='slap'?[8.5,3.8,.4]:[39,high?9.8:5.2,.86];
+    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[8.5,3.8,.4]:[39,high?9.8:5.2,.86];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {slide,hazard,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

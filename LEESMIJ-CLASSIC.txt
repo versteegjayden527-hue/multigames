@@ -1,5 +1,5 @@
 FRED'S MADNESS · BLOCK DASH
-Versie classic-maze-14
+Versie classic-slide-15
 
 Installeren
 1. Pak de ZIP uit. Vervang in de hoofdmap van multigames de vier bestanden
@@ -15,86 +15,77 @@ Installeren
    Herlaad op alle apparaten en controleer de versie onder Instellingen.
    De game gebruikt de bestaande Three.js- en Socket.IO-server van de site.
 
-Spelen
-- Stuur met WASD, de pijltjes of de joystick. Tik op springen of gebruik
-  Spatie. Een tweede tik in de lucht zet de duik in.
-- De speler is ongeveer 12% kleiner. Breek het onderste blok met een
-  lage duik. Daarna kun je door het gat lopen, ook als iemand anders het
-  heeft gemaakt. Je poppetje bukt vanzelf en komt na de opening weer omhoog.
-  Als alleen het bovenste blok breekt, moet je over het onderste springen.
-- Loop onder een hoge groene stang door. Spring over lage stangen.
-  Gebruik voor stangen boven op muren de twee opstappen.
-- De eerste duik begint op volle kracht. Het herstel begint telkens
-  wanneer je een duik inzet. Na 0,1 seconde is de afstand 10% en elke
-  0,1 seconde komt er 5 procentpunt bij. Na 0,5 seconde is het 30%,
-  na 1 seconde 55% en na 1,9 seconde weer 100%. Er is geen meter in beeld.
-  Een gewone sprong of een extra tik tijdens de duik start de teller
-  niet opnieuw. Je kunt één keer per sprong duiken.
-- Met Punch (standaard F) sla je de dichtstbijzijnde tegenstander voor
-  je op de rug. Na 0,74 seconde staat die weer op. Je kunt na 4 seconden
-  opnieuw slaan.
-- Start Slide (standaard Q) en druk tijdens het glijden op Punch (F).
-  Op je telefoon tik je op Slide en meteen daarna op Punch. Je behoudt
-  je snelheid. Op een vrij veld vliegt de tegenstander 6 keer zo ver
-  als bij een gewone Punch. Muren en schilden houden de klap tegen.
-- Een licht silhouet toont waar een muur een andere speler of bot
-  afdekt. Invisibility blijft werken. Je kunt niet door muren slaan.
-- Een Superpunch vraagt nog steeds genoeg snelheid. Wacht zo nodig
-  tot je duikkracht is hersteld. Duik naar een speler en druk vroeg in
-  de duik op F of op de Punch-knop.
-- Voor een privéparty laat de host de code leeg. De andere speler
-  gebruikt de code of de uitnodiging. Voor een openbare kamer kiezen
-  beide spelers Open multiplayer.
+Slide en bewegen
+- Gebruik Q of tik op Slide. Je glijdt 0,48 seconde met je voeten
+  vooruit. Met een aanloop kom je iets verder. Stuur tijdens het
+  glijden licht bij. De cooldown is 9 seconden.
+- Richt op een barst in de onderste rij. Met Slide breek je het blok.
+  Ook andere spelers kunnen daarna door de opening lopen.
+- Een tegenstander die je bij de benen raakt, valt 0,44 seconde en
+  glijdt daarna nog 0,28 seconde na. Je kunt meerdere spelers raken,
+  ieder één keer per slide. Ze kunnen over de trap heen springen.
+- Spring tijdens het glijden. Na de eerste 0,17 seconde kun je de slide
+  onderbreken. Tik je iets eerder, dan bewaart het spel de sprong kort.
+  Tik in de lucht nog eens om te duiken. Je krijgt geen extra luchtsprong.
+- Slide-punch werkt zoals voorheen. Druk tijdens Slide op F of op Punch.
+  Op een vrij veld is de afstand zes keer zo groot als bij een gewone
+  punch. Een muur of een schild kan de klap tegenhouden.
+- Loop met WASD, de pijltjes of de joystick. Stapritme en armzwaai
+  volgen je snelheid. Het midden van de joystick is minder gevoelig.
+- Schuin terugduiken lukt ook. Spring bij de achterrand schuin naar
+  achteren. Richt in de lucht terug naar een vrije landingsplek op
+  het veld en druk opnieuw op springen. De duik blijft vlak tot de rand
+  als je genoeg snelheid en hoogte hebt. Een muur blijft je blokkeren.
+- De duik herstelt zoals in de vorige versie. Na 0,1 seconde heb je 10%,
+  na 0,5 seconde 30% en na 1,9 seconde weer de volle afstand.
 
-Parcoursen
-Er zijn 48 formaties. In het keuzemenu boven Oefenen staan de zes
-nieuwe stekeldoolhoven bovenaan. Met 0 bots oefen je alleen. Kies
-Alle 48 patronen om de hele reeks met respawns te spelen.
+Stekels en staven
+- Een punt op of naast een stalen blok duwt je terug. Je kunt 0,44
+  seconde niet sturen, springen, duiken of een emote inzetten. De ronde
+  doppen op de voorkant zijn ongevaarlijk.
+- Een groene staaf geeft een duw en 0,36 seconde controleverlies.
+  Spring over lage staven en loop onder hoge staven door. Ook met je
+  hoofd tegen een hoge staaf springen telt als een botsing.
+- Een actief schild beschermt tegen de verdoving. De groene lasers
+  langs de zijkant van het veld schakelen je nog steeds direct uit.
 
-In de normale reeks verschijnt de eerste gele ingang na ongeveer
-61 seconden. Bij Classic eindigt een ronde eerder als je afvalt of
-alle bots hebt verslagen. De openbare kamers volgen de normale reeks.
+Parcourskeuze
+In Classic, Oefenen en multiplayer zijn 15 formaties beschikbaar.
+De 33 extra of onvoldoende herkenbare varianten zijn verwijderd.
+De afstanden, bewegingstijden en volgorde in deze versie zijn voor
+Fred's Madness afgesteld. Sommige delen van de opgenomen muren vallen
+buiten beeld. De posities van die blokken zijn geschat.
+
+De selectie onder Oefenen
+- Classic. Vijf blauwe, gele en roze muren uit je opname van 18.57.12.
+- Stekels en opstappen. Gouden stekels en Drie opstappen en muur.
+  Spring op een lage trede en spring vanaf die trede over de grote muur.
+- Groene staven. Dubbele lage staven en Hoge en lage staaf.
+- Poorten en breekmuren. Paarse poort links, Versprongen stekelpoort,
+  Blauwe afwisselende stekelmuur en Paarse breekpoort tussen stekels.
+- Stekeldoolhof. De twee gele ingangen uit je opname van 18.54.32.
+  Kies rechts of links. Breek de tussenwand om bij de volgende poort
+  te komen. Bij de uitgang neem je weer je oorspronkelijke kant.
 
 Samen oefenen
 1. Kies als host het parcours en het aantal bots. Laat Partycode leeg.
 2. Druk op Privéparty en deel de code of kopieer de uitnodiging.
-3. De andere speler vult de code in en drukt op Privéparty.
-De keuze van de host geldt voor iedereen, ook als je later aansluit.
-Voor een gewone privéparty kies je Alle 48 patronen.
+3. Je medespelers vullen de code in en drukken op Privéparty.
+Bij Open multiplayer volgt iedereen de gewone reeks.
+Kies Alle 15 patronen en druk op Oefenen om met respawns door te spelen.
 
-Het stekeldoolhof
-- Geel · ingang rechts. Ga rechts door de gebarsten poort. Duik in
-  de kamer zijwaarts door de scheidingswand. Neem de linkerpoort,
-  breek de volgende scheidingswand en eindig aan de rechterkant.
-- Geel · ingang links. Volg de omgekeerde route. Blijf midden in
-  het gebroken vak, want de stalen blokken hebben ook zijstekels.
-- Groen · doolhof en trap. Na de laatste poort komt de trap met
-  groene stangen. Bewaar genoeg ruimte voor de eerste sprong.
-- Roze · dubbele splitsing, Paars · vier poorten en Blauw · vrije
-  buitenbaan zijn extra varianten met een andere route.
-- Een lage duik werkt ook met een korte aanloop. Spring en tik snel
-  opnieuw terwijl je naar de barst stuurt. Je kunt ook door een gat
-  lopen dat een medespeler al heeft gemaakt.
+Controle
+De routes zijn lokaal getest in Chromium bij 20, 30, 60 en 120
+simulatiestappen per seconde. Ook getest met gesimuleerde touch,
+toetsenbord, maximaal 24 bots en drie lokale Socket.IO-clients.
+De ZIP bevat alleen de Blockblast-update voor je bestaande website.
 
-De gele en groene kamers zijn opgebouwd aan de hand van de opname
-van 18.54.32. De ingang, de zijwanden en de uitgang zijn in delen
-zichtbaar. Ontbrekende stukken zijn gespiegeld of ingevuld voor het
-speelveld van Fred's Madness. De 48 formaties bevatten eigen varianten.
-Het aantal officiële parcoursen en hun precieze volgorde zijn onbekend.
-
-Overige verbeteringen
-- Een zijstekel naast een breekbaar blok komt pas vrij wanneer het
-  blok ernaast weg is. Een schild beschermt ook tegen zijstekels.
-- Bij een respawn zoekt het spel een vrije plek en houdt het rekening
-  met naderende muren en andere spelers. De camera volgt de nieuwe plek.
-- Bots zoeken de volgende poort en gebruiken ook lage openingen.
-  In solo kunnen ze zelf tussenwanden breken. In een party kunnen ze
-  de doorgangen gebruiken die de spelers maken.
-- De barsten zijn ook van de zijkant en van boven te zien.
-- Na een bevestigde punch krijgen de andere spelers direct bericht
-  over het omvallen. De afstand van de slide-punch is gelijk gebleven.
-
-Lokaal getest in Chromium met gesimuleerde aanraakbediening, toetsenbord
-en een Socket.IO-server. De gele routes zijn in beide richtingen met
-20, 30, 60 en 120 simulatiestappen per seconde doorlopen. De privéparty
-is ook getest met drie spelers, later aansluiten en een hostwissel.
+Naslag
+Spelregels en beweging
+https://scopely.helpshift.com/hc/en/62-stumble-guys/faq/9547-how-do-game-physics-work/
+https://stumbleguys.helpshift.com/hc/en/4-stumble-guys/faq/210-examples-of-abilities/
+https://www.stumbleguys.com/nl/news/ability-balance-changes-
+https://stumbleguys.fandom.com/wiki/Block_Dash_Classic
+Classic-beelden die bij de bestaande formaties in het project staan
+https://youtu.be/kupTUeDd0GY?t=58
+https://youtu.be/zVgEdVo6B7A?t=140
