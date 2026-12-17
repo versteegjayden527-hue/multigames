@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Existing formations plus original Fred's Madness challenge courses.
-  const build='fred-clutch-challenges-19', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='fred-party-sync-combat-20', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -100,6 +100,23 @@
       {line:'###S..S##___',at:1.3,color:9},
       {line:'#####S..S###',at:2.7,color:8},
       {line:'####S..S####',at:4.15,color:4}
+    ]},
+    {name:'Oranje · dubbele wisselrichel',color:6,line:'##ooS..SXX##',follow:[
+      {line:'###S..Soo###',at:1.55,color:1},
+      {line:'####S..S##tt',at:3.05,color:6}
+    ]},
+    {name:'Cyaan · laserdans',color:5,line:'##^^..S__###',follow:[
+      {line:'###^^..__###',at:1.45,color:7},
+      {line:'###__..^^###',at:2.90,color:5}
+    ]},
+    {name:'Roze · breekbare vork',color:2,line:'###SCC..S###',follow:[
+      {line:'###S..CCS###',at:1.55,color:3},
+      {line:'####S..CCS##',at:3.10,color:2}
+    ]},
+    {name:'Nacht · zigzagfinale',color:7,line:'##S..S##XX##',follow:[
+      {line:'###S..S##___',at:1.35,color:8},
+      {line:'#####S..S###',at:2.80,color:9},
+      {line:'####S..S####',at:4.15,color:5}
     ]}
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
@@ -172,8 +189,8 @@
     }
     return plan(spec,t);
   }
-  const hard=sequence([10,11,15,12,17,13,18,5,9,14,16]);
-  const expert=sequence([19,11,20,6,21,7,22,12,23,13,10,15,14,24,17,16,18]);
+  const hard=sequence([10,11,15,12,17,13,18,5,9,14,16,25,26]);
+  const expert=sequence([19,11,20,6,21,7,22,12,23,13,10,15,14,24,17,16,18,27,28]);
   const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+(courses[i].maze?4.25:3.1))));
   // Recharge independently for every actor. No jump lockout.
   const recovery=1.9;
@@ -206,6 +223,36 @@
       add(forever,offset+k*forever.duration,base+k*forever.rows.length);
     return result;
   }
+  // Estimate elapsed arena time from server round trips (milliseconds).
+  // Lowest latency samples reduce queueing bias; small clock corrections slew,
+  // large deviations snap so resuming a sleeping tab never replays old walls.
+  function roomClock() {
+    let samples=[], offset=null, goal=null, last=null;
+    return {
+      reset(){samples=[];offset=goal=last=null;},
+      observe(elapsed,sent,received){
+        if(![elapsed,sent,received].every(Number.isFinite)||elapsed<0||received<sent||(received-sent>3000&&offset!==null))return false;
+        const rtt=received-sent, value=elapsed-(sent+received)/2;
+        samples=samples.filter(q=>received-q.at<=12000);
+        samples.push({rtt,value,at:received});
+        if(samples.length>12)samples.shift();
+        const best=samples.reduce((a,b)=>b.rtt<=a.rtt?b:a);
+        goal=best.value;
+        if(offset===null || Math.abs(goal-offset)>180)offset=goal;
+        return true;
+      },
+      read(local){
+        if(offset===null||!Number.isFinite(local))return 0;
+        const dt=last===null?0:Math.max(0,local-last);
+        last=Math.max(last??local,local);
+        const max=dt*.12;
+        offset+=Math.max(-max,Math.min(max,goal-offset));
+        return Math.max(0,(local+offset)/1000);
+      }
+    };
+  }
+  const abilityRange=Object.freeze({slap:6.55,shutdown:26});
+  const shutdownTime=2.5;
   // Values are tuned in arena units. The slide is a low, steerable kick.
   // Its cooldown and the combo use the same clock locally and in a room.
   const slide={speed:8.55,boost:.16,maxSpeed:9.55,drag:1.04,turn:1.82,
@@ -233,7 +280,8 @@
   function contact(a,b,kind='punch',superPunch=false) {
     const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),dy=Math.abs(a.y-b.y);
     if(b.fall||a.fall||b.y< -1.65||d<.001)return false;
-    if(kind==='spin'||kind==='shutdown'||kind==='shield')return d<=(kind==='spin'?1.85:kind==='shield'?1.6:2.4)&&dy<1.1;
+    if(kind==='shutdown')return d<=abilityRange.shutdown; // arena-wide electromagnetic effect
+    if(kind==='spin'||kind==='shield')return d<=(kind==='spin'?1.85:1.6)&&dy<1.1;
     if(kind==='slide'){
       // Foot path, with a round toe. A jump well above the legs clears it.
       const along=dx*Math.sin(a.dir)+dz*Math.cos(a.dir);
@@ -243,9 +291,9 @@
     }
     // Enlarge punch-only hurtbox; preserve the precise Superpunch aim and timing.
     const punch=kind==='punch';
-    const reach=kind==='slap'?1.65:(superPunch?2.3:2.15)*(punch?1.5:1);
+    const reach=kind==='slap'?abilityRange.slap:(superPunch?2.3:2.15)*(punch?1.5:1);
     const arc=kind==='slap'?65:superPunch?20:punch?55:42;
-    const height=punch?1.575:1.05;
+    const height=punch?1.575:kind==='slap'?1.8:1.05;
     return d<=reach&&dy<height&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
   }
   // Exact segment vs solid volume. Four sample points could miss a
@@ -305,14 +353,14 @@
     }
     return false;
   }
-  // Both punches share drag and recovery. Their horizontal travel on clear
-  // ground stays in the same 6:1 ratio at every simulation step.
-  const punchDownTime=.74, punchSpeed=5.25, slideMultiplier=6;
-  function impact(a,b,kind,superPunch=false,high=false,slidePunch=false) {
+  // Normal punch, dive punch and precision superpunch remain distinct.
+  const punchDownTime=.74, punchSpeed=7.1, slideMultiplier=6;
+  function impact(a,b,kind,superPunch=false,high=false,slidePunch=false,divePunch=false) {
     if (kind==='punch' && !superPunch) {
       return {dx:Math.sin(a.dir), dz:Math.cos(a.dir),
-        force:punchSpeed*(slidePunch?slideMultiplier:1), up:slidePunch?7.1:1.55,
-        stun:punchDownTime, knockdown:true, slidePunch, superPunch:false};
+        force:slidePunch?punchSpeed*slideMultiplier:divePunch?34:punchSpeed,
+        up:slidePunch?5.4:divePunch?3.5:1.55,
+        stun:punchDownTime, knockdown:true, slidePunch, divePunch, superPunch:false};
     }
     if(kind==='slide'){
       const aim=Math.atan2(b.x-a.x,b.z-a.z);
@@ -322,8 +370,8 @@
         stun:slide.stun,knockdown:true,slip:slide.slip};
     }
     const angle=['spin','shield'].includes(kind)?Math.atan2(b.x-a.x,b.z-a.z):a.dir;
-    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[8.5,3.8,.4]:[39,high?9.8:5.2,.86];
+    const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[.85,.15,.12]:[56,high?7.8:4.2,.92];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch};
   }
-  return {slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

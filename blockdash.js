@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-clutch-challenges-19';
+  const CLIENT_BUILD = 'fred-party-sync-combat-20';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -403,7 +403,7 @@
     s.add(m);
     mobileFX.push({
       m,
-      ring: kind === 'shutdown' ? 2.4 : kind === 'spin' ? 1.85 : kind === 'shield' ? 1.6 : 1.04,
+      ring: kind === 'shutdown' ? Course.abilityRange.shutdown : kind === 'spin' ? 1.85 : kind === 'shield' ? 1.6 : 1.04,
       t: 0,
       life: .36
     });
@@ -614,10 +614,12 @@
   for (const b of botPool) b.g.visible = false;
   let mode = "classic",
     party = null,
-    epoch = 0,
+    nextClockSync = 0,
+    clockSyncPending = false,
     peers = new Map(),
     brokenOnline = new Set(),
     deaths = 0;
+  const roomClock = Course.roomClock();
   let drill = -1;
   let walls = [],
     keys = {},
@@ -800,7 +802,7 @@
       if(a.hazardWall===w)a.lastHazard=a.hazardWall=null;
     }
     w.group.visible = false;
-    if (Number.isInteger(w.id)) for (let i = 0; i < w.blocks.length; i++) brokenOnline.delete(w.id + ':' + i);
+    if (!party && Number.isInteger(w.id)) for (let i = 0; i < w.blocks.length; i++) brokenOnline.delete(w.id + ':' + i);
     wallPool.push(w);
   }
   for (let i = 0; i < 6; i++) wallPool.push(newWall());
@@ -866,7 +868,7 @@
     walls.push(w);
     return w;
   }
-  function syncWaves(t) {
+  function syncWaves(t, snap=false) {
     const events = Course.active(t, mode === 'practice' ? drill : -1);
     for (let i = walls.length - 1; i >= 0; i--) {
       const w = walls[i],
@@ -876,8 +878,8 @@
         release(w);
         continue;
       }
-      w.prevZ = w.group.position.z;
-      w.prevY = w.group.position.y;
+      w.prevZ = snap ? ev.z : w.group.position.z;
+      w.prevY = snap ? ev.y : w.group.position.y;
       w.group.position.set(0, ev.y, ev.z);
     }
     for (const ev of events) if (!walls.some(w => w.id === ev.id)) wave(ev);
@@ -1572,6 +1574,14 @@
     }
     return true;
   }
+  function cancelEmotes(a,duration=Course.shutdownTime) {
+    a.disabled=Math.max(a.disabled||0,duration);
+    a.attack=null;
+    a.gestureLeft=0;
+    a.ball=a.boost=a.invis=a.slide=a.emoteJump=0;
+    a.powerLanding=false;
+    // Do not remove ordinary jump or dive momentum.
+  }
   function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0) {
     if (a.shield > 0 || a.fall) return false;
     a.gestureLeft = 0;
@@ -1804,13 +1814,14 @@
       }
     } else {
       a.attack = makeAttack(kind, superPunch, highPunch, slidePunch);
+      a.attack.divingPunch=divingPunch;
       if (kind === 'punch') {
         a.attack.aim = a.dir;
         if (a === p && party && sock.connected) {
           sendPose();
           // Send the input once. The server runs the contact window itself,
           // including when the mobile browser renders only a few frames.
-          sock.emit('bd:punch', {aim:a.attack.aim,superPunch,slidePunch,diveAge:a.diveAge});
+          sock.emit('bd:punch', {aim:a.attack.aim,superPunch,slidePunch,divingPunch,diveAge:a.diveAge});
         }
         // Even a regular Punch during a dive must keep its momentum. The
         // narrow Superpunch timing still determines the stronger knockback.
@@ -1854,12 +1865,12 @@
       highPunch
     } = at;
     const aim = kind === 'punch' && Number.isFinite(at.aim) ? {x:a.x,y:a.y,z:a.z,fall:a.fall,dir:at.aim} : a;
-    const candidates = (a === p ? bots : [p]).filter(b => !at.victims?.has(b) && b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, superPunch) && clearShot(a, b)).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
+    const candidates = (a === p ? bots : [p]).filter(b => !at.victims?.has(b) && b.g.visible && !b.fall && b.shield <= 0 && punchInfo(aim, b, kind, superPunch) && (kind==='shutdown'||clearShot(a, b))).sort((b, c) => Math.hypot(b.x - a.x, b.z - a.z) - Math.hypot(c.x - a.x, c.z - a.z));
     for (const b of candidates) {
       if (at.victims) at.victims.add(b);
       else at.hit=true;
-      if (kind === 'shutdown') b.disabled = 2.5;else {
-        const q = Course.impact(aim, b, kind, superPunch, highPunch, at.slidePunch);
+      if (kind === 'shutdown') cancelEmotes(b);else {
+        const q = Course.impact(aim, b, kind, superPunch, highPunch, at.slidePunch, at.divingPunch);
         knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip);
         puff(b, 6, .82);
       }
@@ -1941,9 +1952,33 @@
       $('copyParty').textContent = 'Code: ' + party;
     }
   };
+  function applyBrokenSnapshot(keys) {
+    if (!Array.isArray(keys)) return;
+    const authoritative=new Set(keys.filter(k=>typeof k==='string' && /^\d+:\d+$/.test(k)));
+    // Keep confirmed breaks when rewinding a few frames during clock correction.
+    // Prune old IDs only after the server forgets them and they are off-stage.
+    const activeIds=new Set(walls.map(w=>String(w.id)));
+    for(const k of brokenOnline)if(!authoritative.has(k)&&!activeIds.has(k.split(':')[0]))brokenOnline.delete(k);
+    for(const k of authoritative)brokenOnline.add(k);
+    for(const w of walls)for(const [i,b] of w.blocks.entries())
+      if(b.cracked&&brokenOnline.has(w.id+':'+i)){b.broken=true;b.mesh.visible=false;}
+  }
+  function syncRoomClock(now) {
+    if(!party||!sock?.connected||clockSyncPending||now<nextClockSync)return;
+    const roomCode=party, ticket=partyTicket, sentAt=performance.now();
+    clockSyncPending=true;nextClockSync=now+1800;
+    sock.timeout(2500).emit('bd:clock',{code:roomCode},(err,res)=>{
+      if(ticket!==partyTicket||roomCode!==party)return;
+      clockSyncPending=false;
+      if(err||!res||res.code!==party||res.drill!==drill)return;
+      roomClock.observe(res.elapsed,sentAt,performance.now());
+      applyBrokenSnapshot(res.broken);
+    });
+  }
   function cancelPartyJoin() {
     partyTicket++;
     partyConnecting = false;
+    clockSyncPending = false;
     $('party').disabled = $('openParty').disabled = false;
   }
   function solo(m) {
@@ -1995,6 +2030,7 @@
         return;
       }
     }
+    const joinSentAt=performance.now();
     sock.timeout(6500).emit('bd:join',
       {code,open,drill:open||code?-1:Number($('drill').value),bots:normalizeCount($('botCount').value),build:CLIENT_BUILD}, (err,res) => {
       if (ticket !== partyTicket) return;
@@ -2018,13 +2054,16 @@
       partyOwner = res.host;
       partyHost = res.host === sock.id;
       botCount = normalizeCount(res.botCount);
-      epoch = Date.now() - res.elapsed;
+      roomClock.reset();
+      roomClock.observe(res.elapsed,joinSentAt,performance.now());
+      nextClockSync=0;
+      clockSyncPending=false;
       mode = 'practice';
       reset();
       brokenOnline = new Set(Array.isArray(res.broken) ? res.broken : []);
       clock = 0;
-      time = Math.max(0, Number(res.elapsed) || 0) / 1000;
-      syncWaves(time);
+      time = roomClock.read(performance.now());
+      syncWaves(time,true);
       for (const w of walls) for (const [i, b] of w.blocks.entries()) if (b.cracked && brokenOnline.has(w.id + ':' + i)) {
         b.broken = true;
         b.mesh.visible = false;
@@ -2032,6 +2071,7 @@
       resetSafe(p, 0, 5);
       $('msg').textContent = 'GO!';
       go = .65;
+      syncRoomClock(performance.now());
     });
   }
   $('party').onclick = () => joinParty(false);
@@ -2040,7 +2080,7 @@
   if (sock) {
     sock.on('bd:settings', refreshPartySettings);
     sock.on('bd:botDisabled', q => {
-      if (partyHost && Number.isInteger(q?.index) && bots[q.index]) bots[q.index].disabled = 2.5;
+      if (partyHost && Number.isInteger(q?.index) && bots[q.index]) cancelEmotes(bots[q.index],Course.shutdownTime);
     });
     sock.on('bd:botImpact', q => {
       if (!partyHost || !q || !Number.isInteger(q.index) || !['dx', 'dz', 'force', 'up', 'stun'].every(k => Number.isFinite(q[k]))) return;
@@ -2051,7 +2091,11 @@
       if (!party) return;
       let ids = new Set();
       for (const q of rows) {
-        if (q.id === sock.id || partyHost && String(q.id).startsWith('bot:')) continue;
+        if(q.id===sock.id){
+          if(q.disabledLeft>0 && !(p.disabled>0))cancelEmotes(p,Math.min(Course.shutdownTime,q.disabledLeft));
+          continue;
+        }
+        if(partyHost && String(q.id).startsWith('bot:')) continue;
         ids.add(q.id);
         let a = peers.get(q.id);
         if (!a) {
@@ -2077,6 +2121,7 @@
           fall: q.fall === true,
           collidable: q.collidable !== false,
           received: Date.now(),
+          disabledLeft:q.disabledLeft||0,
           ball: q.ball === true,
           invis: q.invis === true
         };
@@ -2106,7 +2151,7 @@
       if (knock(p, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip)) puff(p, 6, .82);
     });
     sock.on('bd:disabled', ms => {
-      if (party && Number.isFinite(ms)) p.disabled = clamp(ms / 1000, 0, 3);
+      if (party && Number.isFinite(ms)) cancelEmotes(p,clamp(ms / 1000,0,3));
     });
     sock.on('bd:abilityFx', q => {
       if (!party || !q || !Object.hasOwn(ABILITIES, q.kind)) return;
@@ -2283,13 +2328,13 @@
     slide: 'Laat spelers uitglijden en breek lage blokken met barsten.',
     shield: 'Duw spelers weg en bescherm jezelf',
     power: 'Spring hoog en laad bij de landing je andere emotes op',
-    slap: 'Snelle tik in een brede boog',
+    slap: 'Groot bereik, bijna geen knockback',
     ball: 'Tik vlak vóór het landen om hoger te stuiteren',
     rewind: 'Vlak bij de rand terug naar je laatste veilige stap',
     boost: 'Ren tijdelijk sneller',
     invis: 'Verdwijn uit het zicht van anderen',
     spin: 'Duw iedereen om je heen weg',
-    shutdown: 'Schakel emotes om je heen kort uit'
+    shutdown: 'Cancel emotes op bijna de hele arena (2,5 s)'
   };
   function openLoadout() {
     clearInputs();
@@ -3313,6 +3358,8 @@
         a.x = q.x;
         a.z = q.z;
       }
+      a.disabled=Math.max(0,(q.disabledLeft||0)-(Date.now()-q.received)/1000);
+      if (a.disabled>0)cancelEmotes(a,a.disabled);
       if (a.down > 0) a.attack = null;
       a.stumble = a.down;
       a.shield = Math.max(0, a.shield - dt);
@@ -3588,8 +3635,13 @@
           $('msg').textContent = 'GO!';
         }
       } else {
-        time = party ? Math.max(time, (Date.now() - epoch) / 1000) : time + dt;
-        syncWaves(time + (nearRimDrill() ? 4.90 : 0));
+        const oldTime=time;
+        if(party)syncRoomClock(now);
+        time = party ? roomClock.read(now) : time + dt;
+        // A sleeping phone or a large clock correction must never create a huge
+        // swept collider from a wall that was already elsewhere.
+        const snap=!!party && Math.abs(time-oldTime-dt)>.12;
+        syncWaves(time + (!party && nearRimDrill() ? 4.90 : 0),snap);
         animatePeers(dt);
         if (go > 0) {
           go -= dt;

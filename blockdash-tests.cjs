@@ -23,8 +23,8 @@ function wall(z,y=0,depth=.525,x=0){walls=[{id:0,prevZ:z,prevY:y,group:{position
 function advance(a,x,z,dt,moveWall=false){const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps; if(moveWall)for(const w of walls){w.prevZ=w.group.position.z;w.prevY=w.group.position.y;w.group.position.z+=Course.speed*dt;}
 for(let k=0;k<steps;k++)stepActor(a,x,z,h,(k+1)/steps,dt);}
 function clean(){walls=[];p.g={visible:false};}
-`+range('  function resetActor(', '  function normalizeCount(')+range('  const MOVE_SPEED =', '  let cameraYaw =')+range('  function knock(', '  const fragments =')+range('  const PLAYER_HEAD_RADIUS', '  function move(')+range('  function exposed(', '  function newWall(')+`
-globalThis.api={create,events,wall,advance,clean,jumpActor,returnLine,tryEdgeDive,outside,inReach,hopSurface,underWindow,canQueueUnder,stepActor,knock,spikeContact,barContact,getWalls:()=>walls};
+`+range('  function resetActor(', '  function normalizeCount(')+range('  const MOVE_SPEED =', '  let cameraYaw =')+range('  function cancelEmotes(', '  const fragments =')+range('  const PLAYER_HEAD_RADIUS', '  function move(')+range('  function exposed(', '  function newWall(')+`
+globalThis.api={create,events,wall,advance,clean,jumpActor,returnLine,tryEdgeDive,outside,inReach,hopSurface,underWindow,canQueueUnder,stepActor,knock,cancelEmotes,spikeContact,barContact,getWalls:()=>walls};
 `,context);
 const H=context.api;
 
@@ -33,8 +33,8 @@ check('builds browser/server/html match',()=>{
   assert(src.includes("const CLIENT_BUILD = '"+C.build+"'"));
   for(const name of ['blockdash.js','blockdash-course.js'])assert(html.includes(name+'?v='+C.build));
 });
-check('25 courses, 10 new, all selectable and in rotation',()=>{
-  assert.equal(C.standard,25);assert(src.includes("15,Course.standard"));
+check('29 courses, 14 new, all selectable and in rotation',()=>{
+  assert.equal(C.standard,29);assert(src.includes("15,Course.standard"));
   const seen=new Set();for(let t=0;t<400;t+=.25)for(const w of C.active(t))seen.add(w.course);
   assert.equal(seen.size,C.standard);
 });
@@ -161,5 +161,47 @@ check('spike and bar cause physical knockback and temporarily disable controls',
   a.y=2.6;assert(H.spikeContact(a,spike,2.56,1.4,5.05));assert.equal(a.down,C.hazard.spike);const vy=a.vy;H.jumpActor(a);assert.equal(a.vy,vy);
   H.clean();const b=H.create(0,5.15),bar={bar:true,depth:.23};
   assert(H.barContact(b,bar,1.4,5,4.96,5.15,.47,.93));assert.equal(b.down,C.hazard.bar);
+});
+check('server elapsed clock corrects different local origins, RTT and sleeping tabs',()=>{
+  const a=C.roomClock(),b=C.roomClock();
+  // Same room elapsed 10000 ms, but independent browser monotonic origins.
+  a.observe(10000,5000-30,5000+30);b.observe(10000,80000-110,80000+110);
+  assert.equal(a.read(6000),b.read(81000));
+  // A queued 600 ms reply is rejected in favour of the lower RTT sample.
+  a.observe(11000,5900,6500);assert.equal(a.read(7000),12);
+  b.observe(12000,81975,82025);assert.equal(b.read(82000),12);
+  assert.equal(a.read(45000),50);
+  // A faulty initial sample is corrected immediately, not capped at old time.
+  const c=C.roomClock();c.observe(1000,0,1000);c.read(1000);
+  c.observe(1800,1780,1820);assert.equal(c.read(2000),2);
+  assert.deepEqual(C.active(a.read(46000)),C.active(b.read(121000)));
+});
+check('long-range slap and nearly-arena-wide shutdown bounds',()=>{
+  const a={x:0,y:0,z:0,dir:0};
+  assert(C.contact(a,{x:0,y:1.6,z:6.5},'slap'));
+  assert(!C.contact(a,{x:0,y:0,z:6.56},'slap'));
+  assert(!C.contact(a,{x:0,y:0,z:-5},'slap'));
+  assert(C.contact(a,{x:8.5,y:2.8,z:12},'shutdown'));
+  assert(!C.contact(a,{x:0,y:0,z:26.01},'shutdown'));
+  const slap=C.impact(a,{},'slap');assert(slap.force<1&&slap.up<.2&&slap.stun<.2);
+});
+check('shutdown interrupts emotes without removing ordinary dive or jump motion',()=>{
+  H.clean();const a=H.create();Object.assign(a,{attack:{kind:'punch'},gestureLeft:.5,ball:2,boost:2,invis:2,slide:.3,emoteJump:.2,powerLanding:true,vy:4,dive:.3});
+  H.cancelEmotes(a);assert.equal(a.disabled,C.shutdownTime);assert.equal(a.attack,null);
+  assert.equal(a.gestureLeft+a.ball+a.boost+a.invis+a.slide+a.emoteJump,0);
+  assert.equal(a.vy,4);assert.equal(a.dive,.3);
+});
+for(const fps of [30,60,120])for(const superPunch of [false,true])check((superPunch?'precision superpunch':'regular dive punch')+' reaches side laser from centre, '+fps+' fps',()=>{
+  H.clean();const a=H.create(0,0);
+  const q=C.impact({dir:Math.PI/2},a,'punch',superPunch,false,false,true);
+  assert(q.force>=34);H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip);
+  let laser=false;for(let i=0;i<fps;i++){H.advance(a,0,0,1/fps);if(a.y<=-5&&a.fall){laser=true;break;}}
+  assert(laser,JSON.stringify({x:a.x,y:a.y,z:a.z,fall:a.fall}));
+});
+check('weak slap moves a stationary target only a small fraction of a tile',()=>{
+  H.clean();const a=H.create(0,0);const q=C.impact({dir:Math.PI/2},a,'slap');
+  H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip);
+  for(let i=0;i<60;i++)H.advance(a,0,0,1/60);
+  assert(Math.abs(a.x)<.35 && a.ground);
 });
 console.log(checks+' checks passed');

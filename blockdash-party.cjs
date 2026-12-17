@@ -4,7 +4,8 @@ module.exports = function (io) {
   const key = Symbol.for('fred.blockblast.party');
   if (io[key]) return;
   io[key] = true;
-  const rooms = new Map(),
+  const rooms = new Map(), cancelers=new Map(),
+    {performance}=require('node:perf_hooks'),
     crypto = require('crypto'),
     Course = require('./blockdash-course.js'),
     cd = Object.fromEntries(Object.entries(Course.cooldown).map(([k, v]) => [k, v * 1000]));
@@ -27,8 +28,16 @@ module.exports = function (io) {
     if(until>(old?.downUntil||0))return {downUntil:until,downSpan:Math.max(t,old?.downUntil>now?old.downSpan||0:0)};
     return {downUntil:old?.downUntil||0,downSpan:old?.downSpan||0};
   }
-  function active(r, now) {
-    return Course.active((now - r.start) / 1000, r.drill);
+  const elapsed=r=>Math.max(0,performance.now()-r.start);
+  function active(r) { return Course.active(elapsed(r)/1000,r.drill); }
+  function cancelTarget(r,b,now) {
+    b.disabled=now+Course.shutdownTime*1000;
+    b.gestureKind=b.gestureLeft=0;b.attack=null;b.ball=b.invis=b.slide=false;
+    if(b.bot)io.to(r.host).emit('bd:botDisabled',{index:b.index});
+    else {
+      cancelers.get(b.id)?.();
+      io.to(b.id).emit('bd:disabled',Course.shutdownTime*1000);
+    }
   }
   function clear(r, a, b, now) {
     for (const w of active(r, now)) for (const [i,q] of w.parts.entries()) {
@@ -70,7 +79,15 @@ module.exports = function (io) {
       strike = pendingPunch = null;
     }
     s.on('bd:leave', leave);
-    s.on('disconnect', leave);
+    cancelers.set(s.id,()=>{
+      strike=pendingPunch=null;ballUntil=powerAt=invisUntil=0;powerAir=false;ballHits.clear();
+    });
+    s.on('disconnect',()=>{leave();cancelers.delete(s.id);});
+    s.on('bd:clock',(q,ack)=>{
+      if(typeof ack!=='function')return;
+      if(!room||q?.code!==room.code)return ack(null);
+      ack({code:room.code,drill:room.drill,elapsed:elapsed(room),broken:[...room.broken.keys()]});
+    });
     s.on('bd:join', (config, ack) => {
       if (typeof ack !== 'function') return;
       if (!config || config.build !== Course.build) return ack({
@@ -93,7 +110,7 @@ module.exports = function (io) {
         drill: r.drill,
         code: r.code,
         open: r.open,
-        elapsed: Date.now() - r.start,
+        elapsed: elapsed(r),
         host: r.host,
         botCount: r.botCount,
         broken: [...r.broken.keys()]
@@ -114,7 +131,7 @@ module.exports = function (io) {
         r = {
           code,
           open,
-          start: Date.now(),
+          start: performance.now(),
           // The host chooses only when creating a private room. Joining
           // clients always receive the room's schedule, including late joins.
           drill: !open && Number.isInteger(config.drill) && config.drill >= 0 &&
@@ -147,7 +164,7 @@ module.exports = function (io) {
         drill: r.drill,
         code: r.code,
         open: r.open,
-        elapsed: Date.now() - r.start,
+        elapsed: elapsed(r),
         host: r.host,
         botCount: r.botCount,
         broken: [...r.broken.keys()]
@@ -178,6 +195,7 @@ module.exports = function (io) {
           id,
           index: i,
           ...fallState(room.bots.get(id),q,now),
+          disabled:room.bots.get(id)?.disabled||0,
           bot: true,
           x: cap(q.x, 20),
           y: cap(q.y, 15),
@@ -202,9 +220,9 @@ module.exports = function (io) {
       const a = room.bots.get('bot:' + q.index),
         b = room.players.get(q.target);
       if (!a || !b || now - a.stamp > 350 || now - b.stamp > 350 || a.fall || b.fall || a.y < -1.42 || b.y < -1.42 || b.shield > now || now < (room.botCooldown.get(a.id) || 0) || Math.hypot(a.x - q.x, a.z - q.z) > .9 || Math.abs(a.y - q.y) > .9) return;
-      if (a.downUntil > now || !Course.contact(q, b) || !clear(room, q, b, now)) return;
+      if (a.downUntil > now || a.disabled>now || !Course.contact(q, b) || !clear(room, q, b, now)) return;
       room.botCooldown.set(a.id, now + cd.punch);
-      impact(room, b, Course.impact(q, b, 'punch'));
+      impact(room, b, Course.impact(q,b,'punch',false,false,false,a.dive&&!a.ground&&!a.slide&&!a.glide));
     });
     s.on('bd:pose', p => {
       const now = Date.now();
@@ -244,7 +262,7 @@ module.exports = function (io) {
         z,
         dir: clamp(p.dir, 7),
         ground: p.ground === true,
-        gestureKind: !p.fall && !p.dive && !p.slide && !p.glide && !p.prone &&
+        gestureKind: !(old.disabled>now) && !p.fall && !p.dive && !p.slide && !p.glide && !p.prone &&
           Number.isInteger(p.gestureKind) && p.gestureKind >= 1 && p.gestureKind <= 3 ? p.gestureKind : 0,
         gestureLeft: Number.isFinite(p.gestureLeft) ? Math.min(p.ground === true ? 1.35 : .27, Math.max(0, p.gestureLeft)) : 0,
         dive: p.dive === true,
@@ -305,7 +323,11 @@ module.exports = function (io) {
       const slidePunch = q.slidePunch === true && strike?.windup === true &&
         slideAge <= Course.timing.slide[2]*1000+55 && (a.slide || slideAge <= 80);
       const aimedSuper=!slidePunch && q.superPunch===true;
-      const shot={start:now,aim:q.aim,hit:false,slidePunch,superPunch:aimedSuper && eligible(a,now)};
+      const eligibleDive=me=>!slidePunch && q.divingPunch===true &&
+        me.dive&&!me.ground&&!me.glide&&!me.slide&&me.diveAt>0&&me.diveAt<=now &&
+        Number.isFinite(q.diveAge)&&Math.abs(me.diveAge-q.diveAge)<=.15;
+      const shot={start:now,aim:q.aim,hit:false,slidePunch,
+        divePunch:eligibleDive(a),superPunch:aimedSuper && eligible(a,now)};
       strike=null;
       pendingPunch=shot;
       const details={id:s.id,kind:'punch',slidePunch};
@@ -319,6 +341,7 @@ module.exports = function (io) {
         // motion sample only if it corroborates a dive already begun at press.
         // Neither the timing nor the angle of Superpunch is widened.
         if(aimedSuper && eligible(me,shot.start)) shot.superPunch=true;
+        if(eligibleDive(me))shot.divePunch=true;
         const limit=shot.superPunch?Course.superContactEnd:close;
         if(planned>limit||t-shot.start>limit*1000+55)return;
         const a={...me,dir:shot.aim};
@@ -328,7 +351,7 @@ module.exports = function (io) {
         if(!b)return;
         shot.hit=true;
         const highPunch=shot.superPunch&&a.y>.48&&!a.glide&&!a.slide;
-        impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch,shot.slidePunch));
+        impact(r,b,Course.impact(a,b,'punch',shot.superPunch,highPunch,shot.slidePunch,shot.divePunch));
         io.to('bd:'+r.code).emit('bd:abilityFx',{...details,superPunch:shot.superPunch,highPunch,
           hit:true,retry:true,victim:b.id,down:shot.superPunch?0:Course.punchDownTime});
       }
@@ -385,15 +408,12 @@ module.exports = function (io) {
       } else if (kind === 'shield' || Course.timing[kind]) {
         if (kind === 'shield') a.shield = shieldUntil = now + 2000;
         const radial = ['shield', 'shutdown', 'spin','slide'].includes(kind);
-        const nearby = targets(room).filter(b => b !== a && !strike.victims?.has(b.id) && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && clear(room, a, b, now)).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
+        const nearby = targets(room).filter(b => b !== a && !strike.victims?.has(b.id) && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && (kind==='shutdown'||clear(room, a, b, now))).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
         for (const b of nearby) {
           hit = true;
           strike.victims?.add(b.id);
           if (kind === 'shutdown') {
-            b.disabled = now + 2500;
-            if (b.bot) io.to(room.host).emit('bd:botDisabled', {
-              index: b.index
-            });else io.to(b.id).emit('bd:disabled', 2500);
+            cancelTarget(room,b,now);
           } else impact(room, b, Course.impact(a, b, kind, superPunch, strike.highPunch));
           if (!radial) break;
         }
@@ -436,7 +456,8 @@ module.exports = function (io) {
       io.to('bd:' + r.code).emit('bd:poses', targets(r).map(a => ({
         ...a,
         // Don't extend a taunt when the same pose is broadcast again.
-        gestureLeft: a.gestureKind && !(a.downUntil > now) ?
+        disabledLeft:Math.max(0,((a.disabled||0)-now)/1000),
+        gestureLeft: a.gestureKind && !(a.downUntil > now) && !(a.disabled>now) ?
           Math.max(0, a.gestureLeft - (now - a.stamp) / 1000) : 0,
         down: Math.max(0, ((a.downUntil || 0) - now)/1000),
         collidable: now - a.stamp < 600 && !a.fall
