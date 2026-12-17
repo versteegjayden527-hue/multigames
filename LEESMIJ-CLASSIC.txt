@@ -1,3 +1,6 @@
+UPDATE: Punch-hitbox
+Normale punch: bereik 2.15 -> 3.225, verticale tolerantie 1.05 -> 1.575, hoek 42 -> 55 graden. Superpunch: bereik 2.3 -> 3.45, verticale tolerantie 1.575; timing en hoek ongewijzigd. Gedeelde regels voor client, bots en server. Herstart de server na vervangen.
+
 FRED'S MADNESS · BLOCK DASH
 Versie classic-taunt-17
 

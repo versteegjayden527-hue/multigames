@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Only previously documented Classic formations are in the rotation.
-  const build='classic-taunt-17', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-punch-hitbox-18', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -191,9 +191,12 @@
       return along>0 && b.y-a.y<.56 && a.y-b.y<.72 &&
         across**2+Math.max(0,along-.99)**2 <= .57**2;
     }
-    const reach=kind==='slap'?1.65:superPunch?2.3:2.15;
-    const arc=kind==='slap'?65:superPunch?20:42;
-    return d<=reach&&dy<1.05&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
+    // Enlarge punch-only hurtbox; preserve the precise Superpunch aim and timing.
+    const punch=kind==='punch';
+    const reach=kind==='slap'?1.65:(superPunch?2.3:2.15)*(punch?1.5:1);
+    const arc=kind==='slap'?65:superPunch?20:punch?55:42;
+    const height=punch?1.575:1.05;
+    return d<=reach&&dy<height&&(dx*Math.sin(a.dir)+dz*Math.cos(a.dir))/d>=Math.cos(arc*Math.PI/180);
   }
   // Exact segment vs solid volume. Four sample points could miss a
   // thin high rail entirely, particularly at the end of punch reach.
