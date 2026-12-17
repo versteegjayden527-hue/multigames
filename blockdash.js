@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'classic-slide-15';
+  const CLIENT_BUILD = 'classic-taunt-17';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = 'blockdash-course.js ontbreekt. Werk alle vier de spelbestanden bij.';
     return;
@@ -882,6 +882,8 @@
     for (const ev of events) if (!walls.some(w => w.id === ev.id)) wave(ev);
   }
   function resetActor(a, x, z) {
+    a.gestureLeft = a.gestureKind = a.gestureCd = 0;
+    a.gestureAir = a.gestureAirUsed = false;
     Object.assign(a, {
       x,
       z,
@@ -1408,6 +1410,7 @@
     return y;
   }
   function jumpActor(a) {
+    a.gestureLeft = 0;
     if (a.fall || a.down > 0 || a.impulse > .15 || a.stumble > .12 || a.edgeDive > 0) return;
     let slideExit = false;
     if (a.slide > 0) {
@@ -1569,6 +1572,7 @@
   }
   function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0) {
     if (a.shield > 0 || a.fall) return false;
+    a.gestureLeft = 0;
     a.attack = null;
     a.edgeDive = 0;
     a.underWall = null;
@@ -1645,6 +1649,7 @@
     }
   }
   function performAbility(a, kind) {
+    if (a.gestureLeft > 0) return false;
     const slidePunch = kind === 'punch' && a.slide > 0;
     if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.down > 0 || a.impulse > .15 ||
         a.disabled > 0 || a.cd[kind] > 0 || (a.attack && !(slidePunch && a.attack.kind === 'slide'))) return false;
@@ -1816,7 +1821,7 @@
     return true;
   }
   function ability(kind) {
-    if (running && clock <= 0 && !ended && $('settingsPanel').hidden && $('loadout').hidden && selectedAbilities.includes(kind)) {
+    if (running && clock <= 0 && !ended && !(p.gestureLeft > 0) && $('settingsPanel').hidden && $('loadout').hidden && selectedAbilities.includes(kind)) {
       [p.inputX, p.inputZ] = readInput();
       performAbility(p, kind);
     }
@@ -1902,6 +1907,8 @@
   }
   function sendPose() {
     sock.emit('bd:pose', {
+      gestureKind:p.gestureLeft > 0 ? p.gestureKind : 0,
+      gestureLeft:p.gestureLeft || 0,
       x: p.x,
       y: p.y,
       z: p.z,
@@ -2053,6 +2060,8 @@
         a.g.visible = q.y > -5;
         a.target = {
           x: q.x,
+          gestureKind: q.gestureKind || 0,
+          gestureLeft: q.gestureLeft || 0,
           y: q.y,
           z: q.z,
           dir: q.dir,
@@ -2211,9 +2220,10 @@
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName || '')) return;
     const action = actionFor(e.code);
     if (!action) return;
-    keys[e.code] = true;
     e.preventDefault();
-    if (e.repeat) return;
+    if (e.repeat || (action === 'taunt' && keys[e.code])) return;
+    keys[e.code] = true;
+    if (action === 'taunt') return toggleTaunt();
     if (action === 'jump') jump();else if (selectedAbilities.includes(action)) ability(action);
   };
   onkeyup = e => keys[e.code] = false;
@@ -2254,7 +2264,8 @@
       const label=el.querySelector('span');
       if(label.textContent!==caption)label.textContent=caption;
       el.querySelector('i').style.setProperty('--remain', Math.round(Math.min(1, v / ABILITIES[k]) * 360) + 'deg');
-      el.disabled = v > 0;
+      el.disabled = v > 0 || p.gestureLeft > 0;
+      el.classList.toggle('taunt-locked', v === 0 && p.gestureLeft > 0);
     }
   }
   function showAbilityPage() {
@@ -2329,7 +2340,8 @@
     boost: ['KeyG'],
     invis: ['KeyI'],
     spin: ['KeyX'],
-    shutdown: ['KeyC']
+    shutdown: ['KeyC'],
+    taunt: ['KeyY']
   };
   const controlNames = {
     forward: 'Vooruit',
@@ -2347,7 +2359,8 @@
     boost: 'Boost',
     invis: 'Invisibility',
     spin: 'Spin',
-    shutdown: 'Shutdown'
+    shutdown: 'Shutdown',
+    taunt: 'Taunt starten / stoppen'
   };
   const defaultControls = () => Object.fromEntries(Object.entries(DEFAULT_CONTROLS).map(([k, v]) => [k, [...v]]));
   const validCode = code => typeof code === 'string' && /^(Key[A-Z]|Digit[0-9]|Numpad[0-9]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right)|Enter|Backspace|Tab)$/.test(code) && code !== 'Tab';
@@ -2356,7 +2369,13 @@
     const found = new Set(),
       out = {};
     for (const k of Object.keys(DEFAULT_CONTROLS)) {
-      const v = raw[k];
+      // Preserve older key layouts, including any action already bound to Y.
+      let v = raw[k];
+      if (k === 'taunt' && !Object.hasOwn(raw,k)) {
+        const free = [...'YABCDEFGHIJKLMNOPQRSTUVWXZ0123456789']
+          .map(c => /[0-9]/.test(c) ? 'Digit'+c : 'Key'+c).find(code => !found.has(code));
+        if (free) v = [free];
+      }
       if (!Array.isArray(v) || v.length < 1 || v.length > 2 || v.some(x => !validCode(x) || found.has(x)) || new Set(v).size !== v.length) return defaultControls();
       out[k] = [...v];
       v.forEach(x => found.add(x));
@@ -2683,6 +2702,7 @@
     a.g.position.set(a.x, a.y, a.z);
     a.g.rotation.y = a.visualDir;
     a.g.rotation.z = a.down > 0 ? 0 : a.stumble > 0 ? Math.sin(a.stumble * 14) * .24 : a.lean;
+    poseTaunt(a);
     keepPoseAboveDeck(a);
   }
   const PLAYER_HEAD_RADIUS = .45,
@@ -2825,6 +2845,7 @@
     }
   }
   function stepActorContacts(a, ix, iz, dt, frac, frameDt) {
+    if (stepTaunt(a, dt)) ix = iz = 0;
     let grounded = a.ground;
     const oldY = a.y,
       oldX = a.x,
@@ -3047,6 +3068,7 @@
             continue;
           } /* Party bots cannot locally remove shared walls. */
         }
+        a.gestureLeft = 0;
         const enteredZ = Math.abs(oldZ - oldWz) >= zHalf - .0001;
         const enteredX = Math.abs(oldX - b.x) >= xHalf - .0001;
         const depthX = xHalf - Math.abs(a.x - b.x),
@@ -3283,6 +3305,14 @@
       a.invis = q.invis ? .15 : 0;
       a.down = Math.max(0, q.down - (Date.now() - (q.hitReceived??q.received)) / 1000);
       a.downSpan=q.downSpan||Course.punchDownTime;
+      a.gestureKind = q.gestureKind;
+      a.gestureAir = !a.ground;
+      a.gestureLeft = q.gestureKind && !a.down && !a.fall ?
+        Math.max(0, q.gestureLeft - (Date.now() - q.received) / 1000) : 0;
+      if (a.gestureLeft > 0 && !a.gestureAir) {
+        a.x = q.x;
+        a.z = q.z;
+      }
       if (a.down > 0) a.attack = null;
       a.stumble = a.down;
       a.shield = Math.max(0, a.shield - dt);
@@ -3290,7 +3320,7 @@
         a.attack.t -= dt;
         if (a.attack.t <= 0) a.attack = null;
       }
-      poseActor(a, dt, Math.min(10, Math.hypot(dx, dz) * k / Math.max(dt, .001)));
+      poseActor(a, dt, a.gestureLeft > 0 ? 0 : Math.min(10, Math.hypot(dx, dz) * k / Math.max(dt, .001)));
     }
   }
   function finish(win) {
@@ -3628,6 +3658,7 @@
         paintButtons();
       }
     }
+    paintTaunt();
     if (!running || clock > 0) animatePeers(dt);
     animateFragments(dt);
     animateFX(dt);
@@ -3659,6 +3690,108 @@
       label.style.top = (-v.y * .5 + .5) * 100 + "%";
     } else if (label) label.hidden = true;
   }
+
+  const tauntButton = $('bdGesture');
+  const tauntNames = ['Zwaaien', 'Juichen', 'Dansen'];
+  let nextTaunt = 0;
+
+  function tauntBlocked(a) {
+    return a.fall || a.attack || a.down > 0 || a.stumble > 0 || a.impulse > 0 ||
+      a.dive > 0 || a.diveAir || a.slide > 0 || a.groundGlide > 0 || a.tucked ||
+      a.ball > 0 || a.disabled > 0 || a.slip > 0 || a.edgeDive > 0 || a.underWall ||
+      a.pendingRelease > 0 || a.emoteJump > 0 || a.clutch > 0;
+  }
+  function stopWalking(a) {
+    // Leave the keys and joystick alone. The next step reads any held input.
+    a.inputX = a.inputZ = a.vx = a.vz = 0;
+  }
+  function stepTaunt(a, dt) {
+    if (a !== p) return false;
+    a.gestureCd = Math.max(0, a.gestureCd - dt);
+    if (a.ground) a.gestureAirUsed = false;
+    if (!(a.gestureLeft > 0)) return false;
+    if (tauntBlocked(a) || a.gestureAir === a.ground) {
+      a.gestureLeft = 0;
+      return false;
+    }
+    a.gestureLeft = Math.max(0, a.gestureLeft - dt);
+    stopWalking(a);
+    return true;
+  }
+  function tauntVisible() {
+    return running && clock <= 0 && !ended && $('menu').hidden &&
+      $('loadout').hidden && $('settingsPanel').hidden;
+  }
+  function canStartTaunt() {
+    return p.gestureCd <= 0 && !tauntBlocked(p) &&
+      (p.ground || (!p.gestureAirUsed && p.y >= 0));
+  }
+  function toggleTaunt() {
+    if (!tauntVisible()) return;
+    // A second press is a cancel, even on the first frame of the cooldown.
+    if (p.gestureLeft > 0) {
+      p.gestureLeft = 0;
+    } else {
+      if (!canStartTaunt()) return;
+      p.gestureAir = !p.ground;
+      p.gestureAirUsed = p.gestureAir;
+      p.gestureKind = 1 + nextTaunt;
+      nextTaunt = (nextTaunt + 1) % tauntNames.length;
+      p.gestureLeft = p.gestureAir ? .27 : 1.35;
+      p.gestureCd = p.gestureAir ? 1.15 : 1.8;
+      p.jumpBuffer = 0;
+      stopWalking(p);
+    }
+    paintTaunt();
+    paintButtons();
+    if (party && sock?.connected) sendPose();
+  }
+  function paintTaunt() {
+    const b = tauntButton;
+    b.hidden = !tauntVisible();
+    if (b.hidden) return;
+    const active = p.gestureLeft > 0;
+    b.disabled = !active && !canStartTaunt();
+    const label = active ? 'Stop' : p.gestureCd > 0 ?
+      (Math.ceil(p.gestureCd * 10) / 10).toFixed(1) + ' s' : p.ground ? 'Taunt' : 'Rem';
+    const key = bindingLabel('taunt');
+    if (b.textContent !== label || b.dataset.key !== key) {
+      b.textContent = label;
+      b.dataset.key = key;
+      b.title = (active ? 'Taunt stoppen' : tauntNames[nextTaunt]) + ' · ' + key;
+      b.setAttribute('aria-label', active ? 'Taunt stoppen' : p.ground ? 'Taunt starten' : 'Afremmen');
+      b.setAttribute('aria-pressed', String(active));
+    }
+  }
+  function poseTaunt(a) {
+    if (!(a.gestureLeft > 0) || a.down > 0 || a.fall || a.attack || !a.arms?.[1]) return;
+    const t = Math.max(0, (a.gestureAir ? .27 : 1.35) - a.gestureLeft);
+    const k = Math.min(1, t * (a.gestureAir ? 18 : 8), a.gestureLeft * (a.gestureAir ? 14 : 6));
+    const blend = k * k * (3 - 2 * k);
+    const wave = a.gestureKind === 1;
+    const dance = a.gestureKind === 3;
+    const beat = Math.sin(t * (dance ? 11 : 15));
+    for (let i = 0; i < 2; i++) {
+      const r = a.arms[i].rotation, side = i ? 1 : -1;
+      const lift = wave ? (i ? 2.45 + .40 * beat : .28) :
+        dance ? 1.51 + side * .76 * beat : 2.46 + .25 * beat;
+      r.z += (side * lift - r.z) * blend;
+      r.x += ((dance ? .42 * side * Math.cos(11*t) : -.16) - r.x) * blend;
+    }
+    if (a.head) a.head.rotation.x += ((wave ? -.10 : .13 * beat) - a.head.rotation.x) * blend;
+    if (a.body && dance) a.body.rotation.y += (.38 * beat - a.body.rotation.y) * blend;
+  }
+  // The thumb controlling the joystick may still be down. Accept a second
+  // pointer, but don't toggle twice on its subsequent synthetic click.
+  tauntButton.onpointerdown = e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    toggleTaunt();
+  };
+  tauntButton.onclick = e => {
+    if (e.detail === 0 && !e.pointerType) toggleTaunt();
+  };
+
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = (now - last) / 1000,

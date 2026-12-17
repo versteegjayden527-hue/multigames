@@ -244,6 +244,9 @@ module.exports = function (io) {
         z,
         dir: clamp(p.dir, 7),
         ground: p.ground === true,
+        gestureKind: !p.fall && !p.dive && !p.slide && !p.glide && !p.prone &&
+          Number.isInteger(p.gestureKind) && p.gestureKind >= 1 && p.gestureKind <= 3 ? p.gestureKind : 0,
+        gestureLeft: Number.isFinite(p.gestureLeft) ? Math.min(p.ground === true ? 1.35 : .27, Math.max(0, p.gestureLeft)) : 0,
         dive: p.dive === true,
         prone: p.prone === true,
         fall: p.fall === true,
@@ -432,6 +435,9 @@ module.exports = function (io) {
       for (const [k, t] of r.broken) if (now - t > 15000) r.broken.delete(k);
       io.to('bd:' + r.code).emit('bd:poses', targets(r).map(a => ({
         ...a,
+        // Don't extend a taunt when the same pose is broadcast again.
+        gestureLeft: a.gestureKind && !(a.downUntil > now) ?
+          Math.max(0, a.gestureLeft - (now - a.stamp) / 1000) : 0,
         down: Math.max(0, ((a.downUntil || 0) - now)/1000),
         collidable: now - a.stamp < 600 && !a.fall
       })));

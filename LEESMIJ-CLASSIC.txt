@@ -1,5 +1,5 @@
 FRED'S MADNESS · BLOCK DASH
-Versie classic-slide-15
+Versie classic-taunt-17
 
 Installeren
 1. Pak de ZIP uit. Vervang in de hoofdmap van multigames de vier bestanden
@@ -14,6 +14,22 @@ Installeren
 3. Commit de vier spelbestanden tegelijk. Laat Render de commit uitrollen.
    Herlaad op alle apparaten en controleer de versie onder Instellingen.
    De game gebruikt de bestaande Three.js- en Socket.IO-server van de site.
+
+Taunt starten en stoppen
+- Druk op Y of tik op Taunt naast de springknop. Je poppetje stopt
+  met lopen en zwaait, juicht of danst. Het gebaar duurt 1,35 seconde.
+- Druk opnieuw op dezelfde toets of tik op dezelfde knop, die nu Stop
+  heet. Je stopt direct met het gebaar. Houd je de joystick of een
+  looptoets vast, dan loop je meteen verder. Je hoeft niet te springen.
+- De wachttijd geldt alleen voor het starten van een nieuwe taunt.
+  Je kunt ook springen om te stoppen. Een klap of botsing met een
+  bewegende muur kan het gebaar onderbreken.
+- In de lucht heet de knop Rem. Daarmee rem je één keer per sprong
+  maximaal 0,27 seconde horizontaal af. Druk opnieuw om dit eerder te
+  stoppen. Je blijft vallen en krijgt geen extra sprong.
+- Wijzig de toets bij Instellingen onder Taunt starten / stoppen.
+  Als Y al in je opgeslagen instellingen stond, kiest de game een vrije
+  toets. Je vier emoteplekken blijven beschikbaar.
 
 Slide en bewegen
 - Gebruik Q of tik op Slide. Je glijdt 0,48 seconde met je voeten
@@ -75,10 +91,12 @@ Bij Open multiplayer volgt iedereen de gewone reeks.
 Kies Alle 15 patronen en druk op Oefenen om met respawns door te spelen.
 
 Controle
-De routes zijn lokaal getest in Chromium bij 20, 30, 60 en 120
-simulatiestappen per seconde. Ook getest met gesimuleerde touch,
-toetsenbord, maximaal 24 bots en drie lokale Socket.IO-clients.
-De ZIP bevat alleen de Blockblast-update voor je bestaande website.
+De taunt is lokaal in Chromium getest met het toetsenbord en met
+gesimuleerde aanrakingen, ook met de joystick ingedrukt. Twee lokale
+Socket.IO-clients hebben de start en het stoppen in een openbare
+party gecontroleerd. De 15 parcours zijn getest bij 20, 30, 60 en
+120 simulatiestappen per seconde.
+Deze ZIP bevat de Block Dash-update voor je bestaande website.
 
 Naslag
 Spelregels en beweging

@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Only previously documented Classic formations are in the rotation.
-  const build='classic-slide-15', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='classic-taunt-17', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are

@@ -75,6 +75,17 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 
 .lobby p.result{display:block;color:#ffdf53;font-size:15px}
 @media(max-width:480px){#botSettings{top:64px;padding:3px 4px;gap:4px}#botSettings select{max-width:95px}#hud .right{max-width:54vw}#hud .right #score{font-size:12px;padding:5px 7px}}
+
+#bdGesture{position:absolute;right:5%;bottom:calc(6% + var(--big) + 12px);touch-action:none;-webkit-touch-callout:none;
+display:flex;justify-content:center;align-items:center;gap:5px;width:max(var(--big),82px);height:44px;padding:0 6px;
+border-radius:15px;font:850 14px/1 system-ui,sans-serif;background:#452781;color:#fff;
+border:2px solid #c0abff;box-shadow:0 3px 0 #1a1150}
+#bdGesture[aria-pressed=true]{background:#ffe583;color:#2a194f;border-color:#fff6bc}
+#bdGesture:disabled,#abilities .taunt-locked{opacity:.62;cursor:default}
+#abilities .taunt-locked span,#abilities .taunt-locked i{display:none}
+@media(pointer:fine){#bdGesture:not(:disabled)::after{content:attr(data-key);padding:3px 4px;background:#1b1641;color:white;border-radius:4px;font-size:11px}}
+@media(max-aspect-ratio:11/10),(max-width:720px) and (orientation:landscape){
+#bdGesture{right:calc(5% + var(--big) + 10px);bottom:calc(6% + var(--big)/2 - 22px);width:82px}}
 </style><body><div id="hud"><div class="panel"><b>Missiedoel</b><span>VAL NIET!</span></div>
 <div class="panel right"><b id="scoreLabel">Uitgeschakeld</b><span id="score">0/12</span><span id="timer">00:00:00</span></div>
 </div>
@@ -103,6 +114,7 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 <button id="shutdown">Shutdown</button>
 </div>
 <button id="moreAbilities">Emotes</button>
+<button id="bdGesture" type="button" aria-pressed="false" hidden>Taunt</button>
 <div id="loadout" hidden><div class="loadout-card"><h2>Emotes</h2>
 <p>Kies vier emotes. Tik op een gekozen emote om die te vervangen.</p>
 <div id="loadoutGrid"></div>
@@ -116,7 +128,7 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 <p id="buildLabel" class="note"></p>
 <p id="bindingStatus" aria-live="polite"></p>
 <h3>Camera</h3><label class="sensitivity">Gevoeligheid <input id="cameraSensitivity" type="range" min="0.5" max="2" step="0.1" value="1"><output id="cameraValue">100%</output></label>
-<p class="note">Op mobiel blijven de joystick, springknop en vier gekozen emotes beschikbaar. Je kiest deze emotes in het Emotes-menu.</p>
+<p class="note">Druk opnieuw op de tauntknop om meteen te stoppen. De taunt heeft een eigen knop naast je vier emotes.</p>
 <div class="settings-actions"><button id="resetControls" type="button">Standaard herstellen</button>
 </div>
 </div>
@@ -141,6 +153,6 @@ h2,h3{margin:0}h3{font-size:15px;margin-top:15px}.settings-card p,.loadout-card 
 </div>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/vendor/three.min.js"></script>
-<script src="blockdash-course.js?v=classic-slide-15"></script>
-<script src="blockdash.js?v=classic-slide-15"></script>
+<script src="blockdash-course.js?v=classic-taunt-17"></script>
+<script src="blockdash.js?v=classic-taunt-17"></script>
 </body></html>
