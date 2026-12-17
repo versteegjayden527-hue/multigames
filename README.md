@@ -1,27 +1,23 @@
-# Fred’s Madness
+# Fred AI Studio
 
-## Eén keer uploaden via GitHub
+## GitHub Pages (chat, code, testvenster)
+Maak een nieuwe openbare repository, upload de uitgepakte bestanden direct in de hoofdmap. Ga naar Settings > Pages > Deploy from a branch > main > / (root) > Save. Open de getoonde website. Klik op Verbinden met Puter en zo nodig nogmaals om in te loggen. Puter is een externe dienst met mogelijke limieten. Webonderzoek hangt af van het model. De chat loopt niet door als je het tabblad sluit. Chatgeschiedenis blijft alleen tijdens de sessie beschikbaar.
 
-1. Download en **pak de ZIP uit**.
-2. Open de bestaande repository op GitHub, in de map met `package.json` en `index.html`.
-3. Kies **Add file → Upload files**. Sleep **de inhoud** van de uitgepakte map naar GitHub, inclusief de mappen `krillion-answer-shards`, `tests`, `krillion-data` en `classic-extra`. Upload niet de ZIP zelf of de omringende map.
-4. Commit de update op de branch die Render gebruikt. Laat bestaande bestanden staan.
-5. Als Render niet automatisch uitrolt: open de service en kies **Manual Deploy → Deploy latest commit**. Wacht tot de nieuwe deploy live staat.
+## Optioneel: Render (achtergrondtaken)
+Maak een aparte Node Web Service op Render gekoppeld aan deze repository. Build command: npm install. Start command: npm start. Stel OPENAI_API_KEY (met API-tegoed) en FRED_AI_PASSWORD (minimaal 20 willekeurige tekens) in bij Environment. Zet deze nooit op GitHub. Open de Render-URL in plaats van de GitHub Pages-URL. De knop Achtergrondtaken verschijnt wanneer de server is ingesteld. De server voert 3 of 6 AI-stappen uit, met webonderzoek, zolang de server actief blijft. Taken kunnen geld kosten en stoppen bij slaapstand of herstart. Optioneel FRED_AI_DATA_DIR naar een permanente privémap buiten de projectmap. Zonder permanente opslag kunnen taken verdwijnen. De AI levert code, voert die niet zelf uit. Het testvenster blokkeert externe bestanden en netwerkverkeer.
 
-De server is een Node.js-webservice met WebSockets, geen statische website. Voor een nieuwe Render-service: Node.js 20+, build `npm ci`, start `npm start`. Gebruik voor adminfuncties de bestaande Render-omgevingsvariabele `ADMIN_PASSWORD`; zet geen wachtwoord in de bestanden of in GitHub.
+## GitHub-koppeling
+Vul eigenaar/multigames in (openbare repo). Klik Nieuwste commit ophalen. Bij elke AI-vraag wordt de laatste commit gecontroleerd; elke vijf minuten ook zolang de pagina zichtbaar is. Maximaal zes relevante codebestanden of fragmenten worden naar Puter gestuurd (65.000 tekens code). Geen volledige repository-analyse, geen automatische commits. Verbeterideeën voorbereiden vult de prompt; klik Versturen. Privérepos worden niet ondersteund. GitHub API heeft limieten. Achtergrondtaken zijn ongewijzigd en gebruiken deze koppeling niet.
 
-## Meer Krillion-vragen
+## Projecten maken met chat
+Log in via Puter. Stuur bijvoorbeeld: "Maak een kleine originele racegame met HTML, CSS en JavaScript." Fred antwoordt met complete bestanden in codeblokken met een bestandsnaam. De studio voegt die toe aan het project. Na het antwoord verschijnen **ZIP downloaden** en (als er een HTML-bestand is) **Game testen**. Vraag daarna bijvoorbeeld "Maak de bochten moeilijker en voeg mobiele knoppen toe." Alleen de nieuw aangeleverde bestanden worden vervangen. De bovenste ZIP-knop exporteert het actuele project; een antwoordkaart bewaart zijn eigen versie zolang de chat open staat. Vorige versie wisselt tussen de laatste twee projecten. Nieuwe chat behoudt het project; Leeg project verwijdert het werk lokaal na bevestiging.
 
-Upload **beide** databestanden: `krillion-packs.json` en `krillion-classic-deep.json`. Ze horen bij elkaar. De bijgevoegde server en spelpagina lezen ze allebei. Upload ook de hele map `krillion-answer-shards`. De extra antwoordlijsten worden pas per vraag opgehaald, niet bij het openen van Krillion. De website draait via de meegeleverde Node-server; start met `npm start`.
+De browser bewaart projectbestanden lokaal (maximaal 100 tekstbestanden en 2 MB). Bewaar regelmatig een ZIP: browseropslag kan gewist worden. De AI krijgt maximaal 100.000 tekens projectcode bij een vraag en ziet welke bestanden zijn weggelaten. Code toevoegen importeert een bestaand tekstbestand na bevestiging. GitHub-koppeling is optioneel: als je een openbare repo selecteert, gaan maximaal zes relevante bronbestanden/fragmenten mee. De ZIP bevat alleen projectbestanden die de AI heeft gegenereerd of die je handmatig hebt toegevoegd, niet automatisch de hele multigames-repository. Zet GitHub-gebruik uit voor gewone chat als je geen repo-context wilt sturen.
 
-## Wat is veranderd?
+Het testvenster gebruikt een geïsoleerd iframe. Inline HTML/CSS/JavaScript en lokale klassieke scripts en stijlen worden ondersteund. Modules, Node/Express, externe bibliotheken, netwerk, afbeeldingen uit andere bestanden en multiplayer vereisen een echte lokale server of deployment. De preview is geen automatische kwaliteitscontrole. Bekijk gegenereerde code en test zelf voordat je deze publiceert. De AI vraagt geen kosten voor ZIP-generatie zelf; AI-aanroepen volgen de limieten en voorwaarden van Puter. Achtergrondtaken blijven een afzonderlijke functie.
 
-- Touchbediening in Shooters, Auto en Gun Simulator. De desktopbediening blijft beschikbaar.
-- Adminfuncties in Shooters en Gun Simulator. Online controleert de server of je bent ingelogd als eigenaar.
-- Krillion toont bij de duik leesbare puntenlijnen, een meebewegende diepteteller en een herkenbare landing. Na zeven vragen kun je iedere vraag openklappen en zoeken of filteren in de geaccepteerde antwoordlijst. Variantspellingen en vertalingen staan niet als aparte categorieën in die lijst.
-- In multiplayer blijven spelers na **Opnieuw duiken** in dezelfde kamer. De host kan de modus kiezen en een nieuw potje starten.
-- Meer tweetalige open vragen en uitgebreidere antwoordenlijsten. Zie `KRILLION-MEER-RAPPORT.json` voor de aantallen. Elke vraag heeft één 100-puntenantwoord. Zeldzaamheid is ingeschat, niet gemeten bij spelers.
+## Update op je bestaande Fred AI Render-site
+Upload alle uitgepakte bestanden naar de hoofdmap van **fred-ai** (niet multigames). Render: Build Command npm install, Start Command npm start. Deploy opnieuw. Het nieuwe project.js is opgenomen in de toegestane openbare bestanden van server.js. Gebruik bij GitHub Pages de bestaande Pages-deployment.
 
-## Lokaal spelen en testen
-
-Gebruik Node.js 20 of nieuwer: `npm ci`, dan `npm start`. Open http://localhost:3000 in een browser. Open HTML-bestanden niet rechtstreeks vanaf je schijf. `npm test` test de actieve vragenbank en de rematch tussen twee spelers.
+## Chat herstel v2
+Upload alle bestanden in de aparte fred-ai repository, laat Render opnieuw deployen en druk Ctrl+F5. Links moet "Chat herstel v2" staan. Klik op Verbinden met Puter (bij gemelde pop-upblokkade pop-ups voor deze site toestaan) en daarna Test AI-verbinding. Deze test gebruikt een korte directe AI-vraag zonder GitHub, project of webonderzoek. Voor een gewone chat kan GitHub uit blijven. De GitHub-checkbox moet bewust aangezet worden; bij fouten of na 12 seconden wordt GitHub overgeslagen. AI-aanvragen hebben een wachttijd van maximaal 3 minuten (verbindingstest 45 seconden). Stop wachten herstelt de chatinterface; de externe dienst kan het verzoek nog verwerken. De foutmelding toont de werkelijke fouttekst voor zover de dienst die verstrekt. Bijwerken van projectbestanden, ZIP-export en preview blijven behouden. Puter is een externe dienst met gebruikslimieten; inloggen garandeert geen beschikbaar AI-tegoed.

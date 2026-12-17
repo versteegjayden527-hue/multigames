@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Fred AI · Achtergrondtaken</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="taken.css"><script defer src="taken.js"></script>
+</head><body>
+<header><div class="wrap bar"><a class="brand" href="./">Fred’s Madness</a><div class="title">Achtergrondtaken</div></div></header>
+<div id="jobs">
+ <article><h2>Werken op je server</h2>
+ <p>Je taak loopt door als je het tabblad sluit, zolang de server blijft draaien. Gebruik het aparte wachtwoord voor Fred AI. Je API-sleutel blijft op de server.</p>
+ <form id="login"><input type="password" id="secret" placeholder="Wachtwoord voor Fred AI" autocomplete="current-password" aria-label="Wachtwoord voor Fred AI" required><button class="gold">Taken ophalen</button></form>
+ <div id="work" hidden>
+ <form id="submitJob">
+ <textarea rows="4" id="task" required maxlength="12000" placeholder="Onderzoek hoe een dubbele sprong werkt en maak een speelbare game." aria-label="Opdracht"></textarea>
+ <p>Je opdracht gaat naar OpenAI. Deel geen geheimen. Elke stap gebruikt je betaalde API-tegoed. Een onderzoekstap kan tot vier zoekopdrachten doen. Controleer het resultaat voor gebruik.</p>
+ <label><input id="long" type="checkbox"> Zes stappen met extra onderzoek en controle</label>
+ <div class="row"><button id="go" class="gold">Start 3 stappen</button><button type="button" id="logout">Uitloggen</button></div>
+ </form></div>
+ <p id="message" role="status"></p></article>
+ <article id="results" hidden><h2>Mijn taken</h2><p>Je server bewaart de laatste 16 taken. De lijst wordt automatisch vernieuwd.</p><div id="tasks"></div><div id="detail"></div></article>
+</div></body></html>

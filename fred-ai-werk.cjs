@@ -5,7 +5,7 @@ const crypto=require('node:crypto'),os=require('node:os'),fs=require('node:fs'),
 module.exports=function mountFred(app){
  const secret=process.env.FRED_AI_PASSWORD||'',apiKey=process.env.OPENAI_API_KEY;
  const prefix='/api/fred-ai';
- if(secret.length<20||!apiKey||typeof fetch!=='function')return;
+ if(secret.length<20||!apiKey||typeof fetch!=='function'){app.get(prefix+'/status',(_req,res)=>res.json({enabled:false}));return;}
  const dir=path.resolve(process.env.FRED_AI_DATA_DIR||path.join(os.tmpdir(),'fred-ai-private'));
  fs.mkdirSync(dir,{recursive:true,mode:0o700});
  const real=fs.realpathSync(dir);

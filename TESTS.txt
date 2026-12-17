@@ -1,0 +1,1 @@
+Chat herstel v2: Node-tests met gesimuleerde Puter en DOM: versturen, verbindingstest, GitHub-fout, Puter-fout, niet ingelogd, stop wachten, projectgeneratie. 7 checks. Syntax van alle JS/CJS gecontroleerd. De ZIP-module blijft dezelfde als de vorige update. Live Puter-account/Render en een echte browser niet getest.
