@@ -1,0 +1,14 @@
+Fred's Madness – English UI update
+Upload the files from this ZIP to the existing multigames repository, preserving their directory structure.
+Do not delete any games or folders. Do not replace package.json, package-lock.json or server.js.
+This patch uses the 17 December Fred's Madness backup and the 18 December Hairball/Minecraft Farms updates. If you have subsequently edited the same files, preserve your newer changes by adding the script tag to your versions instead of overwriting them:
+  <script src="fred-english.js"></script>
+In hairball/index.html and minecraft-farms/index.html use ../fred-english.js.
+The root index.html also retains the Hairball and Minecraft Farms tiles.
+
+Features:
+- English is the default in all included game pages (Madness/Liberty, Shooters, Dice, Slots, Wrong or Right, Coinflip, Gun Simulator, Krillion, Blockdash, Block Rush, Hairball, additional arcade), and Minecraft Farms.
+- A shared local translation layer handles static labels, dynamic messages and 2D canvas labels, with no external translation service or new npm dependency. It preserves gameplay IDs, form values, network messages and stored scores. 
+- Krillion is initially English; its language selector and English/Dutch answers are retained. The arcade typing and country prompts/answers were translated at the data level to preserve correct scoring. Dutch country aliases still accepted.
+- Brainrot words and recordings unchanged; generated Hairball chatter uses English.
+- Checks: all edited JavaScript and inline scripts parse, translation and DOM logic in a simulated browser passed, existing Fred's Madness server integration was tested locally. A real iPhone/safari/Render deployment was not tested. This is a dictionary-based localization, so unexpected/unrecognized messages might still be Dutch.
