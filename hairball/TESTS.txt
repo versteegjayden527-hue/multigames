@@ -1,10 +1,6 @@
-Gecontroleerd:
-- Bestaande solo-regressies met een nagebootste browser: beweging, boost, sprong, brul, bots, power-ups, alle tien brainrots, eindbal, tijdmodus, album.
-- Nieuwe solo-stand met nagebootste browser: boost-bonk, knockback, +8 massa, herstel, springpad, event-HUD en render-aanroepen.
-- Gecontroleerde serverlogica: boost-bonk, harde brul, pad-cooldown, vier arena-effecten, muurterugslag, geen wijziging aan klassieke modifier.
-- Bestaande multiplayerclient, kamers, snapshots, respawn, selectie/zoom-guards en stemfunctionaliteit in nagebootste browser.
-- Echte draaiende Fred's Madness Express-server op basis van 17-december-backup: launcher, Minecraft Farms, Block Dash, Krillion, Gun Simulator en Regions als HTTP-pagina's bereikbaar; bestaande health-route; gameassets; twee echte HTTP-clients in één Hairball-kamer; namespaced WAV-upload en download, serverbestanden afgeschermd.
-- Geen live Render-deploy, fysiek Safari/iPhone- of luidsprekertest. De andere games zijn niet allemaal handmatig gespeeld.
-- Launcher-tegel: clickpad, zoekfilter, toevoegen zonder bestaande tegel te verwijderen; installer idempotent en wijzigt alleen de bedoelde regels.
-- Maximale WAV met twee nabije spelers: voice-key event, opgehaalde opname, geen toegang van buiten de kamer, intrekken van delen.
-- De 12 bestaande Krillion-tests daarnaast uitgevoerd: 10 slagen, 2 falen op bestaande quizdata (geografische/bilinguale antwoorden en letter-/antwoordvoorwaarden). Dezelfde 2 tests falen op de ongewijzigde backup, dus deze update verandert die niet.
+- Alle .js en .cjs gecontroleerd met node --check.
+- Node assertions: alle 10 upgrades, levelcap 3, snelheid, massa, weerstand, brul, sprong, aantrekkingsradius, boostverbruik, checkpoint 25/25/90, geluid/stiltevalidatie.
+- Server-simulatie: upgrade wordt verzameld, checkpointparcours voltooid, snapshot heeft level + route, collect event bevat correcte ID.
+- HTTP: HTML/JS/MP3/health beschikbaar, twee spelers in dezelfde kamer, input en leave werken.
+- Volledig visueel browser- en apparaatonderzoek niet voltooid: lokale Chromium-binary ontbreekt. Render-deployment niet uitgevoerd.
+- Audio: alle samples van alle 10 aangeleverde bestanden gecontroleerd; geen hoorbaar signaal.

@@ -1,6 +1,6 @@
 "use strict";
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),zlib=require("node:zlib"),game=require("./online-room");
-const assets=new Map([["/","index.html"],["/index.html","index.html"],["/style.css","style.css"],["/game.js","game.js"],["/madness-rules.js","madness-rules.js"],["/tegel.js","tegel.js"],["/brainrot-data.js","brainrot-data.js"],["/voice-codec.js","voice-codec.js"],["/voice-studio.js","voice-studio.js"],["/assets/final-ball.webp","assets/final-ball.webp"]]);
+const assets=new Map([["/","index.html"],["/index.html","index.html"],["/style.css","style.css"],["/game.js","game.js"],["/madness-rules.js","madness-rules.js"],["/upgrade-rules.js","upgrade-rules.js"],["/tegel.js","tegel.js"],["/brainrot-data.js","brainrot-data.js"],["/voice-codec.js","voice-codec.js"],["/voice-studio.js","voice-studio.js"],["/assets/final-ball.webp","assets/final-ball.webp"]]);
 for(const c of require("./brainrot-data").characters)assets.set("/assets/sounds/"+c.id+".mp3","assets/sounds/"+c.id+".mp3");
 const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".webp":"image/webp",".mp3":"audio/mpeg"};
 const JSONHeaders={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
@@ -10,7 +10,7 @@ const createLimits=new Map();
 async function handler(req,res){
  let pathname;try{pathname=new URL(req.url,"http://localhost").pathname}catch{res.writeHead(400);res.end();return}
  if(pathname.startsWith("/api/")){
-  if(pathname==="/api/health"&&req.method==="GET")return json(res,200,{online:true,version:6});
+  if(pathname==="/api/health"&&req.method==="GET")return json(res,200,{online:true,version:7});
   if(pathname==="/api/rooms"&&req.method==="GET")return json(res,200,{rooms:game.list()});
   if(req.method!=="POST")return json(res,405,{error:"Ongeldige aanvraag"});
   try{const b=await read(req,pathname==="/api/voice/set"?360000:4096);

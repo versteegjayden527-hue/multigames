@@ -65,3 +65,12 @@ button,select{touch-action:manipulation}
 .fred-back{color:#e4ffb9;text-decoration:none;font-weight:800;pointer-events:auto}
 @media(max-width:680px){#chaosHud{top:128px;width:min(220px,70vw);padding:6px 8px;grid-template-columns:1fr;gap:2px;left:50%;text-align:center}#chaosName{font-size:11px}#knockStat{grid-column:1;grid-row:auto;font-size:9px}#chaosDetail{font-size:9px}}
 @media(max-height:500px) and (orientation:landscape){#chaosHud{top:40px;width:210px;padding:5px 8px;grid-template-columns:1fr;gap:2px;left:50%}#chaosName{font-size:10px}#chaosDetail,#knockStat{font-size:8px;grid-column:1;grid-row:auto}}
+
+/* Per-round progression and personal checkpoint route. */
+.route-info,.upgrade-info{display:grid;gap:3px;margin-top:8px;padding-top:7px;border-top:1px solid #ffffff20}
+.route-info b,.upgrade-info b{font-size:9px;letter-spacing:.6px;color:#72f5e2}
+.upgrade-info b{color:#d8b8ff}
+#routeText,#upgradeSummary{font-size:11px;line-height:1.35;color:#e3f7f5;overflow-wrap:anywhere}
+@media(max-width:680px){#routeText,#upgradeSummary{font-size:9px}.route-info,.upgrade-info{margin-top:5px;padding-top:4px}}
+@media(max-height:500px) and (orientation:landscape){#mission{top:160px;padding:5px 8px}#routeText,#upgradeSummary{font-size:9px}.route-info,.upgrade-info{margin-top:3px;padding-top:3px}}
+#recordLevel{color:#72f5e2;font-size:12px;min-height:1em;margin-top:5px}

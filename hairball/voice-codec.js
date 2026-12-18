@@ -10,6 +10,7 @@
  let gain=peak>.001?Math.min(2,.92/peak):1,buffer=new ArrayBuffer(44+frames*2),v=new DataView(buffer);chars(v,0,"RIFF");v.setUint32(4,buffer.byteLength-8,true);chars(v,8,"WAVE");chars(v,12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);chars(v,36,"data");v.setUint32(40,frames*2,true);
  for(let i=0;i<frames;i++){let x=Math.max(-1,Math.min(1,samples[i]*gain));v.setInt16(44+2*i,Math.round(x<0?x*32768:x*32767),true)}return buffer
  }
+ function audible(data){if(!validate(data))return false;const b=asBytes(data),v=new DataView(b.buffer,b.byteOffset,b.byteLength);let peak=0;for(let i=44;i<b.length;i+=2)peak=Math.max(peak,Math.abs(v.getInt16(i,true)));return peak>=32}
  function duration(data){return validate(data)?(asBytes(data).length-44)/(RATE*2):0}
- return {RATE,MAX_SECONDS,MAX_BYTES,encode,validate,duration}
+ return {RATE,MAX_SECONDS,MAX_BYTES,encode,validate,audible,duration}
 });
