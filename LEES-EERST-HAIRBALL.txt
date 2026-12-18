@@ -1,0 +1,38 @@
+FRED'S MADNESS – HAIRBALL ARENA KNALCHAOS
+
+Dit is een TOEVOEGUPDATE voor de bestaande repository multigames.
+Verwijder geen bestaande games, mappen of bestanden.
+
+SNEL UPDATEN
+1. Pak de ZIP uit.
+2. Upload index.html, server.js en de volledige map hairball naar de hoofdmap van multigames.
+   De meegeleverde index.html is gebaseerd op jouw Fred’s Madness-backup van 17 december,
+   met behoud van alle bestaande launcher-code en de bekende Minecraft Farms-tegel.
+   De map minecraft-farms is de ongewijzigde Farms-update van 18 december. Heb je die
+   al en heb je hem zelf gewijzigd, behoud dan je huidige map.
+3. Heb je na die backup index.html of server.js zelf veranderd? Gebruik DAN in plaats
+   van de twee meegeleverde bestanden het hulpmiddel TEGEL-EN-SERVER-TOEVOEGEN.html.
+   Open het op je computer en laat het jouw eigen actuele index.html en server.js aanpassen.
+   Upload die twee nieuwe bestanden naast de volledige hairball-map.
+4. Commit op GitHub. Laat dezelfde Render Web Service opnieuw deployen.
+   De huidige instellingen blijven: build npm ci, start npm start.
+5. Open Fred’s Madness. Klik de nieuwe Hairball Arena-tegel bij Alle spellen.
+   Rechtstreeks kan via jouw bestaande website + /hairball/index.html.
+
+Geen nieuwe dependencies, geen tweede Render-service, geen overschrijving van bestaande gamebestanden.
+De API is geïsoleerd onder /hairball/api/; de andere games houden hun bestaande sockets/API.
+De oude standalone balzakker-repo hoeft niet gewist of veranderd te worden.
+
+SPEL
+Kies Knalchaos. Shift/mobiele BOOST tegen een andere speler om ze te lanceren.
+R/BRUL stuurt meer spelers weg. Raak groene springpads of roze turbopads.
+Arena-effecten wisselen: melkglijbaan, maanmelk, BORG-bonk, BAAT-turbo.
+De oorspronkelijke modes, tien brainrots, eigen stemmen, album, eindbal en multiplayer blijven.
+Een geslaagde boost-bonk geeft +8 massa. Bonks en pads worden geteld.
+De bal die wordt geraakt krijgt kort herstel zodat hij niet meteen wordt verslonden.
+Alle online fysica en beloningen worden door de server bepaald.
+
+STEMMEN
+Heb je al opgenomen geluiden op de losse balzakker-site? Exporteren via de opnamestudio
+en op de Fred’s Madness-site importeren. Browseropslag is per website.
+Delen in multiplayer is opt-in. Echte microfoon op iPhone is niet fysiek getest.
