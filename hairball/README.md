@@ -1,12 +1,19 @@
-# Hairball Arena — Upgrade Rush
-Update voor de bestaande Fred's Madness-installatie in `multigames`. De map `hairball/` vervangt alleen Hairball. De bestaande root `server.js` moet al de route `app.use("/hairball", require("./hairball/route.cjs"))` hebben. Verander de andere games of de root-bestanden niet.
-
-## Spelen
-- Verzamel de tien Brainrot-figuren. Elke vondst geeft massa, een onmiddellijk effect en een upgrade tot niveau 3. Niveaus blijven bij je tot de volgende ronde of respawn; het album blijft bewaard.
-- Vind het turkooizen checkpoint (pijl + afstand in de opdrachtkaart en turkooizen stip op de minimap). Elke eerste/tweede checkpoint geeft 25 massa; de derde geeft 90. Daarna start een nieuw parcours.
-- Opdrachten rouleren tussen checkpoints, upgrades, snippers, brullen, power-ups, rivalen/sprongen, parcours en (Knalchaos) pads. Beloningen groeien per voltooide reeks.
-- Solo en online gebruiken dezelfde upgrade-regels. In online is de server verantwoordelijk voor niveaus, massa en checkpoints.
-- De standaardgeluiden blijven hoorbaar. De tien aangeleverde voicepack-opnames bevatten uitsluitend nul-samples (stilte); ze zijn daarom NIET als standaardgeluid ingebouwd. Opnamestudio toont een live microfoonsignaal, weigert stille opnames en negeert reeds opgeslagen stille clips. Neem ze opnieuw op (of importeer werkende MP3/WAV-bestanden), speel ze terug en exporteer het stempakket. Eigen clips worden lokaal gebruikt; je kunt ze ook bewust delen in een online kamer.
+# Hairball Arena — Multiplayer zonder Render
+Dit is een complete vervanging van uitsluitend de map hairball/ in de bestaande Fred's Madness repository. De vorige Upgrade Rush-update (10 upgrades, 3 levels, checkpoints, opdrachten en stemstudio) blijft behouden.
 
 ## Installatie
-Pak de ZIP uit. Upload de complete map `hairball` naar de root van je bestaande repository `multigames` en behoud de mapstructuur. Commit de update; Render deployt via de bestaande server. Open de bestaande Hairball-tegel (of /hairball/). De ZIP bevat geen root index.html, package.json of server.js en kan dus geen andere spellen overschrijven.
+1. Pak de ZIP uit en upload de map hairball/ naar de root van je GitHub-repository multigames. Vervang de bestaande Hairball-bestanden. Bewaar alle andere games en root-bestanden.
+2. Gebruik de bestaande GitHub Pages (HTTPS) website. Open /hairball/ via je website. Als je nog via Render speelt, kan dat ook: de bestaande route.cjs levert de nieuwe browserbestanden, maar Hairball heeft geen eigen backend meer nodig.
+3. Beide spelers moeten dezelfde nieuwe versie openen (eventueel Ctrl+F5).
+4. Typ je naam, kies Online spelen > Kamer maken. Deel de 6-tekenscode of kopieer hem tijdens het spelen. Een vriend gaat naar Online spelen en voert de code in.
+5. Speel samen (maximaal 6 spelers). De host moet zijn spel geopend houden, bij voorkeur op de voorgrond.
+
+## Hoe de verbinding werkt
+De browser van de maker voert de volledige gedeelde spelwereld uit. Andere spelers sturen besturing; massa, bots, upgrades, checkpoints en gebeurtenissen worden door de host gesynchroniseerd. De gratis PeerJS Cloud verzorgt WebRTC-signaling; er is geen Render backend voor Hairball nodig. Bij strikte routers of firewalls kan een directe verbinding mislukken. Er is geen betaalde TURN relay toegevoegd. Probeer dan een ander netwerk. Er is geen wereldwijde kamerzoeklijst: join via code. Wanneer de host weggaat, eindigt de kamer. Er is geen hostmigratie.
+PeerJS client 1.5.5 wordt bij Online spelen geladen vanaf jsDelivr of unpkg. Internet is vereist. De overige onderdelen werken lokaal zonder deze verbinding.
+De stemstudio bewaart eigen stemmen lokaal; delen in een kamer blijft optioneel. De oude aangeleverde stille opnames zijn niet ingebouwd.
+
+## Controles
+- Solo-spel, upgrades, checkpoints blijven aanwezig.
+- Test `node hairball/tests/p2p-test.cjs` vanuit uitgepakte ZIP: drie onafhankelijke browser-JavaScript-contexten met een gesimuleerde PeerJS-verbinding; deelt wereld, beweging, levels, voice bestanden en lifecycle.
+- Echte WebRTC-verbinding tussen apparaten is niet getest in deze omgeving.

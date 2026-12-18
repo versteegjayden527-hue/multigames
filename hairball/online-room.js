@@ -1,6 +1,12 @@
+/* Authoritative room simulation: Node or the browser of the room host. */
+(function(root,factory){
+ if(typeof module==="object"&&module.exports)module.exports=factory(require("./brainrot-data"),require("./voice-codec"),require("./madness-rules"),require("./upgrade-rules"),require("node:crypto"),true);
+ else root.HairballRoomEngine=factory(root.BrainrotData,root.VoiceCodec,root.MadnessRules,root.UpgradeRules,root.crypto,false);
+})(globalThis,function(Brain,VoiceCodec,Mad,U,crypto,node){
 "use strict";
-// Server-authoritative room simulation. Clients send controls, never score or position.
-const crypto=require("node:crypto"),Brain=require("./brainrot-data"),VoiceCodec=require("./voice-codec"),Mad=require("./madness-rules"),U=require("./upgrade-rules");
+function randomHex(bytes){if(node)return crypto.randomBytes(bytes).toString("hex");return Array.from(crypto.getRandomValues(new Uint8Array(bytes)),b=>b.toString(16).padStart(2,"0")).join("")}
+function decodeBase64(s){if(node)return Buffer.from(s,"base64");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+
 const LIMIT=150,GOAL=900,PELLETS=460,MAX_PLAYERS=12,MAX_ROOMS=60;
 const TAU=Math.PI*2,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const radius=m=>1.45+Math.sqrt(clamp(m-12,0,2900))*.218;
@@ -8,8 +14,8 @@ const TYPES=["magnet","double","shield","turbo"],DURATION={magnet:12,double:10,s
 const NAMES=["Krul","Moppie","Pluis","Bob","Puk","Kapsel","Wolk","Woody","Borsteltje","Fuzz","Plof","Knot","Bolle","Snor","Mullet"];
 const STYLES=["classic","wild","mohawk","curl"],PHRASES=["BRAAA!","Mijn haar is heilig!","Blijf van mijn kapsel af!","Bla bla bla!","Knip dit maar eens!","Ik ben een wandelende pruik!","Jij hebt kapper nodig!","Oeps, haar in je soep!","BORG! Mijn wifi is nat!","MELK! Wie heeft de koelkast opgegeten?","BAAT! Ik ben een vliegende gehaktbal!","Ik heb drie haren en nul plannen!","TARG! Bel de kapper!"];
 const rooms=new Map(),sessions=new Map();
-const rndId=()=>crypto.randomBytes(18).toString("base64url");
-function code(){let c;do{c=crypto.randomBytes(3).toString("hex").toUpperCase()}while(rooms.has(c));return c}
+const rndId=()=>randomHex(18);
+function code(){let c;do{c=randomHex(3).toUpperCase()}while(rooms.has(c));return c}
 function stats(){return {food:0,eaten:0,roars:0,jumps:0,powers:0,brainCount:0,brainIds:[],knocks:0,bounces:0,checkpoints:0,laps:0}}
 function ball(id,name,skin,style,m,x,z,human){return {id,name,skin,style,m,x,z,r:radius(m),vx:0,vz:0,kx:0,kz:0,face:0,boost:100,jump:0,jumpV:0,jumpCD:0,roarCD:0,stun:0,shield:human?5:3,alive:true,human,final:false,finalBall:null,speech:"",speechTime:0,talkCD:0,brainCD:0,upgrades:{},route:human?U.route({x,z}):null,effects:{magnet:0,double:0,shield:0,turbo:0},stats:stats(),mission:0,missionStart:0,seen:Date.now(),inputAt:Date.now(),input:{x:0,z:0,boost:false},seq:{jump:0,roar:0,talk:0,brain:0},think:0,tx:x,tz:z,events:[],eventId:0}}
 function food(room,x=rand(-146,146),z=rand(-146,146),gold=false){const n=Math.random(),value=gold?15:n<.1?15:n<.4?7:4;return{x,z,value,r:value===15?.61:value===7?.44:.30,color:gold?7:Math.floor(rand(0,7)),phase:rand(0,TAU),rev:++room.foodRev}}
@@ -42,7 +48,7 @@ function setVoice(d){
  const {r,b}=lookup(d.token),session=sessions.get(d.token);if(typeof d.id!=="string"||!Object.hasOwn(Brain.byId,d.id))throw Error("Onbekend geluid.");
  const now=Date.now();if(now-session.voiceLimits.time>60000)session.voiceLimits={time:now,count:0};if(++session.voiceLimits.count>30)throw Error("Te veel geluidsuploads. Probeer straks opnieuw.");
  if(typeof d.data!=="string"||d.data.length>Math.ceil(VoiceCodec.MAX_BYTES/3)*4+4||d.data.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(d.data))throw Error("Ongeldig geluidsbestand.");
- const bytes=Buffer.from(d.data,"base64");if(!VoiceCodec.audible(bytes))throw Error("Alleen een geldige, korte WAV-opname is toegestaan.");
+ const bytes=decodeBase64(d.data);if(!VoiceCodec.audible(bytes))throw Error("Alleen een geldige, korte WAV-opname is toegestaan.");
  let total=0;for(let s of sessions.values())for(let v of s.voices.values())total+=v.bytes.length;total-=session.voices.get(d.id)?.bytes.length||0;
  if(total+bytes.length>32*1024*1024)throw Error("Online geluidsopslag is tijdelijk vol.");
  const key=rndId();session.voices.set(d.id,{key,bytes});return {ok:true,id:d.id,key};
@@ -78,5 +84,7 @@ for(let w of r.waves)w.life-=dt;r.waves=r.waves.filter(w=>w.life>0)}
 const n=x=>Math.round(x*100)/100;
 function snapshot(r,b,rev,round,ack){let reset=round!==r.round||!Number.isSafeInteger(rev)||rev<0||rev>r.foodRev;
 return {room:r.code,round:r.round,mode:r.mode,difficulty:r.difficulty,botCount:r.botCount,elapsed:n(r.elapsed),ended:r.ended,players:r.players.size,rev:r.foodRev,reset,food:r.pellets.flatMap((p,i)=>reset||p.rev>rev?[[i,n(p.x),n(p.z),p.value,p.color,n(p.phase),p.r]]:[]),powers:r.powers,hazards:r.hazards,waves:r.waves,memes:r.brains,balls:all(r).filter(o=>o.alive||o.human).map(o=>({id:o.id,name:o.name,skin:o.skin,style:o.style,m:n(o.m),x:n(o.x),z:n(o.z),r:n(o.r),vx:n(o.vx),vz:n(o.vz),face:n(o.face),jump:n(o.jump),shield:n(o.shield),boost:n(o.boost),roarCD:n(o.roarCD),jumpCD:n(o.jumpCD),talkCD:n(o.talkCD),brainCD:n(o.brainCD),alive:o.alive,final:o.final,human:o.human,speech:o.speech,speechTime:n(o.speechTime),effects:o.effects})),me:{upgrades:b.upgrades,route:b.route,stats:b.stats,mission:b.mission,missionStart:b.missionStart,finalBall:b.finalBall,seq:b.seq},events:b.events.filter(e=>e.id>(Number(ack)||0))}}
-let last=Date.now();const ticker=setInterval(()=>{const now=Date.now(),dt=clamp((now-last)/1000,.005,.12);last=now;for(let [token,s] of sessions){let b=s.room.players.get(s.id);if(!b||now-b.seen>45000)leave(token)}for(let r of rooms.values())if(r.players.size)tick(r,dt);else if(now-r.created>30000)rooms.delete(r.code)},50);ticker.unref();
-module.exports={join,list,controls,respawn,leave,rooms,sessions,tick,snapshot,ticker,setVoice,getVoice,clearVoice};
+let last=Date.now();const pulse=()=>{const now=Date.now(),dt=clamp((now-last)/1000,.005,.12);last=now;for(let [token,s] of sessions){let b=s.room.players.get(s.id);if(!b||now-b.seen>45000)leave(token)}for(let r of rooms.values())if(r.players.size)tick(r,dt);else if(now-r.created>30000)rooms.delete(r.code)};
+const ticker=node?setInterval(pulse,50):null;ticker?.unref();
+return {join,list,controls,respawn,leave,rooms,sessions,tick,snapshot,ticker,pulse,setVoice,getVoice,clearVoice};
+});

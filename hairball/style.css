@@ -74,3 +74,5 @@ button,select{touch-action:manipulation}
 @media(max-width:680px){#routeText,#upgradeSummary{font-size:9px}.route-info,.upgrade-info{margin-top:5px;padding-top:4px}}
 @media(max-height:500px) and (orientation:landscape){#mission{top:160px;padding:5px 8px}#routeText,#upgradeSummary{font-size:9px}.route-info,.upgrade-info{margin-top:3px;padding-top:3px}}
 #recordLevel{color:#72f5e2;font-size:12px;min-height:1em;margin-top:5px}
+#copyRoomCode{font:inherit;font-size:10px;color:#72f5e2;background:#ffffff0b;border:1px solid #ffffff30;border-radius:6px;padding:3px 6px;cursor:pointer;margin:3px 0}
+.room-controls>span{font-size:12px;color:#a6c8c0}

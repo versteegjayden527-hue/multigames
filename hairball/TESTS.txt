@@ -1,6 +1,4 @@
-- Alle .js en .cjs gecontroleerd met node --check.
-- Node assertions: alle 10 upgrades, levelcap 3, snelheid, massa, weerstand, brul, sprong, aantrekkingsradius, boostverbruik, checkpoint 25/25/90, geluid/stiltevalidatie.
-- Server-simulatie: upgrade wordt verzameld, checkpointparcours voltooid, snapshot heeft level + route, collect event bevat correcte ID.
-- HTTP: HTML/JS/MP3/health beschikbaar, twee spelers in dezelfde kamer, input en leave werken.
-- Volledig visueel browser- en apparaatonderzoek niet voltooid: lokale Chromium-binary ontbreekt. Render-deployment niet uitgevoerd.
-- Audio: alle samples van alle 10 aangeleverde bestanden gecontroleerd; geen hoorbaar signaal.
+PASS: JavaScript syntax (alle gamebestanden en route)
+PASS: 3 onafhankelijke browsercontexten met gesimuleerde PeerJS verbinding: 1 host + 2 gasten, gedeelde snapshots, beweging/jump, upgradeniveau, voice upload/download, token-isolatie, vertrek gast, sluiten door host.
+PASS: bestaande Node route levert nieuwe scripts en geluiden.
+NIET GETEST: echte internetverbinding via PeerJS Cloud, WebRTC tussen echte apparaten, visuele browser-test (Chromium-binary niet beschikbaar) en daadwerkelijke GitHub deployment.
