@@ -1,4 +1,4 @@
-Fred's Madness – Blockdash • fred-classic-24
+Fred's Madness – Blockdash • fred-motion-25
 
 Update voor de bestaande multigames-site. Bewaar eerst je huidige versie.
 Vervang blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs samen naast server.js.
@@ -33,11 +33,23 @@ Tests met Node.js
 node blockdash-tests.cjs
 node blockdash-party-tests.cjs (vereist socket.io en socket.io-client)
 
-Video-update
+Beweging en timing
+De gele muur in 11-39-41 (35,3–36,1 s), de groene in 11-50-33 (30,75–31,55 s)
+en de oranje in 11-52-37 (79,3–80,1 s) zijn de referenties voor de achterrand.
+De muur beweegt 5,55 eenheden per seconde. Vanaf de achterrand legt de
+voorkant ongeveer 4,55 eenheden af voordat het zakken begint. De val
+versnelt gedurende 0,25 seconde. Dit zijn benaderingen van de beelden.
+
+Probeer Yellow double crack in Practice met 0 bots. Laat het dichte stuk je
+over de rand duwen. Spring vlak nadat je voeten de vloer verlaten. Blijf
+richting het veld sturen en tik opnieuw op springen zodra de muur zakt.
+Te vroeg of te laat duiken kan mislukken. Oefen met een volledig opgeladen duik.
+
+Blokpatronen
 Kies één van de 28 varianten in de lijst en druk op Practice om die te herhalen.
 Classic gebruikt de hele rotatie. De namen en volgorde zijn voor deze versie gekozen.
-Onzichtbare delen van muren, afstanden en timing zijn geschat uit de drie opnames.
-Een gewone muur begint ongeveer 0,72 seconde nadat de voorkant de achterrand
+Onzichtbare delen van muren, afstanden en timing zijn geschat uit de opnames.
+Een gewone muur begint ongeveer 0,82 seconde nadat de voorkant de achterrand
 bereikt te zakken. Dikkere muren blijven vanaf dat meetpunt iets langer staan.
 
 Spring je direct na elke landing, dan kom je steeds minder hoog. Blijf maximaal

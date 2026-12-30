@@ -50,7 +50,7 @@ check('open gates leave a feasible no-ability route',()=>{
   for(const i of [1,2,4,5,10,11,13,15,27]){
     const r=C.courses[i],rows=[r,...(r.follow||[])];let safe=rows[0].line.split('').flatMap((s,i)=>s==='.'?[i]:[]);
     for(let j=1;j<rows.length;j++){
-      const dt=rows[j].at-(rows[j-1].at||0),reachable=5.45*Math.max(0,dt-.55);
+      const dt=rows[j].at-(rows[j-1].at||0),reachable=6.7*Math.max(0,dt-.55);
       safe=rows[j].line.split('').flatMap((s,i)=>s==='.'&&safe.some(k=>Math.abs(k-i)*1.5<=reachable)?[i]:[]);
       assert(safe.length,'No feasible gap on '+r.name+' row '+j);
     }
@@ -96,7 +96,7 @@ for(const fps of [30,60,120]){
 function routeFor(r){
   const rows=[r,...(r.follow||[])];let paths=rows[0].line.split('').flatMap((s,i)=>s==='.'?[[i]]:[]);
   for(let j=1;j<rows.length;j++){
-    const dt=rows[j].at-(rows[j-1].at||0),reachable=5.45*Math.max(0,dt-.55);
+    const dt=rows[j].at-(rows[j-1].at||0),reachable=6.7*Math.max(0,dt-.55);
     paths=rows[j].line.split('').flatMap((s,i)=>s==='.'?paths.filter(p=>Math.abs(p.at(-1)-i)*1.5<=reachable).map(p=>[...p,i]):[]);
   }
   return paths.sort((a,b)=>a.reduce((s,n,i)=>s+(i?Math.abs(n-a[i-1]):Math.abs(n-5.5)*.1),0)-b.reduce((s,n,i)=>s+(i?Math.abs(n-b[i-1]):Math.abs(n-5.5)*.1),0))[0];
@@ -247,10 +247,10 @@ check('fast lip landing extends glide',()=>{
  }
  assert(glide(0)>0);assert(glide(.7)>glide(0)+.10);
 });
-check('ordinary wall drops about 720 ms after its front reaches the rear edge',()=>{
+check('ordinary wall drops about 820 ms after its front reaches the rear edge',()=>{
  const first=C.active(0,0)[0],edge=(C.rear-first.z-first.parts[0].depth)/C.speed;
  const wall=t=>C.active(edge+t,0).find(w=>w.id===first.id);
- assert.equal(wall(.71).y+0,0);assert(wall(.73).y<0);assert(!wall(.9));
+ assert.equal(wall(.81).y+0,0);assert(wall(.83).y<0);assert(wall(.94).y < -2);assert(!wall(1.08));
 });
 check('exactly four playable actions',()=>{
  assert.deepEqual(Object.keys(C.cooldown),['punch','slide','hug','banana']);
@@ -280,6 +280,23 @@ for(const fps of [30,60,120]){
   assert(H.rebound(a));assert(!H.rebound(a));
   for(let i=0;i<fps/2;i++)H.advance(a,0,-1,1/fps,true);
   assert(a.y>3,JSON.stringify([a.y,a.z,a.vy]));
+ });
+}
+function replay(fps,jump,dive){
+ H.clean();const a=H.create(-.75,12.85);
+ const edge=(C.rear+15-.525)/C.speed;
+ for(let k=-Math.round(.15*fps);k<=Math.round(1.75*fps);k++){
+  H.events(edge+k/fps,0);H.advance(a,0,-1,1/fps);
+  if(k===Math.round(jump*fps)||k===Math.round(dive*fps))H.jumpActor(a);
+ }
+ return !a.fall&&a.ground&&H.outside(a)===0;
+}
+for(const fps of [20,30,60,120]){
+ check('moving yellow wall: jump then dive after the edge at '+fps,()=>{
+   assert(replay(fps,.10,.86));
+   assert(!replay(fps,.10,.70),'early dive should hit the wall');
+   assert(!replay(fps,.10,1.15),'late dive should miss the deck');
+   assert(!replay(fps,.10,3),'no automatic return');
  });
 }
 console.log(checks+' checks passed');

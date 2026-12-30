@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-classic-24';
+  const CLIENT_BUILD = 'fred-motion-25';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -64,11 +64,11 @@
   const floorTex = tex(1024, 1536, (g, w, h) => {
     g.fillStyle = '#0c092a';
     g.fillRect(0, 0, w, h);
-    for (let row = 0; row < 13; row++) for (let col = 0; col < Course.lanes; col++) {
+    for (let row = 0; row < 18; row++) for (let col = 0; col < Course.lanes; col++) {
       const l = col * w / Course.lanes,
-        t = row * h / 13,
+        t = row * h / 18,
         cw = w / Course.lanes,
-        ch = h / 13;
+        ch = h / 18;
       let tone = g.createLinearGradient(0, t, 0, t + ch);
       tone.addColorStop(0, '#2c2176');
       tone.addColorStop(.21, '#1c154f');
@@ -1113,7 +1113,7 @@
       y: 0
     };
     camX = p.x;
-    camZ = p.z;
+    camZ = p.z; camY=0;
     $('score').textContent = mode === 'classic' ? botCount ? '0/' + botCount : 'Solo' : '0×';
     $('timer').textContent = '00:00:00';
     $('status').textContent = '';
@@ -1123,15 +1123,15 @@
     $('msg').textContent = '3';
     syncWaves(nearRimDrill() ? 4.90 : 0);
   }
-  const MOVE_SPEED = 5.45,
+  const MOVE_SPEED = 6.7,
     // Timed against the side-on dive in the supplied clip (13.47 to 14.34).
-    // Durations are seconds; a deck tile spans two world units.
+    // Durations are seconds; a lane spans 1.5 world units.
     DIVE_SPEED = 10.1,
     DIVE_TIME = .56,
-    WALL_RETURN_SPEED = 10.6,
-    DIVE_EXTENSION = .036,
-    GROUND_GLIDE_TIME = .14,
-    GLIDE_RISE_TIME = .115,
+    WALL_RETURN_SPEED = 12.35,
+    DIVE_EXTENSION = .073,
+    GROUND_GLIDE_TIME = .19,
+    GLIDE_RISE_TIME = .095,
     DIVE_CHAIN_TIME = .13,
     SLIDE_SPEED = Course.slide.speed,
     GRAVITY = 21,
@@ -1411,14 +1411,17 @@
     if (a.jumpBase == null || a.y <= .015 || a.z <= Course.rear ||
         a.inputZ > -Course.clutch.returnMinAim || a.z-Course.rear>Course.clutch.returnReach || availableDive(a)<Course.clutch.returnPower || a.ball || a.impulse || a.usedDive) return false;
     const dist=a.z-Course.rear;
+    if(dist>3.85 && a.wallRelease<=0 && a.pendingRelease<=0)return false;
     const speed=WALL_RETURN_SPEED*availableDive(a);
     const time=(dist+.08)/(-a.inputZ*speed*.89);
     if(time>Course.clutch.returnTime)return false;
     beginDive(a,true);
     a.vx=Math.sin(a.dir)*speed;
     a.vz=Math.cos(a.dir)*speed;
-    a.vy=0;
-    a.levelTime=time;
+    // A shallow arc returns to deck level just after the lip.
+    // Avoid suspending the player at the top of the jump.
+    a.vy=clamp((.12-a.y)/time+.5*GRAVITY*time,-3.2,5.75);
+    a.levelTime=0;
     a.dive=Math.max(a.dive,time+.03);
     a.pendingRelease=a.wallRelease=0;
     return true;
@@ -1536,7 +1539,10 @@
       a.jumpBase = a.y;
       if (a.ball > 0) a.vy = 12.4;
       else {
-        a.vy = 9.35 * Math.max(.23,1 - .24 * Math.max(0,a.jumpLoad - .65));
+        // Preserve the takeoff height without teleporting the feet to deck level.
+        const lostHeight = lateTakeoff && a.facePush>0 ? Math.max(0,-a.y) : 0;
+        const strength = Math.max(.23,1 - .24 * Math.max(0,a.jumpLoad - .65));
+        a.vy = Math.sqrt(9.35**2 + 46*lostHeight)*strength;
         a.jumpLoad = Math.min(4,a.jumpLoad + 1);
       }
       if (a === p) puff(a, 3);
@@ -2248,7 +2254,7 @@
     deaths++;
     resetSafe(p, 0, nearRimDrill() ? 11.4 : 5);
     camX = p.x;
-    camZ = p.z;
+    camZ = p.z; camY=0;
     p.cd = cooldowns;
   }
   onkeydown = e => {
@@ -2947,7 +2953,7 @@
         // On the ground accelerate smoothly; release has a short, firm stop.
         grip = 1-.82*clamp(a.slip/Course.slide.slip,0,1),
         reversing=ix*a.vx+iz*a.vz<-.5,
-        k = 1 - Math.exp(-dt * (grounded ? grip*(input < .08 ? 22 : reversing ? 23 : 17) : input < .08 ? 6.8 : reversing ? 12 : 10));
+        k = 1 - Math.exp(-dt * (grounded ? grip*(input < .08 ? 27 : reversing ? 31 : 23) : input < .08 ? 3.8 : reversing ? 14 : 11.5));
       a.vx += (ix * speed - a.vx) * k;
       a.vz += (iz * speed - a.vz) * k;
     } else if (diving && a.impulse <= 0) {
@@ -2962,8 +2968,8 @@
           v = Math.hypot(a.vx, a.vz),
           // Keep the launch direction stable and let the player trim the line.
           // After landing, steer again as the hands push off the ground.
-          turn = gliding ? .8 + 4.1 * (1 - Math.min(1,a.groundGlide / GROUND_GLIDE_TIME))
-            : a.slide > 0 ? Course.slide.turn : a.clutch ? 2.26 : 1.45 * Math.min(1, input * 1.7),
+          turn = gliding ? 2.2 + 5.1 * (1 - Math.min(1,a.groundGlide / GROUND_GLIDE_TIME))
+            : a.slide > 0 ? Course.slide.turn : a.clutch ? 2.26 : 2.05 * Math.min(1, input * 1.7),
           ang = angle + clamp(d, -dt * turn, dt * turn);
         a.vx = Math.sin(ang) * v;
         a.vz = Math.cos(ang) * v;
@@ -3019,7 +3025,7 @@
     // Impacts, edge returns, normal jumps and long falls use ordinary gravity.
     const normalJump = a.jumpBase != null && !a.usedDive && !a.wallHopped &&
       !a.ball && !a.impulse && !a.powerLanding;
-    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? (a.vy < 0 ? 24.7 : 23.6) : GRAVITY;
+    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? (a.jumpBase < 0 && a.rearReturn ? 21.8 : a.vy < 0 ? 24.7 : 23.6) : GRAVITY;
     if (a.levelTime>0 && a.diveAir && a.dive>0 && !a.impulse && a.z>Course.rear) {
       a.levelTime=Math.max(0,a.levelTime-dt);
       a.vy=0;
@@ -3122,7 +3128,7 @@
           if (a.z > wz && iz < -.68 && !b.bar && !b.spike) a.hopContact = Course.clutch.wallHopContact;
           if (a.z > Course.rear && a.z > wz && shiftZ > 0 && !b.bar && !b.cracked) {
             a.facePush = .064;
-            a.wallRelease = .148;
+            a.wallRelease = .17;
           }
         } else {
           a.x = b.x + (oldX >= b.x ? 1 : -1) * (xHalf + .001);
@@ -3280,7 +3286,9 @@
         a.usedDive = false;
       }
     } else {
-      if (grounded) a.coyote = .095;
+      // Only a moving wall pushing the feet beyond the rear lip
+      // permits the late takeoff visible in the recordings.
+      if (grounded) a.coyote = a.facePush>0 && a.z>Course.rear ? .205 : .095;
     }
     // Allow steering and diving while falling. Only enter irreversible fall beyond the real recovery envelope.
     if (a.y < -3.4 || edge > 4.5 && a.y < -.4) {
@@ -3396,7 +3404,7 @@
   }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let camX = p.x,
-    camZ = p.z,
+    camZ = p.z, camY=0,
     go = 0,
     last = performance.now(),
     failed = false,
@@ -3531,9 +3539,10 @@
     }
   }
   function camera(dt) {
-    const k = 1 - Math.exp(-dt * 7);
+    const k = 1 - Math.exp(-dt * 18);
+    camY += (clamp(p.y,-2,5.5)*.84-camY)*(1-Math.exp(-dt*13));
     camX += (clamp(p.x, -9.6, 9.6) - camX) * k;
-    camZ += (clamp(p.z, -13.6, 13.6) - camZ) * k;
+    camZ += (clamp(p.z, -16, Course.rear+5.9) - camZ) * k;
     const portrait = c.aspect < 1.15,
       wide = c.aspect > 1.8;
     const fov = portrait ? 62 : 47;
@@ -3543,9 +3552,9 @@
     }
     const dist = portrait ? 15.7 : 12.45,
       flat = dist * Math.cos(cameraPitch);
-    c.position.set(camX + Math.sin(cameraYaw) * flat, dist * Math.sin(cameraPitch) + 1.4, camZ + Math.cos(cameraYaw) * flat);
-    const focusY = .6 + clamp(p.y * .38, -1.1, 1.25);
-    c.lookAt(camX - Math.sin(cameraYaw) * 2.5, focusY, camZ - Math.cos(cameraYaw) * 2.5);
+    c.position.set(camX + Math.sin(cameraYaw) * flat, dist * Math.sin(cameraPitch) + 1.4 + camY, camZ + Math.cos(cameraYaw) * flat);
+    const focusY = .86 + camY;
+    c.lookAt(camX - Math.sin(cameraYaw) * .85, focusY, camZ - Math.cos(cameraYaw) * .85);
   }
   r.domElement.addEventListener('pointerdown', e => {
     if (!running || !$('settingsPanel').hidden || !$('loadout').hidden || cameraDrag) return;
@@ -3867,7 +3876,7 @@
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = (now - last) / 1000,
-      dt = clamp(raw, 0, .05);
+      dt = clamp(raw, 0, .10);
     last = now;
     if (running && raw > 0 && raw < .3) {
       fpsMean += (Math.min(120, 1 / raw) - fpsMean) * .035;

@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Three uploaded runs, in recording order. Timings and obscured tiles are estimates.
-  const build='fred-classic-24', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='fred-motion-25', speed=5.55, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -116,9 +116,14 @@
     }
     return list;
   }
-  // Keep the return path clear during the last part of a backward jump.
-  // The face is ~.12 s ahead of the center; schedule from the center.
-  const holdPastRear=.60, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
+  // Front edge to start of drop, estimated from 11-39-41 at 35.3,
+  // 11-50-33 at 30.75 and 11-52-37 at 79.3. Rows fall independently.
+  const faceRun=.82,holdPastRear=faceRun-.525/speed,fallTime=.25;
+  const life=(rear-start)/speed+holdPastRear+fallTime;
+  function wallHeight(age){
+    const t=Math.max(0,Math.min(1,(age-life+fallTime)/fallTime));
+    return -11*t*t;
+  }
   const layouts=courses.map((row,i)=>[row,...(row.follow||[])].map((r,j)=>({
     i, color:r.color??row.color, parts:geometry(r.line,r.rods,r.depth), offset:j?r.at:0
   })));
@@ -158,7 +163,7 @@
         if(born<=min)continue;
         const age=t-born;
         result.push({id:base+j,born,course:row.i,color:row.color,parts:row.parts,
-          z:start+speed*age,y:-10*Math.min(1,Math.max(0,(age-life+fallTime)/fallTime))});
+          z:start+speed*age,y:wallHeight(age)});
       }
     }
     const pick=drills[practice];
@@ -210,7 +215,7 @@
   // Separate clutch-only settings; do not make standard running, jumping or punching harder.
   const clutch=Object.freeze({
     freeReach:1.72, minDepth:-1.55, pushedReach:2.90, releaseReach:3.45,
-    returnReach:3.85, returnTime:.44, returnMinAim:.64,
+    returnReach:5.72, returnTime:.53, returnMinAim:.64,
     underLead:.038, underMinY:-1.06, underStartY:-.73, underMinAim:.90,
     underBuffer:.040, underGrace:.42, releaseBuffer:.060, waitBuffer:.105,
     wallHopMinAim:.90, wallHopMaxVy:.64, wallHopContact:.035,
