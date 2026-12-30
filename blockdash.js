@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-rebound-22';
+  const CLIENT_BUILD = 'fred-video-23';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -634,9 +634,7 @@
   $('buildLabel').textContent = 'Versie ' + CLIENT_BUILD;
   $('drill').options[0].text='All '+Course.standard+' patterns';
   for (const [title,start,end] of [
-    ['Stekeldoolhof',13,15],['Classic',0,5],['Stekels en opstappen',5,7],
-    ['Groene staven',7,9],['Poorten en breekmuren',9,13],
-    ['Nieuwe clutch-uitdagingen',15,Course.standard]
+    ['Run 1 · 11-39-41',0,10],['Run 2 · 11-44-22',10,22],['Run 3 · 11-46-02',22,Course.standard]
   ]){
     const group=document.createElement('optgroup');
     group.label=title;
@@ -885,6 +883,7 @@
     for (const ev of events) if (!walls.some(w => w.id === ev.id)) wave(ev);
   }
   function resetActor(a, x, z) {
+    a.jumpLoad = 0;
     a.gestureLeft = a.gestureKind = a.gestureCd = 0;
     a.gestureAir = a.gestureAirUsed = false;
     Object.assign(a, {
@@ -1527,7 +1526,11 @@
       a.support = a.playerSupport = null;
       a.waitedForWall=false;
       a.jumpBase = a.y;
-      a.vy = a.ball > 0 ? 12.4 : 9.35;
+      if (a.ball > 0) a.vy = 12.4;
+      else {
+        a.vy = 9.35 * Math.max(.23,1 - .24 * Math.max(0,a.jumpLoad - .65));
+        a.jumpLoad = Math.min(4,a.jumpLoad + 1);
+      }
       if (a === p) puff(a, 3);
       return;
     }
@@ -2694,7 +2697,7 @@
       transfer=Math.cos(a.phase)*run,
       ascent=clamp(a.vy/7,-1,1);
     a.body.position.x+=(-.022*transfer*(1-f)-a.body.position.x)*blend;
-    const contact = a.groundGlide > 0 ? 1 - a.groundGlide / GROUND_GLIDE_TIME : 0;
+    const contact = a.groundGlide > 0 ? 1 - Math.min(1,a.groundGlide / GROUND_GLIDE_TIME) : 0;
     const brace = smooth((a.diveVisual - .18) / .34);
     const pitch = mix(a.stumble > 0 ? .30 : air ? .10 - .15 * ascent : .13 * run + .14 * compress,
       feetFirst ? -1.36 : 1.485 - .068 * ascent + .046 * compress);
@@ -2943,6 +2946,7 @@
   }
   function stepActorContacts(a, ix, iz, dt, frac, frameDt) {
     if (stepTaunt(a, dt)) ix = iz = 0;
+    if (a.ground) a.jumpLoad = Math.max(0,a.jumpLoad - dt * 5);
     let grounded = a.ground;
     const oldY = a.y,
       oldX = a.x,
@@ -3026,7 +3030,7 @@
           v = Math.hypot(a.vx, a.vz),
           // Keep the launch direction stable and let the player trim the line.
           // After landing, steer again as the hands push off the ground.
-          turn = gliding ? .8 + 4.1 * (1 - a.groundGlide / GROUND_GLIDE_TIME)
+          turn = gliding ? .8 + 4.1 * (1 - Math.min(1,a.groundGlide / GROUND_GLIDE_TIME))
             : a.slide > 0 ? Course.slide.turn : a.clutch ? 2.26 : 1.45 * Math.min(1, input * 1.7),
           ang = angle + clamp(d, -dt * turn, dt * turn);
         a.vx = Math.sin(ang) * v;
@@ -3157,7 +3161,12 @@
           a.vy = Math.min(0, a.vy);
           continue;
         }
-        if (b.cracked && (diving || a.ball > 0)) {
+        // Hit a tile face with the centre of the compact body. A corner scrape stops the dive.
+        const sideEntry = Math.abs(oldX-b.x)>=xHalf-.0001 && Math.abs(oldZ-oldWz)<zHalf;
+        const aligned = sideEntry ? Math.abs(a.z-wz)<b.depth-.105 : Math.abs(a.x-b.x)<b.half-.14;
+        const chest = a.y+bodyH*.5;
+        if (b.cracked && (a.ball > 0 || diving && aligned && chest>bottom+.065 && chest<top-.065 &&
+            (sideEntry ? a.vx*(b.x-a.x)>1 : a.vz*(wz-a.z)>1))) {
           if (!party || a === p) {
             breakBlock(w, b, a);
             continue;
@@ -3306,10 +3315,14 @@
           a.trail = .058;
         }
         const speed = Math.hypot(a.vx, a.vz),
-          landingSpeed = Math.min(8.15 * (a.launchPower||1), speed * .96);
-        a.groundGlide = GROUND_GLIDE_TIME;
+          lip = support && !support.b.spike && !support.b.bar &&
+            [support.b.half-Math.abs(a.x-support.b.x),
+             support.b.depth-Math.abs(a.z-(support.w.prevZ+(support.w.group.position.z-support.w.prevZ)*frac))]
+              .some(gap=>gap>=-.06 && gap<=.095) && speed>4.5,
+          landingSpeed = Math.min((lip?9.4:8.15) * (a.launchPower||1), speed * (lip?1.06:.96));
+        a.groundGlide = GROUND_GLIDE_TIME + (lip?.115:0);
         a.recover = 0;
-        a.diveStop = GROUND_GLIDE_TIME + GLIDE_RISE_TIME;
+        a.diveStop = a.groundGlide + GLIDE_RISE_TIME;
         a.tucked = true;
         a.dive = 0;
         a.vx *= landingSpeed / speed;

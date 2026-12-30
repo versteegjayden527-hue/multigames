@@ -6,12 +6,12 @@
   else root.Blockblast = api;
 })(globalThis, function() {
   'use strict';
-  // Existing formations plus original Fred's Madness challenge courses.
-  const build='fred-rebound-22', speed=4.35, rear=13.175, start=-15, lanes=12;
+  // Three uploaded runs, in recording order. Timings and obscured tiles are estimates.
+  const build='fred-video-23', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
-  // visible in 18.54.32. The off-camera sections use the opposite chamber.
+  // estimated from the orange maze. The off-camera sections use the opposite chamber.
   function chambers(name,color,gates,dividers,mirror=false) {
     const orient=line=>mirror?[...line].reverse().join(''):line;
     const follow=[];
@@ -29,107 +29,52 @@
   const rightGate='#######SCCS#',leftGate='#SCCS#######';
   const rightRib='......C.....',leftRib='.....C......';
   const gates=[rightGate,leftGate,rightGate], ribs=[rightRib,leftRib];
+  function steps(name,color){
+    return {name,color,line:'o.o.o.o.o.o.',follow:[
+      {at:.42,line:'.o.o.o.o.o.o'},{at:.84,line:'#.#.#.#.#.#.'},
+      {at:1.26,line:'X###XXXX###X',rods:[[1,3],[8,10]]}]};
+  }
+  function islands(name,color){
+    return {name,color,line:'oo...oo...oo',depth:1.05,follow:[{at:1.32,line:'DDDDDDDDDDDD'}]};
+  }
   const courses=[
-    {name:'Blauw 1', line:'###oo..oo##t', color:0, at:0},
-    {name:'Blauw 2', line:'##..####..tt', color:0, at:1.35},
-    {name:'Geel 1', line:'###oo..oot##', color:1, at:6.01},
-    {name:'Geel 2', line:'##..####..t#', color:1, at:7.33},
-    {name:'Roze', line:'##.t.bb.#.##', color:2, at:11.95},
-    // JP is OP, actual Classic gameplay at 00:58–01:00 and 01:18–01:22.
-    // The following two observed layouts are held back until later rounds.
-    {name:'Gouden stekels', line:'t#S.Sb#S.S#t', color:1},
-    {name:'Drie opstappen en muur', line:'oo...oo...oo', color:1, follow:[
-      {line:'oo...oo...oo', at:1.05/speed},
-      {line:'DDDDDDDDDDDD', at:1.05/speed+.84}
-    ]},
-    // Both rows are visible at 02:20 in Zoetje357's Classic recording.
-    // 05:50 explicitly identifies the mode; 06:00 repeats the mixed-height row.
-    {name:'Dubbele lage staven', line:'oo___oo___oo', color:2},
-    {name:'Hoge en lage staaf', line:'##^^^##___##', color:2},
-    // JP is OP, two full Classic formations at 01:24 and 01:34.
-    // The positions of gaps and steel are visible; smaller surface cracks
-    // are not transcribed where the public frames do not resolve them.
-    {name:'Paarse poort links', line:'#.##########', color:3},
-    {name:'Versprongen stekelpoort', line:'..S#S..S#S..', color:2, follow:[
-      {line:'#S..S##S..S#',at:1.26}
-    ]},
-    // Full Classic rows at 01:14 and 03:18 in JP is OP's video.
-    // The broken blue openings are corroborated at 02:40 in Zoetje357's round.
-    {name:'Blauwe afwisselende stekelmuur',line:'S#SbS#tStS#S',color:0},
-    {name:'Paarse breekpoort tussen stekels',line:'#######SCCS#',color:3},
-    // The two visible entrances in the supplied clip 18.54.32.
-    // Tile spacing and obscured faces are estimates for this arena.
-    chambers('Geel · ingang rechts',1,gates,ribs),
-    chambers('Geel · ingang links',1,gates,ribs,true),
-    // Original challenge formations. Gaps shift laterally by achievable distances;
-    // colours also distinguish successive rows of the multi-stage challenges.
-    {name:'Mint · verspringende poorten',color:5,line:'##S..S####oo',follow:[
-      {line:'###oS..S####',at:1.55,color:4},
-      {line:'####S..S#oo#',at:3.05,color:6}
-    ]},
-    {name:'Koraal · dubbele sprong',color:6,line:'##oo..oo##S#',follow:[
-      {line:'##o#..#o##o#',at:1.35,color:7},
-      {line:'##S#..#S####',at:2.80,color:6}
-    ]},
-    {name:'Indigo · wisselgang',color:7,line:'###S..S#####',follow:[
-      {line:'#####S..S###',at:1.45,color:8},
-      {line:'###S..S#####',at:2.90,color:7}
-    ]},
-    {name:'Limoen · staafslalom',color:4,line:'##^^..___###',follow:[
-      {line:'##___..^^###',at:1.55,color:5},
-      {line:'###^^..__###',at:3.05,color:4}
-    ]},
-    {name:'Vuur · breekpoort',color:8,line:'###SCCS..###',follow:[
-      {line:'###S..SCC###',at:1.45,color:6},
-      {line:'##SCC..S####',at:2.90,color:8}
-    ]},
-    {name:'Lavendel · hoge richel',color:9,line:'XXoo..#ttXXX',follow:[
-      {line:'####..####oo',at:1.65,color:7}
-    ]},
-    {name:'Turkoois · smalle tunnel',color:5,line:'###SuuS..###',follow:[
-      {line:'###S..Suu###',at:1.45,color:9}
-    ]},
-    {name:'Robijn · stekelzigzag',color:8,line:'##S..S######',follow:[
-      {line:'####S..S####',at:1.35,color:2},
-      {line:'######S..S##',at:2.85,color:8}
-    ]},
-    {name:'Indigo · randproef',color:7,line:'..S######S..',follow:[
-      {line:'..S#C##C#S..',at:1.45,color:5}
-    ]},
-    {name:'Finale · kleurenwissel',color:6,line:'##S..S##oo##',follow:[
-      {line:'###S..S##___',at:1.3,color:9},
-      {line:'#####S..S###',at:2.7,color:8},
-      {line:'####S..S####',at:4.15,color:4}
-    ]},
-    {name:'Oranje · dubbele wisselrichel',color:6,line:'##ooS..SXX##',follow:[
-      {line:'###S..Soo###',at:1.55,color:1},
-      {line:'####S..S##tt',at:3.05,color:6}
-    ]},
-    {name:'Cyaan · laserdans',color:5,line:'##^^..S__###',follow:[
-      {line:'###^^..__###',at:1.45,color:7},
-      {line:'###__..^^###',at:2.90,color:5}
-    ]},
-    {name:'Roze · breekbare vork',color:2,line:'###SCC..S###',follow:[
-      {line:'###S..CCS###',at:1.55,color:3},
-      {line:'####S..CCS##',at:3.10,color:2}
-    ]},
-    {name:'Nacht · zigzagfinale',color:7,line:'##S..S##XX##',follow:[
-      {line:'###S..S##___',at:1.35,color:8},
-      {line:'#####S..S###',at:2.80,color:9},
-      {line:'####S..S####',at:4.15,color:5}
-    ]}
-,
-    {"name": "Split current", "color": 0, "line": "##..S##S..##", "follow": [{"line": "###..__..###", "at": 1.55, "color": 1}, {"line": "####S..S####", "at": 3.1, "color": 2}]},
-    {"name": "Switchback", "color": 1, "line": "###..S###CC#", "follow": [{"line": "#CC#S..S####", "at": 1.55, "color": 2}, {"line": "######..S###", "at": 3.1, "color": 3}, {"line": "####..S#####", "at": 4.65, "color": 4}]},
-    {"name": "Needle pass", "color": 2, "line": "##s..s##..##", "follow": [{"line": "###s..s..###", "at": 1.55, "color": 3}, {"line": "####s..s####", "at": 3.1, "color": 4}]},
-    {"name": "Low tide", "color": 3, "line": "##uu..##__##", "follow": [{"line": "###__..uu###", "at": 1.55, "color": 4}, {"line": "######..oo##", "at": 3.1, "color": 5}]},
-    {"name": "Broken ladder", "color": 4, "line": "##..CC##oo##", "follow": [{"line": "####..CC####", "at": 1.32, "color": 5}, {"line": "####CC..####", "at": 2.64, "color": 6}, {"line": "##oo##CC..##", "at": 3.96, "color": 7}]},
-    {"name": "Sidewinder", "color": 5, "line": "####S..S####", "follow": [{"line": "###..S##..##", "at": 1.32, "color": 6}, {"line": "#..S#CC##..#", "at": 2.64, "color": 7}, {"line": "###..S##..##", "at": 3.96, "color": 8}]},
-    {"name": "Crosswind", "color": 6, "line": "##..^^##..##", "follow": [{"line": "###__..__###", "at": 1.32, "color": 7}, {"line": "####S..S####", "at": 2.64, "color": 8}, {"line": "###..^^..###", "at": 3.96, "color": 9}]},
-    {"name": "Last exit", "color": 7, "line": "##S..S##CC##", "follow": [{"line": "####S..S####", "at": 1.32, "color": 8}, {"line": "##CC##..S###", "at": 2.64, "color": 9}, {"line": "####S..S####", "at": 3.96, "color": 0}, {"line": "###..S######", "at": 5.28, "color": 1}]}
+    // 11-39-41
+    {name:'Yellow double crack',color:1,line:'#########CC#'},
+    {name:'Orange split',color:6,line:'##.#.bb.#.##'},
+    {name:'Blue crossing',color:0,line:'###oo..oo##t',follow:[{at:1.35,line:'##..####..tt'}]},
+    {name:'High and low',color:6,line:'##^^^##___##'},
+    {name:'Four openings',color:0,line:'##.#.##.#.##'},
+    {name:'Twin gates',color:0,line:'##..####..##'},
+    {name:'Yellow notch',color:1,line:'b##o########'},
+    islands('Purple islands',3),islands('Orange islands',6),
+    {name:'Orange double crack',color:6,line:'#########CC#'},
+    // 11-44-22
+    {name:'Split spike gate',color:6,line:'##S..S##SCCS'},
+    {name:'Twin spike gates',color:4,line:'##S..S##S..S'},
+    {name:'Upper cracks',color:6,line:'#ttt#o######'},
+    {name:'Narrow spikes',color:4,line:'##S.S##S.S##'},
+    {name:'Yellow seams',color:1,line:'t##b#C#####t'},
+    {name:'Staggered spikes',color:1,line:'##S..S##S..S',follow:[{at:1.38,line:'S##S..S##S..'},{at:2.76,line:'..S##S..S##S'}]},
+    {name:'Steel line',color:4,line:'#SSSSS##S##S'},
+    {name:'Thick yellow cracks',color:1,line:'##CC#t#t#C##',depth:1.05},
+    steps('Blue stairs',0),
+    {name:'Low rails',color:0,line:'oo___oo___oo'},
+    steps('Yellow stairs',1),
+    chambers('Orange chambers',6,gates,ribs),
+    // 11-46-02
+    steps('Green stairs',4),
+    {name:'High spikes',color:4,line:'#S##SggS##S#'},
+    {name:'Purple climb',color:3,line:'..........oo',depth:1.05,follow:[
+      {at:.75,line:'.......##...',depth:1.05},{at:1.5,line:'....##......',depth:1.05},
+      {at:2.25,line:'XX##XX#XXXXT'}]},
+    {name:'Thick orange cracks',color:6,line:'##btC##b#t##',depth:1.05},
+    {name:'Green climb',color:4,line:'oo..........',depth:1.05,follow:[
+      {at:.72,line:'..##........',depth:1.05},{at:1.44,line:'....##......',depth:1.05},
+      {at:2.16,line:'XXTXXXTXXXXX'}]},
+    {name:'Shifting gates',color:4,line:'S#S..S#S..S#',follow:[{at:1.45,line:'#S..S##S..S#'}]}
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
-    if (line.length!==lanes || !/^[.o#XKDucbtTsSC_^]+$/.test(line)) throw Error('Ongeldig blokpatroon');
+    if (line.length!==lanes || !/^[.o#XKDucbtTsSgC_^]+$/.test(line)) throw Error('Ongeldig blokpatroon');
   const standard=courses.length;
   function geometry(line,rods=[],depth=.525) {
     const list=[];
@@ -149,7 +94,7 @@
         const level=j+(ch==='u'?1:0);
         list.push({x:laneCenter(i),half:laneWidth/2-.012,bottom:level*1.28,h:(level+1)*1.28,depth:ch==='D'?1.05:depth,
           cracked:ch==='C'||('cbK'.includes(ch)&&j===0)||(ch==='t'&&j===1)||(ch==='T'&&j===2),
-          steel:'sS'.includes(ch),spike:'sS'.includes(ch)&&j===n-1});
+          steel:'sS'.includes(ch)||ch==='g'&&j===1,spike:'sSg'.includes(ch)&&j===n-1});
       }
     }
     // Side spikes face an opening or breakable neighbour. Its part index
@@ -173,19 +118,12 @@
   }
   // Keep the return path clear during the last part of a backward jump.
   // The face is ~.12 s ahead of the center; schedule from the center.
-  const holdPastRear=.40, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
+  const holdPastRear=.60, fallTime=.17, life=(rear-start)/speed+holdPastRear+fallTime;
   const layouts=courses.map((row,i)=>[row,...(row.follow||[])].map((r,j)=>({
     i, color:r.color??row.color, parts:geometry(r.line,r.rods,r.depth), offset:j?r.at:0
   })));
-  const openingSpec=courses.slice(0,5).map((r,i)=>[i,r.at]);
-  // Timings after the observed opening are a difficulty progression for
-  // Fred's Madness, not a reconstruction of the hidden in-game sequence.
-  // Always keep the measured horizontal speed and observed geometry.
   const plan=(spec,duration)=>({duration,rows:spec.flatMap(([i,at])=>
     layouts[i].map(r=>({...r,at:at+r.offset}))).sort((a,b)=>a.at-b.at)});
-  const opening=plan(openingSpec,17.65);
-  // The two rods in the documented clip arrive as a pair.
-  const mid=plan([[9,0],[7,3.7],[8,5.01],[5,8.35],[6,12.1]],16.9);
   // Leave room to switch sides after a long formation. Deriving its end
   // from its last row keeps the schedule identical in every room.
   function sequence(ids) {
@@ -198,8 +136,10 @@
     }
     return plan(spec,t);
   }
-  const hard=sequence([10,11,15,12,17,13,18,5,9,14,16,29,25,30,26,31,32]);
-  const expert=sequence([19,11,20,6,21,7,22,12,23,13,10,15,14,24,17,16,18,33,27,34,30,35,28,36,31,32,29]);
+  const opening=plan(Array.from({length:10},(_,i)=>[i,i*5]),50);
+  const mid=sequence([10,11,12,13,14,15,16,17]);
+  const hard=sequence([18,19,20,21,22,23,24,25,26,27]);
+  const expert=sequence([15,16,17,18,19,20,21,22,23,24,25,26,27]);
   const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+(courses[i].maze?4.25:3.1))));
   // Recharge independently for every actor. No jump lockout.
   const recovery=1.9;

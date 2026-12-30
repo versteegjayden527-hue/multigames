@@ -33,8 +33,8 @@ check('builds browser/server/html match',()=>{
   assert(src.includes("const CLIENT_BUILD = '"+C.build+"'"));
   for(const name of ['blockdash.js','blockdash-course.js'])assert(html.includes(name+'?v='+C.build));
 });
-check('37 courses, 8 new, all selectable and in rotation',()=>{
-  assert.equal(C.standard,37);assert(src.includes("15,Course.standard"));
+check('28 video drills, all selectable and in rotation',()=>{
+  assert.equal(C.standard,28);assert(src.includes("22,Course.standard"));
   const seen=new Set();for(let t=0;t<400;t+=.25)for(const w of C.active(t))seen.add(w.course);
   assert.equal(seen.size,C.standard);
 });
@@ -46,8 +46,8 @@ check('all drill schedules stable, positive and valid geometry',()=>{
     }
   }
 });
-check('new formations all leave a feasible no-ability route',()=>{
-  for(let i=15;i<C.standard;i++){
+check('open gates leave a feasible no-ability route',()=>{
+  for(const i of [1,2,4,5,10,11,13,15,27]){
     const r=C.courses[i],rows=[r,...(r.follow||[])];let safe=rows[0].line.split('').flatMap((s,i)=>s==='.'?[i]:[]);
     for(let j=1;j<rows.length;j++){
       const dt=rows[j].at-(rows[j-1].at||0),reachable=5.45*Math.max(0,dt-.55);
@@ -115,7 +115,7 @@ function routeTrial(drill,fps){
   return {ok:true};
 }
 for(const fps of [30,60,120]){
-  for(let i=15;i<C.standard;i++)check(C.courses[i].name+' collision route at '+fps+' fps',()=>{
+  for(const i of [1,2,4,5,10,11,13,15,27])check(C.courses[i].name+' collision route at '+fps+' fps',()=>{
     const result=routeTrial(i,fps);assert(result.ok,JSON.stringify(result));
   });
   // Sweep one deliberate jump-button press through a wall-push and a normal
@@ -240,5 +240,40 @@ check('bodyblock stops only inward velocity',()=>{
 check('late or disabled rebound rejected',()=>{
  const a=H.create();Object.assign(a,{spikeReady:true,hazard:.2,down:.2});assert(!H.rebound(a));
  a.hazard=.34;a.disabled=1;assert(!H.rebound(a));a.disabled=0;a.cd.punch=.5;assert(!H.rebound(a));
+});
+for(const fps of [30,60,120]){
+ check('rapid jumps lose height and recover at '+fps,()=>{
+  H.clean();const a=H.create();
+  function jump(){
+   H.jumpActor(a);let peak=0;
+   for(let n=0;!a.ground&&n<2*fps;n++){H.advance(a,0,0,1/fps);peak=Math.max(peak,a.y)}
+   assert(a.ground);return peak;
+  }
+  const first=jump();assert(first>1.3);
+  jump();jump();jump();assert(jump()<first*.17);
+  for(let n=0;n<fps;n++)H.advance(a,0,0,1/fps);
+  assert(Math.abs(first-jump())<.01);
+ });
+}
+check('cracked tile requires a clean dive',()=>{
+ function hit(x){
+  H.clean();const w=H.wall(5);w.blocks[0].cracked=true;
+  const a=H.create(x,5.82);Object.assign(a,{ground:false,usedDive:true,diveAir:true,dive:.25,diveGravity:15,vz:-8,y:.25});
+  H.advance(a,0,-1,1/120);return !!w.blocks[0].broken;
+ }
+ assert(hit(0));assert(!hit(.68));
+});
+check('fast lip landing extends glide',()=>{
+ function glide(x){
+  H.clean();H.wall(5);const a=H.create(x,5);
+  Object.assign(a,{ground:false,usedDive:true,diveAir:true,dive:.25,diveGravity:15,vz:-8,y:2.57,vy:-3});
+  H.advance(a,0,-1,1/120);return a.groundGlide;
+ }
+ assert(glide(0)>0);assert(glide(.7)>glide(0)+.10);
+});
+check('ordinary wall drops about 720 ms after its front reaches the rear edge',()=>{
+ const first=C.active(0,0)[0],edge=(C.rear-first.z-first.parts[0].depth)/C.speed;
+ const wall=t=>C.active(edge+t,0).find(w=>w.id===first.id);
+ assert.equal(wall(.71).y+0,0);assert(wall(.73).y<0);assert(!wall(.9));
 });
 console.log(checks+' checks passed');

@@ -1,4 +1,4 @@
-Fred's Madness – Blockdash • fred-rebound-22
+Fred's Madness – Blockdash • fred-video-23
 
 Update voor de bestaande multigames-site. Bewaar eerst je huidige versie.
 Vervang blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs samen naast server.js.
@@ -8,7 +8,7 @@ Als Party nog niet geregistreerd is, controleer met node blockdash-install.cjs -
 en installeer met node blockdash-install.cjs. Commit, deploy en herlaad alle apparaten.
 
 Oefenen
-Kies Needle pass en 0 bots. Selecteer Punch bij Emotes. Raak een spike en druk
+Kies Split spike gate en 0 bots. Selecteer Punch bij Emotes. Raak een spike en druk
 op Punch (standaard F) als de gouden rand verschijnt, 45 tot 190 ms na de botsing.
 Je gebruikt de punch om omhoog te springen. Daarna kun je duiken.
 Een groene staaf geeft deze kans niet. Punch moet beschikbaar zijn.
@@ -17,8 +17,21 @@ het begin van een snelle duik op F. Richt nauwkeurig.
 Voor underblock laat je je bij de achterrand door een muur wegduwen. Stuur
 recht terug en druk tijdens het zakken net onder de rand op springen.
 Taunt (Y) remt je val kort. Druk opnieuw om te stoppen of spring om te annuleren.
-De acht nieuwe oefenpatronen staan onderaan de lijst.
 
 Tests met Node.js
 node blockdash-tests.cjs
 node blockdash-party-tests.cjs (vereist socket.io en socket.io-client)
+
+Video-update
+Kies één van de 28 varianten in de lijst en druk op Practice om die te herhalen.
+Classic gebruikt de hele rotatie. De namen en volgorde zijn voor deze versie gekozen.
+Onzichtbare delen van muren, afstanden en timing zijn geschat uit de drie opnames.
+Een gewone muur begint ongeveer 0,72 seconde nadat de voorkant de achterrand
+bereikt te zakken. Dikkere muren blijven vanaf dat meetpunt iets langer staan.
+
+Spring je direct na elke landing, dan kom je steeds minder hoog. Blijf maximaal
+0,8 seconde op de grond om weer helemaal op kracht te komen.
+Richt je duik op het midden van een gebarsten tegel. Een schampschot telt niet.
+Land met snelheid in een duik op de rand van een blok om langer door te glijden.
+Voor een wallhop spring je tegen de muur en tik je vlak bij het hoogste punt
+nogmaals op springen. Na de wallhop kun je nog duiken.
