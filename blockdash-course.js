@@ -6,8 +6,11 @@
   else root.Blockblast = api;
 })(globalThis, function() {
   'use strict';
-  // Three uploaded runs, in recording order. Timings and obscured tiles are estimates.
-  const build='fred-clutch-27', speed=5.55, rear=13.175, start=-15, lanes=12;
+  // Uploaded runs, in recording order. Timings and obscured tiles are estimates.
+  const build='fred-scale-28', speed=5.55, rear=13.175, start=-15, lanes=12;
+  // Scale estimated against a stack of two blocks in 11-39-41 at 39.5 s.
+  const avatar=Object.freeze({scale:.92,radius:.30,height:1.46,duck:1.22,prone:.66});
+  const rodRadius=.34;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -31,7 +34,7 @@
   const gates=[rightGate,leftGate,rightGate], ribs=[rightRib,leftRib];
   function steps(name,color){
     return {name,color,line:'o.o.o.o.o.o.',follow:[
-      {at:.42,line:'.o.o.o.o.o.o'},{at:.84,line:'#.#.#.#.#.#.'},
+      {at:.66,line:'.#.#.#.#.#.#'},
       {at:1.26,line:'X###XXXX###X',rods:[[1,3],[8,10]]}]};
   }
   function islands(name,color){
@@ -39,12 +42,12 @@
   }
   const courses=[
     // 11-39-41
-    {name:'Yellow double crack',color:1,line:'#########CC#'},
-    {name:'Orange split',color:6,line:'##.#.bb.#.##'},
-    {name:'Blue crossing',color:0,line:'###oo..oo##t',follow:[{at:1.35,line:'##..####..tt'}]},
-    {name:'High and low',color:6,line:'##^^^##___##'},
-    {name:'Four openings',color:0,line:'##.#.##.#.##'},
-    {name:'Twin gates',color:0,line:'##..####..##'},
+    {name:'Yellow split',color:1,line:'#######Cb..t'},
+    {name:'Orange split',color:6,line:'##.#.b#.t.##'},
+    {name:'Blue crossing',color:0,line:'###oo..oo#bb',follow:[{at:1.65,line:'##..####..#b'}]},
+    {name:'High and low',color:6,line:'oo___oo___oo',follow:[{at:2.45,line:'##^^^##___##'}]},
+    {name:'Four openings',color:0,line:'b#.#.#b.#.tb'},
+    {name:'Twin gates',color:0,line:'###oo..ootb#',follow:[{at:1.65,line:'##..####..b#'}]},
     {name:'Yellow notch',color:1,line:'b##o########'},
     islands('Purple islands',3),islands('Orange islands',6),
     {name:'Orange double crack',color:6,line:'#########CC#'},
@@ -61,7 +64,7 @@
     {name:'Low rails',color:0,line:'oo___oo___oo'},
     steps('Yellow stairs',1),
     chambers('Orange chambers',6,gates,ribs),
-    // 11-46-02
+    // 11-46-02, with the offset gates from 11-52-37 at 49 s
     steps('Green stairs',4),
     {name:'High spikes',color:4,line:'#S##SggS##S#'},
     {name:'Purple climb',color:3,line:'..........oo',depth:1.05,follow:[
@@ -71,7 +74,11 @@
     {name:'Green climb',color:4,line:'oo..........',depth:1.05,follow:[
       {at:.72,line:'..##........',depth:1.05},{at:1.44,line:'....##......',depth:1.05},
       {at:2.16,line:'XXTXXXTXXXXX'}]},
-    {name:'Shifting gates',color:4,line:'S#S..S#S..S#',follow:[{at:1.45,line:'#S..S##S..S#'}]}
+    {name:'Shifting gates',color:4,line:'..S#S..S#S..',follow:[{at:1.45,line:'#S..S##S..S#'}]},
+    // 11-50-33 at 26–32 s and 57–64 s
+    chambers('Green chambers',4,gates,ribs),
+    chambers('Blue chambers',0,gates,ribs),
+    steps('Purple stairs',3)
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
     if (line.length!==lanes || !/^[.o#XKDucbtTsSgC_^]+$/.test(line)) throw Error('Ongeldig blokpatroon');
@@ -84,8 +91,8 @@
       if(ch==='^'||ch==='_'){
         let j=i;
         while(line[j+1]===ch) j++;
-        const y=ch==='_'?.70:1.84;
-        list.push({x:(laneCenter(i)+laneCenter(j))/2, half:(j-i+1)*laneWidth/2+.03, bottom:y-.23,h:y+.23,depth:.23,bar:true});
+        const y=ch==='_'?.65:1.92;
+        list.push({x:(laneCenter(i)+laneCenter(j))/2, half:(j-i+1)*laneWidth/2+.03, bottom:y-rodRadius,h:y+rodRadius,depth:rodRadius,bar:true});
         i=j;
         continue;
       }
@@ -112,7 +119,7 @@
       // A rod mounted on two stacked tiles.
       const center=3.18;
       list.push({bar:true,mounted:true,x:(laneCenter(lo)+laneCenter(hi))/2,
-        half:(hi-lo+1)*laneWidth/2, bottom:center-.23,h:center+.23,depth:.23});
+        half:(hi-lo+1)*laneWidth/2, bottom:center-rodRadius,h:center+rodRadius,depth:rodRadius});
     }
     return list;
   }
@@ -143,8 +150,8 @@
   }
   const opening=plan(Array.from({length:10},(_,i)=>[i,i*5]),50);
   const mid=sequence([10,11,12,13,14,15,16,17]);
-  const hard=sequence([18,19,20,21,22,23,24,25,26,27]);
-  const expert=sequence([15,16,17,18,19,20,21,22,23,24,25,26,27]);
+  const hard=sequence([18,19,20,21,22,23,24,25,26,27,28,29,30]);
+  const expert=sequence([15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]);
   const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+(courses[i].maze?4.25:3.1))));
   // Recharge independently for every actor. No jump lockout.
   const recovery=1.9;
@@ -371,5 +378,5 @@
     const angle=q.rest?b.dir:Math.atan2(q.dx,q.dz);
     return {dx:Math.sin(angle),dz:Math.cos(angle),force:6.7,up:2.1,stun:.83,knockdown:true,slip:1.04};
   }
-  return {tauntDuration:1.35,peel,advancePeel,slipHit,canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {avatar,rodRadius,tauntDuration:1.35,peel,advancePeel,slipHit,canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

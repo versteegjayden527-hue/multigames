@@ -1,4 +1,4 @@
-Fred's Madness – Blockdash • fred-clutch-27
+Fred's Madness – Blockdash • fred-scale-28
 
 Update voor de bestaande multigames-site. Bewaar eerst je huidige versie.
 Vervang blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs samen naast server.js.
@@ -45,7 +45,7 @@ De muur beweegt 5,55 eenheden per seconde. Vanaf de achterrand legt de
 voorkant ongeveer 3,00 eenheden af voordat het zakken begint. De val
 versnelt gedurende 0,18 seconde. Dit zijn benaderingen van de beelden.
 
-Probeer Yellow double crack in Practice met 0 bots. Laat het dichte stuk je
+Probeer Yellow split in Practice met 0 bots. Laat het dichte stuk je
 over de rand duwen. Spring vlak nadat je voeten de vloer verlaten. Blijf
 richting het veld sturen en tik opnieuw op springen zodra de muur zakt.
 Te vroeg of te laat duiken kan mislukken. Oefen met een volledig opgeladen duik.
@@ -55,7 +55,7 @@ Wacht tot de muur je voorbij het einde van de groene laser duwt. Spring,
 stuur kort naar buiten en duik schuin terug na de hoek van het blok.
 
 Blokpatronen
-Kies één van de 28 varianten in de lijst en druk op Practice om die te herhalen.
+Kies één van de 31 varianten in de lijst en druk op Practice om die te herhalen.
 Classic gebruikt de hele rotatie. De namen en volgorde zijn voor deze versie gekozen.
 Onzichtbare delen van muren, afstanden en timing zijn geschat uit de opnames.
 Een gewone muur begint ongeveer 0,54 seconde nadat de voorkant de achterrand
@@ -67,3 +67,16 @@ Richt je duik op het midden van een gebarsten tegel. Een schampschot telt niet.
 Land met snelheid in een duik op de rand van een blok om langer door te glijden.
 Voor een wallhop spring je tegen de muur en tik je vlak bij het hoogste punt
 nogmaals op springen. Na de wallhop kun je nog duiken.
+
+Afstelling fred-scale-28
+De schaal en hitbox zijn schattingen. Twee blokken zijn samen 2,56 hoog.
+De speler is staand 1,46 hoog en 0,60 breed voor botsingen met de muur.
+Bij duiken is de hoogte 0,66. De pet en handen zijn geen extra hitboxes.
+De instellingen staan in blockdash-course.js bij avatar.
+
+Gebruikte fragmenten voor deze aanpassingen
+11-39-41, 30–60 s    Gele opening, oranje muur, blauwe rijen en groene staven
+11-50-33, 26–32 s en 57–64 s    Groene en blauwe kamers, paarse trap
+11-52-37, 8–9 s en 49–50 s    Trappen en verspringende spikepoorten
+11-46-02, 16–20 s    Controle van de groene muur met hoge spikes
+De nummers van de oefeningen blijven gelijk. De nieuwe varianten staan achteraan.

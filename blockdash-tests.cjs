@@ -10,7 +10,7 @@ const range=(start,end)=>{
 };
 const context=vm.createContext({Course:C,console});
 vm.runInContext(`
-const BODY_RADIUS=.285,BODY_HEIGHT=1.40,DUCK_HEIGHT=1.22, AVATAR_SIZE=.90;
+${range('  const {scale:AVATAR_SIZE','  p.body.scale.setScalar').split('\n')[0]}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const p={}; let walls=[],bots=[],party=null,partyHost=false,peers=new Map(),coach={};
 const puff=()=>{},diveDust=()=>{},pulse=()=>{},trainingEdge=()=>false;
@@ -33,8 +33,8 @@ check('builds browser/server/html match',()=>{
   assert(src.includes("const CLIENT_BUILD = '"+C.build+"'"));
   for(const name of ['blockdash.js','blockdash-course.js'])assert(html.includes(name+'?v='+C.build));
 });
-check('28 video drills, all selectable and in rotation',()=>{
-  assert.equal(C.standard,28);assert(src.includes("22,Course.standard"));
+check('31 video drills, all selectable and in rotation',()=>{
+  assert.equal(C.standard,31);assert(src.includes("28,Course.standard"));
   const seen=new Set();for(let t=0;t<400;t+=.25)for(const w of C.active(t))seen.add(w.course);
   assert.equal(seen.size,C.standard);
 });
@@ -357,4 +357,32 @@ for(const fps of [20,30,60,120]){
   assert(a.y>2.56 && !a.down);
  });
 }
+check('recorded gaps and breakable layers in the opening wall',()=>{
+ const row=C.active(0,0)[0].parts;
+ const lane=i=>row.filter(b=>b.x===C.laneCenter(i));
+ assert.equal(lane(9).length+lane(10).length,0);
+ assert.deepEqual(lane(7).map(b=>b.cracked),[true,true]);
+ assert.deepEqual(lane(8).map(b=>b.cracked),[true,false]);
+ assert.deepEqual(lane(11).map(b=>b.cracked),[false,true]);
+});
+check('paired rods match their displayed radius and clear the standing player only on high side',()=>{
+ const rows=C.active(2.46,3),bars=rows.flatMap(r=>r.parts.filter(b=>b.bar));
+ assert.equal(bars.length,4);
+ assert.equal(bars.filter(b=>b.bottom>C.avatar.height).length,1);
+ for(const b of bars)assert(Math.abs(b.h-b.bottom-2*C.rodRadius)<1e-6);
+});
+check('stair rows alternate, with no additional low row',()=>{
+ const rows=C.active(1.3,30);
+ assert.equal(rows.length,3);
+ assert.equal(rows[0].parts.length,6);
+ assert.equal(rows[1].parts.length,12);
+ assert(rows[1].parts.every(q=>!rows[0].parts.some(r=>q.x===r.x)));
+});
+check('upright body clears the middle of a gap but clips its edge',()=>{
+ for(const [x,blocked] of [[0,false],[.49,true]]){
+  H.clean();H.wall(5,0,.525,1.5);
+  const a=H.create(x,6);H.advance(a,0,-1,.3);
+  assert.equal(a.z>5.7,blocked);
+ }
+});
 console.log(checks+' checks passed');

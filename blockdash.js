@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-clutch-27';
+  const CLIENT_BUILD = 'fred-scale-28';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -602,7 +602,7 @@
   preview.g.position.set(0, 0, 0);
   preview.g.rotation.y = 0;
   // One size for the local player, bots and remote avatars.
-  const AVATAR_SIZE = .90, BODY_RADIUS = .285, BODY_HEIGHT = 1.40, DUCK_HEIGHT = 1.22;
+  const {scale:AVATAR_SIZE,radius:BODY_RADIUS,height:BODY_HEIGHT,duck:DUCK_HEIGHT,prone:PRONE_HEIGHT}=Course.avatar;
   const p = person(0xf77a20, 0x65d32f),
     bot = person(0xffaf68, 0xf6c0a1);
   p.body.scale.setScalar(AVATAR_SIZE);
@@ -637,7 +637,7 @@
   $('buildLabel').textContent = 'Versie ' + CLIENT_BUILD;
   $('drill').options[0].text='All '+Course.standard+' patterns';
   for (const [title,start,end] of [
-    ['Run 1 · 11-39-41',0,10],['Run 2 · 11-44-22',10,22],['Run 3 · 11-46-02',22,Course.standard]
+    ['Run 1 · 11-39-41',0,10],['Run 2 · 11-44-22',10,22],['Run 3 · 11-46-02',22,28],['Run 4 · 11-50-33',28,Course.standard]
   ]){
     const group=document.createElement('optgroup');
     group.label=title;
@@ -723,7 +723,7 @@
     return m;
   });
   const barMat = mat(0x56ef59, 0x126031),
-    barGeo = new T.CylinderGeometry(.23, .23, 1, 12);
+    barGeo = new T.CylinderGeometry(Course.rodRadius, Course.rodRadius, 1, 12);
   const steelMat = mat(0x393746),
     boltGeo = new T.SphereGeometry(.17, 8, 6),
     boltMat = mat(0xe4e9f4);
@@ -1375,7 +1375,7 @@
     const floor = wall.group.position.y;
     return wall.blocks.every(b => b.broken || b.cracked ||
       Math.abs(a.x - b.x) >= b.half + BODY_RADIUS ||
-      a.y >= b.h + floor || a.y + .66 <= b.bottom + floor);
+      a.y >= b.h + floor || a.y + PRONE_HEIGHT <= b.bottom + floor);
   }
   function leaveBlockVelocity(a, ix, iz) {
     // Use the nearby face, not an arbitrary burst. A walk-away jump must
@@ -1402,7 +1402,7 @@
       const wz=w.prevZ+(w.group.position.z-w.prevZ)*frac;
       const wy=w.prevY+(w.group.position.y-w.prevY)*frac;
       return wz>Course.rear-1 && wz<a.z && w.blocks.some(b=>!b.broken && !b.cracked &&
-        b.h+wy>a.y-.025 && b.bottom+wy<a.y+.66 && Math.abs(a.x-b.x)<b.half+BODY_RADIUS);
+        b.h+wy>a.y-.025 && b.bottom+wy<a.y+PRONE_HEIGHT && Math.abs(a.x-b.x)<b.half+BODY_RADIUS);
     });
   }
   function returnLine(a) {
@@ -2745,7 +2745,7 @@
   const PLAYER_HEAD_RADIUS = .45,
     PLAYER_BODY_DIAMETER = BODY_RADIUS*2+.09;
   function playerHeight(a) {
-    return a.ball > 0 ? .90 : a.down > .16 || a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? .70 : a.duck > .5 ? DUCK_HEIGHT : BODY_HEIGHT;
+    return a.ball > 0 ? .85 : a.down > .16 || a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? PRONE_HEIGHT : a.duck > .5 ? DUCK_HEIGHT : BODY_HEIGHT;
   }
   function playerColliders(a) {
     const list = !party || partyHost ? [p, ...bots] : [p];
@@ -3052,7 +3052,7 @@
     // A ground step can enter a broken lower cell at walking speed. Check
     // the interpolated wall below, including the first frame of overlap.
     const walking = grounded && a.vy<=0 && !a.ball && !compact;
-    const bodyH = compact || a.down > .16 ? .66 : a.ball > 0 ? .85 : BODY_HEIGHT;
+    const bodyH = compact || a.down > .16 ? PRONE_HEIGHT : a.ball > 0 ? .85 : BODY_HEIGHT;
     for (const b of colliders) playerContact(a, b, oldX, startY, oldZ, bodyH);
     if (laserContact(a, oldX, oldY, oldZ, bodyH)) {
       ejectLaser(a, oldX);
