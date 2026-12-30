@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-dive-power-slap-21';
+  const CLIENT_BUILD = 'fred-rebound-22';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -548,7 +548,7 @@
       tilt: 0,
       stumble: 0,
       down: 0,
-      downSpan: 0, slip: 0, hazard: 0, hardLaunch: 0,
+      spikeReady:false, downSpan: 0, slip: 0, hazard: 0, hardLaunch: 0,
       cd: {},
       attack: null,
       shield: 0,
@@ -630,9 +630,9 @@
     running = false,
     time = 0,
     ended = false,
-    clock = 0;
+    clock = 0, countdownEnd = 0;
   $('buildLabel').textContent = 'Versie ' + CLIENT_BUILD;
-  $('drill').options[0].text='Alle '+Course.standard+' patronen';
+  $('drill').options[0].text='All '+Course.standard+' patterns';
   for (const [title,start,end] of [
     ['Stekeldoolhof',13,15],['Classic',0,5],['Stekels en opstappen',5,7],
     ['Groene staven',7,9],['Poorten en breekmuren',9,13],
@@ -907,7 +907,7 @@
       tilt: 0,
       stumble: 0,
       down: 0,
-      downSpan: 0, slip: 0, hazard: 0, hardLaunch: 0,
+      spikeReady:false, downSpan: 0, slip: 0, hazard: 0, hardLaunch: 0,
       lastHazard:null, hazardWall:null, kickBlend:0,
       dir: Math.PI,
       cd: {},
@@ -1097,7 +1097,7 @@
     applyBotCount(botCount, true);
     time = 0;
     deaths = 0;
-    clock = 3;
+    clock = 3; countdownEnd = performance.now()+3000;
     go = 0;
     ended = false;
     running = true;
@@ -1597,6 +1597,7 @@
   }
   function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0, hardLaunch = false, confirmed = false) {
     if ((!confirmed && a.shield > 0) || a.fall) return false;
+    a.spikeReady=false;
     // A weak hit cannot stop an ongoing hard launch.
     if(a.hardLaunch>0 && !hardLaunch){
       if(knockdown){
@@ -1642,6 +1643,20 @@
     a.usedDive = false;
     return true;
   }
+  function rebound(a){
+    if(!Course.canRebound(a))return false;
+    a.spikeReady=false;
+    a.hazard=a.down=a.impulse=a.stumble=a.slip=0;
+    a.vx*=.44; a.vz*=.44; a.vy=11.6;
+    a.ground=false; a.usedDive=false; a.jumpBase=a.y;
+    a.cd.punch=Course.cooldown.punch;
+    if(a===p){
+      notice('Spike launch!');
+      emoteFX(a,'punch');
+      if(party && sock?.connected){sock.emit('bd:rebound');sendPose();}
+    }
+    return true;
+  }
   const fragments = [],
     fragmentGeo = new T.BoxGeometry(.19, .19, .19);
   function scatter(w, b) {
@@ -1684,6 +1699,7 @@
     }
   }
   function performAbility(a, kind) {
+    if(kind==='punch' && rebound(a))return true;
     if (a.gestureLeft > 0) return false;
     const slidePunch = kind === 'punch' && a.slide > 0;
     if (!Object.hasOwn(ABILITIES, kind) || a.fall || a.down > 0 || a.impulse > .15 ||
@@ -1849,7 +1865,7 @@
         }
         // Even a regular Punch during a dive must keep its momentum. The
         // narrow Superpunch timing still determines the stronger knockback.
-        if (!divingPunch && !slidePunch) a.vx = a.vz = 0;
+        if (!divingPunch && !slidePunch) {a.vx *= .58; a.vz *= .58;}
       } else if (a.levelTime <= 0 && !a.clutch) {
         a.vx *= .65;
         a.vz *= .65;
@@ -1956,7 +1972,7 @@
       dir: p.dir,
       dive: p.diveAir && !p.ground,
       diveAge: p.diveAge,
-      hazard: p.hazard,
+      spikeReady:p.spikeReady, hazard: p.hazard,
       prone: p.diveAir || p.tucked,
       glide: p.groundGlide > 0,
       slide: p.slide > 0,
@@ -2337,7 +2353,8 @@
         el.dataset.ready = '1';
       }
       if(el.hidden)continue;
-      const v = Math.max(p.cd[k] || 0, p.disabled || 0, p.down || 0);
+      if(k==="punch")el.classList.toggle("rebound",Course.canRebound(p));
+      const v = Math.max(p.cd[k] || 0, p.disabled || 0, k==="punch" && Course.canRebound(p) ? 0 : p.down || 0);
       const caption = v > 0 ? v <= 1 ? (Math.ceil(v*10)/10).toFixed(1) : String(Math.ceil(v)) : keyLabel(controlMap[k][0]);
       const label=el.querySelector('span');
       if(label.textContent!==caption)label.textContent=caption;
@@ -2784,7 +2801,7 @@
     keepPoseAboveDeck(a);
   }
   const PLAYER_HEAD_RADIUS = .45,
-    PLAYER_BODY_DIAMETER = BODY_RADIUS*2;
+    PLAYER_BODY_DIAMETER = BODY_RADIUS*2+.09;
   function playerHeight(a) {
     return a.ball > 0 ? .90 : a.down > .16 || a.slide > 0 || a.groundGlide > 0 || a.dive > 0 || a.tucked || a.diveAir ? .70 : a.duck > .5 ? DUCK_HEIGHT : BODY_HEIGHT;
   }
@@ -2803,7 +2820,8 @@
       dx = a.x - other.x,
       dz = a.z - other.z,
       d = Math.hypot(dx, dz);
-    if (d >= PLAYER_BODY_DIAMETER || a.y >= top - .012 || a.y + bodyH <= other.y + .012) return;
+    const diameter = a.tucked || other.tucked || a.down>0 || other.down>0 ? BODY_RADIUS*2 : PLAYER_BODY_DIAMETER;
+    if (d >= diameter || a.y >= top - .012 || a.y + bodyH <= other.y + .012) return;
     // A descending foot contact gets resolved as a landing, not a side bounce.
     if (oldY >= top - .055 && a.vy <= 0 && d <= PLAYER_HEAD_RADIUS) return;
     if (a.vy > 0 && oldY + bodyH <= other.y + .02 && d < PLAYER_HEAD_RADIUS) {
@@ -2827,8 +2845,8 @@
     }
     nx /= len;
     nz /= len;
-    a.x = other.x + nx * PLAYER_BODY_DIAMETER;
-    a.z = other.z + nz * PLAYER_BODY_DIAMETER;
+    a.x = other.x + nx * diameter;
+    a.z = other.z + nz * diameter;
     const toward = a.vx * nx + a.vz * nz;
     if (toward < 0) {
       a.vx -= toward * nx;
@@ -2847,6 +2865,7 @@
     if(a.shield>0 || a.lastHazard===b || a.hazard>0)return false;
     const stun=b.bar?Course.hazard.bar:Course.hazard.spike;
     if(!knock(a,dx,dz,force,up,stun,true))return false;
+    a.spikeReady=!b.bar && !a.hardLaunch;
     a.hazard=stun;
     a.lastHazard=b;
     a.hazardWall=walls.find(w=>w.blocks.includes(b));
@@ -2985,14 +3004,14 @@
     }
     const strike = a.attack;
     const poseLock = strike && !strike.moveReleased && !strike.superPunch &&
-      strike.duration - strike.t < (strike.kind === 'punch' ? .15 : .13);
+      strike.duration - strike.t < (strike.kind === 'punch' ? .105 : .13);
     if (!diving && a.recover <= 0 && a.impulse <= 0 && !poseLock) {
       const speed = a.stumble > 0 ? 2.1 : a.ball > 0 ? 7.2 : a.boost > 0 ? 7.6 : MOVE_SPEED,
         // Preserve the established air steering and vertical jump curve.
         // On the ground accelerate smoothly; release has a short, firm stop.
         grip = 1-.82*clamp(a.slip/Course.slide.slip,0,1),
         reversing=ix*a.vx+iz*a.vz<-.5,
-        k = 1 - Math.exp(-dt * (grounded ? grip*(input < .08 ? 19 : reversing ? 18 : 14) : 9));
+        k = 1 - Math.exp(-dt * (grounded ? grip*(input < .08 ? 22 : reversing ? 23 : 17) : input < .08 ? 6.8 : reversing ? 12 : 10));
       a.vx += (ix * speed - a.vx) * k;
       a.vz += (iz * speed - a.vz) * k;
     } else if (diving && a.impulse <= 0) {
@@ -3064,13 +3083,13 @@
     // Impacts, edge returns, normal jumps and long falls use ordinary gravity.
     const normalJump = a.jumpBase != null && !a.usedDive && !a.wallHopped &&
       !a.ball && !a.impulse && !a.powerLanding;
-    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? 23.6 : GRAVITY;
+    const gravity = a.diveAir && a.dive > 0 ? a.diveGravity : normalJump ? (a.vy < 0 ? 24.7 : 23.6) : GRAVITY;
     if (a.levelTime>0 && a.diveAir && a.dive>0 && !a.impulse && a.z>Course.rear) {
       a.levelTime=Math.max(0,a.levelTime-dt);
       a.vy=0;
     } else {
       a.levelTime=0;
-      a.vy -= gravity * dt;
+      a.vy -= gravity * dt * (a.gestureAir && a.gestureLeft>.17 && a.vy<0 ? .35 : 1);
     }
     a.y += a.vy * dt;
     a.ground = false;
@@ -3309,7 +3328,7 @@
         a.usedDive = false;
       }
     } else {
-      if (grounded) a.coyote = .085;
+      if (grounded) a.coyote = .095;
     }
     // Allow steering and diving while falling. Only enter irreversible fall beyond the real recovery envelope.
     if (a.y < -3.4 || edge > 4.5 && a.y < -.4) {
@@ -3660,7 +3679,7 @@
     for (const id of ['stick', 'jump', 'abilities', 'moreAbilities', 'cameraReset', 'liveSettings']) $(id).hidden = !running || clock > 0;
     if (running && !ended) {
       if (clock > 0) {
-        clock = Math.max(0, clock - dt);
+        clock = clamp((countdownEnd-now)/1000,0,3);
         if (clock > 0) $('msg').textContent = Math.ceil(clock);else {
           go = .65;
           $('msg').textContent = 'GO!';

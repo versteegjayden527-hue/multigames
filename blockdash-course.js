@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Existing formations plus original Fred's Madness challenge courses.
-  const build='fred-dive-power-slap-21', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='fred-rebound-22', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -118,6 +118,15 @@
       {line:'#####S..S###',at:2.80,color:9},
       {line:'####S..S####',at:4.15,color:5}
     ]}
+,
+    {"name": "Split current", "color": 0, "line": "##..S##S..##", "follow": [{"line": "###..__..###", "at": 1.55, "color": 1}, {"line": "####S..S####", "at": 3.1, "color": 2}]},
+    {"name": "Switchback", "color": 1, "line": "###..S###CC#", "follow": [{"line": "#CC#S..S####", "at": 1.55, "color": 2}, {"line": "######..S###", "at": 3.1, "color": 3}, {"line": "####..S#####", "at": 4.65, "color": 4}]},
+    {"name": "Needle pass", "color": 2, "line": "##s..s##..##", "follow": [{"line": "###s..s..###", "at": 1.55, "color": 3}, {"line": "####s..s####", "at": 3.1, "color": 4}]},
+    {"name": "Low tide", "color": 3, "line": "##uu..##__##", "follow": [{"line": "###__..uu###", "at": 1.55, "color": 4}, {"line": "######..oo##", "at": 3.1, "color": 5}]},
+    {"name": "Broken ladder", "color": 4, "line": "##..CC##oo##", "follow": [{"line": "####..CC####", "at": 1.32, "color": 5}, {"line": "####CC..####", "at": 2.64, "color": 6}, {"line": "##oo##CC..##", "at": 3.96, "color": 7}]},
+    {"name": "Sidewinder", "color": 5, "line": "####S..S####", "follow": [{"line": "###..S##..##", "at": 1.32, "color": 6}, {"line": "#..S#CC##..#", "at": 2.64, "color": 7}, {"line": "###..S##..##", "at": 3.96, "color": 8}]},
+    {"name": "Crosswind", "color": 6, "line": "##..^^##..##", "follow": [{"line": "###__..__###", "at": 1.32, "color": 7}, {"line": "####S..S####", "at": 2.64, "color": 8}, {"line": "###..^^..###", "at": 3.96, "color": 9}]},
+    {"name": "Last exit", "color": 7, "line": "##S..S##CC##", "follow": [{"line": "####S..S####", "at": 1.32, "color": 8}, {"line": "##CC##..S###", "at": 2.64, "color": 9}, {"line": "####S..S####", "at": 3.96, "color": 0}, {"line": "###..S######", "at": 5.28, "color": 1}]}
   ];
   for (const entry of courses) for (const {line} of [entry,...(entry.follow||[])])
     if (line.length!==lanes || !/^[.o#XKDucbtTsSC_^]+$/.test(line)) throw Error('Ongeldig blokpatroon');
@@ -189,8 +198,8 @@
     }
     return plan(spec,t);
   }
-  const hard=sequence([10,11,15,12,17,13,18,5,9,14,16,25,26]);
-  const expert=sequence([19,11,20,6,21,7,22,12,23,13,10,15,14,24,17,16,18,27,28]);
+  const hard=sequence([10,11,15,12,17,13,18,5,9,14,16,29,25,30,26,31,32]);
+  const expert=sequence([19,11,20,6,21,7,22,12,23,13,10,15,14,24,17,16,18,33,27,34,30,35,28,36,31,32,29]);
   const drills=layouts.map((rows,i)=>plan([[i,0]],Math.max(4.6,rows[rows.length-1].offset+(courses[i].maze?4.25:3.1))));
   // Recharge independently for every actor. No jump lockout.
   const recovery=1.9;
@@ -262,7 +271,7 @@
   const clutch=Object.freeze({
     freeReach:1.72, minDepth:-1.55, pushedReach:2.90, releaseReach:3.45,
     returnReach:3.85, returnTime:.44, returnMinAim:.64,
-    underLead:.025, underMinY:-1.06, underStartY:-.73, underMinAim:.90,
+    underLead:.038, underMinY:-1.06, underStartY:-.73, underMinAim:.90,
     underBuffer:.040, underGrace:.42, releaseBuffer:.060, waitBuffer:.105,
     wallHopMinAim:.90, wallHopMaxVy:.64, wallHopContact:.035,
     wallHopMinGap:.25, wallHopMaxGap:.79, wallHopUp:6.65,
@@ -270,7 +279,7 @@
   });
   const cooldown={punch:4,slide:9,shield:12,power:10,slap:8,ball:11,rewind:15,boost:10,invis:12,spin:9,shutdown:13};
   // Wind-up, end of contact, end of pose. The two sides use the same contact dimensions.
-  const timing={punch:[.083,.215,.33],slap:[.042,.155,.25],slide:[.045,.425,.48],spin:[.065,.305,.44],shutdown:[.04,.17,.34]};
+  const timing={punch:[.065,.205,.33],slap:[.042,.155,.25],slide:[.045,.425,.48],spin:[.065,.305,.44],shutdown:[.04,.17,.34]};
   // Project tuning, not official engine constants. Dive punch is a narrow
   // early, directed contact, not a buff for every jump or slide.
   const superContactEnd=.135;
@@ -382,5 +391,10 @@
     const [force,up,stun]=kind==='shield'?[5,2,.22]:kind==='spin'?[8,4,.46]:kind==='slap'?[.55,.10,slapStun]:[superPunchForce,high?7.5:4.4,1.10];
     return {dx:Math.sin(angle),dz:Math.cos(angle),force,up,stun,superPunch,knockdown:kind==='slap'||superPunch,hardLaunch:superPunch};
   }
-  return {physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  function canRebound(a){
+    const age=hazard.spike-a.hazard;
+    return !!a.spikeReady && age>=.045 && age<=.19 && a.down>0 &&
+      !a.fall && !a.hardLaunch && !a.disabled && !(a.cd.punch>0);
+  }
+  return {canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

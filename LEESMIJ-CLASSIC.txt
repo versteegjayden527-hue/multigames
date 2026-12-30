@@ -1,47 +1,24 @@
-FRED'S MADNESS — BLOCKDASH DIVE POWER & SLAP UPDATE
-Versie fred-dive-power-slap-21
+Fred's Madness – Blockdash • fred-rebound-22
 
-INSTALLATIE
-1. Pak de ZIP uit en upload blockdash.html, blockdash.js, blockdash-course.js
-   en blockdash-party.cjs naar dezelfde map als server.js in multigames.
-   Vervang ALLE vier samen, anders kunnen spelers verschillende versies draaien.
-2. Staat Blockdash Party nog niet in server.js? Upload blockdash-install.cjs
-   en voer in Codespaces uit:
-     node blockdash-install.cjs --check
-     node blockdash-install.cjs
-   Bestaande Party-registratie hoeft niet opnieuw geïnstalleerd te worden.
-3. Commit de bijgewerkte bestanden, push naar GitHub en laat Render deployen.
-   Vernieuw daarna de webpagina op alle apparaten.
+Update voor de bestaande multigames-site. Bewaar eerst je huidige versie.
+Vervang blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs samen naast server.js.
+Gebruik fred-english.js als dat bestand nog ontbreekt. Behoud je eigen versie als die nieuwer is.
+De site levert /vendor/three.min.js en Socket.IO. Open de pagina via je website.
+Als Party nog niet geregistreerd is, controleer met node blockdash-install.cjs --check
+en installeer met node blockdash-install.cjs. Commit, deploy en herlaad alle apparaten.
 
-NIEUW
-- Normale punch blijft 7,1 kracht-eenheden.
-- Duikpunch: 34 -> 78; precisie-superpunch: 56 -> 104.
-  Bij een geldige duikpunch blijft het doelwit .95 seconde in een sterke
-  knockdown; bij de superpunch 1.10 seconde. Tegensturen stopt de klap niet.
-  Hard gelanceerde spelers worden niet afgeremd door andere spelerlichamen.
-  Muren, schilden en lasers blijven werken. De vlucht bij de zijlaser
-  blijft kort zichtbaar in plaats van direct naar de oefenspawn te springen.
-- Duik beginnen kort na de punch (voor het raakmoment) kan de punch
-  upgraden. Ook een actieve duik die net op de grond glijdt telt mee.
-  Server accepteert de duikovergang direct; superpunch blijft precisie.
-  Als het precisievenster of de smalle hoek niet klopt, kan een geldige
-  hit in de gewone duikpunch-hoek nog steeds als gewone duikpunch raken.
-- Slap (T): 6,55 -> 18 eenheden (68% van de lengte van de 26,35 arena).
-  Raakt meerdere spelers in een brede boog voor je, met 1 seconde stun
-  (niet lopen, springen of emotes gebruiken). Minieme knockback: .55 kracht,
-  .10 omhoog. Muren en schilden kunnen de Slap blokkeren.
-- Alle 29 bestaande originele parcours, gedeelde partyklok, clutch-
-  mechanics, cancel-emote en de bestaande normale controls blijven behouden.
-- Versiecontrole voorkomt het mengen van oude en nieuwe clients in rooms.
+Oefenen
+Kies Needle pass en 0 bots. Selecteer Punch bij Emotes. Raak een spike en druk
+op Punch (standaard F) als de gouden rand verschijnt, 45 tot 190 ms na de botsing.
+Je gebruikt de punch om omhoog te springen. Daarna kun je duiken.
+Een groene staaf geeft deze kans niet. Punch moet beschikbaar zijn.
+Voor een superpunch duik je recht naar een speler en druk je 25 tot 170 ms na
+het begin van een snelle duik op F. Richt nauwkeurig.
+Voor underblock laat je je bij de achterrand door een muur wegduwen. Stuur
+recht terug en druk tijdens het zakken net onder de rand op springen.
+Taunt (Y) remt je val kort. Druk opnieuw om te stoppen of spring om te annuleren.
+De acht nieuwe oefenpatronen staan onderaan de lijst.
 
-TESTS (optioneel)
-  node blockdash-tests.cjs
-  node blockdash-party-tests.cjs
-De tweede test gebruikt socket.io en socket.io-client als Node-modules.
-79 automatische tests: parcours, clutches, klok, fysieke worpen van bijna
-de andere kant van de map tot de zijlaser tegen de input in, bij 30/60/120 fps,
-botsing met een gewone muur, slap-stun en kleine verplaatsing.
-13 integratiecontroles via drie lokale Socket.IO-clients: gedeelde klok,
-servervalidatie, lange Slap op twee doelwitten, stun van een seconde,
-duikpunch, superpunch, snelle duikovergangen en landing, cancel-emote.
-De live Render-site en fysieke telefoons zijn niet getest.
+Tests met Node.js
+node blockdash-tests.cjs
+node blockdash-party-tests.cjs (vereist socket.io en socket.io-client)

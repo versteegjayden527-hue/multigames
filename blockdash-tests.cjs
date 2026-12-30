@@ -24,7 +24,7 @@ function advance(a,x,z,dt,moveWall=false){const steps=Course.physicsSteps(dt,a.v
 for(let k=0;k<steps;k++)stepActor(a,x,z,h,(k+1)/steps,dt);}
 function clean(){walls=[];p.g={visible:false};}
 `+range('  function resetActor(', '  function normalizeCount(')+range('  const MOVE_SPEED =', '  let cameraYaw =')+range('  function cancelEmotes(', '  const fragments =')+range('  const PLAYER_HEAD_RADIUS', '  function move(')+range('  function exposed(', '  function newWall(')+`
-globalThis.api={create,events,wall,advance,clean,jumpActor,returnLine,tryEdgeDive,outside,inReach,hopSurface,underWindow,canQueueUnder,stepActor,knock,cancelEmotes,spikeContact,barContact,getWalls:()=>walls};
+globalThis.api={rebound,playerContact,create,events,wall,advance,clean,jumpActor,returnLine,tryEdgeDive,outside,inReach,hopSurface,underWindow,canQueueUnder,stepActor,knock,cancelEmotes,spikeContact,barContact,getWalls:()=>walls};
 `,context);
 const H=context.api;
 
@@ -33,8 +33,8 @@ check('builds browser/server/html match',()=>{
   assert(src.includes("const CLIENT_BUILD = '"+C.build+"'"));
   for(const name of ['blockdash.js','blockdash-course.js'])assert(html.includes(name+'?v='+C.build));
 });
-check('29 courses, 14 new, all selectable and in rotation',()=>{
-  assert.equal(C.standard,29);assert(src.includes("15,Course.standard"));
+check('37 courses, 8 new, all selectable and in rotation',()=>{
+  assert.equal(C.standard,37);assert(src.includes("15,Course.standard"));
   const seen=new Set();for(let t=0;t<400;t+=.25)for(const w of C.active(t))seen.add(w.course);
   assert.equal(seen.size,C.standard);
 });
@@ -221,5 +221,24 @@ check('local dive initiated after punch is latched during windup',()=>{
   assert(C.isDiveStrike(a));
   a.ground=true;a.diveAir=false;a.dive=0;a.groundGlide=.12;assert(C.isDiveStrike(a));
   a.groundGlide=0;assert(!C.isDiveStrike(a));
+});
+for(const fps of [30,60,120])check('spike launch at '+fps+' fps',()=>{
+ H.clean();
+ const a=H.create(0,5);a.y=2.6;
+ assert(H.spikeContact(a,{spike:true,x:0,half:.738,depth:.525},2.56,1.4,5.05));
+ assert(!H.rebound(a));
+ for(let i=0;i<fps/10;i++)H.advance(a,0,0,1/fps);
+ assert(H.rebound(a));assert(!H.rebound(a));assert.equal(a.cd.punch,C.cooldown.punch);
+ const y=a.y;
+ for(let i=0;i<fps*.4;i++)H.advance(a,0,0,1/fps);
+ assert(a.y>y+2.4 && !a.down);
+});
+check('bodyblock stops only inward velocity',()=>{
+ H.clean();const a=H.create(.5,5),b=H.create(0,5);a.vx=-3;a.vz=4;
+ H.playerContact(a,b,.6,0,5,1.4);assert(a.x>.65&&a.vx===0&&a.vz===4);
+});
+check('late or disabled rebound rejected',()=>{
+ const a=H.create();Object.assign(a,{spikeReady:true,hazard:.2,down:.2});assert(!H.rebound(a));
+ a.hazard=.34;a.disabled=1;assert(!H.rebound(a));a.disabled=0;a.cd.punch=.5;assert(!H.rebound(a));
 });
 console.log(checks+' checks passed');

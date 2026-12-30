@@ -115,6 +115,9 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
  let illegal=false;const handler=q=>{if(q.id===c.id&&q.kind==='boost')illegal=true;};a.on('bd:abilityFx',handler);
  pose(c,{x:6.75,z:8});c.emit('bd:ability',{kind:'boost'});await sleep(200);a.off('bd:abilityFx',handler);assert(!illegal);
  pass('server rejects new emotes during shutdown');
+ await room(36);pose(a,{ground:false,spikeReady:true,hazard:.44,y:1});await sleep(90);
+ const fx=wait(b,"bd:abilityFx",q=>q.id===a.id&&q.kind==="punch");a.emit("bd:rebound");await fx;
+ await wait(b,"bd:poses",rows=>rows.some(p=>p.id===a.id&&!p.down));pass("spike launch clears stun on peer");
  console.log(count+' real multiplayer checks passed');
  }finally{
  for(const s of clients)s.disconnect();

@@ -15,6 +15,7 @@ module.exports = function (io) {
     const now=Date.now();
     if (!b.bot) b.hitAt = now;
     if(q.knockdown){
+      b.spikeAt=0;
       b.downSpan=Math.max(b.downUntil>now?b.downSpan||0:0,q.stun);
       b.downUntil=Math.max(b.downUntil||0,now+q.stun*1000);
       b.gestureKind=b.gestureLeft=0;
@@ -295,6 +296,8 @@ module.exports = function (io) {
         shield: shieldUntil,
         disabled: old.disabled || 0,
         hitAt: old.hitAt || 0,
+        spikeAt:p.spikeReady && p.hazard>0 && !(old.downUntil>now) ?
+          now-1000*Math.max(0,Course.hazard.spike-p.hazard) : p.hazard>0?old.spikeAt:0,
         ...fallState(old,p,now),
         ball: ballUntil > now,
         invis: invisUntil > now
@@ -321,6 +324,14 @@ module.exports = function (io) {
           });
         }
       }
+    });
+    s.on('bd:rebound',()=>{
+      const a=room?.players.get(s.id),now=Date.now();
+      if(!a?.spikeAt || a.fall || now-a.spikeAt>300 || a.downUntil<=now ||
+          a.disabled>now || cool.punch>now || a.launchUntil>now)return;
+      a.spikeAt=a.downUntil=a.downSpan=0;
+      cool.punch=now+cd.punch-100;
+      io.to('bd:'+room.code).emit('bd:abilityFx',{id:s.id,kind:'punch',hit:false,retry:false});
     });
     s.on('bd:punch', q => {
       const now = Date.now(), r = room, a = r?.players.get(s.id);
