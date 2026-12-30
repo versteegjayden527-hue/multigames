@@ -202,7 +202,7 @@ for(const fps of [30,60,120])check('spike launch at '+fps+' fps',()=>{
  H.clean();
  const a=H.create(0,5);a.y=2.6;
  assert(H.spikeContact(a,{spike:true,x:0,half:.738,depth:.525},2.56,1.4,5.05));
- assert(!H.rebound(a));
+ assert(C.canRebound(a));
  for(let i=0;i<fps/10;i++)H.advance(a,0,0,1/fps);
  assert(H.rebound(a));assert(!H.rebound(a));assert.equal(a.cd.punch,C.cooldown.punch);
  const y=a.y;
@@ -247,10 +247,10 @@ check('fast lip landing extends glide',()=>{
  }
  assert(glide(0)>0);assert(glide(.7)>glide(0)+.10);
 });
-check('ordinary wall drops about 820 ms after its front reaches the rear edge',()=>{
+check('ordinary wall drops about 540 ms after its front reaches the rear edge',()=>{
  const first=C.active(0,0)[0],edge=(C.rear-first.z-first.parts[0].depth)/C.speed;
  const wall=t=>C.active(edge+t,0).find(w=>w.id===first.id);
- assert.equal(wall(.81).y+0,0);assert(wall(.83).y<0);assert(wall(.94).y < -2);assert(!wall(1.08));
+ assert.equal(wall(.53).y+0,0);assert(wall(.55).y<0);assert(wall(.63).y < -2);assert(!wall(.73));
 });
 check('exactly four playable actions',()=>{
  assert.deepEqual(Object.keys(C.cooldown),['punch','slide','hug','banana']);
@@ -275,7 +275,7 @@ for(const fps of [30,60,120]){
  check('moving front spike to timed launch at '+fps,()=>{
   H.clean();const w=H.wall(4),a=H.create(0,5);
   for(const b of w.blocks){b.steel=true;b.flanks=[];}
-  H.advance(a,0,0,1/fps,true);assert(a.spikeReady);assert(!H.rebound(a));
+  H.advance(a,0,0,1/fps,true);assert(a.spikeReady);assert(C.canRebound(a));
   for(let i=0;i<fps/10;i++)H.advance(a,0,0,1/fps,true);
   assert(H.rebound(a));assert(!H.rebound(a));
   for(let i=0;i<fps/2;i++)H.advance(a,0,-1,1/fps,true);
@@ -293,9 +293,9 @@ function replay(fps,jump,dive){
 }
 for(const fps of [20,30,60,120]){
  check('moving yellow wall: jump then dive after the edge at '+fps,()=>{
-   assert(replay(fps,.10,.86));
-   assert(!replay(fps,.10,.70),'early dive should hit the wall');
-   assert(!replay(fps,.10,1.15),'late dive should miss the deck');
+   assert(replay(fps,.02,.59));
+   assert(!replay(fps,.02,.38),'early dive should hit the wall');
+   assert(!replay(fps,.02,1.15),'late dive should miss the deck');
    assert(!replay(fps,.10,3),'no automatic return');
  });
 }
@@ -323,4 +323,38 @@ check('taunt cannot cancel knockback or stop a moving wall',()=>{
  H.advance(a,0,-1,.05,true);assert(a.z>5);
  H.knock(a,1,0,7,2,.6,true);assert(!H.flipGesture(a,1));assert.equal(a.vx,7);
 });
+function side(fps,out,turn,dive,sign=1){
+ H.clean();const a=H.create(sign*8.6,12.85),w=H.wall(C.rear-.525-C.speed*.2,0,.525,sign*8.25);
+ let passed=false;
+ for(let k=-Math.round(.2*fps);k<=fps;k++){
+  const t=k/fps, x=t<out?0:t<turn?sign:t<dive?0:-sign, z=t<turn?0:-1;
+  H.advance(a,x,z,1/fps,true);
+  if(k===0||k===Math.round(dive*fps))H.jumpActor(a);
+  if(a.z<w.group.position.z-.81&&Math.abs(a.x)>9.175)passed=true;
+  if(a.fall)break;
+ }
+ return passed&&!a.fall&&H.outside(a)===0&&a.ground;
+}
+
+for(const fps of [20,30,60,120]){
+ check('side dive past two stacked blocks requires a late turn at '+fps,()=>{
+  for(const sign of [-1,1]){
+   assert(side(fps,.05,7/30,10/30,sign));
+   assert(!side(fps,-.1,7/30,10/30,sign));
+   assert(!side(fps,.05,7/30,16/30,sign));
+  }
+ });
+ check('pinned front spike re-arms, instant punch launches once at '+fps,()=>{
+  H.clean();const w=H.wall(4),a=H.create(0,5);
+  for(const b of w.blocks){b.steel=true;b.flanks=[];}
+  H.advance(a,0,0,1/fps,true);
+  assert(a.down>0 && a.vz>C.speed);
+  for(let i=1;i<Math.round(fps*.5);i++)H.advance(a,0,0,1/fps,true);
+  assert(!C.canRebound(a));
+  for(let i=0;i<fps*.2 && !C.canRebound(a);i++)H.advance(a,0,0,1/fps,true);
+  assert(H.rebound(a));assert(!H.rebound(a));
+  for(let i=0;i<fps*.46;i++)H.advance(a,0,-1,1/fps,true);
+  assert(a.y>2.56 && !a.down);
+ });
+}
 console.log(checks+' checks passed');

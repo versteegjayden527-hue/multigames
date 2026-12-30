@@ -343,7 +343,7 @@ module.exports = function (io) {
     s.on('bd:release',()=>{if(room?.grips?.some(g=>g.from===s.id))release(room,s.id);});
     s.on('bd:rebound',()=>{
       const a=room?.players.get(s.id),now=Date.now();
-      if(!a?.spikeAt || a.fall || now-a.spikeAt<22 || now-a.spikeAt>235 || a.downUntil<=now ||
+      if(!a?.spikeAt || a.fall || now-a.spikeAt<0 || now-a.spikeAt>235 || a.downUntil<=now ||
           a.disabled>now || cool.punch>now || a.launchUntil>now)return;
       a.spikeAt=a.downUntil=a.downSpan=0;
       cool.punch=now+cd.punch-100;

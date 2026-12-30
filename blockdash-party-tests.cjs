@@ -110,7 +110,7 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
  const stopped=wait(b,'bd:poses',rows=>rows.some(q=>q.id===a.id&&!q.gestureKind&&!q.gestureLeft));
  await sleep(50);pose(a,{ground:false,gestureKind:0,gestureLeft:0,y:.75,z:1});await stopped;
  pass('a second client sees the dive brake and midair cancel');
- await room(23);pose(a,{ground:false,spikeReady:true,hazard:.44,y:1});await sleep(90);
+ await room(23);pose(a,{ground:false,spikeReady:true,hazard:.44,y:1});
  const fx=wait(b,"bd:abilityFx",q=>q.id===a.id&&q.kind==="punch");a.emit("bd:rebound");await fx;
  await wait(b,"bd:poses",rows=>rows.some(p=>p.id===a.id&&!p.down));pass("spike launch clears stun on peer");
  console.log(count+' real multiplayer checks passed');

@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Three uploaded runs, in recording order. Timings and obscured tiles are estimates.
-  const build='fred-air-26', speed=5.55, rear=13.175, start=-15, lanes=12;
+  const build='fred-clutch-27', speed=5.55, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -116,9 +116,9 @@
     }
     return list;
   }
-  // Front edge to start of drop, estimated from 11-39-41 at 35.3,
+  // Shorter push to account for player radius and solid falling tiles. References from 11-39-41 at 35.3,
   // 11-50-33 at 30.75 and 11-52-37 at 79.3. Rows fall independently.
-  const faceRun=.82,holdPastRear=faceRun-.525/speed,fallTime=.25;
+  const faceRun=.54,holdPastRear=faceRun-.525/speed,fallTime=.18;
   const life=(rear-start)/speed+holdPastRear+fallTime;
   function wallHeight(age){
     const t=Math.max(0,Math.min(1,(age-life+fallTime)/fallTime));
@@ -217,7 +217,7 @@
     freeReach:1.72, minDepth:-1.55, pushedReach:2.90, releaseReach:3.45,
     returnReach:5.72, returnTime:.53, returnMinAim:.64,
     underLead:.038, underMinY:-1.06, underStartY:-.73, underMinAim:.90,
-    underBuffer:.040, underGrace:.42, releaseBuffer:.060, waitBuffer:.105,
+    underBuffer:.040, underGrace:.42, releaseBuffer:.060, waitBuffer:.12,
     wallHopMinAim:.90, wallHopMaxVy:.64, wallHopContact:.035,
     wallHopMinGap:.25, wallHopMaxGap:.79, wallHopUp:6.65,
     returnPower:.60
@@ -269,7 +269,7 @@
       axis(a.y+.7,b.y+.7,wy+q.bottom+e,wy+q.h-e);
   }
   // One definition drives both visible side beams and contact checks.
-  const rail={x:9.55, heights:[.65,1.6], end:11.55, radius:.13};
+  const rail={x:9.55, heights:[.65,1.79], end:13.175, radius:.13};
   const cone={height:.42, radius:.22, side:.30};
   function hitsRail(a,ox,oy,oz,height,body) {
     // Limit time to the moving player's vertical overlap with each rail.
@@ -339,7 +339,7 @@
   }
   function canRebound(a){
     const age=hazard.spike-a.hazard;
-    return !!a.spikeReady && age>=.045 && age<=.19 && a.down>0 &&
+    return !!a.spikeReady && age>=0 && age<=.19 && a.down>0 &&
       !a.fall && !a.hardLaunch && !a.disabled && !(a.cd.punch>0);
   }
   function peel(a,owner){

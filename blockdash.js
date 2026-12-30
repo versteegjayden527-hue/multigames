@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-air-26';
+  const CLIENT_BUILD = 'fred-clutch-27';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -1127,7 +1127,7 @@
     // Durations are seconds; a lane spans 1.5 world units.
     DIVE_SPEED = 10.1,
     DIVE_TIME = .56,
-    WALL_RETURN_SPEED = 12.35,
+    WALL_RETURN_SPEED = 10.6,
     DIVE_EXTENSION = .073,
     GROUND_GLIDE_TIME = .19,
     GLIDE_RISE_TIME = .095,
@@ -1664,7 +1664,7 @@
     if(!Course.canRebound(a))return false;
     a.spikeReady=false;
     a.hazard=a.down=a.impulse=a.stumble=a.slip=0;
-    a.vx*=.44; a.vz*=.44; a.vy=12.4;
+    a.vx*=.44; a.vz*=.44; a.vy=12.4; a.spikeGrace=Math.max(a.spikeGrace,.56);
     if(a.hazardWall && a.z>a.hazardWall.group.position.z)a.vz=Course.speed;
     a.ground=false; a.usedDive=false; a.jumpBase=a.y;
     a.cd.punch=Course.cooldown.punch;
@@ -2734,7 +2734,10 @@
       }
     }
     a.g.position.set(a.x, a.y, a.z);
-    a.g.rotation.y = a.visualDir;
+    // Spin the prone body around the impact point without rotating the controls.
+    const tumble=a.spikeReady && a.hazard>0 && a.down>0
+      ? smooth(1-a.hazard/Course.hazard.spike)*Math.PI*2 : 0;
+    a.g.rotation.y = a.visualDir + tumble;
     a.g.rotation.z = a.down > 0 ? 0 : a.stumble > 0 ? Math.sin(a.stumble * 14) * .24 : a.lean;
     poseTaunt(a);
     keepPoseAboveDeck(a);
@@ -2808,7 +2811,7 @@
     a.hazard=stun;
     a.lastHazard=b;
     a.hazardWall=walls.find(w=>w.blocks.includes(b));
-    a.spikeGrace=stun+.07;
+    a.spikeGrace=stun+(b.bar ? .07 : .12);
     a.usedDive=true;
     a.rearDiveReturn=false;
     if(a===p){
@@ -2888,10 +2891,10 @@
       oldX = a.x,
       oldZ = a.z;
     if(a.down>0)ix=iz=0;
-    // Allow a new hit after leaving the hazard and approaching it again.
+    // A pinned player can hit the point again after recovery. Bars require separation.
     if(a.hazardWall && a.spikeGrace<=0){
       const b=a.lastHazard;
-      if(Math.abs(a.z-a.hazardWall.group.position.z)>b.depth+BODY_RADIUS+.35 ||
+      if(b.steel || b.spike || Math.abs(a.z-a.hazardWall.group.position.z)>b.depth+BODY_RADIUS+.35 ||
          Math.abs(a.x-b.x)>b.half+BODY_RADIUS+.65)a.lastHazard=a.hazardWall=null;
     }
     const n = Math.max(1, Math.hypot(ix, iz));
@@ -3070,7 +3073,7 @@
           const mid=wy+(b.bottom+b.h)/2;
           const miss=Math.hypot(Math.max(0,Math.abs(a.x-b.x)-BODY_RADIUS),Math.max(0,a.y-mid,mid-a.y-bodyH));
           if(gap>=-.08 && gap<.21 && miss<Course.cone.radius*(1-Math.max(0,gap)/.21)
-            && hazardHit(a,b,0,a.z<wz?-1:1,5.25,3.8))return;
+            && hazardHit(a,b,0,a.z<wz?-1:1,6.6,3.8))return;
         }
         if (b.steel && sideSpike(a,w,b,wz,wy,bodyH)) return;
         if (!solidOverlap(a,b,wz)) continue;
