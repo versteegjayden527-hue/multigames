@@ -1,4 +1,4 @@
-Fred's Madness – Blockdash • fred-video-23
+Fred's Madness – Blockdash • fred-classic-24
 
 Update voor de bestaande multigames-site. Bewaar eerst je huidige versie.
 Vervang blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs samen naast server.js.
@@ -7,8 +7,19 @@ De site levert /vendor/three.min.js en Socket.IO. Open de pagina via je website.
 Als Party nog niet geregistreerd is, controleer met node blockdash-install.cjs --check
 en installeer met node blockdash-install.cjs. Commit, deploy en herlaad alle apparaten.
 
+Vier emotes en één aparte taunt
+F  Punch. Raak iemand van dichtbij. Een goed getimede duikpunch is sterker.
+Q  Slide. Glijd laag door spelers heen en laat ze struikelen.
+E  Hug. Pak vanaf de voorkant één speler vast en beweeg met die speler.
+   Druk nogmaals op E of spring om los te laten. Maximale duur 1,45 seconde.
+R  Banana. Gooi in je looprichting. De schil verdwijnt als een muur hem raakt.
+   Na een misser kan ook de werper over de schil uitglijden.
+Y  Taunt. In de lucht één keer per sprong om af te remmen. Y stopt de taunt.
+De toetsen zijn aanpasbaar. Op mobiel gebruik je de pictogrammen.
+De tijdvensters en krachten zijn afgesteld voor deze versie van Fred’s Madness.
+
 Oefenen
-Kies Split spike gate en 0 bots. Selecteer Punch bij Emotes. Raak een spike en druk
+Kies Split spike gate en 0 bots. Punch staat al klaar. Raak een spike en druk
 op Punch (standaard F) als de gouden rand verschijnt, 45 tot 190 ms na de botsing.
 Je gebruikt de punch om omhoog te springen. Daarna kun je duiken.
 Een groene staaf geeft deze kans niet. Punch moet beschikbaar zijn.

@@ -51,21 +51,22 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
  const broken=wait(b,'bd:broken');
  assert(await emit(a,'bd:break',{wave:row.id,part:idx}));assert.equal((await broken).part,idx);
  assert((await clock(c)).res.broken.includes(row.id+':'+idx));pass('server sends shared broken blocks in clock response');
- // Slap reaches 18 units, wide frontal arc, hits several targets.
- r=await room(0);
- pose(a,{z:-7});pose(b,{z:10.9});pose(c,{x:6,z:8});
- await sleep(30);
- const slapped=wait(b,'bd:impact'),slappedC=wait(c,'bd:impact');
- a.emit('bd:ability',{kind:'slap'});
- let q=await slapped;const slapTime=Date.now();
- assert(q.force<1&&q.up<.2&&q.stun===1&&q.knockdown);
- assert.equal((await slappedC).stun,1);pass('Slap reaches nearly 18 units and locks multiple targets with tiny knockback');
- let attempted=false;const capture=q=>{if(q.id===b.id&&q.kind==='boost')attempted=true;};a.on('bd:abilityFx',capture);
- await sleep(500);pose(b,{z:10.9});b.emit('bd:ability',{kind:'boost'});await sleep(100);assert(!attempted);
- const remaining=await wait(a,'bd:poses',rows=>rows.some(p=>p.id===b.id&&p.down>0));
- assert(remaining.find(p=>p.id===b.id).down<.5);
- await sleep(Math.max(0,slapTime+1050-Date.now()));pose(b,{z:10.9});b.emit('bd:ability',{kind:'boost'});
- await sleep(100);a.off('bd:abilityFx',capture);assert(attempted);pass('Slap stun blocks emotes until the one-second server lock expires');
+ let q;
+ r=await room(0);pose(a,{});pose(b,{z:1});pose(c,{x:6});await sleep(35);
+ const caught=wait(c,'bd:grip');a.emit('bd:ability',{kind:'hug'});
+ assert.equal((await caught).to,b.id);pass('hug closest player');
+ const free=wait(b,'bd:grip');a.emit('bd:release');assert.equal((await free).to,null);pass('early release');
+ r=await room(0);pose(a,{});pose(b,{z:1});pose(c,{x:6});await sleep(30);
+ const banana=wait(b,'bd:impact');a.emit('bd:ability',{kind:'banana'});
+ assert.equal((await banana).slip,1.04);pass('direct banana hit');
+ r=await room(0);pose(a,{});pose(b,{z:8});pose(c,{x:6});await sleep(30);
+ const threw=wait(b,'bd:peel');a.emit('bd:ability',{kind:'banana'});
+ const peel=await threw;await sleep(800);
+ const slipped=wait(c,'bd:impact');pose(c,{z:5.7});assert.equal((await slipped).knockdown,true);pass('peel stays after a miss and trips a late arrival');
+ r=await room(0);pose(a,{});pose(b,{z:1});pose(c,{x:6});await sleep(30);
+ a.emit('bd:ability',{kind:'slide',windup:true});await sleep(75);
+ const tripped=wait(b,'bd:impact');a.emit('bd:ability',{kind:'slide',retry:true});
+ assert.equal((await tripped).stun,C.slide.stun);pass('slide kick after windup');
  // Strong diving strike, verified against a real observed dive state.
  for(const superPunch of [false,true]){
    r=await room(0);
@@ -97,24 +98,10 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
  r=await room(0);pose(a,{dir:Math.PI/2});pose(b,{x:2,z:0});pose(c,{x:8,z:12});await sleep(30);
  const normal=wait(b,'bd:impact');a.emit('bd:punch',{aim:Math.PI/2,divingPunch:true,superPunch:true,slidePunch:false,diveAge:.075});
  q=await normal;assert(q.force<10);pass('ground punch cannot claim dive bonus');
- // Test broad shutdown through a wall, multiple players, active ball cancellation.
- r=await room(0);await sleep(2300);
- pose(a,{x:-6.75,z:-10});pose(b,{x:-6.75,z:12});pose(c,{x:6.75,z:8});await sleep(25);
- c.emit('bd:ability',{kind:'ball'});
- const ballVisible=wait(a,'bd:poses',rows=>rows.some(p=>p.id===c.id&&p.ball));
- await sleep(30);pose(c,{x:6.75,z:8});await ballVisible;
- pose(a,{x:-6.75,z:-10});pose(b,{x:-6.75,z:12});pose(c,{x:6.75,z:8});
- const wall=C.active((await emit(a,'bd:clock',{code:r.code})).elapsed/1000,0);
- assert(wall.some(w=>w.parts.some(q=>C.blocksStrike({x:-6.75,y:0,z:-10},{x:-6.75,y:0,z:12},q,w.z,w.y))));
- const cancelB=wait(b,'bd:disabled'),cancelC=wait(c,'bd:disabled');
- a.emit('bd:ability',{kind:'shutdown'});
- assert.equal(await cancelB,2500);assert.equal(await cancelC,2500);
- const states=await wait(a,'bd:poses',rows=>rows.some(p=>p.id===c.id&&p.disabledLeft>0&&!p.ball));
- assert(states.some(p=>p.id===b.id&&p.disabledLeft>0));pass('shutdown reaches multiple distant players through wall and cancels ball');
- // Disabled attacker must not activate a new emote before timeout.
- let illegal=false;const handler=q=>{if(q.id===c.id&&q.kind==='boost')illegal=true;};a.on('bd:abilityFx',handler);
- pose(c,{x:6.75,z:8});c.emit('bd:ability',{kind:'boost'});await sleep(200);a.off('bd:abilityFx',handler);assert(!illegal);
- pass('server rejects new emotes during shutdown');
+ await room(0);pose(a,{});pose(b,{z:1});await sleep(30);
+ let illegal=false;b.once('bd:abilityFx',()=>illegal=true);
+ for(const kind of ['slap','shutdown','shield','power','spin','boost','rewind','invis','ball'])a.emit('bd:ability',{kind});
+ await sleep(100);assert(!illegal);pass('old emotes rejected');
  await room(23);pose(a,{ground:false,spikeReady:true,hazard:.44,y:1});await sleep(90);
  const fx=wait(b,"bd:abilityFx",q=>q.id===a.id&&q.kind==="punch");a.emit("bd:rebound");await fx;
  await wait(b,"bd:poses",rows=>rows.some(p=>p.id===a.id&&!p.down));pass("spike launch clears stun on peer");

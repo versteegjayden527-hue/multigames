@@ -8,7 +8,7 @@
     return;
   }
   const Course = window.Blockblast;
-  const CLIENT_BUILD = 'fred-video-23';
+  const CLIENT_BUILD = 'fred-classic-24';
   if (!Course || Course.build !== CLIENT_BUILD) {
     $('status').textContent = Course ? 'Blockdash-versies verschillen. Vervang alle spelbestanden en vernieuw de pagina.' : 'blockdash-course.js ontbreekt. Upload alle spelbestanden.';
     return;
@@ -306,6 +306,8 @@
   const shadowGeo = new T.PlaneGeometry(1.25, 1.25); // A soft pulse and a handful of dust motes mark jumps, glides and contacts.
 
   const symbols = {
+    hug:'<path d="M12 19 3 10C-1 3 9 1 12 7C15 1 25 3 21 10Z M2 14Q3 21 10 21 M22 14Q21 21 14 21"/>',
+    banana:'<path d="M16 3 19 2 20 6Q23 19 6 21L2 18Q16 16 17 6Z M5 19Q18 17 19 7"/>',
     punch: '<path d="M7 17v-4L4 9Q3 5 7 6l1-2q2-2 4 0 3-2 5 1 4-1 4 4l-1 5-3 3zm1 0v4h9v-4M7 12l4-1 2 2"/>',
     slide: '<path d="M3 19h18M3 9h6M2 13h4M10 5l5 4v3l5 2v2H8l-1-2 5-5"/>',
     shield: '<path d="M12 2l9 4-1 8-3 5-5 3-5-3-3-5-1-8zM8 12l3 3 6-7"/>',
@@ -319,6 +321,7 @@
     shutdown: '<path d="M12 3v9m-5-7a9 9 0 1 0 10 0"/>'
   };
   const tones = {
+    hug:'#ff518f',banana:'#ffbd17',
     punch: '#ff4e62',
     slide: '#15c3e4',
     shield: '#5b92ff',
@@ -757,9 +760,10 @@
     g.add(top);
     g.userData.top=top;
     for(const sign of [-1,1]){
-      const bolt=new T.Mesh(boltGeo,boltMat);
-      bolt.position.z=sign*.535;
-      bolt.scale.z=.48;
+      const bolt=new T.Mesh(spikeGeo,spikeMat);
+      bolt.rotation.x=sign*Math.PI/2;bolt.scale.y=.21/Course.cone.height;
+      bolt.position.z=sign*.63;
+      bolt.scale.z=1;
       g.add(bolt);
       const side=new T.Mesh(spikeGeo,spikeMat);
       side.rotation.z=-sign*Math.PI/2;
@@ -883,6 +887,7 @@
     for (const ev of events) if (!walls.some(w => w.id === ev.id)) wave(ev);
   }
   function resetActor(a, x, z) {
+    if(a.held||a.carry)releaseGrip(a);
     a.jumpLoad = 0;
     a.gestureLeft = a.gestureKind = a.gestureCd = 0;
     a.gestureAir = a.gestureAirUsed = false;
@@ -1087,6 +1092,8 @@
     $('play').textContent = 'CLASSIC';
   };
   function reset() {
+    for(const v of peels.values())s.remove(v.mesh);
+    peels.clear();
     for (let w of walls) release(w);
     animateFX(3);
     animateFragments(3);
@@ -1426,6 +1433,7 @@
     return y;
   }
   function jumpActor(a) {
+    if(a.held)return; if(a.carry)releaseGrip(a,true);
     a.gestureLeft = 0;
     if (a.fall || a.down > 0 || a.impulse > .15 || a.stumble > .12 || a.edgeDive > 0) return;
     let slideExit = false;
@@ -1600,6 +1608,7 @@
   }
   function knock(a, dx, dz, force, up, stun, knockdown = false, slip = 0, hardLaunch = false, confirmed = false) {
     if ((!confirmed && a.shield > 0) || a.fall) return false;
+    if(a.held||a.carry)releaseGrip(a);
     a.spikeReady=false;
     // A weak hit cannot stop an ongoing hard launch.
     if(a.hardLaunch>0 && !hardLaunch){
@@ -1650,7 +1659,8 @@
     if(!Course.canRebound(a))return false;
     a.spikeReady=false;
     a.hazard=a.down=a.impulse=a.stumble=a.slip=0;
-    a.vx*=.44; a.vz*=.44; a.vy=11.6;
+    a.vx*=.44; a.vz*=.44; a.vy=12.4;
+    if(a.hazardWall && a.z>a.hazardWall.group.position.z)a.vz=Course.speed;
     a.ground=false; a.usedDive=false; a.jumpBase=a.y;
     a.cd.punch=Course.cooldown.punch;
     if(a===p){
@@ -1702,6 +1712,8 @@
     }
   }
   function performAbility(a, kind) {
+    if(a.carry && kind==='hug'){releaseGrip(a,true);a.attack=null;return true;}
+    if(a.held || a.carry)return false;
     if(kind==='punch' && rebound(a))return true;
     if (a.gestureLeft > 0) return false;
     const slidePunch = kind === 'punch' && a.slide > 0;
@@ -1713,124 +1725,9 @@
     const highPunch = superPunch && a.y > .48;
     if (kind === 'punch' || kind === 'slap') a.dir = divingPunch && Math.hypot(a.vx,a.vz)>.4 ? Math.atan2(a.vx,a.vz) : inputDirection(a);
     if (a.edgeDive > 0 || a.underWall || a.ball > 0 && kind !== 'shield') return false;
-    if (kind === 'ball' && (a.y < EDGE_DEPTH || outside(a) > EDGE_REACH ||
-        outside(a) > 0 && !inward(a,a.inputX,a.inputZ))) return false;
+    if(kind==='hug'||kind==='banana')a.dir=inputDirection(a);
     a.cd[kind] = ABILITIES[kind];
-    if (['ball', 'rewind', 'boost', 'invis'].includes(kind)) {
-      if (kind === 'rewind') {
-        if (outside(a) > 1.15 || a.y < -.45 || a.clutch || a.stumble > .12) {
-          a.cd[kind] = 0;
-          return false;
-        }
-        const hist = a.history || [];
-        const old = hist.slice().reverse().find(q => q.safe && time - q.t >= 1.0 && time - q.t <= 2.5 &&
-          !laserContact(q, q.x, q.y, q.z, BODY_HEIGHT) &&
-          walls.every(w => w.blocks.every(b => b.broken || Math.abs(q.x - b.x) > b.half + BODY_RADIUS ||
-            Math.abs(q.z - w.group.position.z) > b.depth + BODY_RADIUS ||
-            q.y >= b.h + w.group.position.y || q.y + BODY_HEIGHT <= b.bottom + w.group.position.y)) &&
-          playerColliders(a).every(b => Math.hypot(q.x-b.x,q.z-b.z) > 1.05));
-        if (!old) {
-          a.cd[kind] = 0;
-          return false;
-        }
-        Object.assign(a, {
-          x: old.x,
-          y: old.y,
-          z: old.z,
-          vx: 0,
-          vz: 0,
-          vy: 0,
-          ground: true,
-          support: null,
-          playerSupport: null,
-          dive: 0,
-          diveAir: false,
-          tucked: false,
-          diveStop: 0,
-          slide: 0,
-          usedDive: false,
-          clutch: 0,
-          rearReturn: false,
-          rearDiveReturn: false,
-          impulse: 0,
-          recover: 0,
-          groundGlide: 0,
-          powerLanding: false,
-          stumble: 0,
-          down: 0,
-          underWall: null,
-          underGrace: 0,
-          jumpBase: null,
-          jumpBuffer: 0,
-          emoteJump: 0,
-          coyote: 0,
-          levelTime: 0,
-          wallRelease: 0,
-          pendingRelease: 0,
-          waitedForWall: false
-        });
-      }
-      if (kind === 'ball') {
-        a.dive = a.groundGlide = a.diveStop = a.jumpBuffer = a.emoteJump = 0;
-        a.tucked = a.diveAir = false;
-        a.ballHits = new Set();
-        a.ball = 2.8;
-        a.vy = Math.max(a.vy, 7.8);
-        a.ground = false;
-        a.support = null;
-        a.playerSupport = null;
-        a.usedDive = false;
-      }
-      if (kind === 'boost') a.boost = 1.65;
-      if (kind === 'invis') a.invis = 2.4;
-      emoteFX(a, kind);
-      if (a === p && party) {
-        sendPose();
-        sock.emit('bd:ability', {
-          kind
-        });
-      }
-      if (a === p) notice(abilityNames[kind] || kind.toUpperCase());
-      return true;
-    }
-    if (kind === 'shield') {
-      a.shield = 2;
-      emoteFX(a, kind);
-      if (a === p && party) {
-        sendPose();
-        sock.emit('bd:ability', {
-          kind
-        });
-      } else if (!party) connect(a, {
-        kind
-      });
-      return true;
-    }
-    if (kind === 'power') {
-      if (a.y < EDGE_DEPTH || outside(a) > EDGE_REACH + 1) {
-        a.cd[kind] = 0;
-        return false;
-      }
-      emoteFX(a, kind);
-      a.groundGlide = a.diveStop = a.coyote = 0;
-      a.powerLanding = true;
-      a.vy = Math.max(a.vy, 12.6);
-      a.ground = false;
-      a.support = null;
-      a.playerSupport = null;
-      a.usedDive = false;
-      a.dive = 0;
-      a.diveAir = false;
-      a.tucked = false;
-      if (a === p && party) {
-        sendPose();
-        sock.emit('bd:ability', {
-          kind
-        });
-      }
-      return true;
-    }
-    emoteFX(a, kind);
+    emoteFX(a,kind);
     if (kind === 'slide') {
       // Retain a little speed on a running start. No vertical boost and
       // no free extra dive when transitioning from a previous dive.
@@ -1901,6 +1798,55 @@
     a.icon.material.map = badgeMaps[kind] || punchIcon;
     if (['spin', 'shutdown', 'shield', 'power', 'rewind', 'boost', 'ball', 'invis'].includes(kind)) pulse(a, kind);
   }
+  function releaseGrip(a,notify=false){
+    const from=a.held||a,to=from.carry;
+    if(!to)return;
+    from.carry=to.held=null;
+    if(notify&&party&&from===p)sock.emit('bd:release');
+  }
+  function grip(a,b){
+    if(a.held||a.carry||b.held||b.carry||b.down>0)return;
+    a.carry=b;b.held=a;
+    a.holdTime=b.holdTime=1.45;
+    b.attack=null;b.gestureLeft=b.jumpBuffer=b.slide=b.dive=b.groundGlide=0;
+    b.tucked=b.diveAir=false;b.vx=b.vz=0;
+  }
+  const peels=new Map();
+  const peelGeo=new T.TubeGeometry(new T.CatmullRomCurve3([
+    new T.Vector3(0,.23,0),new T.Vector3(.025,.04,0),new T.Vector3(.18,0,0),new T.Vector3(.34,.055,0)
+  ]),10,.058,6,false),peelMat=new T.MeshStandardMaterial({color:0xffdb14,emissive:0x624100});
+  function spawnPeel(q,id){
+    removePeel(id);
+    const mesh=new T.Group();
+    for(let i=0;i<3;i++){
+      const leaf=new T.Mesh(peelGeo,peelMat);
+      leaf.rotation.y=i*2*Math.PI/3;mesh.add(leaf);
+    }
+    mesh.position.set(q.x,q.y,q.z);s.add(mesh);peels.set(id,{q,mesh});
+  }
+  function removePeel(id){
+    const v=peels.get(id);if(v)s.remove(v.mesh);peels.delete(id);
+  }
+  function stepPeels(dt){
+    if(!peels.size)return;
+    const rows=party?[]:walls.map(w=>({parts:w.blocks,z:w.group.position.z,y:w.group.position.y}));
+    for(const [id,{q,mesh}] of peels){
+      const hit=Course.advancePeel(q,dt,rows,party?[]:[p,...bots]);
+      if(hit){
+        if(hit!==true){
+          const h=Course.slipHit(q,hit);
+          knock(hit,h.dx,h.dz,h.force,h.up,h.stun,true,h.slip);
+          puff(hit,6,.45);
+        }
+        removePeel(id);
+      }else{
+        mesh.position.set(q.x,q.y,q.z);mesh.rotation.z=q.rest?0:q.age*12;
+        mesh.rotation.y=q.age*4;
+        if(q.rest)mesh.rotation.y=1;
+      }
+    }
+  }
+
   function connect(a, at) {
     const {kind,highPunch}=at;
     let superPunch=at.superPunch && at.duration-at.t<=Course.superContactEnd;
@@ -1913,7 +1859,7 @@
     for (const b of candidates) {
       if (at.victims) at.victims.add(b);
       else at.hit=true;
-      if (kind === 'shutdown') cancelEmotes(b);else {
+      if(kind==='hug'){grip(a,b);break;}else {
         const q = Course.impact(aim, b, kind, superPunch, highPunch, at.slidePunch, at.divingPunch);
         knock(b, q.dx, q.dz, q.force, q.up, q.stun, q.knockdown, q.slip, q.hardLaunch);
         puff(b, 6, .82);
@@ -1936,7 +1882,11 @@
     const start = duration - at.t;
     at.t -= dt;
     if (!at.hit && duration - at.t >= open && start < close && (kind!=='slide'||party)) {
-      if (a === p && party) {
+      if(kind==='banana'){
+        at.hit=true;
+        if(party){sendPose();sock.emit('bd:ability',{kind});}
+        else spawnPeel(Course.peel(a,a),'solo');
+      }else if (a === p && party) {
         if (kind !== 'punch' && (at.lastTry === undefined || at.lastTry - at.t >= .046)) {
           const retry = kind === 'slide' || at.lastTry !== undefined;
           at.lastTry = at.t;
@@ -2201,6 +2151,12 @@
     sock.on('bd:disabled', ms => {
       if (party && Number.isFinite(ms)) cancelEmotes(p,clamp(ms / 1000,0,3));
     });
+    const actorById=id=>id===sock.id?p:partyHost&&id.startsWith('bot:')?bots[Number(id.slice(4))]:peers.get(id);
+    sock.on('bd:grip',({from,to})=>{
+      const a=actorById(from),b=to&&actorById(to);
+      if(a&&b)grip(a,b);else if(a?.carry)releaseGrip(a);
+    });
+    sock.on('bd:peel',({id,q})=>{if(q)spawnPeel(q,id);else removePeel(id);});
     sock.on('bd:abilityFx', q => {
       if (!party || !q || !Object.hasOwn(ABILITIES, q.kind)) return;
       // Start the remote reaction on confirmed contact. The next 50 ms
@@ -2341,7 +2297,7 @@
     e.preventDefault();
     ability(k);
   };
-  let selectedAbilities = ['punch', 'slide', 'shield', 'power'];
+  let selectedAbilities = Object.keys(ABILITIES);
   try {
     const saved = JSON.parse(localStorage.getItem('bd-loadout'));
     if (Array.isArray(saved) && saved.length === 4 && new Set(saved).size === 4 && saved.every(k => Object.hasOwn(ABILITIES, k))) selectedAbilities = saved;
@@ -2357,7 +2313,7 @@
       }
       if(el.hidden)continue;
       if(k==="punch")el.classList.toggle("rebound",Course.canRebound(p));
-      const v = Math.max(p.cd[k] || 0, p.disabled || 0, k==="punch" && Course.canRebound(p) ? 0 : p.down || 0);
+      const v = k==='hug' && p.carry ? 0 : Math.max(p.cd[k] || 0, p.disabled || 0, k==="punch" && Course.canRebound(p) ? 0 : p.down || 0);
       const caption = v > 0 ? v <= 1 ? (Math.ceil(v*10)/10).toFixed(1) : String(Math.ceil(v)) : keyLabel(controlMap[k][0]);
       const label=el.querySelector('span');
       if(label.textContent!==caption)label.textContent=caption;
@@ -2377,15 +2333,8 @@
   const abilityHint = {
     punch: 'Sla iemand omver. Punch tijdens Slide voor 6× de afstand.',
     slide: 'Laat spelers uitglijden en breek lage blokken met barsten.',
-    shield: 'Duw spelers weg en bescherm jezelf',
-    power: 'Spring hoog en laad bij de landing je andere emotes op',
-    slap: 'Groot bereik, bijna geen knockback',
-    ball: 'Tik vlak vóór het landen om hoger te stuiteren',
-    rewind: 'Vlak bij de rand terug naar je laatste veilige stap',
-    boost: 'Ren tijdelijk sneller',
-    invis: 'Verdwijn uit het zicht van anderen',
-    spin: 'Duw iedereen om je heen weg',
-    shutdown: 'Cancel emotes op bijna de hele arena (2,5 s)'
+    hug:'Grab a nearby player. Tap again to release.',
+    banana:'Throw a peel. A direct hit or a step on it trips a player.'
   };
   function openLoadout() {
     clearInputs();
@@ -2399,12 +2348,7 @@
       b.setAttribute('aria-pressed', String(selectedAbilities.includes(k)));
       b.setAttribute('data-active', selectedAbilities.includes(k) ? '1' : '0');
       b.onclick = () => {
-        if (selectedAbilities.includes(k)) {
-          if (selectedAbilities.length > 1) selectedAbilities = selectedAbilities.filter(x => x !== k);
-        } else {
-          if (selectedAbilities.length >= 4) selectedAbilities.pop();
-          selectedAbilities.push(k);
-        }
+        selectedAbilities=[k,...selectedAbilities.filter(x=>x!==k)];
         showAbilityPage();
         openLoadout();
       };
@@ -2430,15 +2374,7 @@
     jump: ['Space'],
     punch: ['KeyF'],
     slide: ['KeyQ'],
-    shield: ['KeyE'],
-    power: ['KeyR'],
-    slap: ['KeyT'],
-    ball: ['KeyB'],
-    rewind: ['KeyV'],
-    boost: ['KeyG'],
-    invis: ['KeyI'],
-    spin: ['KeyX'],
-    shutdown: ['KeyC'],
+    hug:['KeyE'],banana:['KeyR'],
     taunt: ['KeyY']
   };
   const controlNames = {
@@ -2449,15 +2385,7 @@
     jump: 'Springen / duiken',
     punch: 'Punch',
     slide: 'Slide',
-    shield: 'Shield',
-    power: 'Power Jump',
-    slap: 'Slap',
-    ball: 'Ball',
-    rewind: 'Rewind',
-    boost: 'Boost',
-    invis: 'Invisibility',
-    spin: 'Spin',
-    shutdown: 'Shutdown',
+    hug:'Hug',banana:'Banana',
     taunt: 'Taunt starten / stoppen'
   };
   const defaultControls = () => Object.fromEntries(Object.entries(DEFAULT_CONTROLS).map(([k, v]) => [k, [...v]]));
@@ -2468,7 +2396,7 @@
       out = {};
     for (const k of Object.keys(DEFAULT_CONTROLS)) {
       // Preserve older key layouts, including any action already bound to Y.
-      let v = raw[k];
+      let v = raw[k] || (k==='hug'?raw.shield:k==='banana'?raw.power:null);
       if (k === 'taunt' && !Object.hasOwn(raw,k)) {
         const free = [...'YABCDEFGHIJKLMNOPQRSTUVWXZ0123456789']
           .map(c => /[0-9]/.test(c) ? 'Digit'+c : 'Key'+c).find(code => !found.has(code));
@@ -2771,7 +2699,11 @@
       const elapsed = duration - at.t,
         fwd = clamp(elapsed / open, 0, 1);
       const reach = elapsed < open ? fwd * fwd : 1 - smooth((elapsed - open) / (duration - open));
-      if (at.kind === 'punch' || at.kind === 'slap') {
+      if(at.kind==='banana'){
+        a.arms[1].rotation.x=-2.7+4*(1-at.t/at.duration);
+      }else if(at.kind==='hug'){
+        for(const arm of a.arms)arm.rotation.x=-1.38;
+      }else if (at.kind === 'punch' || at.kind === 'slap') {
         // The shoulder follows the body in the air so a low punch stays horizontal.
         const slap = at.kind === 'slap';
         a.arms[1].rotation.x = -a.pose - 1.6 * reach;
@@ -3129,6 +3061,13 @@
         oldWy = w.prevY + shiftY * previousFraction;
       for (const b of w.blocks) {
         if (b.broken) continue;
+        if(b.steel && !a.spikeGrace && !a.hazard && a.lastHazard!==b){
+          const gap=Math.abs(a.z-wz)-b.depth-BODY_RADIUS;
+          const mid=wy+(b.bottom+b.h)/2;
+          const miss=Math.hypot(Math.max(0,Math.abs(a.x-b.x)-BODY_RADIUS),Math.max(0,a.y-mid,mid-a.y-bodyH));
+          if(gap>=-.08 && gap<.21 && miss<Course.cone.radius*(1-Math.max(0,gap)/.21)
+            && hazardHit(a,b,0,a.z<wz?-1:1,5.25,3.8))return;
+        }
         if (b.steel && sideSpike(a,w,b,wz,wy,bodyH)) return;
         if (!solidOverlap(a,b,wz)) continue;
         const top = b.h + wy,
@@ -3172,7 +3111,7 @@
             continue;
           } /* Party bots cannot locally remove shared walls. */
         }
-        a.gestureLeft = 0;
+        if(!a.ground && a.gestureLeft>0 && a.vy<0)a.vy=Math.max(a.vy,-3);
         const enteredZ = Math.abs(oldZ - oldWz) >= zHalf - .0001;
         const enteredX = Math.abs(oldX - b.x) >= xHalf - .0001;
         const depthX = xHalf - Math.abs(a.x - b.x),
@@ -3369,6 +3308,16 @@
       }
     }
     updateAbilities(a, dt);
+    if(a.carry){
+      a.holdTime-=dt;
+      if(a.holdTime<=0||a.fall||a.carry.fall||!clearShot(a,a.carry))releaseGrip(a,true);
+      else {x*=.66;z*=.66;}
+    }
+    if(a.held){
+      const b=a.held;
+      if(b.fall||a.fall||Math.hypot(b.x-a.x,b.z-a.z)>2.25||Math.abs(a.y-b.y)>1.3|| (a.holdTime-=dt)<=0)releaseGrip(a);
+      else {x=4*(b.x+.68*Math.sin(b.dir)-a.x);z=4*(b.z+.68*Math.cos(b.dir)-a.z);}
+    }
     const steps = Course.physicsSteps(dt,a.vx,a.vz),
       h = dt / steps;
     for (let i = 0; i < steps; i++) {
@@ -3740,6 +3689,7 @@
           move(b,botX,botZ,dt);
           b.g.visible = !b.fall || b.y > -5;
         }
+        stepPeels(dt);
         const eliminated = party && !partyHost ? [...peers.entries()].filter(([id, b]) => String(id).startsWith('bot:') && b.target?.y < -5).length : bots.filter(b => b.y < -5).length;
         $('score').textContent = mode === 'practice' ? String(deaths) + '×' : !botCount ? 'Solo' : eliminated + '/' + botCount;
         $('timer').textContent = `${String(Math.floor(time / 60)).padStart(2, '0')}:${String(Math.floor(time % 60)).padStart(2, '0')}:${String(Math.floor(time * 100) % 100).padStart(2, '0')}`;
@@ -3811,7 +3761,7 @@
   let nextTaunt = 0;
 
   function tauntBlocked(a) {
-    return a.fall || a.attack || a.down > 0 || a.stumble > 0 || a.impulse > 0 ||
+    return a.held || a.carry || a.fall || a.attack || a.down > 0 || a.stumble > 0 || a.impulse > 0 ||
       a.dive > 0 || a.diveAir || a.slide > 0 || a.groundGlide > 0 || a.tucked ||
       a.ball > 0 || a.disabled > 0 || a.slip > 0 || a.edgeDive > 0 || a.underWall ||
       a.pendingRelease > 0 || a.emoteJump > 0 || a.clutch > 0;
@@ -3850,6 +3800,7 @@
       if (!canStartTaunt()) return;
       p.gestureAir = !p.ground;
       p.gestureAirUsed = p.gestureAir;
+      if(p.gestureAir && p.vy<0)p.vy*=.48;
       p.gestureKind = 1 + nextTaunt;
       nextTaunt = (nextTaunt + 1) % tauntNames.length;
       p.gestureLeft = p.gestureAir ? .27 : 1.35;
@@ -3879,6 +3830,12 @@
     }
   }
   function poseTaunt(a) {
+    if(a.carry||a.held){
+      const b=a.carry||a.held;
+      a.g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+      for(let i=0;i<2;i++){a.arms[i].rotation.x=-1.35;a.arms[i].rotation.z=(i?1:-1)*.52;}
+      return;
+    }
     if (!(a.gestureLeft > 0) || a.down > 0 || a.fall || a.attack || !a.arms?.[1]) return;
     const t = Math.max(0, (a.gestureAir ? .27 : 1.35) - a.gestureLeft);
     const k = Math.min(1, t * (a.gestureAir ? 18 : 8), a.gestureLeft * (a.gestureAir ? 14 : 6));

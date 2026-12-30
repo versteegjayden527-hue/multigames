@@ -176,36 +176,12 @@ check('server elapsed clock corrects different local origins, RTT and sleeping t
   c.observe(1800,1780,1820);assert.equal(c.read(2000),2);
   assert.deepEqual(C.active(a.read(46000)),C.active(b.read(121000)));
 });
-check('long-range slap and nearly-arena-wide shutdown bounds',()=>{
-  const a={x:0,y:0,z:0,dir:0};
-  assert(C.contact(a,{x:0,y:1.6,z:17.9},'slap'));
-  assert(!C.contact(a,{x:0,y:0,z:18.01},'slap'));
-  assert(!C.contact(a,{x:0,y:0,z:-5},'slap'));
-  assert(C.contact(a,{x:8.5,y:2.8,z:12},'shutdown'));
-  assert(!C.contact(a,{x:0,y:0,z:26.01},'shutdown'));
-  const slap=C.impact(a,{},'slap');assert(slap.force<1&&slap.up<.2&&slap.stun===1&&slap.knockdown);
-});
-check('shutdown interrupts emotes without removing ordinary dive or jump motion',()=>{
-  H.clean();const a=H.create();Object.assign(a,{attack:{kind:'punch'},gestureLeft:.5,ball:2,boost:2,invis:2,slide:.3,emoteJump:.2,powerLanding:true,vy:4,dive:.3});
-  H.cancelEmotes(a);assert.equal(a.disabled,C.shutdownTime);assert.equal(a.attack,null);
-  assert.equal(a.gestureLeft+a.ball+a.boost+a.invis+a.slide+a.emoteJump,0);
-  assert.equal(a.vy,4);assert.equal(a.dive,.3);
-});
 for(const fps of [30,60,120])for(const superPunch of [false,true])check((superPunch?'precision superpunch':'regular dive punch')+' reaches opposite side laser while victim runs back, '+fps+' fps',()=>{
   H.clean();const a=H.create(-8,0);
   const q=C.impact({dir:Math.PI/2},a,'punch',superPunch,false,false,true);
   assert(q.force>=78);H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip,q.hardLaunch);
   let laser=false;for(let i=0;i<fps;i++){H.advance(a,-1,0,1/fps);if(a.y<=-5&&a.fall){laser=true;break;}}
   assert(laser,JSON.stringify({x:a.x,y:a.y,z:a.z,fall:a.fall}));
-});
-check('weak slap moves a stationary target only a small fraction of a tile',()=>{
-  H.clean();const a=H.create(0,0);const q=C.impact({dir:Math.PI/2},a,'slap');
-  H.knock(a,q.dx,q.dz,q.force,q.up,q.stun,q.knockdown,q.slip,q.hardLaunch);
-  for(let i=0;i<59;i++){H.advance(a,1,0,1/60);assert(a.down>0);H.jumpActor(a);assert(a.vy<=.11);}
-  assert(Math.abs(a.x)<.35 && a.ground,JSON.stringify({x:a.x,y:a.y,down:a.down,ground:a.ground,vx:a.vx}));
-  H.advance(a,1,0,1/60);assert(a.down<1e-8);
-  for(let i=0;i<12;i++)H.advance(a,1,0,1/60);
-  assert(a.x>.5);
 });
 check('high velocity launch cannot pass through an intact block',()=>{
   H.clean();H.wall(5);const a=H.create(0,0);
@@ -276,4 +252,34 @@ check('ordinary wall drops about 720 ms after its front reaches the rear edge',(
  const wall=t=>C.active(edge+t,0).find(w=>w.id===first.id);
  assert.equal(wall(.71).y+0,0);assert(wall(.73).y<0);assert(!wall(.9));
 });
+check('exactly four playable actions',()=>{
+ assert.deepEqual(Object.keys(C.cooldown),['punch','slide','hug','banana']);
+ assert.deepEqual([...html.split('<div id="abilities">')[1].split('</div>')[0].matchAll(/button id="(.*?)"/g)].map(m=>m[1]),Object.keys(C.cooldown));
+});
+check('hug requires a close, frontal target',()=>{
+ const a={x:0,y:0,z:0,dir:0};
+ for(const [z,y,ok] of [[1,0,true],[-1,0,false],[2,0,false],[1,1,false]])assert.equal(C.contact(a,{x:0,y,z},'hug'),ok);
+});
+for(const fps of [30,60,120]){
+ check('banana hits only on actual contact at '+fps,()=>{
+  const a={id:'a',x:0,y:0,z:0,dir:0},b={...a,id:'b',z:1};
+  const q=C.peel(a,a.id);let hit;
+  for(let i=0;i<fps&&!hit;i++)hit=C.advancePeel(q,1/fps,[],[a,b]);
+  assert.equal(hit,b);
+  const ground=C.peel(a,a.id);
+  assert(!C.advancePeel(ground,1,[],[a]));assert(ground.rest);
+  b.z=ground.z;b.y=.7;assert(!C.advancePeel(ground,.01,[],[b]));
+  b.y=0;assert.equal(C.advancePeel(ground,.01,[],[b]),b);
+  assert.equal(C.advancePeel(C.peel(a,a.id),1,[{z:2,y:0,parts:[{x:0,half:.75,depth:.5,bottom:0,h:2.56}]}],[b]),true);
+ });
+ check('moving front spike to timed launch at '+fps,()=>{
+  H.clean();const w=H.wall(4),a=H.create(0,5);
+  for(const b of w.blocks){b.steel=true;b.flanks=[];}
+  H.advance(a,0,0,1/fps,true);assert(a.spikeReady);assert(!H.rebound(a));
+  for(let i=0;i<fps/10;i++)H.advance(a,0,0,1/fps,true);
+  assert(H.rebound(a));assert(!H.rebound(a));
+  for(let i=0;i<fps/2;i++)H.advance(a,0,-1,1/fps,true);
+  assert(a.y>3,JSON.stringify([a.y,a.z,a.vy]));
+ });
+}
 console.log(checks+' checks passed');

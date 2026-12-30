@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Three uploaded runs, in recording order. Timings and obscured tiles are estimates.
-  const build='fred-video-23', speed=4.35, rear=13.175, start=-15, lanes=12;
+  const build='fred-classic-24', speed=4.35, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -217,9 +217,9 @@
     wallHopMinGap:.25, wallHopMaxGap:.79, wallHopUp:6.65,
     returnPower:.60
   });
-  const cooldown={punch:4,slide:9,shield:12,power:10,slap:8,ball:11,rewind:15,boost:10,invis:12,spin:9,shutdown:13};
+  const cooldown={punch:4,slide:9,hug:8,banana:7};
   // Wind-up, end of contact, end of pose. The two sides use the same contact dimensions.
-  const timing={punch:[.065,.205,.33],slap:[.042,.155,.25],slide:[.045,.425,.48],spin:[.065,.305,.44],shutdown:[.04,.17,.34]};
+  const timing={punch:[.065,.205,.33],hug:[.055,.33,.42],banana:[.09,.12,.36],slide:[.045,.425,.48]};
   // Project tuning, not official engine constants. Dive punch is a narrow
   // early, directed contact, not a buff for every jump or slide.
   const superContactEnd=.135;
@@ -229,6 +229,7 @@
   function contact(a,b,kind='punch',superPunch=false) {
     const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),dy=Math.abs(a.y-b.y);
     if(b.fall||a.fall||b.y< -1.65||d<.001)return false;
+    if(kind==='hug')return d<1.38 && dy<.78 && (dx*Math.sin(a.dir)+dz*Math.cos(a.dir))>.55*d;
     if(kind==='shutdown')return d<=abilityRange.shutdown; // arena-wide electromagnetic effect
     if(kind==='spin'||kind==='shield')return d<=(kind==='spin'?1.85:1.6)&&dy<1.1;
     if(kind==='slide'){
@@ -336,5 +337,34 @@
     return !!a.spikeReady && age>=.045 && age<=.19 && a.down>0 &&
       !a.fall && !a.hardLaunch && !a.disabled && !(a.cd.punch>0);
   }
-  return {canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  function peel(a,owner){
+    const dx=Math.sin(a.dir),dz=Math.cos(a.dir);
+    return {owner,x:a.x,y:a.y+.96,z:a.z,dx,dz,vy:4,age:0,rest:false};
+  }
+  // Integrate in short steps on both the solo client and party server.
+  function advancePeel(q,dt,walls,players){
+    while(dt>0){
+      const h=Math.min(dt,.009);dt-=h;q.age+=h;
+      if(q.age>6)return true;
+      if(!q.rest){
+        q.x+=q.dx*10*h;q.z+=q.dz*10*h;q.vy-=20*h;q.y+=q.vy*h;
+        if(Math.abs(q.x)>9||Math.abs(q.z)>rear)return true;
+        if(q.y<=.1){q.rest=true;q.y=.1;}
+      }
+      for(const w of walls)for(const b of w.parts){
+        if(!b.broken && Math.abs(q.z-w.z)<b.depth+.09 && Math.abs(q.x-b.x)<b.half+.09 &&
+          q.y>w.y+b.bottom-.09 && q.y<w.y+b.h+.09)return true;
+      }
+      for(const a of players){
+        if(a.fall||a.down>0||(a===q.owner||a.id===q.owner)&&q.age<.75)continue;
+        if(q.y>=a.y-.12 && q.y<=a.y+((a.prone||a.slide) ? .5:1.42) && Math.hypot(a.x-q.x,a.z-q.z)<.47)return a;
+      }
+    }
+    return false;
+  }
+  function slipHit(q,b){
+    const angle=q.rest?b.dir:Math.atan2(q.dx,q.dz);
+    return {dx:Math.sin(angle),dz:Math.cos(angle),force:6.7,up:2.1,stun:.83,knockdown:true,slip:1.04};
+  }
+  return {peel,advancePeel,slipHit,canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

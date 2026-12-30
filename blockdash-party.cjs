@@ -11,7 +11,19 @@ module.exports = function (io) {
     cd = Object.fromEntries(Object.entries(Course.cooldown).map(([k, v]) => [k, v * 1000]));
   const botCount = n => Number.isFinite(n) ? Math.max(0, Math.min(24, Math.round(n))) : 12;
   const targets = r => [...r.players.values(), ...r.bots.values()];
+  function busy(r,id){
+    return r?.grips?.some(g=>g.from===id||g.to===id);
+  }
+  function release(r,id){
+    if(!r?.grips)return;
+    r.grips=r.grips.filter(g=>{
+      if(g.from!==id&&g.to!==id)return true;
+      io.to('bd:'+r.code).emit('bd:grip',{from:g.from,to:null});
+      return false;
+    });
+  }
   function impact(r, b, q) {
+    release(r,b.id);
     const now=Date.now();
     if (!b.bot) b.hitAt = now;
     if(q.knockdown){
@@ -66,7 +78,7 @@ module.exports = function (io) {
       strike = null, pendingPunch = null;
     function leave() {
       if (!room) return;
-      room.players.delete(s.id);
+      release(room,s.id);room.players.delete(s.id);
       s.leave('bd:' + room.code);
       if (!room.players.size) rooms.delete(room.code);else if (room.host === s.id) {
         room.host = room.players.keys().next().value;
@@ -325,9 +337,10 @@ module.exports = function (io) {
         }
       }
     });
+    s.on('bd:release',()=>{if(room?.grips?.some(g=>g.from===s.id))release(room,s.id);});
     s.on('bd:rebound',()=>{
       const a=room?.players.get(s.id),now=Date.now();
-      if(!a?.spikeAt || a.fall || now-a.spikeAt>300 || a.downUntil<=now ||
+      if(!a?.spikeAt || a.fall || now-a.spikeAt<22 || now-a.spikeAt>235 || a.downUntil<=now ||
           a.disabled>now || cool.punch>now || a.launchUntil>now)return;
       a.spikeAt=a.downUntil=a.downSpan=0;
       cool.punch=now+cd.punch-100;
@@ -335,7 +348,7 @@ module.exports = function (io) {
     });
     s.on('bd:punch', q => {
       const now = Date.now(), r = room, a = r?.players.get(s.id);
-      if (!a || !q || !Number.isFinite(q.aim) || Math.abs(q.aim)>Math.PI+.001 ||
+      if (busy(r,s.id) || !a || !q || !Number.isFinite(q.aim) || Math.abs(q.aim)>Math.PI+.001 ||
           a.fall || a.y < -1.65 || now-a.stamp>350 ||
           now<(cool.punch||0) || now<(a.disabled||0) || now<a.downUntil) return;
       cool.punch=now+cd.punch-100;
@@ -399,7 +412,7 @@ module.exports = function (io) {
     });
     s.on('bd:ability', q => {
       const now = Date.now();
-      if (!room || !q || q.kind === 'punch' || !Object.hasOwn(cd, q.kind)) return;
+      if (!room || busy(room,s.id) || !q || q.kind === 'punch' || !Object.hasOwn(cd, q.kind)) return;
       const a = room.players.get(s.id),
         kind = q.kind,
         repeat = q.retry === true;
@@ -434,24 +447,26 @@ module.exports = function (io) {
       }
       let hit = false;
       const superPunch = strike.superPunch;
-      if (kind !== 'invis') invisUntil = 0;
-      if (kind === 'ball') {
-        ballUntil = now + 2800;
-        ballHits.clear();
-      } else if (kind === 'invis') invisUntil = now + 2400;else if (kind === 'power') {
-        powerAt = now;
-        powerAir = false;
-      } else if (kind === 'shield' || Course.timing[kind]) {
-        if (kind === 'shield') a.shield = shieldUntil = now + 2000;
-        const radial = ['shield', 'shutdown', 'spin','slide','slap'].includes(kind);
-        const nearby = targets(room).filter(b => b !== a && !strike.victims?.has(b.id) && b.shield <= now && now - b.stamp <= 350 && Course.contact(a, b, kind, superPunch) && (kind==='shutdown'||clear(room, a, b, now))).sort((b, c) => Math.hypot(a.x - b.x, a.z - b.z) - Math.hypot(a.x - c.x, a.z - c.z));
-        for (const b of nearby) {
-          hit = true;
-          strike.victims?.add(b.id);
-          if (kind === 'shutdown') {
-            cancelTarget(room,b,now);
-          } else impact(room, b, Course.impact(a, b, kind, superPunch, strike.highPunch));
-          if (!radial) break;
+      if(kind==='banana'){
+        if(repeat)return;
+        const id=crypto.randomUUID(),q=Course.peel(a,s.id);
+        (room.peels??=new Map()).set(id,{q,last:now});
+        io.to('bd:'+room.code).emit('bd:peel',{id,q});
+        hit=true;
+      }else{
+        const nearby=targets(room).filter(b=>b!==a&&!strike.victims?.has(b.id)&&now-b.stamp<=350&&
+          Course.contact(a,b,kind)&&clear(room,a,b,now)).sort((b,c)=>Math.hypot(a.x-b.x,a.z-b.z)-Math.hypot(a.x-c.x,a.z-c.z));
+        for(const b of nearby){
+          if(kind==='hug'){
+            if(busy(room,b.id)||b.downUntil>now)continue;
+            const g={from:s.id,to:b.id,end:now+1450};
+            (room.grips??=[]).push(g);
+            io.to('bd:'+room.code).emit('bd:grip',g);
+            hit=true;break;
+          }
+          strike.victims.add(b.id);
+          impact(room,b,Course.impact(a,b,kind));
+          hit=true;
         }
       }
       strike.hit = kind!=='slide' && (hit || !Course.timing[kind]);
@@ -488,6 +503,24 @@ module.exports = function (io) {
   const timer = setInterval(() => {
     let now = Date.now();
     for (const r of rooms.values()) {
+      for(const g of r.grips||[]){
+        const a=r.players.get(g.from),b=r.players.get(g.to)||r.bots.get(g.to);
+        if(!a||!b||g.end<=now||a.fall||b.fall||a.downUntil>now||b.downUntil>now||
+          now-a.stamp>550||now-b.stamp>550||Math.hypot(a.x-b.x,a.z-b.z)>2.25||
+          Math.abs(a.y-b.y)>1.3||!clear(r,a,b,now))release(r,g.from);
+      }
+      if(r.peels?.size){
+        const rows=active(r).map(w=>({...w,parts:w.parts.filter((_,i)=>!r.broken.has(w.id+':'+i))}));
+        const actors=targets(r).filter(a=>now-a.stamp<400&&!(a.downUntil>now));
+        for(const [id,v] of r.peels){
+          const hit=Course.advancePeel(v.q,(now-v.last)/1000,rows,actors);
+          v.last=now;
+          if(hit){
+            if(hit!==true)impact(r,hit,Course.slipHit(v.q,hit));
+            r.peels.delete(id);io.to('bd:'+r.code).emit('bd:peel',{id,q:null});
+          }
+        }
+      }
       for (const [k, t] of r.broken) if (now - t > 15000) r.broken.delete(k);
       io.to('bd:' + r.code).emit('bd:poses', targets(r).map(a => ({
         ...a,
