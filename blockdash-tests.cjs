@@ -13,7 +13,7 @@ vm.runInContext(`
 const BODY_RADIUS=.285,BODY_HEIGHT=1.40,DUCK_HEIGHT=1.22, AVATAR_SIZE=.90;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const p={}; let walls=[],bots=[],party=null,partyHost=false,peers=new Map(),coach={};
-const puff=()=>{},diveDust=()=>{},pulse=()=>{},trainingEdge=()=>false,stepTaunt=()=>false;
+const puff=()=>{},diveDust=()=>{},pulse=()=>{},trainingEdge=()=>false;
 const ABILITIES={}; const reportEdge=()=>{};
 const breakBlock=(w,b)=>{b.broken=true;};
 const noop=()=>{};function obj(){return {position:{set:noop},rotation:{set:noop},scale:{setScalar:noop},visible:true}}
@@ -23,8 +23,8 @@ function wall(z,y=0,depth=.525,x=0){walls=[{id:0,prevZ:z,prevY:y,group:{position
 function advance(a,x,z,dt,moveWall=false){const steps=Course.physicsSteps(dt,a.vx,a.vz),h=dt/steps; if(moveWall)for(const w of walls){w.prevZ=w.group.position.z;w.prevY=w.group.position.y;w.group.position.z+=Course.speed*dt;}
 for(let k=0;k<steps;k++)stepActor(a,x,z,h,(k+1)/steps,dt);}
 function clean(){walls=[];p.g={visible:false};}
-`+range('  function resetActor(', '  function normalizeCount(')+range('  const MOVE_SPEED =', '  let cameraYaw =')+range('  function cancelEmotes(', '  const fragments =')+range('  const PLAYER_HEAD_RADIUS', '  function move(')+range('  function exposed(', '  function newWall(')+`
-globalThis.api={rebound,playerContact,create,events,wall,advance,clean,jumpActor,returnLine,tryEdgeDive,outside,inReach,hopSurface,underWindow,canQueueUnder,stepActor,knock,cancelEmotes,spikeContact,barContact,getWalls:()=>walls};
+`+range('  function tauntBlocked(', '  function tauntVisible(')+range('  function resetActor(', '  function normalizeCount(')+range('  const MOVE_SPEED =', '  let cameraYaw =')+range('  function cancelEmotes(', '  const fragments =')+range('  const PLAYER_HEAD_RADIUS', '  function move(')+range('  function exposed(', '  function newWall(')+`
+globalThis.api={flipGesture,rebound,playerContact,create,events,wall,advance,clean,jumpActor,returnLine,tryEdgeDive,outside,inReach,hopSurface,underWindow,canQueueUnder,stepActor,knock,cancelEmotes,spikeContact,barContact,getWalls:()=>walls};
 `,context);
 const H=context.api;
 
@@ -299,4 +299,28 @@ for(const fps of [20,30,60,120]){
    assert(!replay(fps,.10,3),'no automatic return');
  });
 }
+for(const fps of [20,30,60,120]){
+ check('taunt brakes dive with input held, gravity continues at '+fps,()=>{
+  H.clean();const a=H.create();a.inputX=1;
+  H.jumpActor(a);
+  for(let i=0;i<Math.round(fps*.33);i++)H.advance(a,1,0,1/fps);
+  H.jumpActor(a);H.advance(a,1,0,1/fps);assert(a.diveAir&&a.vx>7);
+  const x=a.x,y=a.y,vy=a.vy,rest=a.diveRest;
+  assert(H.flipGesture(a,1));assert.equal(a.vx,0);assert.equal(a.vy,vy);assert.equal(a.diveRest,rest);
+  for(let i=0;i<Math.round(fps*.15);i++)H.advance(a,1,-1,1/fps);
+  assert.equal(a.x,x);assert.equal(a.z,5);assert(a.vy<vy&&a.usedDive&&!a.diveAir);
+  assert(!H.flipGesture(a,1));H.advance(a,1,0,1/fps);assert(a.vx>0);
+  assert(H.flipGesture(a,2));H.jumpActor(a);assert(!a.diveAir&&a.usedDive);
+ });
+ check('jump taunt permits second tap to dive at '+fps,()=>{
+  H.clean();const a=H.create();H.jumpActor(a);H.advance(a,0,-1,1/fps);
+  assert(H.flipGesture(a,1));H.advance(a,0,-1,1/fps);assert.equal(a.vz,0);
+  a.inputZ=-1;H.jumpActor(a);assert(a.diveAir&&a.vz<0&&!a.gestureLeft);
+ });
+}
+check('taunt cannot cancel knockback or stop a moving wall',()=>{
+ H.clean();H.wall(4);const a=H.create(0,4.811);assert(H.flipGesture(a,1));
+ H.advance(a,0,-1,.05,true);assert(a.z>5);
+ H.knock(a,1,0,7,2,.6,true);assert(!H.flipGesture(a,1));assert.equal(a.vx,7);
+});
 console.log(checks+' checks passed');

@@ -102,6 +102,14 @@ let count=0;function pass(s){console.log('PASS '+s);count++;}
  let illegal=false;b.once('bd:abilityFx',()=>illegal=true);
  for(const kind of ['slap','shutdown','shield','power','spin','boost','rewind','invis','ball'])a.emit('bd:ability',{kind});
  await sleep(100);assert(!illegal);pass('old emotes rejected');
+ await room(0);
+ const braking=wait(b,'bd:poses',rows=>rows.some(q=>q.id===a.id&&q.gestureKind===2&&q.gestureLeft>.6&&!q.dive&&!q.ground));
+ pose(a,{ground:false,dive:true,prone:true,y:1,z:1});
+ pose(a,{ground:false,gestureKind:2,gestureLeft:1.35,y:1,z:1});
+ await braking;
+ const stopped=wait(b,'bd:poses',rows=>rows.some(q=>q.id===a.id&&!q.gestureKind&&!q.gestureLeft));
+ await sleep(50);pose(a,{ground:false,gestureKind:0,gestureLeft:0,y:.75,z:1});await stopped;
+ pass('a second client sees the dive brake and midair cancel');
  await room(23);pose(a,{ground:false,spikeReady:true,hazard:.44,y:1});await sleep(90);
  const fx=wait(b,"bd:abilityFx",q=>q.id===a.id&&q.kind==="punch");a.emit("bd:rebound");await fx;
  await wait(b,"bd:poses",rows=>rows.some(p=>p.id===a.id&&!p.down));pass("spike launch clears stun on peer");

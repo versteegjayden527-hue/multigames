@@ -253,7 +253,9 @@ module.exports = function (io) {
       const freshDive=p.dive===true && p.ground===false && p.prone===true && !p.slide && !p.fall &&
         !previous.dive && now>=(previous.downUntil||0) && now-(previous.diveEdgeAt||0)>=60;
       const freshGlide=p.glide===true && previous.dive && !previous.glide;
-      if(now-last<15&&!freshDive&&!freshGlide&&!(p.hazard>0&&!(previous.downUntil>now)))return;
+      const gestureChanged=Number.isInteger(p.gestureKind)&&p.gestureKind>=0&&p.gestureKind<=3&&
+        p.gestureKind!==(previous.gestureKind||0)&&now-(previous.gestureAt||0)>=40;
+      if(now-last<15&&!gestureChanged&&!freshDive&&!freshGlide&&!(p.hazard>0&&!(previous.downUntil>now)))return;
       last = now;
       const clamp = (v, n) => Math.max(-n, Math.min(n, v)),
         old = room.players.get(s.id),
@@ -289,9 +291,10 @@ module.exports = function (io) {
         z,
         dir: clamp(p.dir, 7),
         ground: p.ground === true,
-        gestureKind: !(old.disabled>now) && !p.fall && !p.dive && !p.slide && !p.glide && !p.prone &&
+        gestureAt:gestureChanged?now:old.gestureAt||0,
+        gestureKind: !(old.disabled>now) && !p.fall &&
           Number.isInteger(p.gestureKind) && p.gestureKind >= 1 && p.gestureKind <= 3 ? p.gestureKind : 0,
-        gestureLeft: Number.isFinite(p.gestureLeft) ? Math.min(p.ground === true ? 1.35 : .27, Math.max(0, p.gestureLeft)) : 0,
+        gestureLeft: Number.isFinite(p.gestureLeft) ? Math.min(Course.tauntDuration, Math.max(0, p.gestureLeft)) : 0,
         dive: diving,
         prone: p.prone === true,
         fall: p.fall === true,

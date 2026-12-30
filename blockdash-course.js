@@ -7,7 +7,7 @@
 })(globalThis, function() {
   'use strict';
   // Three uploaded runs, in recording order. Timings and obscured tiles are estimates.
-  const build='fred-motion-25', speed=5.55, rear=13.175, start=-15, lanes=12;
+  const build='fred-air-26', speed=5.55, rear=13.175, start=-15, lanes=12;
   const laneWidth=18/lanes, laneCenter=i=>(i+.5-lanes*.5)*laneWidth;
   // Three cross-walls, joined at their faces by separately breakable tiles.
   // The right-hand run and the mirrored left-hand run are
@@ -371,5 +371,5 @@
     const angle=q.rest?b.dir:Math.atan2(q.dx,q.dz);
     return {dx:Math.sin(angle),dz:Math.cos(angle),force:6.7,up:2.1,stun:.83,knockdown:true,slip:1.04};
   }
-  return {peel,advancePeel,slipHit,canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
+  return {tauntDuration:1.35,peel,advancePeel,slipHit,canRebound,physicsSteps,isDiveStrike,divePunchForce,superPunchForce,slapStun,roomClock,abilityRange,shutdownTime,slide,hazard,clutch,recovery,divePower,build,courses,standard,lanes,laneCenter,active,cooldown,timing,contact,blocksStrike,impact,punchDownTime,superWindow,superContactEnd,hitsRail,rail,cone,speed,life,rear,holdPastRear,fallTime};
 });

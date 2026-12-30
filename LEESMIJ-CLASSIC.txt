@@ -1,4 +1,4 @@
-Fred's Madness – Blockdash • fred-motion-25
+Fred's Madness – Blockdash • fred-air-26
 
 Update voor de bestaande multigames-site. Bewaar eerst je huidige versie.
 Vervang blockdash.html, blockdash.js, blockdash-course.js en blockdash-party.cjs samen naast server.js.
@@ -14,7 +14,7 @@ E  Hug. Pak vanaf de voorkant één speler vast en beweeg met die speler.
    Druk nogmaals op E of spring om los te laten. Maximale duur 1,45 seconde.
 R  Banana. Gooi in je looprichting. De schil verdwijnt als een muur hem raakt.
    Na een misser kan ook de werper over de schil uitglijden.
-Y  Taunt. In de lucht één keer per sprong om af te remmen. Y stopt de taunt.
+Y  Taunt. Ook tijdens je sprong, duik of landing. Druk opnieuw om te stoppen.
 De toetsen zijn aanpasbaar. Op mobiel gebruik je de pictogrammen.
 De tijdvensters en krachten zijn afgesteld voor deze versie van Fred’s Madness.
 
@@ -27,7 +27,11 @@ Voor een superpunch duik je recht naar een speler en druk je 25 tot 170 ms na
 het begin van een snelle duik op F. Richt nauwkeurig.
 Voor underblock laat je je bij de achterrand door een muur wegduwen. Stuur
 recht terug en druk tijdens het zakken net onder de rand op springen.
-Taunt (Y) remt je val kort. Druk opnieuw om te stoppen of spring om te annuleren.
+Spatie springt. Tik nogmaals in de lucht om te duiken. Op mobiel gebruik je de pijl.
+Druk tijdens je duik op Y om direct horizontaal te stoppen. Je blijft zakken.
+Een muur kan je blijven duwen. Y stopt de taunt en geeft de besturing terug.
+Je krijgt geen extra duik. Springen of een andere emote stopt de taunt. Daarna
+kun je direct weer taunten. Bij een knockdown, val of Hug stopt de animatie.
 
 Tests met Node.js
 node blockdash-tests.cjs
